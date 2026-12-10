@@ -9,6 +9,11 @@
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<!-- Firebase (nur GitHub-Version): Konfiguration in firebase-config.js -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 </head>
 <body>
 
@@ -174,7 +179,7 @@
 <div class="cele" id="cele" hidden><div class="celec"><b id="celeT"></b><span data-i="cele.sub"></span></div></div>
 <dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
 <dialog id="shareDlg" class="shared"><h3 data-i="share.h"></h3><p class="small" data-i="share.p" style="margin:0 0 10px"></p><img id="shareImg" alt=""><div class="row"><button class="btn p" id="shareSave" data-i="share.save"></button><button class="btn" id="shareClose" data-i="dlg.close"></button></div><p id="shareMsg" class="small"></p></dialog>
-<dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><div class="row" id="dRow"></div><p id="msg"></p></dialog>
+<dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
 <script>
 {
@@ -205,7 +210,13 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const fmtDay=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})};
 let writeFail=false,DB=null,dbState='pending',PROF=LS.get('mcu-prof',null),flash='';const pushT={};
 const isAdmin=()=>!!(PROF&&ADMINS.includes(PROF.lower));
+// Firebase-Modus (GitHub Pages): aktiv, wenn firebase-config.js und die Firebase-Skripte geladen sind und kein claude.ai-Speicher da ist
+const FBM=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&window.firebase&&!(window.claude&&window.claude.use));
+let FA=null;
+const fbMail=l=>l+'@users.chronolog.app';
+const fbErr=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return t('prof.errTaken');if(/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c))return t('prof.errLogin');if(c==='auth/weak-password')return t('prof.errPw');if(c==='auth/too-many-requests')return t('prof.errMany');return t('prof.errNet')};
 let ROLES={mods:[]},BANNER=null,FB=null;
+const saveRoles=()=>{const m=ROLES.modMap||{};ROLES.modMap=Object.fromEntries((ROLES.mods||[]).filter(n=>m[n]).map(n=>[n,m[n]]));ROLES.modUids=Object.values(ROLES.modMap);return DB.collection('config').doc('roles').set(ROLES)};
 const isMod=()=>isAdmin()||!!(PROF&&(ROLES.mods||[]).includes(PROF.lower));
 const isLive=f=>f.live===1||(f.live==='admin'&&isAdmin());
 const liveFr=()=>FRANCHISES.filter(isLive);
@@ -454,6 +465,7 @@ async function syncVotes(extra){if(!DB)return;try{const col=DB.collection('votes
   LS.set('chrono-votes',mine);VOTES=null;if(page==='home')renderHome()}catch(e){}}
 async function loadVotes(){if(!DB)return;loadVotes.busy=1;try{const q=await DB.collection('votes').get();const c={};(q.docs||[]).forEach(d=>{const x=d.data()||{};(Array.isArray(x.ideas)?x.ideas:[]).forEach(id=>{if(IDEAS.some(i=>i[0]===id))c[id]=(c[id]||0)+1})});VOTES=c;if(page==='home')renderHome()}catch(e){}loadVotes.busy=0}
 async function vote(id){
+  if(FBM&&!PROF){toast2(t('vote.needLogin'));return}
   if(PROF&&!PROF.vid){toast2(t('vote.fail'));return}
   const mine=LS.get('chrono-votes',[]),on=!mine.includes(id),nx=on?[...mine,id]:mine.filter(x=>x!==id);
   if(!DB){toast2(t('vote.fail'));return}
@@ -591,20 +603,25 @@ async function pullProfile(takeGuest){
   }
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
-  if(typeof rv==='string'&&/^[0-9a-f]{32}$/.test(rv)){if(PROF.vid!==rv){PROF.vid=rv;LS.set('mcu-prof',PROF)}}else{if(!PROF.vid){PROF.vid=rnd();LS.set('mcu-prof',PROF)}pushNeeded=true}
+  if(FBM){if(PROF.vid!==PROF.pid){PROF.vid=PROF.pid;LS.set('mcu-prof',PROF)}if(rv!==PROF.pid)pushNeeded=true}
+  else if(typeof rv==='string'&&/^[0-9a-f]{32}$/.test(rv)){if(PROF.vid!==rv){PROF.vid=rv;LS.set('mcu-prof',PROF)}}else{if(!PROF.vid){PROF.vid=rnd();LS.set('mcu-prof',PROF)}pushNeeded=true}
   if(pushNeeded)push();
 }
 function switchNS(){if(D){KEY=skey(D,frId);loadLocal()}}
 let DLNS=null;
 async function initCloud(){
   if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{});
+  if(FBM){try{if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);FA=firebase.auth();DB=firebase.firestore()}catch(e){DB=null}
+    dbState=DB?'on':'off';
+    if(DB&&PROF){const user=await new Promise(r=>{const un=FA.onAuthStateChanged(u=>{un();r(u)})});if(!user||user.uid!==PROF.pid){logout();refreshProfileBits()}}}
+  else{
   if(!(window.claude&&window.claude.use)){dbState='off';refreshProfileBits();return}
   try{DB=await window.claude.use('db')}catch(e){DB=null}
-  dbState=DB?'on':'off';
+  dbState=DB?'on':'off';}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
   if(DB){loadConfig();if(PROF)loadFb().then(()=>refreshProfileBits())}
-  if(DB&&(PROF?PROF.vid:LS.get('chrono-vid',null)))syncVotes(PROF?['p_'+PROF.pid.slice(0,32)]:[]);
+  if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
   refreshProfileBits();
 }
 const IT=310000;
@@ -619,6 +636,11 @@ async function createProfile(name,pw,pw2){
   if(!/^[A-Za-z0-9_\-]{3,20}$/.test(nm))throw t('prof.errName');
   if(pw.length<8)throw t('prof.errPw');if(pw!==pw2)throw t('prof.errPw2');
   if(!DB)throw t('prof.noDb');
+  if(FBM){const ref=DB.collection('users').doc(lower);let ex=null;try{ex=await ref.get()}catch(e){}if(ex&&ex.exists)throw t('prof.errTaken');
+    let cred;try{cred=await FA.createUserWithEmailAndPassword(fbMail(lower),pw)}catch(e){throw fbErr(e)}
+    const uid=cred.user.uid;try{await ref.set({name:nm,uid,vid:uid,created:Date.now()})}catch(e){try{await cred.user.delete()}catch(_){}throw t('prof.errTaken')}
+    PROF={name:nm,lower,pid:uid,vid:uid};LS.set('mcu-prof',PROF);
+    await pullProfile(true);switchNS();if(LS.get('chrono-votes',[]).length)syncVotes([]);await loadFb();return}
   const ref=DB.collection('users').doc(lower),ex=await ref.get();
   if(ex.exists||ex.metadata?.fromCache)throw ex.exists?t('prof.errTaken'):t('prof.errNet');
   const salt=rnd();
@@ -629,6 +651,10 @@ async function createProfile(name,pw,pw2){
 async function login(name,pw){
   const lower=name.trim().toLowerCase();
   if(!DB)throw t('prof.noDb');
+  if(FBM){let cred;try{cred=await FA.signInWithEmailAndPassword(fbMail(lower),pw)}catch(e){throw fbErr(e)}
+    const ex=await DB.collection('users').doc(lower).get();if(!ex.exists){FA.signOut().catch(()=>{});throw t('prof.errLogin')}
+    const uid=cred.user.uid;PROF={name:String(ex.data().name||name.trim()),lower,pid:uid,vid:uid};LS.set('mcu-prof',PROF);
+    await pullProfile(true);switchNS();syncVotes([]);await loadFb();return}
   const ex=await DB.collection('users').doc(lower).get();
   if(!ex.exists)throw ex.metadata?.fromCache?t('prof.errNet'):t('prof.errLogin');
   const u=ex.data(),r=await verify(u,lower,pw);if(!r)throw t('prof.errLogin');
@@ -639,6 +665,7 @@ async function login(name,pw){
 function linkVid(have){if(DB&&PROF&&PROF.vid&&have!==PROF.vid)DB.collection('users').doc(PROF.lower).update({vid:PROF.vid}).catch(()=>{})}
 async function changePw(cur,nw,nw2){
   if(nw.length<8)throw t('prof.errPw');if(nw!==nw2)throw t('prof.errPw2');
+  if(FBM){const u=FA&&FA.currentUser;if(!u)throw t('prof.errNet');try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),cur))}catch(e){throw fbErr(e)}try{await u.updatePassword(nw)}catch(e){throw fbErr(e)}return}
   const ref=DB.collection('users').doc(PROF.lower),ex=await ref.get();if(!ex.exists)throw t('prof.errNet');
   const r=await verify(ex.data(),PROF.lower,cur);if(!r||r.pid!==PROF.pid)throw t('prof.errLogin');
   const newPid=await pbk(nw,'pid|'+PROF.lower,IT),old=await DB.collection('progress').doc(PROF.pid).get();
@@ -648,7 +675,7 @@ async function changePw(cur,nw,nw2){
   const oldP='p_'+PROF.pid.slice(0,32);PROF={name:PROF.name,lower:PROF.lower,pid:newPid,vid:PROF.vid};LS.set('mcu-prof',PROF);
   if(PROF.vid)syncVotes([oldP]);
 }
-function logout(){PROF=null;FB=null;try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
+function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function refreshProfileBits(){
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
   for(const id of ['avSmall','avBig']){const el=$(id);if(ini)el.textContent=ini;else el.innerHTML=PERSON;el.classList.toggle('anon',!ini)}
@@ -677,7 +704,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null)}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value))}catch(e){msg.textContent=fbErr(e);return}}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
 });
 function authTab(m){const c=m==='create';$('fLogin').hidden=c;$('fCreate').hidden=!c;document.querySelectorAll('.authseg [data-auth]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.auth===m);b.setAttribute('aria-pressed',b.dataset.auth===m)})}
@@ -745,7 +772,7 @@ menu.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();h
 document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('#langDd'))closeMenu()});
 
 const dlg=$('dlg'),code=$('dCode'),msg=$('msg'),row=$('dRow');
-const open=(ti,p,btns,val)=>{$('dT').textContent=ti;$('dP').textContent=p;code.value=val||'';code.style.display=val===null?'none':'';row.innerHTML='';msg.textContent='';btns.forEach(([l,fn,c])=>{const x=document.createElement('button');x.className='btn'+(c?' r':'');x.textContent=l;x.onclick=fn;row.append(x)});try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+const open=(ti,p,btns,val)=>{$('dPw').hidden=true;$('dPw').value='';$('dT').textContent=ti;$('dP').textContent=p;code.value=val||'';code.style.display=val===null?'none':'';row.innerHTML='';msg.textContent='';btns.forEach(([l,fn,c])=>{const x=document.createElement('button');x.className='btn'+(c?' r':'');x.textContent=l;x.onclick=fn;row.append(x)});try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 const close=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
 const doReset=()=>open(t('dlg.rT')+' ('+dl('name')+')',t('dlg.rP'),[[t('dlg.rYes'),()=>{snap();S=new Set();META={};DAYS=[];LS.set(KEY+'-runs',null);save();render();close();toast(t('toast.reset'))},1],[t('dlg.cancel'),close]],null);
 let UNDO=null,tT=0;
@@ -856,7 +883,7 @@ function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;
 const topH=()=>{const u=$('util').offsetHeight,tn=$('tabsNav');return u+(innerWidth>600&&getComputedStyle(tn).display!=='none'?tn.offsetHeight:0)};
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--uh',$('util').offsetHeight+'px')).observe($('util'));
 // ---- Einstellungen vom Server: Moderatoren, Ankündigung ----
-async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String)}:{mods:[]}}catch(e){}
+async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String),modMap:r.data().modMap||{}}:{mods:[]}}catch(e){}
   try{const b=await DB.collection('config').doc('banner').get();BANNER=b.exists?b.data():null}catch(e){}showBanner();if(page==='profil')renderProfile()}
 // Status eines Vorschlags: new | review | done | rejected (alte Einträge: open:false = done)
 const STS=['new','review','done','rejected'],stOf=x=>STS.includes(x&&x.st)?x.st:(x&&x.open===false?'done':'new');
@@ -914,7 +941,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
 document.addEventListener('submit',async e=>{const f=e.target;if(!isMod())return;
   if(f.dataset.reply){e.preventDefault();const tx=f.querySelector('textarea').value.trim().slice(0,1000);if(!tx)return;try{const ref=DB.collection('feedback').doc(f.dataset.reply),snap=await ref.get(),old=snap.data()||{};const now=Date.now();const d={...old,msgs:[...(old.msgs||[]),{by:'a',n:PROF.name,t:tx,ts:now}],ts:now,seenA:now};delete d.id;await ref.set(d);f.querySelector('textarea').value='';ADM.open[f.dataset.reply]=true;renderAdmin();toast2(t('fb.sent'))}catch(x){toast2(t('fb.fail'))}}
   else if(f.id==='bnForm'&&isAdmin()){e.preventDefault();const tx=$('bnText').value.trim().slice(0,300);if(!tx)return;const ln=$('bnLink').value.trim(),un=$('bnUntil').value;if(ln&&!/^https:\/\/\S+$/.test(ln)){toast2(t('adm.bannerBad'));return}try{BANNER={text:tx,on:true,ts:Date.now()};if(ln)BANNER.link=ln.slice(0,300);if(/^\d{4}-\d{2}-\d{2}$/.test(un))BANNER.until=un;await DB.collection('config').doc('banner').set(BANNER);showBanner();renderAdmin();toast2(t('adm.saved'))}catch(x){toast2(t('fb.fail'))}}
-  else if(f.id==='modForm'&&isAdmin()){e.preventDefault();const n=$('modName').value.trim().toLowerCase();if(!n)return;try{const u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}ROLES.mods=[...new Set([...(ROLES.mods||[]),n])];await DB.collection('config').doc('roles').set(ROLES);renderAdmin();toast2(t('adm.saved'))}catch(x){toast2(t('fb.fail'))}}});
+  else if(f.id==='modForm'&&isAdmin()){e.preventDefault();const n=$('modName').value.trim().toLowerCase();if(!n)return;try{const u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}if(u.data().uid)ROLES.modMap={...(ROLES.modMap||{}),[n]:u.data().uid};ROLES.mods=[...new Set([...(ROLES.mods||[]),n])];await saveRoles();renderAdmin();toast2(t('adm.saved'))}catch(x){toast2(t('fb.fail'))}}});
 document.addEventListener('change',async e=>{const sel=e.target.closest('select[data-st]');if(!sel||!isMod())return;const k=sel.value;if(!STS.includes(k))return;
   try{await DB.collection('feedback').doc(sel.dataset.st).update({st:k,open:k==='new'||k==='review'});ADM.open[sel.dataset.st]=true;renderAdmin();toast2(t('adm.saved'))}catch(x){toast2(t('fb.fail'))}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b||!isMod())return;const id=b.dataset.id,a=b.dataset.adm;
@@ -922,8 +949,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
   else if(!isAdmin())return;
   else if(a==='delthr'){open(t('adm.delT'),t('adm.delThrP'),[[t('adm.del'),async()=>{await DB.collection('feedback').doc(id).delete();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}
   else if(a==='bannerOff'){BANNER={...(BANNER||{}),on:false};await DB.collection('config').doc('banner').set(BANNER);showBanner();renderAdmin()}
-  else if(a==='modDel'){ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await DB.collection('config').doc('roles').set(ROLES);renderAdmin()}
-  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await DB.collection('config').doc('roles').set(ROLES);close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
+  else if(a==='modDel'){ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
+  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
   catch(x){toast2(t('fb.fail'))}});
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}

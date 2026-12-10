@@ -306,7 +306,8 @@
   "delDoneT": "Perfil borrado",
   "delDoneP": "Se han borrado tu cuenta, tu progreso, tus votos y tu chat de sugerencias. Has cerrado sesión.",
   "noSeries": "Tus sagas aparecerán aquí en cuanto marques tu primer título.",
-  "noSeriesL": "Elegir una saga →"
+  "noSeriesL": "Elegir una saga →",
+  "errMany": "Demasiados intentos. Espera un momento y vuelve a intentarlo."
  },
  "tagline": "Ve sagas de películas en el orden correcto y márcalas",
  "navS": {
@@ -391,7 +392,8 @@
   "count1": "1 voto",
   "hint": "Vota qué saga quieres que llegue después.",
   "fail": "Ahora mismo no se puede votar.",
-  "login": "Para votar tienes que haber iniciado sesión en claude.ai."
+  "login": "Para votar tienes que haber iniciado sesión en claude.ai.",
+  "needLogin": "Inicia sesión en tu perfil para votar."
  },
  "order": {
   "label": "Orden",

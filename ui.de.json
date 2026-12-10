@@ -306,7 +306,8 @@
   "delDoneT": "Profil gelöscht",
   "delDoneP": "Dein Konto mit Fortschritt, Stimmen und Vorschläge-Chat wurde gelöscht. Du bist jetzt abgemeldet.",
   "noSeries": "Hier erscheinen deine Reihen, sobald du den ersten Titel abgehakt hast.",
-  "noSeriesL": "Reihe auswählen →"
+  "noSeriesL": "Reihe auswählen →",
+  "errMany": "Zu viele Versuche. Warte kurz und versuch es dann noch einmal."
  },
  "tagline": "Filmreihen in der richtigen Reihenfolge schauen und abhaken",
  "navS": {
@@ -391,7 +392,8 @@
   "count1": "1 Stimme",
   "hint": "Stimm ab, welche Reihe als Nächstes kommen soll.",
   "fail": "Abstimmen ist gerade nicht möglich.",
-  "login": "Zum Abstimmen musst du bei claude.ai angemeldet sein."
+  "login": "Zum Abstimmen musst du bei claude.ai angemeldet sein.",
+  "needLogin": "Melde dich im Profil an, um abzustimmen."
  },
  "order": {
   "label": "Reihenfolge",
