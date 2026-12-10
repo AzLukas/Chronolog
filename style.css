@@ -525,3 +525,9 @@ details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
 .toast .tst2{background:none;border:0;color:#ffd23f;font-size:26px;min-width:34px;min-height:38px;padding:0 2px;border-radius:6px}
 .toast .trate small{font-size:14px}
 @media(max-width:600px){.acts .obtn small{display:none}}
+/* Google-Anmeldung */
+.gwrap{display:grid;gap:8px;margin-top:4px}
+.gor{text-align:center;color:var(--mut);font-size:14px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.gic{width:20px;height:20px;flex:none}
+.gok{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:8px 4px}

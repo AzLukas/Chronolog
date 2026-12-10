@@ -625,5 +625,18 @@
   "h": "Einstellungen",
   "ok": "Fertig",
   "btn": "Einstellungen"
+ },
+ "g": {
+  "or": "oder",
+  "login": "Mit Google anmelden",
+  "nameH": "Wähle deinen Benutzernamen",
+  "nameP": "Den sehen andere bei Abstimmungen und im Chat. Deine Google-Adresse bleibt privat.",
+  "nameBtn": "Profil erstellen",
+  "link": "Mit Google verbinden",
+  "linked": "Mit Google verbunden",
+  "linkedT": "Dein Konto ist jetzt mit Google verbunden. Du kannst dich ab sofort auch mit Google anmelden.",
+  "inUse": "Dieses Google-Konto gehört schon zu einem anderen Chronolog-Profil.",
+  "fail": "Die Anmeldung mit Google hat nicht geklappt. Versuch es noch einmal.",
+  "welcome": "Willkommen, {name}!"
  }
 }

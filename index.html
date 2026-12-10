@@ -135,7 +135,7 @@
       <label><span data-i="prof.user"></span><input id="lName" autocomplete="username" autocapitalize="none" maxlength="20" required></label>
       <label><span data-i="prof.pw"></span><input id="lKey" type="password" autocomplete="current-password" spellcheck="false" required></label>
       <label class="tog showpw"><input type="checkbox"> <span data-i="prof.show"></span></label>
-      <button class="btn p" type="submit" data-i="prof.loginBtn"></button><p class="err" id="lErr"></p>
+      <button class="btn p" type="submit" data-i="prof.loginBtn"></button><p class="err" id="lErr"></p><div class="gwrap" hidden><span class="gor" data-i="g.or"></span><button type="button" class="btn gbtn" data-glogin><svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i="g.login"></span></button></div>
       <p class="small swap"><span data-i="prof.noAcc"></span> <button type="button" class="lnk" data-auth="create" data-i="prof.tabCreate"></button></p></form>
     <form class="auth" id="fCreate" hidden><p class="small" data-i="prof.createP" style="margin:0"></p>
       <label><span data-i="prof.user"></span><input id="cName" autocomplete="username" autocapitalize="none" maxlength="20" required></label>
@@ -143,7 +143,7 @@
       <label><span data-i="prof.pw2"></span><input id="cPw2" type="password" autocomplete="new-password" required></label>
       <label class="tog showpw"><input type="checkbox"> <span data-i="prof.show"></span></label>
       <p class="small" data-i="prof.pwNote" style="margin:0"></p>
-      <button class="btn p" type="submit" data-i="prof.createBtn"></button><p class="err" id="cErr"></p>
+      <button class="btn p" type="submit" data-i="prof.createBtn"></button><p class="err" id="cErr"></p><div class="gwrap" hidden><span class="gor" data-i="g.or"></span><button type="button" class="btn gbtn" data-glogin><svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i="g.login"></span></button></div>
       <p class="small swap"><span data-i="prof.hasAcc"></span> <button type="button" class="lnk" data-auth="login" data-i="prof.tabLogin"></button></p></form>
   </div></div></div>
   <div class="band sec"><div class="wrap">
@@ -182,6 +182,7 @@
 <div class="cele" id="cele" hidden><div class="celec"><b id="celeT"></b><span data-i="cele.sub"></span></div></div>
 <dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><p class="vlab" data-i="onb.timeH" style="margin-top:14px"></p><div class="mnrow" style="margin-bottom:14px"><div class="chipl" id="onbMin"></div><label class="mnin"><input id="onbPd" type="number" min="10" max="1440" step="10" inputmode="numeric"> <span data-i="onb.timeU"></span></label></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
 <dialog id="shareDlg" class="shared"><h3 data-i="share.h"></h3><p class="small" data-i="share.p" style="margin:0 0 10px"></p><img id="shareImg" alt=""><div class="row"><button class="btn p" id="shareSave" data-i="share.save"></button><button class="btn" id="shareClose" data-i="dlg.close"></button></div><p id="shareMsg" class="small"></p></dialog>
+<dialog id="gnDlg" class="onb pwdlg"><form class="auth" id="fGn"><h3 data-i="g.nameH"></h3><p class="small" data-i="g.nameP" style="margin:0"></p><label><span data-i="prof.user"></span><input id="gnName" autocomplete="username" autocapitalize="none" maxlength="20" required></label><button class="btn p" type="submit" data-i="g.nameBtn"></button><button class="btn" type="button" id="gnCancel" data-i="dlg.cancel"></button><p class="err" id="gnErr"></p></form></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
 <script>
@@ -220,6 +221,10 @@ const isAdmin=()=>!!(PROF&&ADMINS.includes(PROF.lower));
 const FBM=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&window.firebase&&!(window.claude&&window.claude.use));
 let FA=null;
 const fbMail=l=>l+'@users.chronolog.app';
+const G_ICON='<svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const gProv=()=>new firebase.auth.GoogleAuthProvider();
+const gProvs=()=>((FA&&FA.currentUser&&FA.currentUser.providerData)||[]).map(x=>x.providerId);
+const gLinked=()=>gProvs().includes('google.com'),gHasPw=()=>!FA||!FA.currentUser||gProvs().includes('password');
 const fbErr=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return t('prof.errTaken');if(/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c))return t('prof.errLogin');if(c==='auth/weak-password')return t('prof.errPw');if(c==='auth/too-many-requests')return t('prof.errMany');return t('prof.errNet')};
 let ROLES={mods:[]},BANNER=null,FB=null;
 const saveRoles=()=>{const m=ROLES.modMap||{};ROLES.modMap=Object.fromEntries((ROLES.mods||[]).filter(n=>m[n]).map(n=>[n,m[n]]));ROLES.modUids=Object.values(ROLES.modMap);return DB.collection('config').doc('roles').set(ROLES)};
@@ -492,7 +497,8 @@ function renderProfile(){
   $('pSync').className='sync'+(PROF?' on':'');
   $('pSync').querySelector('span').textContent=(writeFail&&PROF?t('prof.noWrite'):PROF?t('prof.loggedIn',{name:PROF.name}):dbState==='off'?t('prof.noDb'):t('prof.guest'))+(flash?' '+flash:'');
   if(writeFail&&PROF)$('pSync').className='sync';
-  $('pActs').innerHTML=PROF?`<button class="btn" id="bChPw">${esc(t('prof.changePw'))}</button><button class="btn" id="bLogout">${esc(t('prof.logout'))}</button><button class="btn r" id="bDelProf">${esc(t('prof.del'))}</button>`:'';
+  {const hp=!FBM||gHasPw(),gl=FBM&&gLinked();
+  $('pActs').innerHTML=PROF?`${hp?`<button class="btn" id="bChPw">${esc(t('prof.changePw'))}</button>`:''}${FBM?(gl?`<span class="gok">${G_ICON}${esc(t('g.linked'))}</span>`:`<button class="btn gbtn" id="bGLink">${G_ICON}${esc(t('g.link'))}</button>`):''}<button class="btn" id="bLogout">${esc(t('prof.logout'))}</button><button class="btn r" id="bDelProf">${esc(t('prof.del'))}</button>`:''}
   $('pAuth').hidden=!!PROF||dbState==='off';
   if(PROF&&PROF.legacy){$('pwLegacy').hidden=false;$('pwLegacy').textContent=t('prof.legacy');if(!$('pwDlg').open&&!renderProfile.legacyShown){renderProfile.legacyShown=1;openPw()}}else $('pwLegacy').hidden=true;
   $('pFrs').innerHTML=(liveFr().some(f=>FRS[f.id]&&FRS[f.id].st.size)?'':`<p class="small" style="margin:0">${esc(t('prof.noSeries'))} <a href="#willkommen">${esc(t('prof.noSeriesL'))}</a></p>`)+liveFr().map(f=>{const st=FRS[f.id];if(!st||!st.st.size)return '';
@@ -699,6 +705,23 @@ async function createProfile(name,pw,pw2){
   PROF={name:nm,lower,pid:await pbk(pw,'pid|'+lower,IT)};LS.set('mcu-prof',PROF);
   await pullProfile(true);linkVid();switchNS();syncVotes([LS.get('chrono-vid',null)]);await loadFb();
 }
+// ---- Google: anmelden, beim ersten Mal Benutzernamen wählen; bestehendes Konto verbinden ----
+async function gLogin(){if(!FBM||!DB)return;let cred;try{cred=await FA.signInWithPopup(gProv())}catch(e){if(!/popup-closed|cancelled-popup/.test((e&&e.code)||''))toast2(t('g.fail'));return}
+  const uid=cred.user.uid;let q=null;try{q=await DB.collection('users').where('uid','==',uid).limit(1).get()}catch(e){}
+  const d=q&&q.docs&&q.docs[0];
+  if(d){PROF={name:String(d.data().name||d.id),lower:d.id,pid:uid,vid:uid};LS.set('mcu-prof',PROF);await pullProfile(true);switchNS();syncVotes([]);await loadFb();render();refreshProfileBits();return}
+  $('gnName').value='';$('gnErr').textContent='';try{$('gnDlg').showModal()}catch(e){$('gnDlg').setAttribute('open','')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-glogin]'))gLogin()});
+$('gnCancel').addEventListener('click',()=>{dlgClose($('gnDlg'));FA.signOut().catch(()=>{})});
+$('fGn').addEventListener('submit',async e=>{e.preventDefault();const nm=$('gnName').value.trim(),lower=nm.toLowerCase(),u=FA.currentUser;
+  if(!/^[A-Za-z0-9_\-]{3,20}$/.test(nm)){$('gnErr').textContent=t('prof.errName');return}if(!u){$('gnErr').textContent=t('prof.errNet');return}
+  try{const ex=await DB.collection('users').doc(lower).get();if(ex.exists){$('gnErr').textContent=t('prof.errTaken');return}
+    const b=DB.batch();b.set(DB.collection('uids').doc(u.uid),{name:lower});b.set(DB.collection('users').doc(lower),{name:nm,uid:u.uid,vid:u.uid,created:Date.now()});await b.commit()}
+  catch(x){$('gnErr').textContent=t('prof.errTaken');return}
+  PROF={name:nm,lower,pid:u.uid,vid:u.uid};LS.set('mcu-prof',PROF);dlgClose($('gnDlg'));await pullProfile(true);switchNS();syncVotes([]);await loadFb();render();refreshProfileBits();toast2(t('g.welcome',{name:nm}))});
+async function gLink(){const u=FA&&FA.currentUser;if(!u){toast2(t('prof.errNet'));return}
+  try{await u.linkWithPopup(gProv());toast2(t('g.linkedT'));refreshProfileBits()}
+  catch(e){const c=(e&&e.code)||'';if(/popup-closed|cancelled-popup/.test(c))return;toast2(t(/credential-already-in-use|email-already-in-use/.test(c)?'g.inUse':c==='auth/provider-already-linked'?'g.linkedT':'g.fail'))}}
 async function login(name,pw){
   const lower=name.trim().toLowerCase();
   if(!DB)throw t('prof.noDb');
@@ -728,6 +751,7 @@ async function changePw(cur,nw,nw2){
 }
 function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function refreshProfileBits(){
+  document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
   for(const id of ['avSmall','avBig']){const el=$(id);if(ini)el.textContent=ini;else el.innerHTML=PERSON;el.classList.toggle('anon',!ini)}
   $('profLink').classList.toggle('dot',!!(PROF&&fbUnread()));
@@ -756,8 +780,9 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value))}catch(e){msg.textContent=fbErr(e);return}}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
+  else if(b.id==='bGLink'&&PROF){gLink()}
 });
 function authTab(m){const c=m==='create';$('fLogin').hidden=c;$('fCreate').hidden=!c;document.querySelectorAll('.authseg [data-auth]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.auth===m);b.setAttribute('aria-pressed',b.dataset.auth===m)})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-auth]');if(b){authTab(b.dataset.auth);const f=$(b.dataset.auth==='create'?'cName':'lName');if(f&&matchMedia('(min-width:601px)').matches)f.focus()}});

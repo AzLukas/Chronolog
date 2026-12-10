@@ -625,5 +625,18 @@
   "h": "Ajustes",
   "ok": "Listo",
   "btn": "Ajustes"
+ },
+ "g": {
+  "or": "o",
+  "login": "Iniciar sesión con Google",
+  "nameH": "Elige tu nombre de usuario",
+  "nameP": "Los demás lo ven en las votaciones y en el chat. Tu dirección de Google queda privada.",
+  "nameBtn": "Crear perfil",
+  "link": "Conectar con Google",
+  "linked": "Conectado con Google",
+  "linkedT": "Tu cuenta ya está conectada con Google. A partir de ahora también puedes entrar con Google.",
+  "inUse": "Esta cuenta de Google ya pertenece a otro perfil de Chronolog.",
+  "fail": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
+  "welcome": "¡Bienvenido, {name}!"
  }
 }

@@ -19,13 +19,26 @@ service cloud.firestore {
     // Konten: users/<name klein> = {name, uid, vid, created}
     match /users/{name} {
       allow read: if true;
+      // Passwort-Konto: Ersatz-Adresse passt zum Namen
+      // Google-Konto: gleichzeitig uids/<uid> anlegen, damit eine Person nur einen Namen bekommt
       allow create: if signedIn()
-        && request.auth.token.email == name + '@users.chronolog.app'
         && request.resource.data.uid == me()
         && request.resource.data.keys().hasOnly(['name', 'uid', 'vid', 'created'])
-        && request.resource.data.name.lower() == name;
+        && request.resource.data.name.lower() == name
+        && name.matches('^[a-z0-9_-]{3,20}$')
+        && (request.auth.token.email == name + '@users.chronolog.app'
+            || (request.auth.token.firebase.sign_in_provider == 'google.com'
+                && !exists(/databases/$(db)/documents/uids/$(me()))
+                && getAfter(/databases/$(db)/documents/uids/$(me())).data.name == name));
       allow update: if signedIn() && resource.data.uid == me() && request.resource.data.uid == me();
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // Google-Konten: uids/<uid> = {name}, pro Person nur einmal
+    match /uids/{uid} {
+      allow read: if signedIn() && uid == me();
+      allow create: if signedIn() && uid == me() && request.resource.data.keys().hasOnly(['name']);
+      allow delete: if signedIn() && (uid == me() || isAdmin());
     }
 
     // Fortschritt: progress/<uid>
