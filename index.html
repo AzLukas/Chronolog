@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronolog</title>
-<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. German, English and Spanish, optional profile with username and password.">
+<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. With a profile they can compare progress with friends or watch a franchise together. German, English and Spanish.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <!-- Als App installierbar (nur GitHub-Version) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -59,8 +59,11 @@
     <p id="hIntro"></p>
     <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p><p class="pstreak" id="pstreak" hidden></p></div>
     <div id="next"></div>
+    <div id="catchBox"></div>
+    <div id="togBox"></div>
     <div class="acts" id="acts"></div>
     <nav class="tline" id="strip"></nav>
+    <div class="eranel" id="eraPanel" hidden></div>
   </div></header>
   <div class="band sec"><div class="wrap">
     <details class="box planbox" id="planBox"><summary><span class="ph" data-i="plan2.h"></span><span class="pss" id="planSumS"></span></summary>
@@ -78,8 +81,6 @@
         <p class="small" id="planP"></p>
         <div class="plan" id="plan"></div>
         <div class="row"><button class="btn" id="planMore"></button></div>
-        <h3 data-i="start.eras"></h3>
-        <div class="eras" id="eraCards"></div>
       </div>
     </details>
   </div></div>
@@ -96,19 +97,17 @@
   <div class="bar"><div class="wrap">
     <nav class="chips" id="eraChips"></nav>
     <details class="fmenu"><summary data-i="f.menu"></summary><div class="fin">
-    <div class="seg segord" role="group" data-ordseg><button data-order="chrono" data-i="order.chrono"></button><button data-order="release" data-i="order.release"></button></div>
     <div class="seg" role="group" id="segKind">
       <button data-f="all" aria-pressed="true" data-i="f.all"></button>
       <button data-f="Film" aria-pressed="false" data-i="f.films"></button>
       <button data-f="Serie" aria-pressed="false" data-i="f.series"></button>
     </div>
-    <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.s"></span></label>
     <label class="tog"><input type="checkbox" id="hideDone"> <span data-i="f.hide"></span></label>
     </div></details>
     <button type="button" class="btn wbtn" id="whereBtn" data-i="list.where"></button>
     <input class="q" id="q" type="search">
   </div></div>
-  <div class="band" style="padding-top:8px"><div class="wrap"><p class="swhint" id="swHint" data-i="list.swipe"></p><div id="list"></div><div class="pager" id="pager"></div></div></div>
+  <div class="band" style="padding-top:8px"><div class="wrap"><p class="swhint" id="swHint" data-i="list.swipe"></p><p class="legend" id="legend"><span id="legendT"></span><button type="button" class="lx" id="legendX" aria-label="close">×</button></p><div class="recentl" id="recentL"></div><div id="list"></div><div class="pager" id="pager"></div></div></div>
 </section>
 
 
@@ -155,6 +154,8 @@
     <div id="pBdg"></div>
     <h2 data-i="prof.series"></h2>
     <div id="pFrs" style="display:grid;gap:16px"></div>
+    <div id="pSoc"></div>
+    <div id="pNotif"></div>
     <div id="pFb"></div>
     <div id="pAdmin"></div>
 
@@ -166,7 +167,7 @@
   <details><summary data-i="foot.privH"></summary><p data-i="foot.priv"></p></details>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<dialog id="minsDlg" class="onb today"><h3 data-i="today.h"></h3><p class="small" data-i="mins.p" style="margin:0 0 10px"></p><div class="mnrow"><div class="chipl" id="mnChips"></div><label class="mnin"><input id="mnIn" type="number" min="5" max="1440" step="5" inputmode="numeric"> <span data-i="mins.unit"></span></label></div><p class="mnres" id="mnRes"></p><ul id="mnList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="mnMark" data-i="mins.mark"></button><button class="btn" id="mnClose" data-i="dlg.close"></button></div></dialog>
+<dialog id="minsDlg" class="onb today"><h3 data-i="today.h"></h3><p class="small" data-i="mins.p" style="margin:0 0 10px"></p><p class="wdfree" id="mnWd" hidden></p><div class="mnrow"><div class="chipl" id="mnChips"></div><label class="mnin"><input id="mnIn" type="number" min="5" max="1440" step="5" inputmode="numeric"> <span data-i="mins.unit"></span></label></div><p class="mnres" id="mnRes"></p><ul id="mnList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="mnMark" data-i="mins.mark"></button><button class="btn" id="mnClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="pwDlg" class="onb pwdlg"><form class="auth" id="fPw"><div class="dhead"><h3 data-i="prof.changePw"></h3><button type="button" class="dx" id="pwX" aria-label="Close">×</button></div><p class="small" id="pwLegacy" style="margin:0" hidden></p>
       <label><span data-i="prof.pwCur"></span><input id="pCur" type="password" autocomplete="current-password" required></label>
       <label><span data-i="prof.pwNew"></span><input id="pNew" type="password" autocomplete="new-password" required></label>
@@ -249,6 +250,13 @@ const JW={de:'de/Suche',en:'us/search',es:'es/buscar',fr:'fr/recherche',pt:'br/b
 const jwUrl=it=>`https://www.justwatch.com/${JW[lang]||JW.en}?q=${encodeURIComponent(it.jw||title(it))}`;
 const jwLink=(it,cls)=>`<a class="${cls}" href="${esc(jwUrl(it))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📺</span> ${esc(t('plat.jw'))} ↗</a>`;
 const title=it=>DL.items[it.id]?.t||(lang==='de'?it.t.de:(it.t.en||DEN.items[it.id]?.t||it.t.de));
+// Serien in mehreren Teilen: Name der Serie + „Staffel 2 · Folge 16“ statt „Folge 2x16“
+const gTitle=it=>{if(!it.g)return '';for(const L of LV()){const x=L.items['_'+it.g];if(x&&x.t)return x.t}return ''};
+const segNum=it=>!!(it.s&&it.s.every(([s])=>!isNaN(s)));
+const segDesc=it=>{const g={};it.s.forEach(([s,a,b])=>(g[s]=g[s]||[]).push(a===b?String(a):a+'–'+b));
+  return Object.entries(g).map(([s,r])=>t('it.season',{n:s})+' · '+t(r.length===1&&!r[0].includes('–')?'it.epOne':'it.epMany',{e:r.join(', ')})).join(' · ')};
+const head=it=>it.g&&segNum(it)&&gTitle(it)?{t:gTitle(it),s:segDesc(it)}:{t:title(it),s:''};
+const hTitle=it=>{const h=head(it);return h.s?h.t+' · '+h.s:h.t};
 const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h} h${r?' '+r+' min':''}`:`${r} min`};
 const fmtH=m=>{const h=m/60;return h.toLocaleString(U.locale,{maximumFractionDigits:h<10?1:0})+' h'};
 const kMin=(it,k)=>{if(!it.s)return it.rt||0;const ep=+k.split('|')[2];return it.ex?it.ex[ep-1]:it.em};
@@ -260,7 +268,9 @@ let GAMES=false;
 const inScope=it=>it.k==='Spiel'?GAMES:inV(D,it,scope);
 const REL=()=>{if(!D._rel){D._rel=[...ALL].sort((a,b)=>(a.rd||'9').localeCompare(b.rd||'9')||ALL.indexOf(a)-ALL.indexOf(b));let n=0;D._rel.forEach(it=>it.rnum=it.o?'opt.':++n)}return D._rel};
 const ORD=()=>order==='release'?REL():ALL;
-const numOf=it=>order==='release'?(REL(),it.rnum):it.num;
+let NUMS=new Map();
+const numOf=it=>NUMS.get(it.id)||'';
+const setNums=()=>{NUMS=new Map(pool().map((it,i)=>[it.id,i+1]))};
 const defScope=d=>d.recommended&&d.variants.some(v=>v.id===d.recommended)?d.recommended:'official';
 const pool=()=>ORD().filter(inScope);
 // Titel zählen: Teile einer Serie (gleiches g) zählen zusammen als ein Titel
@@ -273,7 +283,7 @@ const grpOf=it=>it.g?ALL.filter(x=>x.g===it.g):[it];
 const crKey=it=>it.cr==='?'?'q':String(it.cr);
 const spTag=it=>it.cr==='-'?'':it.sp&&order!=='release'?`<span class="tag spw" title="${esc(t('it.spw'))}"><span aria-hidden="true">⚠️</span> ${esc(t('it.csw'))}</span>`:it.cr==='?'?`<span class="tag spq" title="${esc(t('it.spq'))}"><span aria-hidden="true">🎬</span> ${esc(t('it.csq'))}</span>`:`<span class="tag spok" title="${esc(t('it.sp'+it.cr))}"><span aria-hidden="true">🎬</span> ${esc(t('it.cs'+it.cr))}</span>`;
 const spInfo=it=>it.sp?['s',t('sp.yes'),dl('sp.'+it.id)]:(it.cr===1||it.cr===2)?['o',t('sp.no'),t('sp.noD')]:it.cr===0?['n','–',t('sp.noneD')]:['q',t('sp.q'),t('sp.qD')];
-const visible=it=>(F.k==='all'||(F.k==='Serie'?it.k!=='Film':it.k==='Film'))&&inScope(it)&&(!F.hide||frac(it)<1)&&(!F.q||title(it).toLowerCase().includes(F.q));
+const visible=it=>(F.k==='all'||(F.k==='Serie'?it.k!=='Film':it.k==='Film'))&&inScope(it)&&(!F.hide||frac(it)<1)&&(!F.q||title(it).toLowerCase().includes(F.q)||gTitle(it).toLowerCase().includes(F.q));
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PAGES=['start','liste','infos'];
 const NAVK={start:'start',liste:'list',infos:'infos'};
@@ -324,23 +334,28 @@ function infoHtml(it){
   const lz=it.k==='Spiel'?t('i.play',{t:fmtH(it.min)}):!it.s?(it.est?t('it.approx')+' ':'')+t('i.min',{m:it.min})+` (${fmt(it.min)})`:it.ex?t('i.range',{a:Math.min(...it.ex),b:Math.max(...it.ex),t:fmt(it.min)}):t('i.avg',{m:it.em,t:fmt(it.min)});
   const l=left(it),lr=l&&l<it.min?' · '+t('i.left',{t:fmt(l)}):'';
   const sp=spInfo(it);
-  const rows=[['i.cast',fld(it,'m')],['i.size',umf],['i.runtime',lz+lr],['i.released',it.r],['i.set',fld(it,'y')],['i.imp',fld(it,'w')],];
-  return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${esc(b)}</dd>`).join('')}${it.cr==='-'?'':`<dt>${esc(t('i.credits'))}</dt><dd><strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}</dd><dt>${esc(t('i.spoil'))}</dt><dd><strong>${esc(sp[1])}.</strong> ${esc(sp[2])}</dd>`}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}</dl>`;
+  // Reihenfolge: Abspann → Wichtig für → Figuren/Jahre → (bei Serien) Umfang → Wo streamen; Laufzeit von Filmen steht schon auf der Karte
+  const showSp=it.sp&&order!=='release'||it.cr==='?';
+  const cred=it.cr==='-'?[]:[['i.credits',`<strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}${showSp?`<br><strong>${esc(t('i.spoil'))} ${esc(sp[1])}.</strong> ${esc(sp[2])}`:''}`]];
+  const rows=[...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[])];
+  return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}</dl>`;
 }
 function itemHtml(it){
-  const sn=(D.soon||[]).find(x=>x.id===it.id),f=frac(it),cls=f===1?' done':f>0?' part':'',y=fld(it,'y'),nt=fld(it,'n')||(sn?soonText(sn):''),tt=title(it);
+  const sn=(D.soon||[]).find(x=>x.id===it.id),f=frac(it),cls=f===1?' done':f>0?' part':'',y=fld(it,'y'),nt=fld(it,'n')||(sn?soonText(sn):''),tt=hTitle(it);
   const gr=grpOf(it),gi=gr.indexOf(it),dup=gi>0&&order!=='release',g0=gr[0];
   const TG=[`<span class="tag k">${esc(t('k.'+it.k))}</span>`,gr.length>1?`<span class="tag part">${esc(t('it.part',{a:gi+1,b:gr.length}))}</span>`:'',it.o?`<span class="tag o">${esc(t('it.optional'))}</span>`:'',`<span class="tag">${it.est?esc(t('it.approx'))+' ':''}${fmt(it.min)}</span>`,y?`<span class="tag">${esc(t('it.set',{y}))}</span>`:'',it.pl==='cin'?`<span class="tag pl pl-cin"><span aria-hidden="true">🍿</span> ${esc(t('plat.cin'))}</span>`:it.k==='Spiel'?'':jwLink(it,'tag pl jw'),dup&&it.cr===g0.cr&&!it.sp?'':spTag(it),it.imp&&!dup?`<span class="tag imp imp-${it.imp}">${it.imp==='must'?'<span aria-hidden="true">⭐</span> ':''}${esc(t('imp.t'+it.imp))}</span>`:'',it.s&&it.keys.length>1?`<span class="tag" data-c="${it.id}">${esc(t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length}))}</span>`:''];
   // sichtbar: Art, Teil n/N, Laufzeit, Folgen, „Im Kino“, Pflicht-Schild; alles andere unter „Infos“
-  const TGs=TG.map((x,i)=>[0,1,3,8].includes(i)||(i===5&&it.pl==='cin')||(i===7&&it.imp==='must')?x:'');
-  const tags=TGs.join(''),tagsMore=TG.filter((x,i)=>x&&!TGs[i]).join('');
-  const ca=(order==='release'?[]:(D.catch||{})[it.id]||[]).filter(id=>{const x=ALL.find(y=>y.id===id);return x&&frac(x)>0});
+  const TGs=TG.map((x,i)=>[0,1,3,8].includes(i)||(i===5&&it.pl==='cin')||(i===7&&it.imp==='must')||(i===6&&it.sp&&order!=='release')?x:'');
+  // unter „Infos“ nur noch Schilder, die nicht schon als Zeile vorkommen (optional, Wichtigkeit)
+  const tags=TGs.join(''),tagsMore=[TG[2],it.imp!=='must'&&!dup?TG[7]:''].filter(Boolean).join('');
+  const hd=head(it);
+  const ca=(order==='release'?[]:(D.catch||{})[it.id]||[]).filter(id=>{const x=ALL.find(y=>y.id===id);return x&&frac(x)>0&&!(META[x.id]||{}).cu});
   const catchHtml=ca.length?`<p class="catch"><strong>${esc(t('it.catch'))}</strong> ${ca.map(id=>{const x=ALL.find(y=>y.id===id);return esc(t('it.catchItem',{t:'\u0001'+id+'\u0002'})).replace('\u0001'+id+'\u0002',`<a href="#${x.era}" data-go="${x.id}">${esc(title(x))}</a>`)}).join(esc(t('it.and')))}. ${esc(t(ca.length>1?'it.catchMany':'it.catchOne'))}</p>`:'';
   return `<article class="it${it.o?' op':''}${cls}" id="i-${it.id}">
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
-    <div><h3>${esc(tt)}</h3><div class="meta">${tags}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}</details>
+    <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
+    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button></details>
     ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -349,6 +364,7 @@ const eraT=e=>dl('eras.'+e.id+'.t'),eraP=e=>dl('eras.'+e.id+'.p');
 const selEras=()=>eraSel==='all'?ERAS:ERAS.filter(e=>e.id===eraSel);
 
 function renderList(){
+  setNums();renderRecent();renderLegend();
   if(order==='release'){$('eT').textContent=t('order.relH');$('eP').textContent=t('order.relP');$('eraChips').innerHTML='';$('eraChips').hidden=true;
     let yr='',html='';ORD().filter(visible).forEach(it=>{const y=(it.rd||'').slice(0,4);if(y!==yr){yr=y;html+=`<h2 class="eh">${esc(y)}</h2>`}html+=itemHtml(it)});
     $('list').innerHTML=html||`<p class="empty">${esc(t('list.empty'))}</p>`;$('pager').innerHTML='';listStat();return}
@@ -363,11 +379,16 @@ function renderList(){
   if(one){const i=ERAS.indexOf(one),pv=ERAS[i-1],nx=ERAS[i+1];$('pager').innerHTML=`${pv?`<a href="#${pv.id}">← ${esc(eraT(pv))}</a>`:`<a href="#liste">← ${esc(t('list.allEras'))}</a>`}${nx?`<a href="#${nx.id}">${esc(eraT(nx))} →</a>`:''}`}else $('pager').innerHTML='';
   listStat();
 }
+// „Zuletzt abgehakt“: die letzten drei Haken oben in der Liste, zum schnellen Korrigieren
+function renderRecent(){const el=$('recentL');if(!el)return;if(F.q){el.innerHTML='';return}
+  const r=Object.entries(META).filter(([id,m])=>m&&m.ts).map(([id,m])=>[ALL.find(x=>x.id===id),m.ts]).filter(([it])=>it&&frac(it)===1).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  el.innerHTML=r.length?`<span>${esc(t('recent.h'))}</span>${r.map(([it])=>`<span class="rc"><a href="#${it.era}" data-go="${it.id}">${esc(head(it).t)}</a><button type="button" data-unck="${it.id}" aria-label="${esc(t('recent.undo',{t:hTitle(it)}))}" title="${esc(t('recent.undo',{t:hTitle(it)}))}">×</button></span>`).join('')}`:''}
+function renderLegend(){const el=$('legend');if(!el)return;el.hidden=!!LS.get('chrono-legend',false);$('legendT').textContent=t('list.legend')}
 function listStat(){
   if(page!=='liste')return;
   const its=(order==='release'?ALL:selEras().flatMap(e=>e.items)).filter(inScope),k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length;
   $('eM').style.width=(k.length?d/k.length*100:0)+'%';
-  $('eS').textContent=t('list.stat',{...cnt(its),t:fmtH(its.reduce((a,it)=>a+it.min,0)),l:fmtH(its.reduce((a,it)=>a+left(it),0))});
+  const c=cnt(its);$('eS').textContent=t(d?'list.stat':'list.stat0',{...c,t:fmtH(its.reduce((a,it)=>a+it.min,0)),l:fmtH(its.reduce((a,it)=>a+left(it),0))});
 }
 function updItem(id){
   const it=ALL.find(x=>x.id===id),el=$('i-'+id);if(!el)return;
@@ -383,9 +404,10 @@ function renderStart(){
   {const c=cnt(p),pc=allK.length?Math.round(allK.filter(k=>S.has(k)).length/allK.length*100):0,lm=p.reduce((a,it)=>a+left(it),0);
    $('pbar').style.width=pc+'%';$('pline').textContent=t(c.a>=c.b?'start.plineDone':'start.pline',{p:pc,a:c.a,b:c.b,h:fmtH(lm)});
    const sk=streak(DAYS||[]);$('pstreak').textContent=sk>=2?t('start.streak',{n:sk}):'';$('pstreak').hidden=sk<2}
-  // Zeitstrahl: eine Station pro Epoche, Breite nach Laufzeit
+  // Zeitstrahl: eine Station pro Epoche, Breite nach Laufzeit; ein Tipp zeigt Restzeit und nächsten Titel
   $('strip').innerHTML=ERAS.map(e=>{const its=e.items.filter(inScope);if(!its.length)return '';const k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length,m=its.reduce((a,it)=>a+it.min,0),y=dl('eras.'+e.id+'.y');
-    return `<a href="#${e.id}" class="tst${d===k.length?' done':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></a>`}).join('');
+    return `<button type="button" data-era="${e.id}" aria-expanded="${ERA_OPEN===e.id}" class="tst${d===k.length?' done':''}${ERA_OPEN===e.id?' on':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></button>`}).join('');
+  renderEraPanel();renderCatch();renderTog();
   const nx=p.find(it=>frac(it)<1);
   $('next').innerHTML=contHtml(true);
   // Übersicht: nur Einstellungen, „Was schaue ich heute?“ und – erst nach dem ersten Haken – Teilen
@@ -399,10 +421,15 @@ function renderStart(){
   $('soon').innerHTML=(D.soon||[]).map(s=>{const [y,m,d]=s.date.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-today)/864e5);s.dText=soonText(s);
     const w=n>1?t('soon.in',{n}):n===1?t('soon.tomorrow'):n===0?t('soon.today'):t('soon.out');
     return `<div><span><strong>${esc(dl('soon.'+s.id+'.t'))}</strong><br><span class="small">${esc(soonText(s))}</span></span><em>${esc(w)}</em>${n>=0?`<button class="obtn ics" data-ics="${esc(s.id)}">${CAL_ICON}${esc(t('ics.btn'))}</button>`:''}</div>`}).join('');
-  $('eraCards').innerHTML=ERAS.filter(e=>e.items.some(inScope)).map(e=>{const its=e.items.filter(inScope),k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length;
-    const lm=its.reduce((a,it)=>a+left(it),0),nx=its.find(it=>frac(it)<1);
-    return `<a class="eracard" href="#${e.id}"><h2>${esc(eraT(e))}</h2><p>${esc(eraP(e))}</p><div class="meter"><i style="width:${k.length?d/k.length*100:0}%"></i></div><b>${esc(t('start.eraDone',cnt(its)))} · ${esc(nx?t('ov.left',{h:fmtH(lm)}):t('ov.done'))}</b>${nx?`<span class="enx">${esc(t('ov.next',{t:title(nx)}))}</span>`:''}</a>`}).join('');
 }
+let ERA_OPEN=null;
+function renderEraPanel(){const el=$('eraPanel');if(!el)return;const e=ERA_OPEN&&ERAS.find(x=>x.id===ERA_OPEN);if(!e||!e.items.some(inScope)){el.hidden=true;el.innerHTML='';return}
+  const its=e.items.filter(inScope),k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length,lm=its.reduce((a,it)=>a+left(it),0),nx=its.find(it=>frac(it)<1);
+  el.innerHTML=`<h3>${esc(eraT(e))}</h3><p>${esc(eraP(e))}</p><p class="enl"><b>${esc(t('start.eraDone',cnt(its)))}</b> · ${esc(nx?t('ov.left',{h:fmtH(lm)}):t('ov.done'))}${nx?`<br>${esc(t('ov.next',{t:head(nx).t}))}`:''}</p><a class="btn" href="#${e.id}">${esc(t('era.open'))} →</a>`;el.hidden=false}
+// Abspann-Szenen nachholen: erst nach dem Film, den sie sonst spoilern würden
+function catchups(){if(order==='release')return [];const out=[];for(const it of pool()){if(frac(it)<1)continue;for(const id of ((D.catch||{})[it.id]||[])){const x=ALL.find(y=>y.id===id);if(x&&frac(x)===1&&!(META[x.id]||{}).cu&&!out.some(o=>o.x===x))out.push({x,after:it})}}return out}
+function renderCatch(){const el=$('catchBox');if(!el)return;const c=catchups();
+  el.innerHTML=c.map(({x,after})=>`<div class="catchc"><b>🎬 ${esc(t('cu.h'))}</b><p>${esc(t('cu.p',{t:title(x),a:title(after)}))} ${esc(fld(x,'c'))}</p><button type="button" class="btn sm" data-cu="${x.id}">${esc(t('cu.done'))}</button></div>`).join('')}
 function buildPlan(){
   const pd=Math.max(10,+$('perDay').value||0),units=[];
   pool().forEach(it=>it.keys.forEach(k=>{if(!S.has(k)){const pr=k.split('|');units.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m:kMin(it,k)})}}));
@@ -415,7 +442,7 @@ function dayRows(d){
   const rows=[];
   for(const u of d.u){const last=rows[rows.length-1];if(last&&u.s!==null&&last.it===u.it&&last.s===u.s&&last.b===u.e-1){last.b=u.e;last.m+=u.m;last.k.push(u.k)}else rows.push({it:u.it,s:u.s,a:u.e,b:u.e,m:u.m,k:[u.k]})}
   return rows.map(r=>{let sub='';if(r.s!==null){const lab=isNaN(r.s)?r.s:t('it.season',{n:r.s});sub=lab+' · '+(r.a===r.b?t('plan.ep',{a:r.a}):t('plan.eps',{a:r.a,b:r.b}))}
-    return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
+    return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(r.s!==null&&r.it.g&&segNum(r.it)&&gTitle(r.it)?gTitle(r.it):title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
 }
 let PLAN=null;
 function calc(){calcIn()}
@@ -465,10 +492,14 @@ function renderHome(){
   $('frCards').innerHTML=FRANCHISES.map(f=>{const tt=t('home.fr.'+f.id+'.t'),d=t('home.fr.'+f.id+'.d');
     if(!isLive(f))return `<div class="frc soon" style="--c:${f.c}"><div class="art"></div><span class="badge">${esc(t('home.soon'))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p><div class="ft"><b>${esc(t('home.soon'))}</b></div></div></div>`;
     const st=FRS[f.id];
-    const info=st&&st.st.size?`<div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</p>`:'';
+    const info=st&&st.st.size?`<div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</p>`:st?`<p class="frn">${esc(t('home.size',{n:st.b,h:fmtH(st.lm)}))}</p>`:'';
     return `<button class="frc" data-fr="${f.id}" style="--c:${f.c}"><div class="art"></div>${f.live==='admin'||(st&&st.stale)?`<span class="badge${f.live==='admin'?' test':isAdmin()?' stale':' new'}">${esc(t(f.live==='admin'?'home.test':isAdmin()?'home.stale':'home.new',{t:st&&st.staleT}))}</span>`:''}<div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p>${info}<div class="ft"><span>${getActive()===f.id?`<em class="actl">${esc(t('act.label'))}</em>`:''}</span><b>${esc(t('home.open'))} →</b></div></div></button>`}).join('');
   const mine=LS.get('chrono-votes',[]);
-  $('ideas').innerHTML=IDEAS.map(([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<div class="idea" style="--c:${c}"><b>${esc(t('home.fr.'+id+'.t'))}</b><span>${esc(t('home.fr.'+id+'.d'))}</span><div class="vrow"><button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${esc(t(on?'vote.voted':'vote.btn'))}</button>${VOTES?`<small>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</small>`:''}</div></div>`}).join('');
+  // Abstimmung als kompakte Liste: die beliebtesten zuerst, ab Platz 4 aufklappbar
+  const idl=[...IDEAS].sort((a,b)=>((VOTES||{})[b[0]]||0)-((VOTES||{})[a[0]]||0));
+  const irow=([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<li class="idea1" style="--c:${c}"><span class="it1"><b>${esc(t('home.fr.'+id+'.t'))}</b><small>${esc(t('home.fr.'+id+'.d'))}</small></span>${VOTES&&n?`<em>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</em>`:''}<button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}" aria-label="${esc(t(on?'vote.voted':'vote.btn')+': '+t('home.fr.'+id+'.t'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>${esc(t(on?'vote.voted':'vote.btn'))}</span></button></li>`};
+  const wasOpen=!!document.querySelector('#ideas details[open]');
+  $('ideas').innerHTML=`<ul class="ideal">${idl.slice(0,3).map(irow).join('')}</ul><details class="more"${wasOpen?' open':''}><summary>${esc(t('vote.all',{n:idl.length-3}))}</summary><ul class="ideal">${idl.slice(3).map(irow).join('')}</ul></details>`;
   $('contBox').innerHTML=contHtml();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
   {const act=getActive();let want=null;
    if(act){if(act!==frId)want=act}
@@ -489,7 +520,7 @@ function contHtml(force){
   // Abspann-Hinweis: bei spoilernden Szenen (nur chronologisch) genau ein Hinweis statt zwei widersprüchlicher
   const spl=it.sp&&order!=='release'&&(!it.s||last),spAfter=spl?ALL.find(x=>x.id===it.sp):null;
   const hint=spl?t('cont.sp2',{t:spAfter?title(spAfter):''}):it.cr!=='-'&&(!it.s||last)?t('cont.c'+crKey(it)):'';
-  return `<div class="cont"><div class="cl"><span class="ch">${esc(t(started?'cont.h':'cont.hStart'))} · ${esc(t('home.fr.'+frId+'.t'))}</span><small>${esc(t(started?'cont.next':'cont.start'))}</small><b>${esc(title(it))}</b><small>${esc(sub)}</small>${hint?`<p class="chint ${spl?'sp':'c'+crKey(it)}">${esc(hint)}</p>`:''}</div><div class="cb"><button class="btn p" data-cont="${esc(k)}">${esc(t('cont.mark'))}</button><button class="btn" data-go="${it.id}">${esc(t('cont.open'))}</button></div></div>`;
+  return `<div class="cont"><div class="cl"><span class="ch">${esc(t(started?'cont.h':'cont.hStart'))} · ${esc(t('home.fr.'+frId+'.t'))}</span><small>${esc(t(started?'cont.next':'cont.start'))}</small><b>${esc(it.s&&it.g&&segNum(it)&&gTitle(it)?gTitle(it):title(it))}</b><small>${esc(sub)}</small>${hint?`<p class="chint ${spl?'sp':'c'+crKey(it)}">${esc(hint)}</p>`:''}</div><div class="cb"><button class="btn p" data-cont="${esc(k)}">${esc(t('cont.mark'))}</button><button class="btn" data-go="${it.id}">${esc(t('cont.open'))}</button></div></div>`;
 }
 let VOTES=null;
 const voterId=()=>{if(PROF&&PROF.vid)return 'v_'+PROF.vid;let v=LS.get('chrono-vid',null);if(!v){v='g_'+rnd();LS.set('chrono-vid',v)}return v};
@@ -510,7 +541,7 @@ async function vote(id){
 }
 function toast2(m){const el=$('toast');el.innerHTML=`<span>${esc(m)}</span>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,3500)}
 function renderProfile(){
-  setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin()},0);
+  setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin();renderSoc();renderNotif();if(PROF&&DB&&!renderProfile.soc){renderProfile.soc=1;refreshSoc().then(()=>setTimeout(()=>{renderProfile.soc=0},20000))}},0);
   $('pName').textContent=PROF?t('prof.hi',{name:PROF.name})+(isAdmin()?' · '+t('prof.admin'):''):t('prof.h');
   $('pSync').className='sync'+(PROF?' on':'');
   $('pSync').querySelector('span').textContent=(writeFail&&PROF?t('prof.noWrite'):PROF?t('prof.loggedIn',{name:PROF.name}):dbState==='off'?t('prof.noDb'):t('prof.guest'))+(flash?' '+flash:'');
@@ -537,6 +568,7 @@ function renderProfile(){
       <details class="pdet"><summary>${esc(t('prof.details'))}</summary>
       <div class="pstats"><div><b>${st.p} %</b><span>${esc(t('home.todo',{a:st.a,b:st.b}))}</span></div><div><b>${st.films[0]} / ${st.films[1]}</b><span>${esc(t('prof.films'))}</span></div><div><b>${st.eps[0]} / ${st.eps[1]}</b><span>${esc(t('prof.eps'))}</span></div><div><b>${fmtH(st.wm+(st.runs.min||0))}</b><span>${esc(t('prof.hours'))}</span></div><div><b>${fmtH(st.lm)}</b><span>${esc(t('prof.left'))}</span></div><div><b>${streak(st.days||[])}</b><span>${esc(t('stats.streakL'))}</span></div><div><b>${avg}${rated.length?' ★':''}</b><span>${esc(t('stats.avgL'))}</span></div></div>
       <h3>${esc(t('stats.recentH'))}</h3>${recent?`<ul class="recent">${recent}</ul>`:`<p class="small" style="margin:0">${esc(t('prof.none'))}</p>`}
+      ${rateStats(st,ttl,cur)}
       <h3>${esc(t('prof.watchedH'))}</h3>${chips(full,false)}
       <h3>${esc(t('prof.startedH'))}</h3>${chips(started,true)}
       </details>
@@ -544,6 +576,14 @@ function renderProfile(){
       <details class="more pmore"><summary>${esc(t('act.more'))}</summary><p class="small">${esc(t('act.moreP'))}</p><div class="row" style="margin:0"><button class="btn" data-pact="run" data-pfr="${f.id}">${esc(t('run.btn'))}</button><button class="btn r" data-pact="reset" data-pfr="${f.id}">${esc(t('foot.reset'))}</button></div></details></div>`}).join('');
   renderBadges();
 }
+// ---- Bewertungen auswerten: deine Top 5 und der Schnitt pro Epoche ----
+function rateStats(st,ttl,cur){const meta=st.meta||{},its=st.d._all,rated=its.filter(it=>meta[it.id]&&meta[it.id].r>0);if(!rated.length)return '';
+  const top=[...rated].sort((a,b)=>meta[b.id].r-meta[a.id].r||String(meta[b.id].d||'').localeCompare(String(meta[a.id].d||''))).slice(0,5);
+  const stars=r=>'★'.repeat(r)+'<i>'+'★'.repeat(5-r)+'</i>';
+  const eraName=id=>(st.lx.eras||{})[id]?.t||(st.lde.eras||{})[id]?.t||id;
+  const er=st.d.eras.map(e=>{const r=e.items.filter(it=>meta[it.id]&&meta[it.id].r>0);return r.length?{n:eraName(e.id),a:r.reduce((x,it)=>x+meta[it.id].r,0)/r.length,c:r.length}:null}).filter(Boolean).sort((a,b)=>b.a-a.a);
+  return `<h3>${esc(t('rstat.top'))}</h3><ol class="top5">${top.map(it=>`<li><a href="#${it.era}" data-go="${cur?it.id:''}">${esc(ttl(it))}</a><em aria-label="${esc(t('rate.star',{n:meta[it.id].r}))}">${stars(meta[it.id].r)}</em></li>`).join('')}</ol>
+    <h3>${esc(t('rstat.era'))}</h3><ul class="erat">${er.map(x=>`<li><span>${esc(x.n)}</span><b>${x.a.toLocaleString(U.locale,{maximumFractionDigits:1})} ★</b><small>${esc(t('rstat.n',{n:x.c}))}</small></li>`).join('')}</ul>`}
 // ---- Abzeichen: werden aus dem Fortschritt berechnet, nichts extra gespeichert ----
 function badgeList(f,st,units){
   const eraName=id=>(st.lx.eras||{})[id]?.t||(st.lde.eras||{})[id]?.t||id,frName=t('home.fr.'+f.id+'.t'),B=[];
@@ -584,7 +624,8 @@ function streak(days){const set=new Set(days);let d=new Date(),n=0;const key=x=>
   if(!set.has(key(d)))d.setDate(d.getDate()-1);while(set.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function renderInfos(){
   const core=ALL.filter(it=>!it.o),sum=a=>a.reduce((x,it)=>x+it.min,0),fl=ALL.filter(it=>it.k==='Film'&&!it.approx).sort((a,b)=>b.min-a.min),eps=ALL.filter(it=>it.s);
-  const facts=[[core.filter(it=>it.k==='Film').length,t('inf.fFilms')],[new Set(core.filter(it=>it.k==='Serie').map(it=>it.g||it.id)).size,t('inf.fSeries')],[eps.filter(it=>!it.o).reduce((a,it)=>a+it.keys.length,0),t('inf.fEps')],...(eps.some(it=>it.o)?[[eps.reduce((a,it)=>a+it.keys.length,0),t('inf.fEpsAll')]]:[]),[fmt(fl[0].min),t('inf.fLong',{t:title(fl[0])})],[fmt(fl[fl.length-1].min),t('inf.fShort',{t:title(fl[fl.length-1])})],[t('inf.fDays',{n:Math.round(sum(ALL)/1440)}),t('inf.fDaysD')]];
+  const off=ALL.some(it=>it.o&&it.k!=='Spiel');
+  const facts=[[core.filter(it=>it.k==='Film').length,t('inf.fFilms')],[new Set(core.filter(it=>it.k==='Serie').map(it=>it.g||it.id)).size,t(off?'inf.fSeries':'inf.fSeriesN')],[eps.filter(it=>!it.o).reduce((a,it)=>a+it.keys.length,0),t(off?'inf.fEps':'inf.fEpsN')],...(eps.some(it=>it.o)?[[eps.reduce((a,it)=>a+it.keys.length,0),t('inf.fEpsAll')]]:[]),[fmt(fl[0].min),t('inf.fLong',{t:title(fl[0])})],[fmt(fl[fl.length-1].min),t('inf.fShort',{t:title(fl[fl.length-1])})],[t('inf.fDays',{n:Math.round(sum(ALL)/1440)}),t('inf.fDaysD')]];
   $('later').innerHTML=(t('later.items')||[]).map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
   $('facts').innerHTML=facts.map(([a,b])=>`<div class="fact"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 }
@@ -613,6 +654,7 @@ function render(){
 }
 function show(){
   let h=location.hash.slice(1);if(h==='abspann')h='liste';let np='home',ns='all';
+  {const m=h.match(/^t-([a-z]+)-([A-Za-z0-9]+)$/);if(m){openLink(m[1],m[2]);return}}
   if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil')np=h;
   if(np!==page)planShow=PN();
   if(np!==page||ns!==eraSel){F.q='';F.hide=false;F.k='all'}
@@ -631,9 +673,8 @@ $('onbMin').addEventListener('click',e=>{const b=e.target.closest('[data-onbpd]'
 $('onbPd').addEventListener('input',()=>$('onbMin').querySelectorAll('[data-onbpd]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.onbpd===+$('onbPd').value)));
 $('onbF').addEventListener('submit',()=>{const v=$('onbF').querySelector('input[name=onbv]:checked');LS.set(KEY+'-asked',true);if(v)setScope(v.value);
   const pd=Math.min(1440,Math.max(10,Math.round(+$('onbPd').value||60)));LS.set('mcu-pd2',pd);$('perDay').value=pd;planShow=PN();
-  // danach direkt den Plan zeigen
-  if(page!=='start')location.hash='start';render();
-  setTimeout(()=>{const b=$('planBox');if(b){b.open=true;b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},page==='start'?60:450)});
+  // danach zur Übersicht; „Planen“ bleibt zu, die Zusammenfassung steht schon darauf
+  if(page!=='start')location.hash='start';else{render();window.scrollTo(0,0)}});
 $('onb').addEventListener('cancel',()=>LS.set(KEY+'-asked',true));
 function go(id){
   const it=ALL.find(x=>x.id===id);if(!it)return;
@@ -648,7 +689,7 @@ function reveal(id){
 }
 function loadLocal(){order=LS.get(KEY+'-order','chrono')==='release'?'release':'chrono';META=LS.get(KEY+'-meta',{})||{};DAYS=LS.get(KEY+'-days',[])||[];S=new Set(LS.get(KEY,[]));GAMES=!!LS.get(KEY+'-games',false);scope=LS.get(KEY+'-scope',null)||LS.get('mcu-variant',null)||defScope(D);if(!D.variants.some(v=>v.id===scope))scope=defScope(D)}
 const save=()=>{LS.set(KEY,[...S]);LS.set(KEY+'-meta',META);LS.set(KEY+'-days',DAYS);LS.set(KEY+'-ts',Date.now());push(frId)};
-function touch(ids){const d=today();ids.forEach(id=>{META[id]={...(META[id]||{}),d}});if(!DAYS.includes(d)){DAYS.push(d);DAYS=DAYS.slice(-400)}}
+function touch(ids){const d=today(),ts=Date.now();ids.forEach(id=>{META[id]={...(META[id]||{}),d,ts}});if(!DAYS.includes(d)){DAYS.push(d);DAYS=DAYS.slice(-400)}}
 // Epochen-Feier erst ab 5 Titeln im Umfang (Gruppen zählen als ein Titel)
 const doneEras=()=>ERAS.filter(e=>{const its=e.items.filter(inScope);return cnt(its).b>=5&&its.every(it=>frac(it)===1)}).map(e=>e.id);
 const allDone=()=>{const p=pool();return p.length&&p.every(it=>frac(it)===1)};
@@ -663,7 +704,7 @@ function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
 async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[])});if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),share:getShare(),friends:getFriends(),tg:getTg(),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -674,6 +715,10 @@ async function pullProfile(takeGuest){
     else if(!r&&takeGuest&&LS.get(g,[]).length&&!LS.get(k,[]).length&&(snap.exists||snap.metadata?.fromCache===false)){LS.set(k,LS.get(g,[]));{const gs=LS.get(g+'-scope',null);if(gs)LS.set(k+'-scope',gs)}LS.set(k+'-runs',LS.get(g+'-runs',null));LS.set(k+'-meta',LS.get(g+'-meta',{}));LS.set(k+'-days',LS.get(g+'-days',[]));LS.set(k+'-ts',Date.now());pushNeeded=true;flash=t('prof.took')}
     else if(lts>(r?.ts||0)&&LS.get(k,[]).length)pushNeeded=true;
   }
+  if(snap.exists){const x=snap.data();if(typeof x.share==='boolean'&&LS.get(uKey('chrono-share'),null)===null)LS.set(uKey('chrono-share'),x.share);
+    if(Array.isArray(x.friends))LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),...x.friends.map(String)])].slice(0,30));
+    if(x.tg&&typeof x.tg==='object'&&!Object.keys(getTg()).length)LS.set(uKey('chrono-tg'),x.tg);
+    if(x.recap&&typeof x.recap==='object'){const r=LS.get(recapKey(),{})||{};for(const [y,v] of Object.entries(x.recap))if(!r[y])r[y]=v;LS.set(recapKey(),r)}}
   {const rp=snap.exists?snap.data().pins:undefined;if(Array.isArray(rp)&&!(LS.get(pinKey(),[])||[]).length)LS.set(pinKey(),rp.map(String).slice(0,3))}
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
@@ -694,7 +739,7 @@ async function initCloud(){
   dbState=DB?'on':'off';}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
-  if(DB){loadConfig();if(PROF)loadFb().then(()=>refreshProfileBits())}
+  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadTog().then(()=>{if(page==='start')renderStart()})}}
   if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
   refreshProfileBits();
 }
@@ -766,7 +811,7 @@ async function changePw(cur,nw,nw2){
   const oldP='p_'+PROF.pid.slice(0,32);PROF={name:PROF.name,lower:PROF.lower,pid:newPid,vid:PROF.vid};LS.set('mcu-prof',PROF);
   if(PROF.vid)syncVotes([oldP]);
 }
-function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
+function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;TOG={};SOC.friends={};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function refreshProfileBits(){
   document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
@@ -778,11 +823,15 @@ function refreshProfileBits(){
 document.addEventListener('click',ev=>{
   const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();go(g.dataset.go);return}
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.all){const it=ALL.find(x=>x.id===b.dataset.all),on=frac(it)<1;change(()=>{it.keys.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([it.id])},t(on?'toast.marked':'toast.unmarked',{t:title(it)}));if(on){toastNext();toastRate(it)}if(F.hide&&on)renderList();else updItem(it.id);tabs()}
+  if(b.dataset.all){const it=ALL.find(x=>x.id===b.dataset.all),on=frac(it)<1;change(()=>{it.keys.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([it.id])},t(on?'toast.marked':'toast.unmarked',{t:head(it).t}));if(on){toastNext();toastCatch(it);toastRate(it)}if(F.hide&&on)renderList();else updItem(it.id);tabs()}
   else if(b.dataset.k){const k=b.dataset.k,id=k.split('|')[0],on=!S.has(k);change(()=>{on?S.add(k):S.delete(k);if(on)touch([id])},null);updItem(id)}
   else if(b.dataset.rate){const [id,n]=b.dataset.rate.split('|');const m=META[id]||{};const inT=!!b.closest('.trate');META[id]={...m,r:m.r===+n&&!inT?0:+n};save();updItem(id);if(inT){b.closest('.trate').innerHTML=`<small>${'★'.repeat(+n)} ${esc(t('rate.thx'))}</small>`;clearTimeout(tT);tT=setTimeout(()=>{$('toast').hidden=true;UNDO=null},2500)}}
-  else if(b.dataset.cont){const k=b.dataset.cont,id=k.split('|')[0],it=ALL.find(x=>x.id===id);change(()=>{S.add(k);touch([id])},t('toast.marked',{t:title(it)}));toastNext();toastRate(it);if(page==='start'){renderStart();tabs()}else{renderHome();frStats().then(renderHome)}}
+  else if(b.dataset.cont){const k=b.dataset.cont,id=k.split('|')[0],it=ALL.find(x=>x.id===id);change(()=>{S.add(k);touch([id])},t('toast.marked',{t:head(it).t}));toastNext();toastCatch(it);toastRate(it);if(page==='start'){renderStart();tabs()}else{renderHome();frStats().then(renderHome)}}
   else if(b.dataset.vote){vote(b.dataset.vote)}
+  else if(b.dataset.era){ERA_OPEN=ERA_OPEN===b.dataset.era?null:b.dataset.era;document.querySelectorAll('#strip [data-era]').forEach(x=>{const on=x.dataset.era===ERA_OPEN;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});renderEraPanel()}
+  else if(b.dataset.cu){const id=b.dataset.cu;META[id]={...(META[id]||{}),cu:1};save();renderCatch();toast2(t('cu.ok'))}
+  else if(b.dataset.unck){const it=ALL.find(x=>x.id===b.dataset.unck);if(it){change(()=>it.keys.forEach(k=>S.delete(k)),t('toast.unmarked',{t:head(it).t}));renderList();tabs()}}
+  else if(b.dataset.link){copyLink(b.dataset.link)}
   else if(b.dataset.order){if(b.dataset.order!==order)setOrder(b.dataset.order)}
   else if(b.dataset.share!==undefined){shareImg()}
   else if(b.dataset.mins!==undefined){openMins()}
@@ -797,7 +846,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}for(const f of Object.keys(getTg())){try{await tgLeave(f)}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
   else if(b.id==='bGLink'&&PROF){gLink()}
 });
@@ -945,10 +994,11 @@ addEventListener('resize',tourPlace);addEventListener('scroll',tourPlace,{passiv
 document.addEventListener('keydown',e=>{if(TOUR.on&&e.key==='Escape')tourEnd()});
 // ---- Was schaue ich heute? Startet mit den Minuten pro Tag; die Zeit lässt sich für heute ändern ----
 let MINSEL=[];
-function minsPick(x){const out=[];let tot=0;for(const it of pool())for(const k of it.keys){if(S.has(k))continue;const m=kMin(it,k);if(tot+m>x*1.15)return {out,tot,next:out.length?null:{it,m}};const pr=k.split('|');out.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m});tot+=m}return {out,tot,next:null}}
+function minsPick(x){const out=[];let tot=0;for(const it of pool())for(const k of it.keys){if(S.has(k))continue;const m=kMin(it,k);if(out.length&&tot+m>x*1.15)return {out,tot,next:null};const pr=k.split('|');out.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m});tot+=m}return {out,tot,next:null}}
 function renderMins(){const x=Math.max(5,Math.min(1440,+$('mnIn').value||0)),r=minsPick(x);MINSEL=r.out;
   document.querySelectorAll('#mnChips [data-mn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mn===x));
-  $('mnRes').textContent=r.out.length?t('mins.res',{t:fmt(r.tot),x}):r.next?t('mins.none',{t:title(r.next.it),m:fmt(r.next.m)}):t('calc.done');
+  $('mnRes').textContent=r.out.length?t(r.tot>x*1.15?'mins.resOver':'mins.res',{t:fmt(r.tot),x}):t('calc.done');
+  const wd=getWd(),td=new Date().getDay();if(!wd.includes(td)&&r.out.length){const nd=planDates(1)[0];$('mnWd').textContent=t('wd.free',{d:nd.toLocaleDateString(U.locale,{weekday:'long'})});$('mnWd').hidden=false}else $('mnWd').hidden=true;
   $('mnList').innerHTML=r.out.length?dayRows({u:r.out}):'';$('mnMark').hidden=!r.out.length}
 function openMins(){$('mnIn').value=Math.max(5,+$('perDay').value||120);renderMins();try{$('minsDlg').showModal()}catch(e){$('minsDlg').setAttribute('open','')}}
 $('mnChips').innerHTML=[30,45,60,90,120,180].map(n=>`<button type="button" class="chipb" data-mn="${n}">${n}</button>`).join('');
@@ -958,6 +1008,11 @@ $('mnClose').addEventListener('click',()=>dlgClose($('minsDlg')));
 $('minsDlg').addEventListener('click',e=>{if(e.target.closest('[data-go]'))dlgClose($('minsDlg'))});
 $('mnMark').addEventListener('click',()=>{const u=MINSEL;dlgClose($('minsDlg'));if(u.length){change(()=>{u.forEach(x=>S.add(x.k));touch([...new Set(u.map(x=>x.it.id))])},t('toast.day'));toastNext();renderStart();tabs()}});
 // ---- Checkliste: zum nächsten offenen Titel springen; am Handy nach rechts wischen zum Abhaken ----
+$('legendX').addEventListener('click',()=>{LS.set('chrono-legend',true);$('legend').hidden=true});
+// ---- Link zu einem Titel: #t-<reihe>-<id> öffnet die Reihe und springt zum Titel ----
+const baseUrl=()=>window.claude?SITE_URL:location.href.split('#')[0];
+async function copyLink(id){const url=baseUrl()+'#t-'+frId+'-'+id;try{await navigator.clipboard.writeText(url);toast2(t('link.copied'))}catch(e){open(t('link.h'),t('link.p'),[[t('dlg.close'),close]],url)}}
+async function openLink(fr,id){if(fr!==frId&&liveFr().some(f=>f.id===fr))await useFr(fr);const it=ALL&&ALL.find(x=>x.id===id);if(!it){location.hash='start';return}if(!inScope(it)){if(it.k==='Spiel')setGames(true);else setScope(D.variants[D.variants.length-1].id,true)}pending=id;LS.set(KEY+'-asked',true);if(location.hash.slice(1)===it.era){show();reveal(id);pending=null}else location.hash=it.era}
 $('whereBtn').addEventListener('click',()=>{const nu=nextUnit();if(nu)go(nu.it.id);else toast2(t('cont.done'))});
 (()=>{let sx=0,sy=0,cur=null;const L=$('list');if(LS.get('chrono-swiped',false))$('swHint').hidden=true;
   L.addEventListener('touchstart',e=>{const a=e.target.closest('.it');if(!a||e.target.closest('details,button,a,input,.rate'))return;cur=a;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -974,9 +1029,12 @@ $('setDlg').addEventListener('close',()=>{if(page==='start')renderStart()});
 function toastRate(it){const el=$('toast');if(!it||frac(it)<1||el.hidden)return;
   el.insertAdjacentHTML('beforeend',`<span class="trate"><small>${esc(t('rate.ask'))}</small>${[1,2,3,4,5].map(n=>`<button class="tst2" data-rate="${it.id}|${n}" aria-label="${esc(t('rate.star',{n}))}">★</button>`).join('')}</span>`);
   clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},12000)}
+// ---- Nach dem Abhaken: Abspann-Szene nachholen, die jetzt nichts mehr verrät ----
+function toastCatch(it){const el=$('toast');if(!it||el.hidden||order==='release')return;const xs=((D.catch||{})[it.id]||[]).map(id=>ALL.find(y=>y.id===id)).filter(x=>x&&frac(x)===1&&!(META[x.id]||{}).cu);
+  if(xs.length)el.insertAdjacentHTML('beforeend',`<small class="tnext">🎬 ${esc(t('cu.toast',{t:xs.map(x=>title(x)).join(t('it.and'))}))}</small>`)}
 // ---- Nach dem Abhaken: was als Nächstes kommt ----
 function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;
-  el.insertAdjacentHTML('beforeend',`<small class="tnext">${esc(t('next.label'))} <b>${esc(title(nu.it))}</b></small>`);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},9000)}
+  el.insertAdjacentHTML('beforeend',`<small class="tnext">${esc(t('next.label'))} <b>${esc(hTitle(nu.it))}</b></small>`);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},9000)}
 // Höhe der festen Kopfzeile merken (für Abstände beim Springen)
 const topH=()=>{const u=$('util').offsetHeight,tn=$('tabsNav');return u+(innerWidth>600&&getComputedStyle(tn).display!=='none'?tn.offsetHeight:0)};
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--uh',$('util').offsetHeight+'px')).observe($('util'));
@@ -1032,6 +1090,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
         <label><span>${esc(t('adm.bannerLink'))}</span><input id="bnLink" type="url" placeholder="https://…" value="${esc(BANNER&&BANNER.on&&BANNER.link||'')}"></label>
         <label><span>${esc(t('adm.bannerUntil'))}</span><input id="bnUntil" type="date" min="${today()}" value="${esc(BANNER&&BANNER.on&&BANNER.until||'')}"></label>
         <button class="btn p" type="submit">${esc(t('adm.bannerOn'))}</button></form>${BANNER&&BANNER.on&&BANNER.until?`<p class="small" style="margin:4px 0 0">${esc(t(today()>BANNER.until?'adm.bannerOver':'adm.bannerTill',{d:fmtDay(BANNER.until)}))}</p>`:''}${BANNER&&BANNER.on?`<div class="row" style="margin:6px 0 0"><button class="btn" data-adm="bannerOff">${esc(t('adm.bannerOff'))}</button></div>`:''}
+      ${await recapAdminHtml()}
       <h4>${esc(t('adm.mods'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.modsP'))}</p><div class="chipl">${(ROLES.mods||[]).map(m=>`<span class="modc">${esc(m)} <button data-adm="modDel" data-id="${esc(m)}" aria-label="${esc(t('adm.del'))}">×</button></span>`).join('')||`<span class="small">${esc(t('adm.none'))}</span>`}</div>
       <form class="fbform row1" id="modForm"><input id="modName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
       <h4>${esc(t('adm.users'))}</h4><ul class="ulist">${users.sort((a,b)=>(b.created||0)-(a.created||0)).map(u=>`<li><b>${esc(u.name||u.id)}</b>${ADMINS.includes(u.id)?' <span class="okd">Admin</span>':(ROLES.mods||[]).includes(u.id)?' <span class="okd">Mod</span>':''}<em>${u.created?esc(fmtDay(new Date(u.created).toISOString().slice(0,10))):''}</em>${ADMINS.includes(u.id)?'':`<button class="btn r sm" data-adm="userDel" data-id="${esc(u.id)}">${esc(t('adm.del'))}</button>`}</li>`).join('')}</ul>`}
@@ -1050,13 +1109,147 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
   else if(a==='delthr'){open(t('adm.delT'),t('adm.delThrP'),[[t('adm.del'),async()=>{await DB.collection('feedback').doc(id).delete();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}
   else if(a==='bannerOff'){BANNER={...(BANNER||{}),on:false};await DB.collection('config').doc('banner').set(BANNER);showBanner();renderAdmin()}
   else if(a==='modDel'){ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
-  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
+  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('shared').doc(id).delete().catch(()=>{});await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
   catch(x){toast2(t('fb.fail'))}});
+// =====================================================================
+// ---- Freunde vergleichen, gemeinsam schauen, Jahresrückblick, Benachrichtigungen ----
+// =====================================================================
+const uKey=k=>k+(PROF?'@'+PROF.lower:'');
+const getShare=()=>!!(PROF&&LS.get(uKey('chrono-share'),false));
+const getFriends=()=>(LS.get(uKey('chrono-friends'),[])||[]).filter(x=>typeof x==='string').slice(0,30);
+const getTg=()=>{const g=LS.get(uKey('chrono-tg'),{})||{};return typeof g==='object'&&!Array.isArray(g)?g:{}};
+const frTitle=(f)=>t('home.fr.'+f+'.t');
+const itName=(d,it,fid)=>{if(fid===frId&&ALL&&ALL.includes(it))return head(it).t;const g=it.g;return it.t[lang]||it.t.en||it.t.de||g||it.id};
+// Fortschritt aller Reihen aus dem Browser, wie er auch ins Profil geht
+async function myFr(){const out={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);out[f.id]={keys:LS.get(k,[])||[],scope:LS.get(k+'-scope',null),games:!!LS.get(k+'-games',false),meta:LS.get(k+'-meta',{})||{},days:LS.get(k+'-days',[])||[]}}return out}
+// Freigabe: shared/<name> enthält nur, was zum Vergleichen nötig ist
+async function pushShared(){if(!DB||!PROF)return;const ref=DB.collection('shared').doc(PROF.lower);
+  try{if(!getShare()){await ref.delete().catch(()=>{});return}const m=await myFr(),fr={};for(const [id,x] of Object.entries(m))fr[id]={keys:x.keys,scope:x.scope,games:x.games};
+    await ref.set({name:PROF.name,lower:PROF.lower,uid:PROF.vid||null,fr,ts:Date.now()})}catch(e){}}
+let SOC={friends:{},open:false,tgOpen:false,busy:false};
+async function loadFriends(){if(!DB||!PROF)return;const out={};for(const n of getFriends()){try{const d=await DB.collection('shared').doc(n).get();out[n]=d.exists?d.data():null}catch(e){out[n]=undefined}}SOC.friends=out}
+// Vergleich für eine Reihe: beide mit DEINEM Umfang gezählt, damit es fair ist
+async function cmpFr(fid,mine,their){const d=prep(await load(`data/${fid}.json`));const sc=mine.scope&&d.variants.some(v=>v.id===mine.scope)?mine.scope:defScope(d);
+  const its=d._all.filter(it=>it.k==='Spiel'?mine.games:inV(d,it,sc)),A=new Set(mine.keys||[]),B=new Set((their&&their.keys)||[]);
+  const fa=it=>it.keys.filter(k=>A.has(k)).length/it.keys.length,fb=it=>it.keys.filter(k=>B.has(k)).length/it.keys.length;
+  const ca=cnt(its,fa),cb=cnt(its,fb),keys=its.flatMap(it=>it.keys),pa=keys.length?Math.round(keys.filter(k=>A.has(k)).length/keys.length*100):0,pb=keys.length?Math.round(keys.filter(k=>B.has(k)).length/keys.length*100):0;
+  const both=cnt(its,it=>Math.min(fa(it),fb(it))).a;
+  const seen=new Set(),onlyB=[];for(const it of its){if(fb(it)===1&&fa(it)<1){const nm=it.g&&it.s&&it.s.every(([s])=>!isNaN(s))?(await groupName(fid,it.g))||itName(d,it,fid):itName(d,it,fid);if(!seen.has(nm)){seen.add(nm);onlyB.push(nm)}}}
+  return {pa,pb,a:ca.a,b:cb.a,n:ca.b,both,onlyB}}
+async function groupName(fid,g){try{const L=await loadOpt(`data/${fid}.${lang}.json`);const x=(L.items||{})['_'+g];if(x&&x.t)return x.t;const de=await load(`data/${fid}.de.json`);return ((de.items||{})['_'+g]||{}).t||''}catch(e){return ''}}
+async function renderSoc(){const el=$('pSoc');if(!el)return;
+  if(!PROF||!DB){el.innerHTML=PROF||dbState==='off'?'':`<div class="box socbox"><h3 class="ph">${esc(t('soc.h'))}</h3><p class="small" style="margin:6px 0 0">${esc(t('soc.login'))}</p></div>`;return}
+  const share=getShare(),fl=getFriends(),mine=await myFr();
+  let rows='';for(const n of fl){const x=SOC.friends[n];
+    if(x===undefined&&!(n in SOC.friends)){rows+=`<div class="frd"><header><b>${esc(n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header><p class="small">${esc(t('soc.loading'))}</p></div>`;continue}
+    if(!x){rows+=`<div class="frd"><header><b>${esc(n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header><p class="small">${esc(t(x===null?'soc.notShared':'soc.fail',{n}))}</p></div>`;continue}
+    let inner='';for(const f of liveFr()){const my=mine[f.id],th=(x.fr||{})[f.id];if(!(my&&my.keys.length)&&!(th&&(th.keys||[]).length))continue;const c=await cmpFr(f.id,my||{keys:[]},th);
+      const diff=c.b-c.a,lead=diff>0?t('soc.ahead',{n:x.name,k:diff}):diff<0?t('soc.youAhead',{k:-diff}):t('soc.even');
+      inner+=`<div class="cmp"><h4>${esc(frTitle(f.id))}</h4><div class="cbar"><span>${esc(t('soc.you'))}</span><div class="meter"><i style="width:${c.pa}%"></i></div><b>${c.pa} %</b></div><div class="cbar them"><span>${esc(x.name)}</span><div class="meter"><i style="width:${c.pb}%"></i></div><b>${c.pb} %</b></div>
+        <p class="small">${esc(lead)} · ${esc(t('soc.both',{n:c.both}))}</p>${c.onlyB.length?`<p class="small">${esc(t('soc.only',{n:x.name}))} ${esc(c.onlyB.slice(0,3).join(', '))}${c.onlyB.length>3?' '+esc(t('soc.more',{n:c.onlyB.length-3})):''}</p>`:''}</div>`}
+    rows+=`<div class="frd"><header><b>${esc(x.name||n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header>${inner||`<p class="small">${esc(t('soc.nothing'))}</p>`}</div>`}
+  const tg=getTg(),groups=Object.entries(tg).filter(([f])=>liveFr().some(x=>x.id===f));
+  const gRows=groups.map(([f,code])=>{const g=TOG[f];const others=g?(g.members||[]).filter(m=>m.lower!==PROF.lower).map(m=>m.name):[];
+    return `<div class="frd"><header><b>${esc(frTitle(f))}</b><span class="code">${esc(t('tg.code'))}: <b>${esc(code)}</b></span></header><p class="small">${esc(g?(others.length?t('tg.with',{n:others.join(', ')}):t('tg.alone')):t('soc.loading'))}</p><div class="row" style="margin:6px 0 0"><button class="btn sm" data-fr="${f}">${esc(t('prof.open'))} →</button><button class="btn sm" data-tgcopy="${esc(code)}">${esc(t('tg.copy'))}</button><button class="btn sm r" data-tgleave="${f}">${esc(t('tg.leave'))}</button></div></div>`}).join('');
+  const freeFr=liveFr().filter(f=>!tg[f.id]);
+  el.innerHTML=`<details class="box fbbox socbox"${SOC.open?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span></summary>
+    <p class="small" style="margin:8px 0 10px">${esc(t('soc.p'))}</p>
+    <label class="tog"><input type="checkbox" data-shareme${share?' checked':''}> <span>${esc(t('soc.share'))}</span></label>
+    ${share?`<form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('soc.add'))}"><button class="btn" type="submit">${esc(t('soc.add'))}</button></form>${rows||`<p class="small">${esc(t('soc.none'))}</p>`}`:`<p class="small">${esc(t('soc.off'))}</p>`}
+    </details>
+    <details class="box fbbox socbox"${SOC.tgOpen?' open':''} id="tgBox"><summary><span class="ph">${esc(t('tg.h'))}</span>${groups.length?` <small class="bcnt">${groups.length}</small>`:''}</summary>
+    <p class="small" style="margin:8px 0 10px">${esc(t('tg.p'))}</p>${gRows}
+    ${freeFr.length?`<form class="fbform row1" id="tgNew"><select id="tgFr" aria-label="${esc(t('tg.fr'))}">${freeFr.map(f=>`<option value="${f.id}"${f.id===frId?' selected':''}>${esc(frTitle(f.id))}</option>`).join('')}</select><button class="btn" type="submit">${esc(t('tg.create'))}</button></form>
+    <form class="fbform row1" id="tgJoin"><input id="tgCode" maxlength="6" autocapitalize="characters" placeholder="${esc(t('tg.codePh'))}" aria-label="${esc(t('tg.join'))}"><button class="btn" type="submit">${esc(t('tg.join'))}</button></form>`:''}</details>`;
+  el.querySelectorAll('details.socbox').forEach(d=>d.addEventListener('toggle',()=>{if(d.id==='tgBox')SOC.tgOpen=d.open;else SOC.open=d.open}))}
+async function refreshSoc(){await Promise.all([loadFriends(),loadTog()]);if(page==='profil')renderSoc()}
+document.addEventListener('change',async e=>{if(!e.target.matches('[data-shareme]')||!PROF)return;LS.set(uKey('chrono-share'),e.target.checked);push();await pushShared();if(e.target.checked){SOC.open=true;await loadFriends()}renderSoc();toast2(t(e.target.checked?'soc.onT':'soc.offT'))});
+document.addEventListener('submit',async e=>{const f=e.target;
+  if(f.id==='frForm'){e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF)return;if(n===PROF.lower){toast2(t('soc.self'));return}
+    try{const u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}}catch(x){toast2(t('fb.fail'));return}
+    LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),n])]);push();await loadFriends();SOC.open=true;renderSoc()}
+  else if(f.id==='tgNew'){e.preventDefault();await tgCreate($('tgFr').value)}
+  else if(f.id==='tgJoin'){e.preventDefault();await tgJoin($('tgCode').value)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-unfriend],[data-tgleave],[data-tgcopy],[data-tgdone]');if(!b)return;
+  if(b.dataset.unfriend){LS.set(uKey('chrono-friends'),getFriends().filter(x=>x!==b.dataset.unfriend));delete SOC.friends[b.dataset.unfriend];push();renderSoc()}
+  else if(b.dataset.tgleave){open(t('tg.leaveT'),t('tg.leaveP'),[[t('tg.leave'),async()=>{await tgLeave(b.dataset.tgleave);close()},1],[t('dlg.cancel'),close]],null)}
+  else if(b.dataset.tgcopy){try{await navigator.clipboard.writeText(b.dataset.tgcopy);toast2(t('tg.copied'))}catch(x){open(t('tg.code'),t('tg.codeP'),[[t('dlg.close'),close]],b.dataset.tgcopy)}}
+  else if(b.dataset.tgdone){await tgDone(b.dataset.tgdone)}});
+
+// ---- Gemeinsam schauen: eine Gruppe pro Reihe, Beitritt per Code, gemeinsam abgehakt in together/<code> ----
+let TOG={};
+const tgMe=()=>({lower:PROF.lower,name:PROF.name,uid:PROF.vid||null});
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(6);crypto.getRandomValues(r);return [...r].map(v=>A[v%A.length]).join('')}
+const setTg=(f,code)=>{const g=getTg();if(code)g[f]=code;else delete g[f];LS.set(uKey('chrono-tg'),g);push()};
+async function loadTog(){TOG={};if(!DB||!PROF)return;let changed=false;
+  for(const [f,code] of Object.entries(getTg())){try{const d=await DB.collection('together').doc(code).get();if(!d.exists||!(d.data().members||[]).some(m=>m.lower===PROF.lower)){setTg(f,null);continue}TOG[f]=d.data();if(await tgMerge(f,TOG[f]))changed=true}catch(e){}}
+  if(changed){if(D)switchNS();push();if(page==='start')renderStart();tabs()}}
+// gemeinsam Geschautes in den eigenen Fortschritt übernehmen
+async function tgMerge(f,g){const d=prep(await load(`data/${f}.json`)),k=skey(d,f),have=new Set(LS.get(k,[])||[]),add=(g.done||[]).filter(x=>typeof x==='string'&&!have.has(x));if(!add.length)return false;
+  const meta=LS.get(k+'-meta',{})||{},td=today(),ids=new Set(add.map(x=>x.split('|')[0]));add.forEach(x=>have.add(x));ids.forEach(id=>{meta[id]={...(meta[id]||{}),d:(meta[id]||{}).d||td}});
+  LS.set(k,[...have]);LS.set(k+'-meta',meta);LS.set(k+'-ts',Date.now());if(f===frId){S=have;META=meta}return true}
+async function tgCreate(f){if(!DB||!PROF||!liveFr().some(x=>x.id===f))return;let code='';
+  for(let i=0;i<5;i++){const c=genCode();try{const d=await DB.collection('together').doc(c).get();if(!d.exists){code=c;break}}catch(e){}}
+  if(!code){toast2(t('fb.fail'));return}
+  try{await DB.collection('together').doc(code).set({code,fr:f,owner:PROF.lower,members:[tgMe()],uids:[PROF.vid||PROF.lower],done:[],ts:Date.now()});setTg(f,code);SOC.tgOpen=true;await loadTog();renderSoc();open(t('tg.madeT'),t('tg.madeP'),[[t('dlg.ok'),close]],code)}catch(e){toast2(t('fb.fail'))}}
+async function tgJoin(raw){const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!DB||!PROF||code.length!==6){toast2(t('tg.bad'));return}
+  try{const ref=DB.collection('together').doc(code),d=await ref.get();if(!d.exists){toast2(t('tg.bad'));return}const g=d.data();
+    if(!liveFr().some(x=>x.id===g.fr)){toast2(t('tg.bad'));return}if(getTg()[g.fr]&&getTg()[g.fr]!==code){toast2(t('tg.already',{t:frTitle(g.fr)}));return}
+    if((g.members||[]).length>=8){toast2(t('tg.full'));return}
+    if(!(g.members||[]).some(m=>m.lower===PROF.lower))await ref.set({...g,members:[...(g.members||[]),tgMe()],uids:[...(g.uids||[]),PROF.vid||PROF.lower],ts:Date.now()});
+    setTg(g.fr,code);SOC.tgOpen=true;await loadTog();renderSoc();toast2(t('tg.joined',{t:frTitle(g.fr)}))}catch(e){toast2(t('fb.fail'))}}
+async function tgLeave(f){const code=getTg()[f];if(!code)return;try{const ref=DB.collection('together').doc(code),d=await ref.get();if(d.exists){const g=d.data(),me=PROF.vid||PROF.lower,mem=(g.members||[]).filter(m=>m.lower!==PROF.lower);
+  if(!mem.length)await ref.delete();else await ref.set({...g,members:mem,uids:(g.uids||[]).filter(x=>x!==me),ts:Date.now()})}}catch(e){}
+  setTg(f,null);delete TOG[f];renderSoc();if(page==='start')renderStart()}
+// nächster Teil, den die Gruppe noch nicht zusammen geschaut hat
+function tgNext(){const g=TOG[frId];if(!g)return null;const done=new Set(g.done||[]);for(const it of pool()){const k=it.keys.find(x=>!done.has(x));if(k)return {it,k}}return null}
+async function tgDone(k){const g=TOG[frId],code=getTg()[frId];if(!g||!code)return;const id=k.split('|')[0],it=ALL.find(x=>x.id===id);
+  try{const ref=DB.collection('together').doc(code),d=await ref.get();if(!d.exists){await loadTog();renderStart();return}const cur=d.data(),done=[...new Set([...(cur.done||[]),k])];
+    await ref.set({...cur,done,last:{k,by:PROF.name,ts:Date.now()},ts:Date.now()});TOG[frId]={...cur,done}}catch(e){toast2(t('fb.fail'));return}
+  change(()=>{S.add(k);touch([id])},t('tg.doneT',{t:head(it).t}));toastNext();if(page==='start'){renderStart();tabs()}}
+function renderTog(){const el=$('togBox');if(!el)return;const g=TOG[frId];if(!g||!PROF){el.innerHTML='';return}
+  const others=(g.members||[]).filter(m=>m.lower!==PROF.lower).map(m=>m.name),nu=tgNext();
+  el.innerHTML=`<div class="togc"><span class="ch">👥 ${esc(others.length?t('tg.with',{n:others.join(', ')}):t('tg.alone'))}</span>${nu?`<b>${esc(head(nu.it).t)}</b><small>${esc([nu.it.s?(isNaN(nu.k.split('|')[1])?nu.k.split('|')[1]:t('it.season',{n:nu.k.split('|')[1]}))+' · '+t('plan.ep',{a:nu.k.split('|')[2]}):'',fmt(kMin(nu.it,nu.k))].filter(Boolean).join(' · '))}</small><div class="cb"><button class="btn p" data-tgdone="${esc(nu.k)}">${esc(t('tg.mark'))}</button></div>`:`<b>${esc(t('cont.done'))}</b>`}${g.last&&g.last.by&&g.last.by!==PROF.name?`<small>${esc(t('tg.last',{n:g.last.by,t:(()=>{const x=ALL.find(y=>y.id===String(g.last.k).split('|')[0]);return x?head(x).t:''})()}))}</small>`:''}</div>`}
+
+// ---- Jahresrückblick: wird berechnet und im Profil gespeichert; sichtbar vorerst nur für Admins ----
+async function recapCalc(y){const out={y,titles:0,min:0,days:0,streak:0,top:[],fr:{},months:{}};const rated=[];let allDays=new Set();
+  for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id),keys=new Set(LS.get(k,[])||[]),meta=LS.get(k+'-meta',{})||{},days=LS.get(k+'-days',[])||[];
+    let n=0,m=0;for(const it of d._all){const x=meta[it.id];if(!x||!String(x.d||'').startsWith(y+'-'))continue;if(!it.keys.every(kk=>keys.has(kk)))continue;n++;m+=it.min;const mo=String(x.d).slice(5,7);out.months[mo]=(out.months[mo]||0)+1;if(x.r>0)rated.push({t:it.t[lang]||it.t.en||it.t.de,r:x.r,f:f.id})}
+    days.filter(x=>String(x).startsWith(y+'-')).forEach(x=>allDays.add(x));if(n){out.fr[f.id]={n,min:Math.round(m)};out.titles+=n;out.min+=m}}
+  out.min=Math.round(out.min);out.days=allDays.size;
+  {const s=[...allDays].sort();let best=0,cur=0,prev=null;for(const x of s){const dt=new Date(x+'T12:00:00');cur=prev&&(dt-prev)/864e5<1.5?cur+1:1;best=Math.max(best,cur);prev=dt}out.streak=best}
+  out.top=rated.sort((a,b)=>b.r-a.r).slice(0,3);const mm=Object.entries(out.months).sort((a,b)=>b[1]-a[1])[0];out.month=mm?mm[0]:null;return out}
+const recapKey=()=>uKey('chrono-recap');
+async function recapSave(){if(!PROF)return;const y=String(new Date().getFullYear()),all=LS.get(recapKey(),{})||{};all[y]=await recapCalc(y);LS.set(recapKey(),all);return all}
+function recapCard(r,name){if(!r)return '';const mName=r.month?new Date(2024,+r.month-1,15).toLocaleDateString(U.locale,{month:'long'}):'–';const favFr=Object.entries(r.fr||{}).sort((a,b)=>b[1].min-a[1].min)[0];
+  return `<div class="recap"><span class="ch">${esc(t('recap.h',{y:r.y}))}${name?' · '+esc(name):''}</span><div class="pstats"><div><b>${r.titles}</b><span>${esc(t('recap.titles'))}</span></div><div><b>${fmtH(r.min)}</b><span>${esc(t('recap.hours'))}</span></div><div><b>${r.days}</b><span>${esc(t('recap.days'))}</span></div><div><b>${r.streak}</b><span>${esc(t('recap.streak'))}</span></div></div>
+    <p class="small">${esc(t('recap.month',{m:mName}))}${favFr?' · '+esc(t('recap.fav',{t:frTitle(favFr[0])})):''}</p>${(r.top||[]).length?`<p class="small">${esc(t('recap.top'))} ${r.top.map(x=>esc(x.t)+' '+'★'.repeat(x.r)).join(' · ')}</p>`:''}</div>`}
+// Admin: eigene Vorschau + alle Konten (aus den gespeicherten Profilen)
+async function recapAdminHtml(){const y=String(new Date().getFullYear());const mine=(await recapSave()||{})[y];let list=[];
+  try{list=(await DB.collection('progress').get()).docs.map(d=>d.data()).filter(x=>x&&x.recap&&x.recap[y]).map(x=>({n:x.name||'?',r:x.recap[y]})).sort((a,b)=>(b.r.titles||0)-(a.r.titles||0))}catch(e){}
+  return `<h4>${esc(t('recap.admH'))}</h4><p class="small" style="margin:0 0 8px">${esc(t('recap.admP'))}</p>${recapCard(mine,PROF.name)}
+    <details class="more"><summary>${esc(t('recap.all',{n:list.length}))}</summary><ul class="ulist">${list.map(x=>`<li><b>${esc(x.n)}</b><em>${esc(t('recap.line',{n:x.r.titles||0,h:fmtH(x.r.min||0),d:x.r.days||0}))}</em></li>`).join('')||`<li>${esc(t('adm.none'))}</li>`}</ul></details>`}
+
+// ---- Benachrichtigungen (nur in der installierten Seite außerhalb von claude.ai): Kinostarts und Serienstarts ----
+const NOTIF_OK=()=>!window.claude&&'Notification' in window&&'serviceWorker' in navigator&&location.protocol==='https:';
+async function notifEvents(){const ev=[];for(const f of liveFr()){try{const d=prep(await load(`data/${f.id}.json`)),L=await loadOpt(`data/${f.id}.${lang}.json`),de=await load(`data/${f.id}.de.json`);
+  for(const s of (d.soon||[])){const ds=(s.dates||{})[lang==='de'?'de':'us']||s.date,nm=((L.soon||{})[s.id]||{}).t||((de.soon||{})[s.id]||{}).t||s.id,st=s.kind==='stream';
+    ev.push({id:f.id+'-'+s.id+'-'+ds,date:ds,today:t(st?'notif.todayS':'notif.today',{t:nm}),tomorrow:t(st?'notif.tomorrowS':'notif.tomorrow',{t:nm}),body:t('notif.body',{t:frTitle(f.id)})})}}catch(e){}}return ev}
+async function notifSync(){if(!NOTIF_OK()||!LS.get('chrono-notify',false)||Notification.permission!=='granted')return;try{const ev=await notifEvents(),reg=await navigator.serviceWorker.ready;
+  // Termine an den Service Worker; er prüft sofort (und später im Hintergrund, wo möglich) und merkt sich, was schon gemeldet wurde
+  if(reg.active)reg.active.postMessage({type:'chrono-events',events:ev,check:true})}catch(e){}}
+function renderNotif(){const el=$('pNotif');if(!el)return;if(!NOTIF_OK()){el.innerHTML='';return}const on=!!LS.get('chrono-notify',false)&&Notification.permission==='granted',den=Notification.permission==='denied';
+  el.innerHTML=`<div class="box socbox"><h3 class="ph">${esc(t('notif.h'))}</h3><p class="small" style="margin:6px 0 10px">${esc(t('notif.p'))}</p>${den?`<p class="small">${esc(t('notif.denied'))}</p>`:`<label class="tog"><input type="checkbox" data-notif${on?' checked':''}> <span>${esc(t('notif.l'))}</span></label>`}<p class="small" style="margin:8px 0 0">${esc(t('notif.note'))}</p></div>`}
+document.addEventListener('change',async e=>{if(!e.target.matches('[data-notif]'))return;if(e.target.checked){let p='denied';try{p=await Notification.requestPermission()}catch(x){}
+    if(p!=='granted'){LS.set('chrono-notify',false);renderNotif();toast2(t('notif.no'));return}LS.set('chrono-notify',true);
+    try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){try{const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted')await reg.periodicSync.register('chrono-soon',{minInterval:12*3600*1000})}catch(x){}}}catch(x){}
+    await notifSync();toast2(t('notif.onT'))}
+  else{LS.set('chrono-notify',false);try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.unregister('chrono-soon')}catch(x){}toast2(t('notif.offT'))}renderNotif()});
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
   $('boot').hidden=true;applyStatic();show();
   if(!LS.get('chrono-tour',null)&&!start.asked){start.asked=1;setTimeout(()=>{try{$('tourAsk').showModal()}catch(e){$('tourAsk').setAttribute('open','')}},500)}
-  if(!start.cloud){start.cloud=1;initCloud()}
+  if(!start.cloud){start.cloud=1;initCloud();setTimeout(notifSync,1500)}
 }
 start();
 }

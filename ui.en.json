@@ -55,7 +55,7 @@
    ],
    [
     "Optional titles",
-    "Some titles are not officially on the timeline. You can hide them in the checklist."
+    "Some titles are not officially part of the timeline. Whether you see them is up to you: Settings → “What do you want to watch?”."
    ],
    [
     "Saving",
@@ -72,12 +72,14 @@
   "all": "All",
   "allEras": "All eras",
   "chooseEra": "Choose era",
-  "stat": "{a} of {b} titles complete · runtime approx. {t}, {l} of it left",
+  "stat": "{a} of {b} titles watched · approx. {l} to go",
   "empty": "Nothing matches your filter.",
   "scope": "Scope",
   "eraDone": "all {n} titles watched",
   "where": "Where am I?",
-  "swipe": "Tip: swipe a title to the right to tick it off"
+  "swipe": "Tip: swipe a title to the right to tick it off",
+  "stat0": "{b} titles · runtime approx. {t}",
+  "legend": "⭐ key to the story · 🍿 in cinemas · ⚠️ save the credits scene for later · More on every title under “Info & credits”"
  },
  "f": {
   "all": "All",
@@ -122,7 +124,9 @@
   "cs1": "small scene",
   "cs2": "stay seated!",
   "csq": "credits unknown",
-  "csw": "credits spoil – watch later"
+  "csw": "credits spoil – watch later",
+  "epOne": "Episode {e}",
+  "epMany": "Episodes {e}"
  },
  "i": {
   "cast": "Key characters",
@@ -160,7 +164,7 @@
  },
  "inf": {
   "h": "Good to know",
-  "p": "How long it all takes, a few numbers and answers to the most common questions.",
+  "p": "A few numbers and answers to the most common questions.",
   "paths": "How much do you want to watch?",
   "note": "Runtimes include credits. Series episodes are mostly averages, hence “approx.”.",
   "faq": "FAQ",
@@ -172,7 +176,9 @@
   "fLong": "longest film: {t}",
   "fShort": "shortest film: {t}",
   "fDays": "approx. {n} days",
-  "fDaysD": "non-stop, absolutely everything"
+  "fDaysD": "non-stop, absolutely everything",
+  "fSeriesN": "series",
+  "fEpsN": "episodes"
  },
  "foot": {
   "reset": "Reset everything",
@@ -248,11 +254,12 @@
   "stale": "Not up to date",
   "test": "Test · admin only",
   "new": "New: {t}",
-  "allH": "All franchises"
+  "allH": "All franchises",
+  "size": "{n} titles · approx. {h}"
  },
  "plan": {
   "h": "Your viewing plan",
-  "p": "From today, about {pd} minutes a day, option “{v}”. Films are never split – those days run a bit longer.",
+  "p": "{pd} min per day · films are never split.",
   "day": "Day {n}",
   "over": "longer than planned",
   "mark": "Mark as watched",
@@ -416,7 +423,8 @@
   "hint": "Vote for the franchise you want next.",
   "fail": "Voting isn't possible right now.",
   "login": "You need to be signed in to claude.ai to vote.",
-  "needLogin": "Sign in on your profile to vote."
+  "needLogin": "Sign in on your profile to vote.",
+  "all": "Show all ({n} more)"
  },
  "order": {
   "label": "Order",
@@ -474,10 +482,6 @@
    [
     "Short recaps",
     "One spoiler-free line before each film: what should you remember?"
-   ],
-   [
-    "Compare with friends",
-    "See progress side by side – only if both allow it."
    ]
   ]
  },
@@ -611,7 +615,8 @@
   "unit": "minutes",
   "res": "Today · {t} in total",
   "none": "The next part, \"{t}\", runs {m}, which does not fit.",
-  "mark": "Mark all as watched"
+  "mark": "Mark all as watched",
+  "resOver": "Today · {t}, a bit longer than your time"
  },
  "langSoon": "Coming soon",
  "fbst": {
@@ -651,6 +656,111 @@
   "only": "Watching only on: {w}.",
   "min": "Keep at least one day.",
   "days": "{n} viewing days",
-  "sum": "{d} · done on {date}"
+  "sum": "{d} · done on {date}",
+  "free": "Today is not one of your viewing days. Your next one is {d} – but of course you can still watch."
+ },
+ "recent": {
+  "h": "Recently ticked:",
+  "undo": "Untick “{t}”"
+ },
+ "era": {
+  "open": "Open in the checklist"
+ },
+ "cu": {
+  "h": "Catch up now",
+  "p": "The credits scene of “{t}” no longer spoils anything after “{a}”.",
+  "done": "Done",
+  "ok": "Great, done.",
+  "toast": "Catch up now: the credits scene of {t}"
+ },
+ "link": {
+  "btn": "Copy link to this title",
+  "copied": "Link copied.",
+  "h": "Link to this title",
+  "p": "Copy the link and send it on. It opens Chronolog right at this title."
+ },
+ "rstat": {
+  "top": "Your top 5",
+  "era": "Average rating per era",
+  "n": "{n} rated"
+ },
+ "soc": {
+  "h": "Compare with friends",
+  "p": "See your progress side by side. This only works if you both turn on sharing – counted with your own scope.",
+  "login": "Log in to compare with friends and watch together.",
+  "share": "Others may see my progress",
+  "off": "Turn on sharing to add friends.",
+  "add": "Add",
+  "none": "No friends yet. Enter a username above.",
+  "remove": "Remove {n}",
+  "loading": "Loading …",
+  "notShared": "{n} has not turned on sharing.",
+  "fail": "Could not be loaded right now.",
+  "you": "You",
+  "ahead": "{n} is {k} titles ahead",
+  "youAhead": "You are {k} titles ahead",
+  "even": "You're level",
+  "both": "watched by both: {n}",
+  "only": "Only {n}:",
+  "more": "and {n} more",
+  "nothing": "Nothing to compare yet.",
+  "self": "That's you.",
+  "onT": "Sharing on – friends can compare with you now.",
+  "offT": "Sharing off."
+ },
+ "tg": {
+  "h": "Watch together",
+  "p": "Watch a franchise together: one shared plan, and whoever taps “Watched together” ticks it off for everyone. Create a group and send the code on.",
+  "code": "Code",
+  "codeP": "Send this code to the others. They enter it in their profile under “Watch together”.",
+  "copy": "Copy code",
+  "copied": "Code copied.",
+  "leave": "Leave",
+  "leaveT": "Leave the group?",
+  "leaveP": "Your own progress stays. The others keep watching without you.",
+  "fr": "Franchise",
+  "create": "Create group",
+  "codePh": "Code, e.g. K7M2QX",
+  "join": "Join",
+  "madeT": "Group created",
+  "madeP": "Send this code to everyone watching with you. They enter it in their profile under “Watch together”.",
+  "bad": "That code doesn't exist.",
+  "already": "You're already in a group for {t}.",
+  "full": "The group is full (8 at most).",
+  "joined": "You're now watching {t} together.",
+  "with": "Together with {n}",
+  "alone": "Watching together – waiting for the others",
+  "mark": "Watched together",
+  "doneT": "“{t}” ticked off for everyone",
+  "last": "Last ticked by {n}: {t}"
+ },
+ "recap": {
+  "h": "Your {y}",
+  "titles": "titles watched",
+  "hours": "watched",
+  "days": "viewing days",
+  "streak": "days in a row (record)",
+  "month": "Busiest month: {m}",
+  "fav": "most time: {t}",
+  "top": "Top rated:",
+  "admH": "Year in review (preview)",
+  "admP": "Calculated and saved for every account, but not released yet – only admins can see it.",
+  "all": "All accounts ({n})",
+  "line": "{n} titles · {h} · {d} viewing days"
+ },
+ "notif": {
+  "h": "Notifications",
+  "p": "Chronolog reminds you the day before and on the day of new cinema and streaming releases.",
+  "l": "Remind me of cinema and streaming releases",
+  "note": "Works best when Chronolog is installed as an app. On iPhone, the reminder appears when you open the app.",
+  "denied": "Notifications are blocked for this site. You can allow them in your browser settings.",
+  "no": "Sorry, it doesn't work without your permission.",
+  "onT": "Reminders on.",
+  "offT": "Reminders off.",
+  "today": "In cinemas today: {t}",
+  "tomorrow": "In cinemas tomorrow: {t}",
+  "todayS": "Streaming from today: {t}",
+  "tomorrowS": "Streaming from tomorrow: {t}",
+  "body": "{t} · Chronolog"
  }
 }

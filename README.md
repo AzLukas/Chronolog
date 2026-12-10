@@ -11,6 +11,12 @@ Die Seite lässt sich wie eine App auf den Startbildschirm legen und öffnet dan
 
 Dateien dafür: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. Nach größeren Änderungen in `sw.js` die Zahl in `CACHE` erhöhen (z. B. `chronolog-v2`), damit alle Geräte die neue Fassung laden.
 
+## Neue Datenbank-Regeln (Freunde & gemeinsam schauen)
+
+Für „Mit Freunden vergleichen“ (`shared/<name>`) und „Gemeinsam schauen“ (`together/<CODE>`) gibt es neue Regeln in `firestore.rules`. Nach dem Mergen den Inhalt von `firestore.rules` in der Firebase-Konsole unter **Firestore → Regeln** einfügen und veröffentlichen – sonst funktionieren die beiden Funktionen nicht.
+
+Benachrichtigungen: Im Profil unter „Benachrichtigungen“ einschalten. Erinnert am Tag vorher und am Starttag an Kino- und Serienstarts aus „Demnächst“. Am zuverlässigsten in der installierten App (Android/Chrome prüft auch im Hintergrund, iPhone beim Öffnen der App).
+
 ## Firebase einrichten
 1. **Konfiguration:** Werte in `firebase-config.js` eintragen (Firebase-Konsole → Projekteinstellungen → Meine Apps → Config).
 2. **Anmeldung:** Authentication → Anmeldemethode → **E-Mail/Passwort** aktivieren.
