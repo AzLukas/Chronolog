@@ -718,7 +718,9 @@
   "fpTop": "Lieblingstitel",
   "rm": "Freundschaft beenden",
   "rmT": "Freundschaft mit {n} beenden?",
-  "rmP": "Ihr seht danach gegenseitig nichts mehr voneinander. Ihr könnt euch jederzeit wieder eine Anfrage schicken."
+  "rmP": "Ihr seht danach gegenseitig nichts mehr voneinander. Ihr könnt euch jederzeit wieder eine Anfrage schicken.",
+  "noUser": "Dieses Konto gibt es nicht. Prüf den Benutzernamen „{n}“.",
+  "reLogin": "Bitte melde dich einmal ab und wieder an und versuch es dann noch einmal."
  },
  "recap": {
   "h": "Dein Jahr {y}",
