@@ -63,7 +63,8 @@
    ]
   ],
   "pline": "{p} % hecho · {a} de {b} títulos · quedan unas {h}",
-  "plineDone": "Todo visto: {a} de {b} títulos"
+  "plineDone": "Todo visto: {a} de {b} títulos",
+  "streak": "🔥 {n} días seguidos"
  },
  "list": {
   "h": "Lista",
@@ -73,7 +74,10 @@
   "chooseEra": "Elegir época",
   "stat": "{a} de {b} títulos completos · duración aprox. {t}, quedan {l}",
   "empty": "Nada coincide con tu filtro.",
-  "scope": "Alcance"
+  "scope": "Alcance",
+  "eraDone": "los {n} títulos vistos",
+  "where": "¿Dónde voy?",
+  "swipe": "Consejo: desliza un título a la derecha para marcarlo"
  },
  "f": {
   "all": "Todo",
@@ -113,7 +117,12 @@
   "sp1": "Créditos: escena corta, sin spoilers",
   "sp2": "Créditos: quédate sentado, sin spoilers",
   "part": "Parte {a} de {b}",
-  "jump": "Transcurre algo antes que el título anterior; la cronología oficial lo coloca aquí igualmente."
+  "jump": "Transcurre algo antes que el título anterior; la cronología oficial lo coloca aquí igualmente.",
+  "cs0": "sin escena",
+  "cs1": "escena corta",
+  "cs2": "¡quédate sentado!",
+  "csq": "créditos: sin datos",
+  "csw": "los créditos hacen spoiler – míralos después"
  },
  "i": {
   "cast": "Personajes clave",
@@ -238,7 +247,8 @@
   "cur": "Actualizado",
   "stale": "No actualizado",
   "test": "Prueba · solo admin",
-  "new": "Nuevo: {t}"
+  "new": "Nuevo: {t}",
+  "allH": "Todas las sagas"
  },
  "plan": {
   "h": "Tu plan",
@@ -352,7 +362,9 @@
   "c0": "Puedes saltarte los créditos.",
   "cq": "Deja correr los créditos por si acaso.",
   "sp": "Atención: mira la escena de los créditos más tarde, revela algo de una película posterior.",
-  "done": "¡Todo visto!"
+  "done": "¡Todo visto!",
+  "nextQ": "¿Te apetece la siguiente saga?",
+  "nextFr": "Seguir con {t} →"
  },
  "plat": {
   "dp": "Disney+",
@@ -368,7 +380,9 @@
   "seen": "Visto el {date}",
   "star": "{n} de 5 estrellas",
   "seenL": "Visto el",
-  "saved": "Fecha guardada"
+  "saved": "Fecha guardada",
+  "ask": "¿Qué te ha parecido?",
+  "thx": "guardado"
  },
  "stats": {
   "recentH": "Visto recientemente",

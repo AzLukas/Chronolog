@@ -63,7 +63,8 @@
    ]
   ],
   "pline": "{p} % done · {a} of {b} titles · about {h} to go",
-  "plineDone": "All watched – {a} of {b} titles"
+  "plineDone": "All watched – {a} of {b} titles",
+  "streak": "🔥 {n} days in a row"
  },
  "list": {
   "h": "Checklist",
@@ -73,7 +74,10 @@
   "chooseEra": "Choose era",
   "stat": "{a} of {b} titles complete · runtime approx. {t}, {l} of it left",
   "empty": "Nothing matches your filter.",
-  "scope": "Scope"
+  "scope": "Scope",
+  "eraDone": "all {n} titles watched",
+  "where": "Where am I?",
+  "swipe": "Tip: swipe a title to the right to tick it off"
  },
  "f": {
   "all": "All",
@@ -113,7 +117,12 @@
   "sp1": "Credits: small scene, no spoilers",
   "sp2": "Credits: stay seated, no spoilers",
   "part": "Part {a} of {b}",
-  "jump": "Set slightly earlier than the title before it – the official timeline still places it here."
+  "jump": "Set slightly earlier than the title before it – the official timeline still places it here.",
+  "cs0": "no scene",
+  "cs1": "small scene",
+  "cs2": "stay seated!",
+  "csq": "credits unknown",
+  "csw": "credits spoil – watch later"
  },
  "i": {
   "cast": "Key characters",
@@ -238,7 +247,8 @@
   "cur": "Up to date",
   "stale": "Not up to date",
   "test": "Test · admin only",
-  "new": "New: {t}"
+  "new": "New: {t}",
+  "allH": "All franchises"
  },
  "plan": {
   "h": "Your viewing plan",
@@ -352,7 +362,9 @@
   "c0": "You can skip the credits.",
   "cq": "Let the credits run just in case.",
   "sp": "Careful: watch the credits scene later – it spoils a later film.",
-  "done": "All watched!"
+  "done": "All watched!",
+  "nextQ": "Up for the next franchise?",
+  "nextFr": "Continue with {t} →"
  },
  "plat": {
   "dp": "Disney+",
@@ -368,7 +380,9 @@
   "seen": "Watched on {date}",
   "star": "{n} of 5 stars",
   "seenL": "Watched on",
-  "saved": "Date saved"
+  "saved": "Date saved",
+  "ask": "How was it?",
+  "thx": "saved"
  },
  "stats": {
   "recentH": "Recently watched",

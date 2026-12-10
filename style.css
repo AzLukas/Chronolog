@@ -503,3 +503,25 @@ details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
 
 .hero #hIntro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #planBox{scroll-margin-top:calc(var(--uh,64px) + 64px)}
+/* ===== Spaßiger, simpler, übersichtlicher ===== */
+.trate{flex-basis:100%;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.trate small{margin-right:6px;opacity:.85}
+.tst2{border:0;background:none;color:#ffd23f;font-size:24px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;padding:0}
+.tst2:hover,.tst2:focus-visible{transform:scale(1.15)}
+.edone{border-bottom:1px solid var(--line);margin:0 0 4px}
+.edone>summary{color:var(--ink);gap:12px;flex-wrap:wrap;padding:8px 0}
+.edone>summary .eh{margin:0;border:0;padding:0}
+.edn{color:var(--grn);font-weight:700;font-size:15px}
+.pstreak{margin:6px 0 0!important;font-weight:700;color:#ffb74a!important}
+.wbtn{min-height:40px;padding:8px 14px;font-size:15px}
+.swhint{display:none;font-size:14px;color:var(--mut);margin:4px 0 8px}
+@media(max-width:600px){.swhint:not([hidden]){display:block}}
+.it{transition:transform .15s ease-out,background .15s}
+.it.swok{background:color-mix(in srgb,var(--grn) 14%,transparent)}
+.frsh{display:none;margin:22px 0 10px}
+.wel.started .tagl,.wel.started>.wrap>h1{display:none}
+.wel.started .frsh{display:block;color:var(--hdi)}
+.wel.started .cont{margin-top:4px}
+.toast .tst2{background:none;border:0;color:#ffd23f;font-size:26px;min-width:34px;min-height:38px;padding:0 2px;border-radius:6px}
+.toast .trate small{font-size:14px}
+@media(max-width:600px){.acts .obtn small{display:none}}
