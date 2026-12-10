@@ -63,7 +63,8 @@
    ]
   ],
   "pline": "{p} % geschafft · {a} von {b} Titeln · noch ca. {h}",
-  "plineDone": "Alles geschaut – {a} von {b} Titeln"
+  "plineDone": "Alles geschaut – {a} von {b} Titeln",
+  "streak": "🔥 {n} Tage in Folge geschaut"
  },
  "list": {
   "h": "Checkliste",
@@ -73,7 +74,10 @@
   "chooseEra": "Epoche wählen",
   "stat": "{a} von {b} Titeln komplett · Laufzeit ca. {t}, davon noch {l} offen",
   "empty": "Nichts passt zu deinem Filter.",
-  "scope": "Umfang"
+  "scope": "Umfang",
+  "eraDone": "alle {n} Titel geschaut",
+  "where": "Wo stehe ich?",
+  "swipe": "Tipp: Titel nach rechts wischen zum Abhaken"
  },
  "f": {
   "all": "Alle",
@@ -113,7 +117,12 @@
   "sp1": "Abspann: kleine Szene, kein Spoiler",
   "sp2": "Abspann: sitzen bleiben, kein Spoiler",
   "part": "Teil {a} von {b}",
-  "jump": "Spielt etwas früher als der Titel davor – die offizielle Zeitachse ordnet ihn trotzdem hier ein."
+  "jump": "Spielt etwas früher als der Titel davor – die offizielle Zeitachse ordnet ihn trotzdem hier ein.",
+  "cs0": "keine Szene",
+  "cs1": "kleine Szene",
+  "cs2": "sitzen bleiben!",
+  "csq": "Abspann unbekannt",
+  "csw": "Abspann spoilert – später ansehen"
  },
  "i": {
   "cast": "Wichtige Figuren",
@@ -238,7 +247,8 @@
   "cur": "Aktuell",
   "stale": "Nicht aktuell",
   "test": "Test · nur Admin",
-  "new": "Neu: {t}"
+  "new": "Neu: {t}",
+  "allH": "Alle Reihen"
  },
  "plan": {
   "h": "Dein Schauplan",
@@ -352,7 +362,9 @@
   "c0": "Den Abspann kannst du überspringen.",
   "cq": "Lass den Abspann zur Sicherheit laufen.",
   "sp": "Achtung: Die Abspann-Szene erst später schauen – sie verrät etwas aus einem späteren Film.",
-  "done": "Alles geschaut!"
+  "done": "Alles geschaut!",
+  "nextQ": "Lust auf die nächste Reihe?",
+  "nextFr": "Weiter mit {t} →"
  },
  "plat": {
   "dp": "Disney+",
@@ -368,7 +380,9 @@
   "seen": "Gesehen am {date}",
   "star": "{n} von 5 Sternen",
   "seenL": "Gesehen am",
-  "saved": "Datum gespeichert"
+  "saved": "Datum gespeichert",
+  "ask": "Wie fandest du ihn?",
+  "thx": "gespeichert"
  },
  "stats": {
   "recentH": "Zuletzt gesehen",
