@@ -1,0 +1,439 @@
+{
+ "name": "Marvel (MCU)",
+ "title": "A linha do tempo da Marvel para marcar",
+ "intro": "Todos os filmes e séries do MCU em ordem cronológica, segundo a linha do tempo oficial do Disney+ (dezembro de 2026). Com informações sobre cada título, dicas sobre os créditos e episódios para marcar um a um.",
+ "variants": {
+  "films": {
+   "t": "Só os filmes",
+   "d": "{n} filmes, a história principal"
+  },
+  "key": {
+   "t": "Filmes + séries essenciais",
+   "d": "Mais Loki, WandaVision, Falcão e o Soldado Invernal, Gavião Arqueiro e Ms. Marvel"
+  },
+  "official": {
+   "t": "Linha do tempo oficial completa",
+   "d": "Todos os {n} títulos sem as séries opcionais"
+  },
+  "all": {
+   "t": "Absolutamente tudo",
+   "d": "Com Agent Carter, Agents of S.H.I.E.L.D. e Netflix"
+  }
+ },
+ "soon": {
+  "doom": {
+   "t": "Avengers: Doomsday"
+  },
+  "sw": {
+   "t": "Avengers: Secret Wars"
+  }
+ },
+ "sp": {
+  "cm": "A cena no meio dos créditos se passa depois de Infinity War e revela como o filme termina. Pule-a por enquanto e veja depois de Infinity War.",
+  "amw": "A cena no meio dos créditos revela o final de Infinity War. Só assista depois de Infinity War.",
+  "bw": "A cena do fim se passa depois de Endgame e revela um grande acontecimento desse filme. Só assista depois de Endgame."
+ },
+ "faq": [
+  [
+   "Ordem cronológica ou de lançamento?",
+   "Na primeira vez, a ordem de lançamento (a partir de Iron Man, de 2008) costuma ser mais empolgante, porque as surpresas chegam como foram planejadas. A ordem cronológica vale mais numa segunda maratona ou se você quiser acompanhar a história de uma vez. Esta lista é cronológica."
+  ],
+  [
+   "Preciso ver todas as séries?",
+   "Não. Para os filmes, as mais importantes são Loki, WandaVision, Falcão e o Soldado Invernal, Ms. Marvel e Gavião Arqueiro. Você pode pular muitas outras sem perder nada grande. Em “Info e créditos”, cada título diz para que é importante."
+  ],
+  [
+   "As cenas pós-créditos dão spoiler?",
+   "Na ordem de lançamento, não – elas só anunciam o que vem a seguir. Na ordem cronológica, porém, três cenas revelam coisas de filmes que vêm depois na lista: as cenas no meio dos créditos de Captain Marvel e de Ant-Man and the Wasp, e a cena final de Black Widow. A lista lembra você de vê-las no momento certo."
+  ],
+  [
+   "O que significa “opcional”?",
+   "Agent Carter, Agents of S.H.I.E.L.D. e as séries da Netflix foram feitas antes da fase Disney+ da Marvel Studios. Não estão na linha do tempo oficial, mas se encaixam nos pontos marcados. Daredevil continua oficialmente em Born Again."
+  ],
+  [
+   "Onde posso assistir a tudo?",
+   "Quase tudo está no Disney+, inclusive as antigas séries da Netflix. Alguns títulos, como os filmes do Homem-Aranha da Sony, podem faltar conforme o país e a época, ou estar só para compra ou aluguel."
+  ],
+  [
+   "E a Terra-828 e outros universos?",
+   "Alguns títulos não se passam no mundo principal, por exemplo The Fantastic Four: First Steps (Terra-828), What If...? ou Marvel Zombies. Mesmo assim estão na lista, porque a Marvel os coloca na linha do tempo e eles podem ser importantes para filmes posteriores."
+  ]
+ ],
+ "eras": {
+  "vergangenheit": {
+   "t": "O passado até 1995",
+   "p": "De antigas lendas de Wakanda, passando pela Segunda Guerra Mundial, até os anos 90.",
+   "y": "Antiguidade–1995"
+  },
+  "infinity": {
+   "t": "Saga do Infinito",
+   "p": "Os Vingadores se formam – até Thanos mudar tudo com as Joias do Infinito.",
+   "y": "2010–2023"
+  },
+  "multiverse": {
+   "t": "Saga do Multiverso",
+   "p": "Depois de Endgame: novos heróis, o multiverso se abre e tudo caminha para o Doutor Destino.",
+   "y": "a partir de 2023"
+  }
+ },
+ "items": {
+  "_aos": {
+   "m": "Phil Coulson, Daisy Johnson, Melinda May, Fitz e Simmons",
+   "w": "Corre em paralelo aos filmes até Infinity War. Não é necessária para os filmes.",
+   "c": "Alguns episódios têm cenas curtas depois dos créditos. Deixe rolar um pouco.",
+   "t": "Agents of S.H.I.E.L.D."
+  },
+  "_nf": {
+   "w": "Demolidor e Justiceiro continuam em Daredevil: Born Again. Principalmente Daredevil T1–3 valem a pena antes.",
+   "c": "Sem cenas depois dos créditos.",
+   "t": "Séries da Marvel na Netflix"
+  },
+  "eow": {
+   "d": "Série animada: guerreiros de Wakanda recuperam, ao longo dos séculos, vibranium roubado pelo mundo todo.",
+   "n": "Os episódios saltam pela história, mas são cronológicos entre si.",
+   "m": "Guerreiros de Wakanda diferentes em cada episódio",
+   "w": "Independente. Complementa a história de Wakanda de Black Panther.",
+   "c": "Sem informações confirmadas. Deixe os créditos do último episódio rolarem por precaução.",
+   "y": "1260 a.C. – 1896"
+  },
+  "cafa": {
+   "d": "O franzino Steve Rogers vira supersoldado e luta contra a HIDRA e o Caveira Vermelha.",
+   "w": "Base para o Capitão América, Bucky e o Tesseract.",
+   "c": "1 cena bem no fim: um teaser de The Avengers."
+  },
+  "ac": {
+   "d": "Depois da guerra, Peggy Carter trabalha para a agência secreta SSR e investiga por conta própria.",
+   "w": "Aprofunda The First Avenger e mostra como a S.H.I.E.L.D. surgiu.",
+   "c": "Sem cenas depois dos créditos."
+  },
+  "cm": {
+   "d": "Carol Danvers descobre seu passado em plena guerra entre Kree e Skrulls – com um jovem Nick Fury.",
+   "w": "Importante para Endgame, Secret Invasion e The Marvels.",
+   "c": "2 cenas: no meio dos créditos (leva a Endgame, importante) e no fim (piada)."
+  },
+  "im1": {
+   "d": "Preso, Tony Stark constrói uma armadura e se torna o Homem de Ferro.",
+   "c": "1 cena bem no fim: o início da Iniciativa Vingadores."
+  },
+  "im2": {
+   "d": "Tony enfrenta a saúde, o governo e o Chicote Negro. A Viúva Negra aparece pela primeira vez.",
+   "c": "1 cena bem no fim: um teaser de Thor."
+  },
+  "hulk": {
+   "d": "Bruce Banner foge dos militares e procura uma cura.",
+   "w": "O general Ross volta mais tarde, por último em Brave New World.",
+   "c": "Sem cena nos créditos. A cena com Tony Stark vem antes dos créditos."
+  },
+  "thor": {
+   "d": "Odin bane para a Terra o arrogante deus do trovão.",
+   "c": "1 cena no fim: leva direto a The Avengers."
+  },
+  "av1": {
+   "d": "A equipe se reúne pela primeira vez para deter Loki e os Chitauri em Nova York.",
+   "c": "2 cenas: no meio dos créditos (vislumbre importante do grande vilão) e no fim (piada do shawarma)."
+  },
+  "aos1": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 1",
+   "d": "Depois da Batalha de Nova York, o agente Coulson monta uma pequena equipe da S.H.I.E.L.D."
+  },
+  "thor2": {
+   "d": "Thor e Loki precisam se aliar contra os Elfos Negros e o Éter.",
+   "c": "2 cenas: no meio dos créditos (Joia do Infinito, importante) e no fim (curta)."
+  },
+  "aos2": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 2",
+   "d": "O episódio 8 limpa a bagunça em Londres logo depois de Thor 2."
+  },
+  "im3": {
+   "d": "Tony sofre com as consequências de Nova York e enfrenta o Mandarim.",
+   "w": "Trevor Slattery volta em Shang-Chi e Wonder Man.",
+   "c": "1 cena no fim: engraçada, com Bruce Banner."
+  },
+  "cawS": {
+   "d": "Steve descobre uma conspiração dentro da S.H.I.E.L.D. e encontra o Soldado Invernal.",
+   "w": "Muito importante para Agents of S.H.I.E.L.D., Civil War e Falcão e o Soldado Invernal.",
+   "c": "2 cenas: no meio dos créditos (prévia de Age of Ultron) e no fim (Bucky)."
+  },
+  "aos3": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 3",
+   "d": "As consequências da traição da HIDRA atingem a equipe em cheio."
+  },
+  "gotg1": {
+   "d": "Um bando de desajustados espaciais salva a galáxia a contragosto.",
+   "c": "2 cenas: no meio dos créditos (Baby Groot) e no fim (piada)."
+  },
+  "gotg2": {
+   "d": "Peter Quill conhece o pai, Ego.",
+   "c": "5 cenas espalhadas pelos créditos. Fique até o fim."
+  },
+  "groot": {
+   "d": "Clipes animados curtos e engraçados sobre o Baby Groot.",
+   "w": "Não é necessário, pura diversão.",
+   "c": "Sem cenas depois dos créditos.",
+   "y": "c. 2014"
+  },
+  "aou": {
+   "d": "Ultron, a IA de Tony, sai do controle. Wanda e Visão aparecem.",
+   "c": "1 cena no meio dos créditos (Thanos). Depois não há mais nada."
+  },
+  "aos4": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 4",
+   "d": "Inumanos e uma ameaça antiga vinda do espaço."
+  },
+  "nf1": {
+   "t": "Bloco Netflix 1: Daredevil T1 a Punisher T1",
+   "d": "Os heróis de rua de Nova York, mais sombrios que os filmes. Hoje no Disney+."
+  },
+  "antman": {
+   "d": "O ladrão Scott Lang ganha um traje que o faz encolher.",
+   "c": "2 cenas: no meio dos créditos (Hope) e no fim (leva a Civil War)."
+  },
+  "cw": {
+   "d": "Os Acordos de Sokovia dividem os Vingadores. Homem-Aranha e Pantera Negra aparecem pela primeira vez.",
+   "c": "2 cenas: no meio dos créditos (Bucky) e no fim (Homem-Aranha)."
+  },
+  "aos5": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 5",
+   "d": "Final da temporada 3."
+  },
+  "sling": {
+   "d": "Websérie com episódios curtos sobre Yo-Yo Rodriguez.",
+   "w": "Um pequeno complemento à temporada 4 de AoS.",
+   "c": "Sem cenas depois dos créditos."
+  },
+  "aos6": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 6",
+   "d": "Motoqueiro Fantasma, androides e uma viagem ao futuro."
+  },
+  "bw": {
+   "d": "Natasha enfrenta seu passado na Sala Vermelha.",
+   "w": "Importante para Gavião Arqueiro e Thunderbolts*.",
+   "c": "1 cena no fim: importante para Gavião Arqueiro."
+  },
+  "bp": {
+   "d": "T’Challa se torna rei de Wakanda e precisa se impor contra Killmonger.",
+   "c": "2 cenas: no meio dos créditos (ONU) e no fim (prévia de Infinity War)."
+  },
+  "smh": {
+   "d": "Peter Parker quer provar que é um Vingador e enfrenta o Abutre.",
+   "c": "2 cenas: no meio dos créditos (Abutre) e no fim (piada)."
+  },
+  "ds": {
+   "d": "Um cirurgião perde o movimento das mãos e aprende as artes místicas.",
+   "m": "Stephen Strange, Wong, a Anciã, Mordo",
+   "c": "2 cenas: no meio dos créditos (Thor, teaser de Ragnarok) e no fim (Mordo)."
+  },
+  "rag": {
+   "d": "Thor vira gladiador em Sakaar enquanto Hela toma Asgard.",
+   "c": "2 cenas: no meio dos créditos (leva direto a Infinity War) e no fim (piada)."
+  },
+  "nf2": {
+   "t": "Bloco Netflix 2: Jessica Jones T2 a T3",
+   "d": "A segunda leva de séries da Netflix. Daredevil T3 é o destaque."
+  },
+  "amw": {
+   "d": "Scott e Hope procuram Janet no Reino Quântico.",
+   "c": "2 cenas: no meio dos créditos (muito importante, liga-se a Infinity War) e no fim (piada)."
+  },
+  "iw": {
+   "d": "Thanos caça as Joias do Infinito. Quase todos os heróis o enfrentam.",
+   "m": "Quase todos os heróis, Thanos",
+   "c": "1 cena no fim: prévia de Captain Marvel e Endgame."
+  },
+  "aos7": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 7",
+   "d": "Corre em paralelo a Infinity War."
+  },
+  "aos8": {
+   "t": "Agents of S.H.I.E.L.D. – Parte 8",
+   "d": "A partir daqui a série segue seu próprio caminho e ignora Endgame.",
+   "n": "A temporada 7 volta aos anos 1930, mas vem logo depois da temporada 6.",
+   "y": "2019 / viagens no tempo"
+  },
+  "eg": {
+   "d": "Os Vingadores restantes tentam um assalto através do tempo para desfazer o estalo de Thanos.",
+   "m": "Todos os Vingadores, Thanos",
+   "w": "Encerra a Saga do Infinito. Quase tudo depois se baseia nela.",
+   "c": "Sem cena. No fim há apenas um som."
+  },
+  "loki": {
+   "d": "O Loki de 2012 é capturado pela TVA e descobre o segredo da linha do tempo.",
+   "n": "O episódio 1 começa logo após a fuga de Loki em Endgame.",
+   "w": "Muito importante para o multiverso, Quantumania e Deadpool & Wolverine.",
+   "c": "Sem cenas depois dos créditos.",
+   "y": "fora do tempo"
+  },
+  "whatif": {
+   "d": "Histórias animadas de “e se…?” de outros universos, narradas pelo Vigia.",
+   "m": "O Vigia, Capitã Carter e muitas variantes",
+   "w": "Em grande parte opcional. Algumas variantes voltam depois.",
+   "c": "Sem importância para a história principal.",
+   "y": "Multiverso"
+  },
+  "mz": {
+   "d": "Série animada: os heróis sobreviventes enfrentam Vingadores zumbificados.",
+   "m": "Kamala Khan, Yelena Belova, Kate Bishop e outros",
+   "w": "Opcional. Se passa no universo zumbi de What If...?.",
+   "c": "Sem informações confirmadas.",
+   "y": "outro universo"
+  },
+  "wv": {
+   "d": "Wanda e Visão vivem num idílio de sitcom que não pode ser real.",
+   "w": "Importante para Multiverse of Madness, Agatha All Along, The Marvels e VisionQuest.",
+   "c": "Cenas nos episódios 7 e 8 (meio dos créditos) e 2 cenas no episódio 9. As do final são importantes."
+  },
+  "sc": {
+   "d": "Shang-Chi precisa enfrentar o pai, o líder dos Dez Anéis.",
+   "c": "2 cenas: no meio dos créditos (prévia importante com participações) e no fim (Xialing)."
+  },
+  "fws": {
+   "d": "Sam Wilson lida com o legado do Capitão; Bucky, com seu passado.",
+   "w": "Importante para Brave New World e Thunderbolts*.",
+   "c": "Episódio 6: 1 cena no meio dos créditos (Sharon Carter)."
+  },
+  "ffh": {
+   "d": "Uma viagem escolar à Europa – e Mistério aparece.",
+   "c": "2 cenas: no meio dos créditos (importantíssima, leva a No Way Home) e no fim (surpresa)."
+  },
+  "et": {
+   "d": "Seres imortais que vivem na Terra há milênios voltam a se reunir.",
+   "c": "2 cenas: no meio dos créditos (novos personagens) e no fim (prévia de Blade)."
+  },
+  "nwh": {
+   "d": "Um feitiço que dá errado abre o multiverso para antigos vilões do Homem-Aranha.",
+   "m": "Peter Parker, Doutor Estranho, MJ, Ned e muitos retornos",
+   "w": "Muito importante para Spider-Man: Brand New Day.",
+   "c": "1 cena no meio dos créditos (ligação com Venom). No cinema, um trailer vinha no fim."
+  },
+  "mom": {
+   "d": "Strange protege America Chavez, que consegue saltar entre universos.",
+   "c": "2 cenas: no meio dos créditos (nova personagem, prévia) e no fim (piada)."
+  },
+  "hawk": {
+   "d": "Clint Barton só quer comemorar o Natal e se mete em confusão com Kate Bishop.",
+   "w": "Leva a Echo e continua a história de Yelena de Black Widow.",
+   "c": "Episódio 6: cena no fim, uma piada musical.",
+   "y": "Natal de 2024"
+  },
+  "mk": {
+   "d": "Steven Grant descobre que divide o corpo com um mercenário.",
+   "w": "Em grande parte independente.",
+   "c": "Episódio 6: 1 cena no meio dos créditos, importante para o futuro do Cavaleiro da Lua."
+  },
+  "wf": {
+   "d": "Wakanda chora a morte de T’Challa e encontra o reino submarino de Namor.",
+   "w": "Apresenta Riri Williams (Ironheart).",
+   "c": "1 cena no meio dos créditos, muito emocionante e importante."
+  },
+  "echo": {
+   "d": "Maya Lopez volta para casa e enfrenta o Rei do Crime.",
+   "m": "Maya Lopez, Wilson Fisk, Demolidor (participação)",
+   "w": "Ponte para Daredevil: Born Again.",
+   "c": "Final (episódio 5): 1 cena no meio dos créditos que leva a Daredevil: Born Again. Nada no fim."
+  },
+  "sh": {
+   "d": "A advogada Jennifer Walters vira a Mulher-Hulk. Uma comédia que quebra a quarta parede.",
+   "m": "Jennifer Walters, Bruce Banner, Demolidor (convidado)",
+   "w": "Bastante independente.",
+   "c": "Quase todo episódio tem uma cena curta e engraçada nos créditos."
+  },
+  "msm": {
+   "d": "A adolescente e fã dos Vingadores Kamala Khan ganha poderes de repente.",
+   "w": "Importante para The Marvels.",
+   "c": "Episódio 6: 1 cena no meio dos créditos, leva direto a The Marvels."
+  },
+  "tlt": {
+   "d": "Thor encontra Gorr, o Carniceiro dos Deuses – e Jane como a Poderosa Thor.",
+   "c": "2 cenas: no meio dos créditos (prévia) e no fim (Jane)."
+  },
+  "ih": {
+   "d": "A inventora Riri Williams constrói a própria armadura e esbarra na magia.",
+   "w": "Une tecnologia e magia, com uma prévia do que vem.",
+   "c": "O final tem uma cena importante nos créditos."
+  },
+  "wbn": {
+   "d": "Especial de terror em preto e branco: caçadores de monstros competem numa caçada perigosa.",
+   "w": "Independente.",
+   "c": "Sem cena nos créditos."
+  },
+  "ghs": {
+   "d": "Mantis e Drax sequestram Kevin Bacon como presente de Natal para Quill.",
+   "w": "Pequenos detalhes que importam em Vol. 3.",
+   "c": "Sem importância para a história."
+  },
+  "qm": {
+   "d": "A família vai parar no Reino Quântico e encontra Kang.",
+   "c": "2 cenas: no meio dos créditos (importante para a história de Kang) e no fim (ligação com Loki)."
+  },
+  "gotg3": {
+   "d": "Os Guardiões precisam salvar Rocket e descobrem seu passado.",
+   "c": "2 cenas: no meio dos créditos (novos Guardiões) e no fim (Senhor das Estrelas)."
+  },
+  "si": {
+   "d": "Nick Fury volta para revelar uma infiltração skrull na Terra.",
+   "w": "Contexto para Nick Fury em The Marvels.",
+   "c": "Sem cena nos créditos."
+  },
+  "marvels": {
+   "d": "Carol Danvers, Monica Rambeau e Kamala Khan trocam de lugar o tempo todo.",
+   "c": "1 cena no meio dos créditos, uma prévia importante dos X-Men."
+  },
+  "dw": {
+   "d": "A TVA tira Deadpool do seu universo. E ele precisa justamente do Wolverine.",
+   "w": "Baseia-se em Loki.",
+   "c": "1 cena no meio dos créditos (montagem emocionante) e 1 no fim (piada)."
+  },
+  "aaa": {
+   "d": "Agatha Harkness percorre a Estrada das Bruxas com um coven.",
+   "w": "Continuação de WandaVision.",
+   "c": "Sem cena nos créditos."
+  },
+  "dba": {
+   "d": "Matt Murdock contra Wilson Fisk, agora prefeito de Nova York.",
+   "n": "Oficialmente fica aqui. Para a ordem exata, veja a temporada 2 depois de Thunderbolts*.",
+   "w": "Continua as séries da Netflix e leva a The Punisher: One Last Kill.",
+   "c": "Temporada 1, episódio 9: 1 cena no meio dos créditos (Justiceiro, importante). Temporada 2: nenhuma."
+  },
+  "bnw": {
+   "d": "A primeira missão de Sam Wilson como Capitão América. O presidente Ross tem um segredo.",
+   "c": "1 cena no fim: prévia do multiverso."
+  },
+  "tb": {
+   "d": "Yelena e outros desajustados caem numa armadilha e precisam trabalhar juntos.",
+   "c": "2 cenas: no meio dos créditos (piada) e no fim (muito importante, prévia de Doomsday)."
+  },
+  "ff": {
+   "d": "Num mundo retrô no estilo dos anos 60, o Quarteto Fantástico enfrenta Galactus.",
+   "w": "A família tem um grande papel em Avengers: Doomsday.",
+   "c": "2 cenas: no meio dos créditos (importante, Doutor Destino) e no fim (piada curta).",
+   "y": "Terra-828"
+  },
+  "wm": {
+   "d": "O ator Simon Williams quer o papel principal num remake de super-herói.",
+   "w": "Independente. Você conhece Trevor de Iron Man 3 e Shang-Chi.",
+   "c": "Sem cena nos créditos."
+  },
+  "pun": {
+   "d": "O especial próprio de Frank Castle entre Born Again e Brand New Day.",
+   "w": "Segue Daredevil: Born Again.",
+   "c": "Sem cena nos créditos."
+  },
+  "vq": {
+   "d": "O Visão branco busca sua identidade. Conclusão da trilogia WandaVision.",
+   "m": "O Visão branco",
+   "w": "Encerra WandaVision e Agatha All Along.",
+   "c": "Final: 2 cenas depois dos créditos. Assista até o fim."
+  },
+  "bnd": {
+   "d": "Peter Parker recomeça depois que ninguém mais se lembra dele.",
+   "n": "Ainda sem posição oficial na linha do tempo.",
+   "w": "Continuação direta de No Way Home.",
+   "c": "1 cena bem no fim, nada no meio dos créditos. Curta, mais para completistas.",
+   "y": "provavelmente 2028"
+  },
+  "doom": {
+   "d": "Os Vingadores contra o Doutor Destino.",
+   "c": "Ainda não lançado."
+  }
+ }
+}

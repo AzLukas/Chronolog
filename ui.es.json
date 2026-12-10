@@ -1,0 +1,621 @@
+{
+ "lang": "Español",
+ "locale": "es-ES",
+ "langLabel": "Idioma",
+ "nav": {
+  "start": "Resumen",
+  "list": "Lista",
+  "infos": "Datos útiles",
+  "profile": "Perfil"
+ },
+ "st": {
+  "titles": "títulos completos",
+  "films": "películas",
+  "eps": "episodios de series",
+  "left": "por ver",
+  "strip": "Progreso por título; toca para ir allí"
+ },
+ "next": {
+  "label": "Lo siguiente:",
+  "go": "Ir allí",
+  "done": "Lo has visto todo. ¡Enhorabuena!"
+ },
+ "calc": {
+  "h": "Calculadora de tiempo",
+  "perDay": "Minutos al día",
+  "variant": "¿Qué quieres ver?",
+  "day": "1 día",
+  "days": "{n} días",
+  "sub": "Quedan unas {h}. Con {pd} minutos al día terminarás el {date}.",
+  "done": "¡Ya lo has visto todo!"
+ },
+ "soon": {
+  "h": "Próximamente",
+  "in": "en {n} días",
+  "tomorrow": "mañana",
+  "today": "hoy",
+  "out": "ya disponible",
+  "rel": "Estreno",
+  "de": "Alemania",
+  "us": "EE. UU.",
+  "relS": "En Disney+"
+ },
+ "start": {
+  "eras": "Progreso por época",
+  "how": "Cómo funciona",
+  "eraDone": "{a} de {b} títulos completos",
+  "howto": [
+   [
+    "Marcar",
+    "La casilla grande marca un título entero. En las series también puedes hacerlo por temporada o episodio, en «Marcar episodios»."
+   ],
+   [
+    "Ver la info",
+    "En «Info y créditos» cada título explica de qué trata, quién sale, para qué es importante, si merece la pena ver los créditos y si revelan algo posterior."
+   ],
+   [
+    "Títulos opcionales",
+    "Algunos títulos no forman parte oficial de la línea temporal. Puedes ocultarlos en la lista."
+   ],
+   [
+    "Guardar",
+    "Sin perfil, tu progreso se queda en este navegador. Con un perfil (arriba a la derecha) lo tienes en cualquier dispositivo."
+   ]
+  ]
+ },
+ "list": {
+  "h": "Lista",
+  "p": "Todas las películas y series en orden cronológico. Arriba puedes saltar a una época.",
+  "all": "Todas",
+  "allEras": "Todas las épocas",
+  "chooseEra": "Elegir época",
+  "stat": "{a} de {b} títulos completos · duración aprox. {t}, quedan {l}",
+  "empty": "Nada coincide con tu filtro.",
+  "scope": "Alcance"
+ },
+ "f": {
+  "all": "Todo",
+  "films": "Películas",
+  "series": "Series",
+  "hide": "Ocultar vistos",
+  "search": "Buscar títulos …",
+  "kind": "Tipo"
+ },
+ "k": {
+  "Film": "Película",
+  "Serie": "Serie",
+  "Special": "Especial",
+  "Spiel": "Videojuego"
+ },
+ "it": {
+  "optional": "opcional",
+  "set": "ambientada: {y}",
+  "eps": "{a} / {b} episodios",
+  "mark": "Marcar {t} como visto",
+  "info": "Info y créditos",
+  "epsSum": "Marcar episodios",
+  "season": "Temporada {n}",
+  "ep": "Episodio",
+  "toggle": "cambiar todos",
+  "catch": "Recupéralo ahora:",
+  "catchItem": "la escena de créditos de {t}",
+  "and": " y ",
+  "catchOne": "Ya no revela nada.",
+  "catchMany": "Ya no revelan nada.",
+  "approx": "aprox.",
+  "spok": "Créditos: sin spoilers",
+  "spq": "Créditos: sin datos",
+  "spw": "La escena de créditos hace spoiler – mírala después",
+  "sp0": "Sin escena de créditos",
+  "sp1": "Créditos: escena corta, sin spoilers",
+  "sp2": "Créditos: quédate sentado, sin spoilers",
+  "part": "Parte {a} de {b}",
+  "jump": "Transcurre algo antes que el título anterior; la cronología oficial lo coloca aquí igualmente."
+ },
+ "i": {
+  "cast": "Personajes clave",
+  "size": "Extensión",
+  "runtime": "Duración",
+  "released": "Estreno",
+  "set": "Ambientada en",
+  "imp": "Importante para",
+  "credits": "Créditos",
+  "spoil": "¿Spoiler de algo posterior?",
+  "nEps": "{n} episodios",
+  "parts": " en {n} partes",
+  "special": "Especial único",
+  "film": "Largometraje",
+  "min": "{m} minutos",
+  "range": "Episodios de {a} a {b} min, {t} en total",
+  "avg": "aprox. {m} min por episodio, aprox. {t} en total",
+  "left": "quedan {t}",
+  "game": "Videojuego",
+  "play": "aprox. {t} de juego (historia principal)"
+ },
+ "cr": {
+  "0": "No hace falta",
+  "1": "Merece la pena",
+  "2": "Importante",
+  "q": "No está claro"
+ },
+ "sp": {
+  "yes": "Sí: velo más tarde",
+  "no": "No",
+  "noD": "Solo anticipa lo que viene. No revela nada de títulos posteriores de la lista.",
+  "noneD": "No hay escena, así que tampoco spoiler.",
+  "q": "No está claro",
+  "qD": "No hay información confirmada."
+ },
+ "inf": {
+  "h": "Datos útiles",
+  "p": "Cuánto dura todo, algunas cifras y respuestas a las preguntas más frecuentes.",
+  "paths": "¿Cuánto quieres ver?",
+  "note": "Duraciones con créditos. Los episodios de series suelen ser un promedio, por eso «aprox.».",
+  "faq": "Preguntas frecuentes",
+  "facts": "Datos rápidos",
+  "fFilms": "películas",
+  "fSeries": "series (oficiales)",
+  "fEps": "episodios oficiales",
+  "fEpsAll": "episodios con opcionales",
+  "fLong": "película más larga: {t}",
+  "fShort": "película más corta: {t}",
+  "fDays": "aprox. {n} días",
+  "fDaysD": "sin parar, absolutamente todo"
+ },
+ "foot": {
+  "reset": "Restablecer todo",
+  "fan": "Proyecto de fans no oficial, sin relación con Marvel, Disney ni Lucasfilm. Todos los títulos y marcas pertenecen a sus respectivos propietarios.",
+  "privH": "Privacidad",
+  "priv": "Sin perfil, tu progreso solo se guarda en tu navegador. Con perfil, se guardan en esta página tu usuario, un valor de comprobación de tu contraseña (no la contraseña) y tus marcas. Esta página no muestra anuncios ni usa rastreadores; claude.ai, la plataforma donde está, tiene sus propias normas de privacidad. No uses una contraseña que uses en otro sitio. Puedes borrar tu perfil cuando quieras.",
+  "asOf": "Datos a fecha de {date}"
+ },
+ "dlg": {
+  "close": "Cerrar",
+  "rT": "¿Restablecer todo?",
+  "rP": "Se borrarán todas las marcas de esta saga. No se puede deshacer.",
+  "rYes": "Sí, restablecer",
+  "cancel": "Cancelar",
+  "ok": "Aceptar"
+ },
+ "home": {
+  "h": "¿Qué quieres ver?",
+  "p": "Elige una saga. Tendrás todas las películas y series en el orden correcto para marcar, con duraciones, información sin spoilers y un plan para cada día.",
+  "live": "Disponible",
+  "soon": "Próximamente",
+  "open": "Abrir",
+  "ideasH": "Lo que viene",
+  "ideasP": "Estas sagas se irán añadiendo poco a poco.",
+  "back": "Todas las sagas",
+  "fr": {
+   "mcu": {
+    "t": "Universo Cinematográfico de Marvel",
+    "d": "Desde el Capitán América en la Segunda Guerra Mundial hasta Avengers: Doomsday."
+   },
+   "sw": {
+    "t": "Star Wars",
+    "d": "Todos los episodios, series y juegos, de la Alta República a El ascenso de Skywalker."
+   },
+   "hp": {
+    "t": "Wizarding World",
+    "d": "Harry Potter y Animales Fantásticos en el orden de los hechos."
+   },
+   "lotr": {
+    "t": "Tierra Media",
+    "d": "El Señor de los Anillos, El Hobbit y Los Anillos de Poder."
+   },
+   "dc": {
+    "t": "Universo DC",
+    "d": "El nuevo DCU y las películas antiguas de DC, ordenadas por separado."
+   },
+   "xmen": {
+    "t": "X-Men",
+    "d": "Las películas de los X-Men con sus distintas líneas temporales."
+   },
+   "trek": {
+    "t": "Star Trek",
+    "d": "Todas las series y películas, ordenadas según cuándo ocurre la historia."
+   },
+   "bond": {
+    "t": "James Bond",
+    "d": "Todas las películas de 007, agrupadas por actor."
+   },
+   "mv": {
+    "t": "Monsterverse",
+    "d": "Godzilla, Kong y Monarch en el orden correcto."
+   },
+   "ff": {
+    "t": "Fast & Furious",
+    "d": "La saga no sigue el orden de estreno: aquí, bien ordenada."
+   }
+  },
+  "todo": "{a} de {b} títulos vistos",
+  "scope": "Tu alcance: {v}",
+  "left": "quedan {n} títulos · aprox. {h}",
+  "done": "¡Todo visto!",
+  "cur": "Actualizado",
+  "stale": "No actualizado",
+  "test": "Prueba · solo admin",
+  "new": "Nuevo: {t}"
+ },
+ "plan": {
+  "h": "Tu plan",
+  "p": "Desde hoy, unos {pd} minutos al día, opción «{v}». Las películas nunca se dividen: esos días duran un poco más.",
+  "day": "Día {n}",
+  "over": "más largo de lo previsto",
+  "mark": "Marcar como visto",
+  "more": "Mostrar {n} días más",
+  "empty": "Ya has visto todo lo de esta opción.",
+  "ep": "Episodio {a}",
+  "eps": "Episodios {a}–{b}",
+  "sum": "{n} días · terminas el {date}"
+ },
+ "prof": {
+  "h": "Tu perfil",
+  "hi": "¡Hola, {name}!",
+  "series": "Tus sagas",
+  "scope": "Alcance: {v}",
+  "open": "Abrir",
+  "watchedH": "Vistos por completo",
+  "startedH": "Empezados",
+  "none": "Nada todavía.",
+  "hours": "vistas",
+  "left": "por ver",
+  "films": "películas",
+  "eps": "episodios",
+  "guest": "No has iniciado sesión. Tu progreso solo se guarda en este navegador.",
+  "loggedIn": "Sesión iniciada como {name}. Tu progreso está en tu perfil: en otro dispositivo, inicia sesión con tu usuario y contraseña.",
+  "noDb": "Los perfiles no están disponibles ahora. Tu progreso se queda de momento en este navegador.",
+  "createH": "Nuevo perfil",
+  "createP": "Elige un nombre de usuario y una contraseña. Con ellos entras desde cualquier dispositivo; en este sigues con la sesión iniciada.",
+  "user": "Nombre de usuario",
+  "createBtn": "Crear perfil",
+  "loginH": "Iniciar sesión",
+  "loginP": "Introduce tu nombre de usuario y tu contraseña.",
+  "loginBtn": "Entrar",
+  "logout": "Cerrar sesión",
+  "errName": "El nombre de usuario necesita de 3 a 20 caracteres: letras, números, _ o -.",
+  "errTaken": "Este nombre de usuario ya está ocupado.",
+  "errNet": "No ha funcionado. Inténtalo de nuevo en un momento.",
+  "busy": "Un momento …",
+  "took": "Tu progreso anterior de este navegador se ha pasado a tu perfil.",
+  "pw": "Contraseña",
+  "pw2": "Repite la contraseña",
+  "pwCur": "Contraseña actual (o clave antigua)",
+  "pwNew": "Nueva contraseña",
+  "changePw": "Cambiar contraseña",
+  "savePw": "Guardar",
+  "pwSaved": "Contraseña cambiada.",
+  "pwNote": "Recuerda bien tu contraseña: no se puede restablecer.",
+  "show": "mostrar",
+  "errPw": "La contraseña necesita al menos 8 caracteres.",
+  "errPw2": "Las contraseñas no coinciden.",
+  "errLogin": "El usuario o la contraseña no son correctos.",
+  "legacy": "Has entrado con tu clave antigua. Elige ahora una contraseña que puedas recordar.",
+  "del": "Borrar perfil",
+  "delT": "¿Seguro que quieres borrar tu perfil?",
+  "delP": "Se borrarán tu usuario, tu progreso, tus votos y tu chat de sugerencias. No se puede deshacer.",
+  "delYes": "Sí, borrar",
+  "noWrite": "Ahora mismo no puedes crear ni guardar un perfil en esta página. Tu progreso se queda en este navegador.",
+  "admin": "Admin",
+  "tabLogin": "Iniciar sesión",
+  "tabCreate": "Registrarse",
+  "noAcc": "¿Aún no tienes cuenta?",
+  "hasAcc": "¿Ya tienes cuenta?",
+  "more": "Mostrar {n} más",
+  "delDone": "Tus datos se han borrado.",
+  "delDoneT": "Perfil borrado",
+  "delDoneP": "Se han borrado tu cuenta, tu progreso, tus votos y tu chat de sugerencias. Has cerrado sesión.",
+  "noSeries": "Tus sagas aparecerán aquí en cuanto marques tu primer título.",
+  "noSeriesL": "Elegir una saga →"
+ },
+ "tagline": "Ve sagas de películas en el orden correcto y márcalas",
+ "navS": {
+  "start": "Resumen",
+  "list": "Lista",
+  "infos": "Info"
+ },
+ "toast": {
+  "marked": "«{t}» marcado",
+  "unmarked": "«{t}» desmarcado",
+  "day": "Día marcado",
+  "reset": "Progreso restablecido",
+  "undo": "Deshacer",
+  "undone": "Deshecho"
+ },
+ "theme": {
+  "label": "Apariencia",
+  "system": "Automático",
+  "dark": "Oscuro",
+  "light": "Claro"
+ },
+ "onb": {
+  "h": "¿Cuánto quieres ver?",
+  "p": "Puedes cambiarlo cuando quieras en «Alcance».",
+  "rec": "Recomendado",
+  "go": "Vamos"
+ },
+ "cont": {
+  "h": "Seguir viendo",
+  "start": "Empieza con",
+  "next": "Lo siguiente",
+  "mark": "Marcar como visto",
+  "open": "Mostrar en la lista",
+  "c2": "Quédate hasta el final: en los créditos pasa algo importante.",
+  "c1": "En los créditos espera un pequeño chiste.",
+  "c0": "Puedes saltarte los créditos.",
+  "cq": "Deja correr los créditos por si acaso.",
+  "sp": "Atención: mira la escena de los créditos más tarde, revela algo de una película posterior.",
+  "done": "¡Todo visto!"
+ },
+ "plat": {
+  "dp": "Disney+",
+  "buy": "Compra/alquiler",
+  "cin": "En cines",
+  "label": "Dónde verlo",
+  "note": "La disponibilidad puede variar según el país.",
+  "jw": "¿Dónde verlo?",
+  "jwNote": "Muestra las plataformas actuales en España en JustWatch (sitio externo)."
+ },
+ "rate": {
+  "label": "Tu valoración",
+  "seen": "Visto el {date}",
+  "star": "{n} de 5 estrellas",
+  "seenL": "Visto el",
+  "saved": "Fecha guardada"
+ },
+ "stats": {
+  "recentH": "Visto recientemente",
+  "streakL": "días seguidos",
+  "avgL": "Valoración media"
+ },
+ "cele": {
+  "era": "¡{t} completada!",
+  "all": "¡{t} vista entera!",
+  "sub": "Genial, sigue así."
+ },
+ "share": {
+  "btn": "Compartir progreso",
+  "h": "Tu progreso como imagen",
+  "p": "Guarda la imagen o mantenla pulsada / haz clic derecho para compartirla.",
+  "save": "Guardar imagen",
+  "saved": "Guardada.",
+  "fail": "Ahora no se pudo guardar: mantén pulsada la imagen o haz clic derecho.",
+  "watched": "visto",
+  "titles": "títulos completos",
+  "hours": "horas vistas"
+ },
+ "vote": {
+  "btn": "¡Lo quiero!",
+  "voted": "Deseado",
+  "count": "{n} votos",
+  "count1": "1 voto",
+  "hint": "Vota qué saga quieres que llegue después.",
+  "fail": "Ahora mismo no se puede votar.",
+  "login": "Para votar tienes que haber iniciado sesión en claude.ai."
+ },
+ "order": {
+  "label": "Orden",
+  "chrono": "Cronológico",
+  "release": "Por estreno",
+  "relH": "Por estreno",
+  "relP": "Todos los títulos en el orden en que salieron: ideal para la primera vez. Aquí las escenas de los créditos no hacen spoiler."
+ },
+ "imp": {
+  "label": "Series",
+  "all": "Todas las series",
+  "must": "Solo imprescindibles",
+  "nofun": "Sin las de puro entretenimiento",
+  "tmust": "Importante para la historia",
+  "topt": "Opcional",
+  "tfun": "Puro entretenimiento"
+ },
+ "ov": {
+  "left": "quedan {h}",
+  "next": "Lo siguiente: {t}",
+  "done": "¡Completado!",
+  "sum": "Quedan {n} títulos · aprox. {h} · Lo siguiente: {t}"
+ },
+ "ics": {
+  "btn": "Añadir al calendario",
+  "saved": "Archivo de calendario guardado",
+  "copyT": "Evento de calendario",
+  "copyP": "No se pudo guardar. Copia el texto en un archivo con la extensión .ics y ábrelo.",
+  "sum": "Estreno en cines: {t}",
+  "sumS": "Estreno: {t}",
+  "from": "Añadido por Chronolog, tu lista para ver sagas en el orden correcto.",
+  "alarm": "Mañana en cines: {t}",
+  "alarmS": "Mañana en Disney+: {t}"
+ },
+ "run": {
+  "btn": "Nueva vuelta",
+  "T": "¿Empezar una nueva vuelta?",
+  "P": "Se quitan todas las marcas de esta saga. Las valoraciones, las fechas y tus estadísticas se mantienen.",
+  "yes": "Sí, empezar de nuevo",
+  "n": "Vuelta {n}",
+  "done": "Vuelta {n} empezada – ¡que la disfrutes!"
+ },
+ "later": {
+  "h": "Próximamente",
+  "p": "Estamos trabajando en ello. Llegará en algún momento, aún sin fecha.",
+  "items": [
+   [
+    "Buscar por personaje",
+    "Encuentra todos los títulos con Loki, Nick Fury y más."
+   ],
+   [
+    "Resúmenes breves",
+    "Una frase sin spoilers antes de cada película: ¿qué deberías recordar?"
+   ],
+   [
+    "Comparar con amigos",
+    "Ver el progreso lado a lado, solo si ambos lo permiten."
+   ]
+  ]
+ },
+ "tour": {
+  "askH": "¿Un tour rápido?",
+  "askP": "Te enseñamos en un minuto cómo funciona Chronolog.",
+  "yes": "Empezar tour",
+  "no": "No, gracias",
+  "back": "Atrás",
+  "next": "Siguiente",
+  "done": "¡Vamos!",
+  "end": "Terminar tour",
+  "again": "Ver el tour otra vez",
+  "count": "{a} de {b}",
+  "steps": [
+   [
+    "Bienvenido a Chronolog",
+    "Marca sagas en el orden correcto. El tour dura solo un minuto."
+   ],
+   [
+    "Elige una saga",
+    "Toca una saga para abrir su línea temporal. Llegarán más sagas."
+   ],
+   [
+    "Idioma, tema, perfil",
+    "Arriba a la derecha cambias entre claro y oscuro y eliges el idioma. Tu perfil guarda el progreso en todos tus dispositivos."
+   ],
+   [
+    "Tu progreso",
+    "Mira cuánto has visto y cuánto te queda."
+   ],
+   [
+    "¿Cuánto quieres ver?",
+    "Solo películas, con las series clave o absolutamente todo. Puedes cambiarlo cuando quieras."
+   ],
+   [
+    "Tu plan",
+    "Indica cuántos minutos al día quieres ver. La web calcula cuándo terminarás y planifica cada día."
+   ],
+   [
+    "Marcar",
+    "Con la casilla marcas un título. En «Info y créditos» ves de qué trata y si debes esperar a los créditos. Las series se pueden marcar episodio a episodio."
+   ],
+   [
+    "Filtrar y buscar",
+    "Elige una época, cambia entre orden cronológico y de estreno o busca un título."
+   ],
+   [
+    "Navegación",
+    "Aquí cambias entre resumen, lista y datos útiles."
+   ],
+   [
+    "¡Listo!",
+    "Disfruta. Puedes repetir el tour cuando quieras en «Datos útiles»."
+   ]
+  ]
+ },
+ "act": {
+  "set": "Elegir como saga activa",
+  "on": "Saga activa ✓",
+  "label": "Activa",
+  "done": "«{t}» es ahora tu saga activa",
+  "off": "Ninguna saga activa",
+  "more": "Más",
+  "moreP": "«Nueva vuelta» empieza de cero y sigue sumando las horas vistas. «Restablecer todo» borra todo el progreso de esta saga, también valoraciones y fechas."
+ },
+ "today": {
+  "btn": "Ver hoy",
+  "h": "Ver hoy",
+  "p": "Tu plan para hoy · {t} (con {pd} minutos al día)",
+  "mark": "Marcar todo como visto"
+ },
+ "cal": {
+  "h": "Añadir al calendario",
+  "google": "Google Calendar",
+  "outlook": "Outlook.com",
+  "office": "Outlook (trabajo/escuela)",
+  "file": "Calendario de Apple y otros (archivo)",
+  "note": "Google y Outlook abren el evento listo; solo tienes que guardarlo. Para Calendario de Apple y otras apps se guarda un archivo de calendario; ábrelo después para añadir el evento."
+ },
+ "games": {
+  "l": "Incluir videojuegos",
+  "s": "Videojuegos"
+ },
+ "fb": {
+  "h": "Sugerencias y comentarios",
+  "p": "Cuéntanos qué echas en falta o qué podría mejorar. La respuesta aparece aquí. No escribas datos privados.",
+  "empty": "Aún no hay mensajes. ¡Adelante!",
+  "ph": "Tu sugerencia …",
+  "send": "Enviar",
+  "sent": "Enviado",
+  "fail": "No ha funcionado. Inténtalo más tarde.",
+  "team": "Equipo de Chronolog",
+  "you": "Tú"
+ },
+ "adm": {
+  "h": "Área de administración",
+  "hMod": "Moderación",
+  "inbox": "Bandeja de entrada",
+  "new": "Sin leer",
+  "done": "Resuelto",
+  "none": "No hay nada.",
+  "reply": "Responder",
+  "replyPh": "Tu respuesta …",
+  "close": "Marcar como resuelto",
+  "reopen": "Reabrir",
+  "stats": "Estadísticas",
+  "sUsers": "cuentas",
+  "sProg": "con progreso",
+  "sThreads": "conversaciones",
+  "sOpen": "abiertas",
+  "votes": "Votación «Próximamente»",
+  "banner": "Aviso para todos",
+  "bannerP": "Aparece arriba en cada página hasta que lo cierren.",
+  "bannerOn": "Mostrar",
+  "bannerOff": "Quitar aviso",
+  "mods": "Moderadores",
+  "modsP": "Los moderadores pueden leer y responder el buzón.",
+  "modAdd": "Añadir",
+  "users": "Cuentas",
+  "saved": "Guardado",
+  "noUser": "Ese nombre de usuario no existe.",
+  "delT": "¿Eliminar de verdad?",
+  "delThrP": "Se borrará toda la conversación.",
+  "delUserP": "Se borrará la cuenta «{n}» con su progreso, votos y chat. La persona ya no podrá iniciar sesión.",
+  "del": "Eliminar",
+  "someone": "Desconocido",
+  "sVoters": "han votado",
+  "delData": "Borrar datos",
+  "privH": "Privacidad",
+  "privP": "No ves el progreso de los visitantes: está en un área privada por persona. Solo tú y los editores podéis cambiar el aviso.",
+  "bannerLink": "Enlace (opcional)",
+  "bannerUntil": "Mostrar hasta (opcional)",
+  "bannerMore": "Más información",
+  "bannerTill": "Se muestra hasta el {d} inclusive.",
+  "bannerOver": "Caducó el {d}; ya no se muestra.",
+  "bannerBad": "El enlace debe empezar por https://."
+ },
+ "badge": {
+  "h": "Insignias",
+  "first": "Primera marca",
+  "n": "{n} títulos",
+  "era": "{t} completa",
+  "grp": "{t} completa",
+  "all": "{t} terminada",
+  "none": "Aún ninguna. ¡Marca tu primer título!",
+  "open": "Por conseguir: {n}"
+ },
+ "mins": {
+  "btn": "Tengo … minutos",
+  "h": "¿Cuánto tiempo tienes?",
+  "p": "Te mostramos lo siguiente que cabe en ese tiempo.",
+  "unit": "minutos",
+  "res": "Cabe en {x} minutos: {t}",
+  "none": "La siguiente parte, «{t}», dura {m}; no cabe.",
+  "mark": "Marcar todo como visto"
+ },
+ "langSoon": "Próximamente",
+ "fbst": {
+  "label": "Estado",
+  "new": "Nuevo",
+  "review": "En revisión",
+  "done": "Hecho",
+  "rejected": "Rechazado",
+  "newP": "Tu sugerencia ha llegado y la leeremos pronto.",
+  "reviewP": "Estamos revisando tu sugerencia con más detalle.",
+  "doneP": "Tu sugerencia ya está hecha. ¡Gracias!",
+  "rejectedP": "No vamos a hacer esta sugerencia. El motivo está en la conversación."
+ }
+}

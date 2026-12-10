@@ -1,0 +1,545 @@
+{
+ "name": "Marvel (MCU)",
+ "title": "Marvel-Zeitachse zum Abhaken",
+ "intro": "Alle MCU-Filme und -Serien in chronologischer Reihenfolge nach der offiziellen Disney+-Zeitachse (Stand Dezember 2026). Mit Infos zu jedem Titel, Abspann-Hinweisen und einzelnen Folgen zum Abhaken.",
+ "variants": {
+  "films": {
+   "t": "Nur die Filme",
+   "d": "{n} Filme, die Kerngeschichte"
+  },
+  "key": {
+   "t": "Filme + wichtigste Serien",
+   "d": "Dazu Loki, WandaVision, Falcon and the Winter Soldier, Hawkeye, Ms. Marvel"
+  },
+  "official": {
+   "t": "Offizielle Zeitachse komplett",
+   "d": "Alle {n} Titel ohne die optionalen Serien"
+  },
+  "all": {
+   "t": "Wirklich alles",
+   "d": "Mit Agent Carter, Agents of S.H.I.E.L.D. und Netflix"
+  }
+ },
+ "soon": {
+  "doom": {
+   "t": "Avengers: Doomsday"
+  },
+  "sw": {
+   "t": "Avengers: Secret Wars"
+  }
+ },
+ "sp": {
+  "cm": "Die Szene in der Mitte spielt erst nach Infinity War und verrät, wie der Film ausgeht. Überspring sie erst mal und hol sie nach Infinity War nach.",
+  "amw": "Die Szene in der Mitte verrät das Ende von Infinity War. Schau sie erst nach Infinity War.",
+  "bw": "Die Szene am Ende spielt nach Endgame und verrät ein großes Ereignis daraus. Schau sie erst nach Endgame."
+ },
+ "faq": [
+  [
+   "Chronologisch oder nach Erscheinen schauen?",
+   "Beim ersten Mal ist die Erscheinungsreihenfolge (ab Iron Man 2008) oft spannender, weil die Überraschungen so kommen, wie sie gedacht waren. Chronologisch lohnt sich vor allem beim zweiten Durchlauf oder wenn du die Geschichte am Stück verstehen willst. Diese Liste ist chronologisch."
+  ],
+  [
+   "Muss ich alle Serien schauen?",
+   "Nein. Für die Filme sind vor allem Loki, WandaVision, The Falcon and the Winter Soldier, Ms. Marvel und Hawkeye wichtig. Viele andere Serien kannst du auslassen, ohne etwas Großes zu verpassen. Bei jedem Titel steht unter „Infos & Abspann“, wofür er wichtig ist."
+  ],
+  [
+   "Spoilern die Abspann-Szenen?",
+   "Wenn du nach Erscheinen schaust, nicht – sie kündigen nur an, was als Nächstes kommt. Chronologisch verraten drei Szenen aber Dinge aus Filmen, die erst später in der Liste kommen: die Szene in der Mitte bei Captain Marvel und bei Ant-Man and the Wasp und die Szene am Ende von Black Widow. Die Checkliste erinnert dich an der richtigen Stelle daran, sie nachzuholen."
+  ],
+  [
+   "Was bedeutet „optional“?",
+   "Agent Carter, Agents of S.H.I.E.L.D. und die Netflix-Serien wurden vor Marvel Studios' Disney+-Zeit gemacht. Sie stehen nicht auf der offiziellen Zeitachse, passen aber an die markierten Stellen. Daredevil wird in Born Again offiziell weitererzählt."
+  ],
+  [
+   "Wo kann ich alles schauen?",
+   "Fast alles läuft auf Disney+, auch die früheren Netflix-Serien. Einzelne Titel, etwa die Spider-Man-Filme von Sony, können je nach Land und Zeitpunkt fehlen oder nur zum Kaufen oder Leihen verfügbar sein."
+  ],
+  [
+   "Was ist mit Erde-828 und anderen Universen?",
+   "Manche Titel spielen nicht in der Hauptwelt, zum Beispiel The Fantastic Four: First Steps (Erde-828), What If...? oder Marvel Zombies. Sie stehen trotzdem in der Liste, weil Marvel sie in die Zeitachse einsortiert und sie für spätere Filme wichtig werden können."
+  ]
+ ],
+ "eras": {
+  "vergangenheit": {
+   "t": "Vergangenheit bis 1995",
+   "p": "Von uralten Wakanda-Legenden über den Zweiten Weltkrieg bis in die 90er.",
+   "y": "Antike–1995"
+  },
+  "infinity": {
+   "t": "Infinity Saga",
+   "p": "Die Avengers formieren sich, bis Thanos mit den Infinity-Steinen alles verändert.",
+   "y": "2010–2023"
+  },
+  "multiverse": {
+   "t": "Multiverse Saga",
+   "p": "Nach Endgame: neue Helden, das Multiversum öffnet sich, und alles läuft auf Doctor Doom zu.",
+   "y": "ab 2023"
+  }
+ },
+ "items": {
+  "eow": {
+   "d": "Animationsserie: Krieger aus Wakanda holen über Jahrhunderte gestohlenes Vibranium aus aller Welt zurück.",
+   "n": "Die Folgen springen durch die Geschichte, sind aber in sich chronologisch.",
+   "m": "In jeder Folge andere Krieger aus Wakanda",
+   "w": "Eigenständig. Ergänzt die Geschichte Wakandas aus Black Panther.",
+   "c": "Keine gesicherten Infos. Lass den Abspann der letzten Folge zur Sicherheit laufen.",
+   "y": "1260 v. Chr. – 1896"
+  },
+  "cafa": {
+   "d": "Der schmächtige Steve Rogers wird zum Supersoldaten und kämpft gegen HYDRA und Red Skull.",
+   "m": "Steve Rogers, Peggy Carter, Bucky Barnes, Red Skull",
+   "w": "Grundlage für Captain America, Bucky und den Tesserakt.",
+   "c": "1 Szene ganz am Ende: Teaser auf The Avengers.",
+   "y": "1942–1945"
+  },
+  "ac": {
+   "d": "Peggy Carter arbeitet nach dem Krieg bei der Geheimorganisation SSR und ermittelt auf eigene Faust.",
+   "m": "Peggy Carter, Edwin Jarvis, Howard Stark",
+   "w": "Vertieft The First Avenger und erzählt, wie S.H.I.E.L.D. entsteht.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "y": "1946–1947"
+  },
+  "cm": {
+   "d": "Carol Danvers entdeckt ihre Vergangenheit, mitten im Krieg zwischen Kree und Skrulls. Mit dabei: ein junger Nick Fury.",
+   "m": "Carol Danvers, Nick Fury, Talos, Goose",
+   "w": "Wichtig für Endgame, Secret Invasion und The Marvels.",
+   "c": "2 Szenen: in der Mitte (führt zu Endgame, wichtig) und am Ende (Gag).",
+   "y": "1995"
+  },
+  "im1": {
+   "d": "Tony Stark baut in Gefangenschaft eine Rüstung und wird zu Iron Man.",
+   "m": "Tony Stark, Pepper Potts, Rhodey, Obadiah Stane",
+   "c": "1 Szene ganz am Ende: der Start der Avengers-Initiative.",
+   "y": "2010"
+  },
+  "im2": {
+   "d": "Tony kämpft mit seiner Gesundheit, der Regierung und Whiplash. Black Widow hat ihren ersten Auftritt.",
+   "m": "Tony Stark, Natasha Romanoff, War Machine, Whiplash",
+   "c": "1 Szene ganz am Ende: Teaser auf Thor.",
+   "y": "2011"
+  },
+  "hulk": {
+   "d": "Bruce Banner ist auf der Flucht vor dem Militär und sucht ein Heilmittel.",
+   "m": "Bruce Banner, Betty Ross, General Ross, Abomination",
+   "w": "General Ross taucht später wieder auf, zuletzt in Brave New World.",
+   "c": "Keine Szene im Abspann. Die Szene mit Tony Stark kommt schon vor dem Abspann.",
+   "y": "2011"
+  },
+  "thor": {
+   "d": "Der überhebliche Donnergott wird von Odin auf die Erde verbannt.",
+   "m": "Thor, Loki, Jane Foster, Odin",
+   "c": "1 Szene am Ende: führt direkt zu The Avengers.",
+   "y": "2011"
+  },
+  "av1": {
+   "d": "Das Team kommt zum ersten Mal zusammen, um Loki und die Chitauri in New York aufzuhalten.",
+   "m": "Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye",
+   "c": "2 Szenen: in der Mitte (wichtiger Ausblick auf den großen Gegner) und am Ende (Schawarma-Gag).",
+   "y": "2012"
+  },
+  "aos1": {
+   "d": "Agent Coulson baut nach der Schlacht um New York ein kleines S.H.I.E.L.D.-Team auf.",
+   "y": "2013",
+   "t": "Agents of S.H.I.E.L.D. – Teil 1"
+  },
+  "thor2": {
+   "d": "Thor und Loki müssen sich gegen die Dunkelelfen und den Äther verbünden.",
+   "m": "Thor, Loki, Jane Foster, Malekith",
+   "c": "2 Szenen: in der Mitte (Infinity-Stein, wichtig) und am Ende (kurz).",
+   "y": "2013"
+  },
+  "aos2": {
+   "d": "Folge 8 räumt direkt nach Thor 2 in London auf.",
+   "y": "2013–2014",
+   "t": "Agents of S.H.I.E.L.D. – Teil 2"
+  },
+  "im3": {
+   "d": "Tony leidet unter den Folgen von New York und trifft auf den Mandarin.",
+   "m": "Tony Stark, Pepper Potts, Aldrich Killian, Trevor Slattery",
+   "w": "Trevor Slattery taucht in Shang-Chi und Wonder Man wieder auf.",
+   "c": "1 Szene am Ende: lustig, mit Bruce Banner.",
+   "y": "2012"
+  },
+  "cawS": {
+   "d": "Steve deckt eine Verschwörung innerhalb von S.H.I.E.L.D. auf und trifft den Winter Soldier.",
+   "m": "Steve Rogers, Natasha Romanoff, Sam Wilson, Bucky Barnes",
+   "w": "Sehr wichtig für Agents of S.H.I.E.L.D., Civil War und The Falcon and the Winter Soldier.",
+   "c": "2 Szenen: in der Mitte (Ausblick auf Age of Ultron) und am Ende (Bucky).",
+   "y": "2014"
+  },
+  "aos3": {
+   "d": "Die Folgen des HYDRA-Verrats treffen das Team mit voller Wucht.",
+   "y": "2014–2015",
+   "t": "Agents of S.H.I.E.L.D. – Teil 3"
+  },
+  "gotg1": {
+   "d": "Ein Haufen Weltraum-Außenseiter rettet widerwillig die Galaxis.",
+   "m": "Star-Lord, Gamora, Drax, Rocket, Groot",
+   "c": "2 Szenen: in der Mitte (Baby Groot) und am Ende (Gag).",
+   "y": "2014"
+  },
+  "gotg2": {
+   "d": "Peter Quill lernt seinen Vater Ego kennen.",
+   "m": "Guardians, Ego, Nebula, Yondu",
+   "c": "5 Szenen, über den ganzen Abspann verteilt. Bis zum Schluss bleiben.",
+   "y": "2014"
+  },
+  "groot": {
+   "d": "Kurze, witzige Animationsclips über Baby Groot.",
+   "m": "Baby Groot",
+   "w": "Nicht nötig, reiner Spaß.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "y": "ca. 2014"
+  },
+  "aou": {
+   "d": "Tonys KI Ultron gerät außer Kontrolle. Wanda und Vision tauchen auf.",
+   "m": "Avengers, Ultron, Wanda, Pietro, Vision",
+   "c": "1 Szene in der Mitte (Thanos). Danach kommt nichts mehr.",
+   "y": "2015"
+  },
+  "aos4": {
+   "d": "Inhumans und eine uralte Bedrohung aus dem All.",
+   "y": "2015–2016",
+   "t": "Agents of S.H.I.E.L.D. – Teil 4"
+  },
+  "nf1": {
+   "d": "Die Straßenhelden von New York, düsterer als die Filme. Heute auf Disney+.",
+   "y": "2015–2017",
+   "t": "Netflix-Block 1: Daredevil S1 bis Punisher S1"
+  },
+  "antman": {
+   "d": "Meisterdieb Scott Lang bekommt einen Anzug, mit dem er schrumpfen kann.",
+   "m": "Scott Lang, Hank Pym, Hope van Dyne",
+   "c": "2 Szenen: in der Mitte (Hope) und am Ende (führt zu Civil War).",
+   "y": "2015"
+  },
+  "cw": {
+   "d": "Die Sokovia-Abkommen spalten die Avengers. Spider-Man und Black Panther haben ihren ersten Auftritt.",
+   "m": "Captain America, Iron Man, Bucky, Black Panther, Spider-Man, Zemo",
+   "c": "2 Szenen: in der Mitte (Bucky) und am Ende (Spider-Man).",
+   "y": "2016"
+  },
+  "aos5": {
+   "d": "Finale von Staffel 3.",
+   "y": "2016",
+   "t": "Agents of S.H.I.E.L.D. – Teil 5"
+  },
+  "sling": {
+   "d": "Webserie mit kurzen Folgen über Yo-Yo Rodriguez.",
+   "m": "Elena „Yo-Yo“ Rodriguez",
+   "w": "Kleine Ergänzung zu AoS Staffel 4.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "y": "2016"
+  },
+  "aos6": {
+   "d": "Ghost Rider, Androiden und eine Reise in die Zukunft.",
+   "y": "2016–2018",
+   "t": "Agents of S.H.I.E.L.D. – Teil 6"
+  },
+  "bw": {
+   "d": "Natasha stellt sich ihrer Vergangenheit im Red Room.",
+   "m": "Natasha Romanoff, Yelena Belova, Red Guardian, Melina",
+   "w": "Wichtig für Hawkeye und Thunderbolts*.",
+   "c": "1 Szene am Ende: wichtig für Hawkeye.",
+   "y": "2016"
+  },
+  "bp": {
+   "d": "T’Challa wird König von Wakanda und muss sich gegen Killmonger behaupten.",
+   "m": "T’Challa, Shuri, Okoye, Nakia, Killmonger",
+   "c": "2 Szenen: in der Mitte (UN) und am Ende (Ausblick auf Infinity War).",
+   "y": "2016"
+  },
+  "smh": {
+   "d": "Peter Parker will sich als Avenger beweisen und legt sich mit dem Vulture an.",
+   "m": "Peter Parker, Tony Stark, Vulture, Ned, MJ",
+   "c": "2 Szenen: in der Mitte (Vulture) und am Ende (Gag).",
+   "y": "2016"
+  },
+  "ds": {
+   "d": "Ein Chirurg verliert seine Hände und lernt stattdessen die mystischen Künste.",
+   "m": "Stephen Strange, Wong, die Älteste, Mordo",
+   "c": "2 Szenen: in der Mitte (Thor, Teaser auf Ragnarok) und am Ende (Mordo).",
+   "y": "2016–2017"
+  },
+  "rag": {
+   "d": "Thor landet als Gladiator auf Sakaar, während Hela Asgard übernimmt.",
+   "m": "Thor, Loki, Hulk, Valkyrie, Hela",
+   "c": "2 Szenen: in der Mitte (führt direkt zu Infinity War) und am Ende (Gag).",
+   "y": "2017"
+  },
+  "nf2": {
+   "d": "Die zweite Runde der Netflix-Serien. Daredevil S3 ist das Highlight.",
+   "y": "2017–2018",
+   "t": "Netflix-Block 2: Jessica Jones S2 bis S3"
+  },
+  "amw": {
+   "d": "Scott und Hope suchen Janet im Quantenreich.",
+   "m": "Scott Lang, Hope, Hank Pym, Janet, Ghost",
+   "c": "2 Szenen: in der Mitte (sehr wichtig, schließt an Infinity War an) und am Ende (Gag).",
+   "y": "2018"
+  },
+  "iw": {
+   "d": "Thanos jagt die Infinity-Steine. Fast alle Helden stellen sich ihm entgegen.",
+   "m": "Fast alle Helden, Thanos",
+   "c": "1 Szene am Ende: Ausblick auf Captain Marvel und Endgame.",
+   "y": "2018"
+  },
+  "aos7": {
+   "d": "Läuft parallel zu Infinity War.",
+   "y": "2018",
+   "t": "Agents of S.H.I.E.L.D. – Teil 7"
+  },
+  "aos8": {
+   "d": "Ab hier geht die Serie ihren eigenen Weg und ignoriert Endgame.",
+   "n": "Staffel 7 springt in die 1930er, gehört aber direkt nach Staffel 6.",
+   "y": "2019 / Zeitreisen",
+   "t": "Agents of S.H.I.E.L.D. – Teil 8"
+  },
+  "eg": {
+   "d": "Die übrigen Avengers versuchen mit einem Raubzug durch die Zeit, Thanos’ Schnipsen rückgängig zu machen.",
+   "m": "Alle Avengers, Thanos",
+   "w": "Abschluss der Infinity Saga. Fast alles danach baut darauf auf.",
+   "c": "Keine Szene. Am Ende kommt nur ein Geräusch.",
+   "y": "2018–2023"
+  },
+  "loki": {
+   "d": "Der Loki aus 2012 wird von der TVA geschnappt und stößt auf das Geheimnis der Zeitachse.",
+   "n": "Folge 1 setzt direkt an Lokis Flucht in Endgame an.",
+   "m": "Loki, Mobius, Sylvie, Ouroboros, He Who Remains",
+   "w": "Sehr wichtig für das Multiversum, Quantumania und Deadpool & Wolverine.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "y": "außerhalb der Zeit"
+  },
+  "whatif": {
+   "d": "Animierte Was-wäre-wenn-Geschichten aus anderen Universen, erzählt vom Watcher.",
+   "m": "The Watcher, Captain Carter und viele Varianten",
+   "w": "Größtenteils optional. Einzelne Varianten tauchen später wieder auf.",
+   "c": "Für die Hauptgeschichte unwichtig.",
+   "y": "Multiversum"
+  },
+  "mz": {
+   "d": "Animationsserie: Die überlebenden Helden kämpfen gegen zombifizierte Avengers.",
+   "m": "Kamala Khan, Yelena Belova, Kate Bishop und weitere",
+   "w": "Optional. Spielt im Zombie-Universum aus What If...?.",
+   "c": "Keine gesicherten Infos.",
+   "y": "anderes Universum"
+  },
+  "wv": {
+   "d": "Wanda und Vision leben in einer Sitcom-Idylle, die nicht echt sein kann.",
+   "m": "Wanda Maximoff, Vision, Agatha Harkness, Monica Rambeau",
+   "w": "Wichtig für Multiverse of Madness, Agatha All Along, The Marvels und VisionQuest.",
+   "c": "Szenen in Folge 7 und 8 (Mitte) und 2 Szenen in Folge 9. Die im Finale sind wichtig.",
+   "y": "2023"
+  },
+  "sc": {
+   "d": "Shang-Chi muss sich seinem Vater stellen, dem Anführer der Ten Rings.",
+   "m": "Shang-Chi, Katy, Wenwu, Xialing",
+   "c": "2 Szenen: in der Mitte (wichtiger Ausblick mit Gastauftritten) und am Ende (Xialing).",
+   "y": "2024"
+  },
+  "fws": {
+   "d": "Sam Wilson ringt mit Caps Erbe, Bucky mit seiner Vergangenheit.",
+   "m": "Sam Wilson, Bucky Barnes, John Walker, Zemo, Sharon Carter",
+   "w": "Wichtig für Brave New World und Thunderbolts*.",
+   "c": "Folge 6: 1 Szene in der Mitte (Sharon Carter).",
+   "y": "2024"
+  },
+  "ffh": {
+   "d": "Klassenfahrt nach Europa, und Mysterio taucht auf.",
+   "m": "Peter Parker, MJ, Mysterio, Nick Fury",
+   "c": "2 Szenen: in der Mitte (extrem wichtig, führt zu No Way Home) und am Ende (Überraschung).",
+   "y": "2024"
+  },
+  "et": {
+   "d": "Unsterbliche Wesen, die seit Jahrtausenden auf der Erde leben, kommen wieder zusammen.",
+   "m": "Sersi, Ikaris, Thena, Kingo",
+   "c": "2 Szenen: in der Mitte (neue Figuren) und am Ende (Ausblick auf Blade).",
+   "y": "2024"
+  },
+  "nwh": {
+   "d": "Ein schiefgelaufener Zauber öffnet das Multiversum für alte Spider-Man-Schurken.",
+   "m": "Peter Parker, Doctor Strange, MJ, Ned und viele Rückkehrer",
+   "w": "Sehr wichtig für Spider-Man: Brand New Day.",
+   "c": "1 Szene in der Mitte (Venom-Verbindung). Im Kino kam am Ende noch ein Trailer.",
+   "y": "2024"
+  },
+  "mom": {
+   "d": "Strange beschützt America Chavez, die durch Universen springen kann.",
+   "m": "Doctor Strange, Wanda, America Chavez, Wong",
+   "c": "2 Szenen: in der Mitte (neue Figur, Ausblick) und am Ende (Gag).",
+   "y": "2024"
+  },
+  "hawk": {
+   "d": "Clint Barton will nur Weihnachten feiern und gerät mit Kate Bishop in Ärger.",
+   "m": "Clint Barton, Kate Bishop, Yelena Belova, Maya Lopez, Kingpin",
+   "w": "Führt zu Echo und setzt Yelenas Geschichte aus Black Widow fort.",
+   "c": "Folge 6: Szene am Ende, ein Musical-Gag.",
+   "y": "Weihnachten 2024"
+  },
+  "mk": {
+   "d": "Steven Grant merkt, dass er sich seinen Körper mit einem Söldner teilt.",
+   "m": "Marc Spector / Steven Grant, Layla, Arthur Harrow, Khonshu",
+   "w": "Weitgehend eigenständig.",
+   "c": "Folge 6: 1 Szene in der Mitte, wichtig für Moon Knights Zukunft.",
+   "y": "2025"
+  },
+  "wf": {
+   "d": "Wakanda trauert um T’Challa und trifft auf Namors Unterwasserreich.",
+   "m": "Shuri, Ramonda, Okoye, Namor, Riri Williams",
+   "w": "Führt Riri Williams ein (Ironheart).",
+   "c": "1 Szene in der Mitte, sehr emotional und wichtig.",
+   "y": "2025"
+  },
+  "echo": {
+   "d": "Maya Lopez kehrt in ihre Heimat zurück und legt sich mit dem Kingpin an.",
+   "m": "Maya Lopez, Wilson Fisk, Daredevil (Gastauftritt)",
+   "w": "Brücke zu Daredevil: Born Again.",
+   "c": "Finale (Folge 5): 1 Szene in der Mitte, die zu Daredevil: Born Again führt. Am Ende kommt nichts mehr.",
+   "y": "2025"
+  },
+  "sh": {
+   "d": "Anwältin Jennifer Walters wird zur She-Hulk. Eine Comedy, die die vierte Wand durchbricht.",
+   "m": "Jennifer Walters, Bruce Banner, Daredevil (Gast)",
+   "w": "Eher eigenständig.",
+   "c": "Fast jede Folge hat eine kurze, lustige Szene im Abspann.",
+   "y": "2025"
+  },
+  "msm": {
+   "d": "Teenagerin und Avengers-Fan Kamala Khan bekommt plötzlich eigene Kräfte.",
+   "m": "Kamala Khan, Bruno, Nakia, Kamran",
+   "w": "Wichtig für The Marvels.",
+   "c": "Folge 6: 1 Szene in der Mitte, führt direkt zu The Marvels.",
+   "y": "2025"
+  },
+  "tlt": {
+   "d": "Thor trifft auf Gorr, den Götterschlächter, und auf Jane als Mighty Thor.",
+   "m": "Thor, Jane Foster, Valkyrie, Gorr",
+   "c": "2 Szenen: in der Mitte (Ausblick) und am Ende (Jane).",
+   "y": "2025"
+  },
+  "ih": {
+   "d": "Erfinderin Riri Williams baut eine eigene Rüstung und trifft auf Magie.",
+   "m": "Riri Williams, Parker Robbins (The Hood)",
+   "w": "Verbindet Technik und Magie, Ausblick auf Kommendes.",
+   "c": "Das Finale hat eine wichtige Szene im Abspann."
+  },
+  "wbn": {
+   "d": "Schwarz-weißes Horror-Special: Monsterjäger treten bei einer gefährlichen Jagd gegeneinander an.",
+   "m": "Jack Russell, Elsa Bloodstone, Man-Thing",
+   "w": "Eigenständig.",
+   "c": "Keine Szene im Abspann."
+  },
+  "ghs": {
+   "d": "Mantis und Drax entführen Kevin Bacon als Weihnachtsgeschenk für Quill.",
+   "m": "Mantis, Drax, Star-Lord",
+   "w": "Kleine Infos, die in Vol. 3 wichtig werden.",
+   "c": "Für die Story unwichtig."
+  },
+  "qm": {
+   "d": "Die Familie landet im Quantenreich und trifft auf Kang.",
+   "m": "Scott, Hope, Cassie, Janet, Kang",
+   "c": "2 Szenen: in der Mitte (wichtig für die Kang-Geschichte) und am Ende (Loki-Verbindung).",
+   "y": "2025"
+  },
+  "gotg3": {
+   "d": "Die Guardians müssen Rocket retten und erfahren seine Vergangenheit.",
+   "m": "Guardians, High Evolutionary, Adam Warlock",
+   "c": "2 Szenen: in der Mitte (neue Guardians) und am Ende (Star-Lord).",
+   "y": "2026"
+  },
+  "si": {
+   "d": "Nick Fury kehrt zurück, um eine Unterwanderung der Erde durch Skrulls aufzudecken.",
+   "m": "Nick Fury, Talos, G’iah, Gravik, Maria Hill",
+   "w": "Hintergrund für Nick Fury in The Marvels.",
+   "c": "Keine Szene im Abspann."
+  },
+  "marvels": {
+   "d": "Carol Danvers, Monica Rambeau und Kamala Khan tauschen ständig die Plätze.",
+   "m": "Captain Marvel, Monica Rambeau, Ms. Marvel, Nick Fury",
+   "c": "1 Szene in der Mitte, wichtiger Ausblick auf die X-Men.",
+   "y": "2026"
+  },
+  "dw": {
+   "d": "Die TVA zieht Deadpool aus seinem Universum. Er braucht ausgerechnet Wolverine.",
+   "m": "Deadpool, Wolverine, Mr. Paradox, Cassandra Nova",
+   "w": "Baut auf Loki auf.",
+   "c": "1 Szene in der Mitte (Rückblick-Montage, emotional) und 1 am Ende (Gag)."
+  },
+  "aaa": {
+   "d": "Agatha Harkness wandert mit einem Hexenzirkel den Weg der Hexen entlang.",
+   "m": "Agatha Harkness, Teen, Rio Vidal",
+   "w": "Fortsetzung von WandaVision.",
+   "c": "Keine Szene im Abspann."
+  },
+  "dba": {
+   "d": "Matt Murdock gegen Wilson Fisk, der jetzt Bürgermeister von New York ist.",
+   "n": "Offiziell steht die Serie hier. Für die genaue Reihenfolge schaust du Staffel 2 erst nach Thunderbolts*.",
+   "m": "Matt Murdock, Wilson Fisk, Frank Castle, Bullseye, Jessica Jones",
+   "w": "Setzt die Netflix-Serien fort und führt zu The Punisher: One Last Kill.",
+   "c": "Staffel 1, Folge 9: 1 Szene in der Mitte (Punisher, wichtig). Staffel 2: keine Szene.",
+   "y": "2026–2027"
+  },
+  "bnw": {
+   "d": "Sam Wilsons erster Einsatz als Captain America. Präsident Ross hat ein Geheimnis.",
+   "m": "Sam Wilson, Thaddeus Ross, Joaquin Torres, Samuel Sterns",
+   "c": "1 Szene am Ende: Ausblick auf das Multiversum.",
+   "y": "2027"
+  },
+  "tb": {
+   "d": "Yelena und andere Außenseiter werden in eine Falle gelockt und müssen zusammenarbeiten.",
+   "m": "Yelena, Bucky, Red Guardian, John Walker, Ghost, Bob",
+   "c": "2 Szenen: in der Mitte (Gag) und am Ende (sehr wichtig, Ausblick auf Doomsday).",
+   "y": "2027"
+  },
+  "ff": {
+   "d": "Die Fantastic Four stellen sich in einer Retro-Welt im Stil der 60er Galactus.",
+   "m": "Reed, Sue, Johnny, Ben, Galactus, Silver Surfer",
+   "w": "Die Familie spielt in Avengers: Doomsday eine große Rolle.",
+   "c": "2 Szenen: in der Mitte (wichtig, Doctor Doom) und am Ende (kurzer Gag).",
+   "y": "Erde-828"
+  },
+  "wm": {
+   "d": "Schauspieler Simon Williams will die Hauptrolle in einem Superhelden-Remake ergattern.",
+   "m": "Simon Williams, Trevor Slattery",
+   "w": "Eigenständig. Trevor kennt man aus Iron Man 3 und Shang-Chi.",
+   "c": "Keine Szene im Abspann."
+  },
+  "pun": {
+   "d": "Frank Castles eigenes Special zwischen Born Again und Brand New Day.",
+   "m": "Frank Castle",
+   "w": "Folgt auf Daredevil: Born Again.",
+   "c": "Keine Szene im Abspann."
+  },
+  "vq": {
+   "d": "Der weiße Vision sucht nach seiner Identität. Abschluss der WandaVision-Trilogie.",
+   "m": "Der weiße Vision",
+   "w": "Schließt WandaVision und Agatha All Along ab.",
+   "c": "Finale: 2 Szenen nach dem Abspann. Bis ganz zum Ende schauen."
+  },
+  "bnd": {
+   "d": "Peter Parker fängt neu an, nachdem ihn niemand mehr kennt.",
+   "n": "Noch nicht offiziell auf der Zeitachse eingeordnet.",
+   "m": "Peter Parker, Punisher, Hulk",
+   "w": "Direkte Fortsetzung von No Way Home.",
+   "c": "1 Szene ganz am Ende, in der Mitte nichts. Kurz, eher für Komplettisten.",
+   "y": "vermutlich 2028"
+  },
+  "doom": {
+   "d": "Die Avengers gegen Doctor Doom.",
+   "m": "Avengers, Fantastic Four, X-Men, Doctor Doom",
+   "c": "Noch nicht erschienen."
+  },
+  "_aos": {
+   "m": "Phil Coulson, Daisy Johnson, Melinda May, Fitz und Simmons",
+   "w": "Läuft parallel zu den Filmen bis Infinity War. Für die Filme nicht nötig.",
+   "c": "Einzelne Folgen haben kurze Szenen nach dem Abspann. Kurz laufen lassen.",
+   "t": "Agents of S.H.I.E.L.D."
+  },
+  "_nf": {
+   "m": "Daredevil, Jessica Jones, Luke Cage, Iron Fist, Punisher",
+   "w": "Daredevil und Punisher gehen in Daredevil: Born Again weiter. Vor allem Daredevil S1–3 lohnen sich vorher.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "t": "Marvel-Serien von Netflix"
+  }
+ }
+}

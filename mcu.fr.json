@@ -1,0 +1,439 @@
+{
+ "name": "Marvel (MCU)",
+ "title": "La chronologie Marvel à cocher",
+ "intro": "Tous les films et séries du MCU dans l’ordre chronologique, selon la chronologie officielle de Disney+ (décembre 2026). Avec des infos sur chaque titre, des conseils sur les génériques et des épisodes à cocher un par un.",
+ "variants": {
+  "films": {
+   "t": "Les films seulement",
+   "d": "{n} films, l’histoire principale"
+  },
+  "key": {
+   "t": "Films + séries clés",
+   "d": "Plus Loki, WandaVision, Falcon et le Soldat de l’Hiver, Hawkeye, Ms. Marvel"
+  },
+  "official": {
+   "t": "Chronologie officielle complète",
+   "d": "Les {n} titres sans les séries facultatives"
+  },
+  "all": {
+   "t": "Absolument tout",
+   "d": "Avec Agent Carter, Agents of S.H.I.E.L.D. et Netflix"
+  }
+ },
+ "soon": {
+  "doom": {
+   "t": "Avengers: Doomsday"
+  },
+  "sw": {
+   "t": "Avengers: Secret Wars"
+  }
+ },
+ "sp": {
+  "cm": "La scène en milieu de générique se déroule après Infinity War et révèle la fin de ce film. Saute-la pour l’instant et rattrape-la après Infinity War.",
+  "amw": "La scène en milieu de générique révèle la fin d’Infinity War. Ne la regarde qu’après Infinity War.",
+  "bw": "La scène de fin se déroule après Endgame et révèle un grand événement de ce film. Ne la regarde qu’après Endgame."
+ },
+ "faq": [
+  [
+   "Ordre chronologique ou ordre de sortie ?",
+   "La première fois, l’ordre de sortie (à partir d’Iron Man en 2008) est souvent plus captivant, car les surprises arrivent comme prévu. L’ordre chronologique vaut surtout le coup pour un second visionnage ou pour suivre l’histoire d’une traite. Cette liste est chronologique."
+  ],
+  [
+   "Dois-je regarder toutes les séries ?",
+   "Non. Pour les films, Loki, WandaVision, Falcon et le Soldat de l’Hiver, Ms. Marvel et Hawkeye sont les plus importantes. Tu peux sauter beaucoup d’autres séries sans rien rater d’important. Sous « Infos & générique », chaque titre indique à quoi il sert."
+  ],
+  [
+   "Les scènes de générique spoilent-elles ?",
+   "Pas dans l’ordre de sortie – elles annoncent seulement la suite. En ordre chronologique, trois scènes révèlent cependant des éléments de films qui arrivent plus tard dans la liste : les scènes en milieu de générique de Captain Marvel et d’Ant-Man and the Wasp, et la scène finale de Black Widow. La liste te rappelle de les rattraper au bon moment."
+  ],
+  [
+   "Que signifie « facultatif » ?",
+   "Agent Carter, Agents of S.H.I.E.L.D. et les séries Netflix ont été réalisées avant l’ère Disney+ de Marvel Studios. Elles ne figurent pas sur la chronologie officielle, mais s’insèrent aux endroits indiqués. Daredevil continue officiellement dans Born Again."
+  ],
+  [
+   "Où tout regarder ?",
+   "Presque tout est sur Disney+, y compris les anciennes séries Netflix. Certains titres, comme les films Spider-Man de Sony, peuvent manquer selon le pays et la période, ou n’être disponibles qu’à l’achat ou à la location."
+  ],
+  [
+   "Et la Terre-828 et les autres univers ?",
+   "Certains titres ne se déroulent pas dans le monde principal, par exemple The Fantastic Four: First Steps (Terre-828), What If...? ou Marvel Zombies. Ils figurent quand même dans la liste, car Marvel les place sur la chronologie et ils peuvent compter pour des films ultérieurs."
+  ]
+ ],
+ "eras": {
+  "vergangenheit": {
+   "t": "Le passé jusqu’en 1995",
+   "p": "Des légendes antiques du Wakanda à la Seconde Guerre mondiale, jusqu’aux années 90.",
+   "y": "Antiquité–1995"
+  },
+  "infinity": {
+   "t": "Saga de l’Infini",
+   "p": "Les Avengers se forment – jusqu’à ce que Thanos bouleverse tout avec les Pierres d’Infinité.",
+   "y": "2010–2023"
+  },
+  "multiverse": {
+   "t": "Saga du Multivers",
+   "p": "Après Endgame : de nouveaux héros, le multivers s’ouvre et tout mène à Doctor Doom.",
+   "y": "dès 2023"
+  }
+ },
+ "items": {
+  "_aos": {
+   "m": "Phil Coulson, Daisy Johnson, Melinda May, Fitz et Simmons",
+   "w": "Se déroule en parallèle des films jusqu’à Infinity War. Pas nécessaire pour les films.",
+   "c": "Certains épisodes ont de courtes scènes après le générique. Laisse-le défiler un peu.",
+   "t": "Agents of S.H.I.E.L.D."
+  },
+  "_nf": {
+   "w": "Daredevil et le Punisher continuent dans Daredevil: Born Again. Daredevil S1–3 valent surtout le coup avant.",
+   "c": "Pas de scènes après le générique.",
+   "t": "Séries Marvel de Netflix"
+  },
+  "eow": {
+   "d": "Série animée : des guerriers du Wakanda récupèrent au fil des siècles du vibranium volé partout dans le monde.",
+   "n": "Les épisodes voyagent dans l’histoire, mais sont chronologiques entre eux.",
+   "m": "Des guerriers wakandais différents à chaque épisode",
+   "w": "Indépendant. Complète l’histoire du Wakanda de Black Panther.",
+   "c": "Aucune info confirmée. Laisse défiler le générique du dernier épisode, au cas où.",
+   "y": "1260 av. J.-C. – 1896"
+  },
+  "cafa": {
+   "d": "Le chétif Steve Rogers devient un super-soldat et combat HYDRA et Crâne Rouge.",
+   "w": "Base pour Captain America, Bucky et le Tesseract.",
+   "c": "1 scène tout à la fin : un teaser d’Avengers."
+  },
+  "ac": {
+   "d": "Après la guerre, Peggy Carter travaille pour l’agence secrète SSR et mène sa propre enquête.",
+   "w": "Approfondit The First Avenger et raconte la naissance du S.H.I.E.L.D.",
+   "c": "Pas de scènes après le générique."
+  },
+  "cm": {
+   "d": "Carol Danvers découvre son passé en pleine guerre entre les Kree et les Skrulls, avec un jeune Nick Fury.",
+   "w": "Important pour Endgame, Secret Invasion et The Marvels.",
+   "c": "2 scènes : en milieu de générique (mène à Endgame, important) et à la fin (gag)."
+  },
+  "im1": {
+   "d": "Prisonnier, Tony Stark construit une armure et devient Iron Man.",
+   "c": "1 scène tout à la fin : le lancement de l’Initiative Avengers."
+  },
+  "im2": {
+   "d": "Tony lutte contre sa santé, le gouvernement et Whiplash. Black Widow fait sa première apparition.",
+   "c": "1 scène tout à la fin : un teaser de Thor."
+  },
+  "hulk": {
+   "d": "Bruce Banner fuit l’armée et cherche un remède.",
+   "w": "Le général Ross revient plus tard, dernièrement dans Brave New World.",
+   "c": "Pas de scène dans le générique. La scène avec Tony Stark arrive avant le générique."
+  },
+  "thor": {
+   "d": "Odin bannit sur Terre l’arrogant dieu du tonnerre.",
+   "c": "1 scène à la fin : mène directement à Avengers."
+  },
+  "av1": {
+   "d": "L’équipe se réunit pour la première fois pour arrêter Loki et les Chitauri à New York.",
+   "c": "2 scènes : en milieu de générique (aperçu important du grand méchant) et à la fin (gag du shawarma)."
+  },
+  "aos1": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 1",
+   "d": "Après la bataille de New York, l’agent Coulson monte une petite équipe du S.H.I.E.L.D."
+  },
+  "thor2": {
+   "d": "Thor et Loki doivent s’allier contre les Elfes noirs et l’Éther.",
+   "c": "2 scènes : en milieu de générique (Pierre d’Infinité, important) et à la fin (courte)."
+  },
+  "aos2": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 2",
+   "d": "L’épisode 8 fait le ménage à Londres juste après Thor 2."
+  },
+  "im3": {
+   "d": "Tony souffre des séquelles de New York et affronte le Mandarin.",
+   "w": "Trevor Slattery revient dans Shang-Chi et Wonder Man.",
+   "c": "1 scène à la fin : drôle, avec Bruce Banner."
+  },
+  "cawS": {
+   "d": "Steve découvre un complot au sein du S.H.I.E.L.D. et rencontre le Soldat de l’Hiver.",
+   "w": "Très important pour Agents of S.H.I.E.L.D., Civil War et Falcon et le Soldat de l’Hiver.",
+   "c": "2 scènes : en milieu de générique (aperçu d’Age of Ultron) et à la fin (Bucky)."
+  },
+  "aos3": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 3",
+   "d": "Les conséquences de la trahison d’HYDRA frappent l’équipe de plein fouet."
+  },
+  "gotg1": {
+   "d": "Une bande de marginaux de l’espace sauve la galaxie à contrecœur.",
+   "c": "2 scènes : en milieu de générique (Bébé Groot) et à la fin (gag)."
+  },
+  "gotg2": {
+   "d": "Peter Quill rencontre son père, Ego.",
+   "c": "5 scènes réparties sur tout le générique. Reste jusqu’au bout."
+  },
+  "groot": {
+   "d": "De courts clips animés et drôles sur Bébé Groot.",
+   "w": "Pas nécessaire, pur plaisir.",
+   "c": "Pas de scènes après le générique.",
+   "y": "vers 2014"
+  },
+  "aou": {
+   "d": "Ultron, l’IA de Tony, devient incontrôlable. Wanda et Vision apparaissent.",
+   "c": "1 scène en milieu de générique (Thanos). Rien ensuite."
+  },
+  "aos4": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 4",
+   "d": "Les Inhumains et une menace ancestrale venue de l’espace."
+  },
+  "nf1": {
+   "t": "Bloc Netflix 1 : Daredevil S1 à Punisher S1",
+   "d": "Les héros de rue de New York, plus sombres que les films. Aujourd’hui sur Disney+."
+  },
+  "antman": {
+   "d": "Le cambrioleur Scott Lang obtient une combinaison qui lui permet de rétrécir.",
+   "c": "2 scènes : en milieu de générique (Hope) et à la fin (mène à Civil War)."
+  },
+  "cw": {
+   "d": "Les accords de Sokovie divisent les Avengers. Spider-Man et Black Panther font leur première apparition.",
+   "c": "2 scènes : en milieu de générique (Bucky) et à la fin (Spider-Man)."
+  },
+  "aos5": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 5",
+   "d": "Final de la saison 3."
+  },
+  "sling": {
+   "d": "Websérie aux épisodes courts sur Yo-Yo Rodriguez.",
+   "w": "Un petit complément à la saison 4 d’AoS.",
+   "c": "Pas de scènes après le générique."
+  },
+  "aos6": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 6",
+   "d": "Ghost Rider, des androïdes et un voyage dans le futur."
+  },
+  "bw": {
+   "d": "Natasha affronte son passé dans la Red Room.",
+   "w": "Important pour Hawkeye et Thunderbolts*.",
+   "c": "1 scène à la fin : importante pour Hawkeye."
+  },
+  "bp": {
+   "d": "T’Challa devient roi du Wakanda et doit s’imposer face à Killmonger.",
+   "c": "2 scènes : en milieu de générique (ONU) et à la fin (aperçu d’Infinity War)."
+  },
+  "smh": {
+   "d": "Peter Parker veut prouver qu’il est un Avenger et s’attaque au Vautour.",
+   "c": "2 scènes : en milieu de générique (Vautour) et à la fin (gag)."
+  },
+  "ds": {
+   "d": "Un chirurgien perd l’usage de ses mains et apprend à la place les arts mystiques.",
+   "m": "Stephen Strange, Wong, l’Ancien, Mordo",
+   "c": "2 scènes : en milieu de générique (Thor, teaser de Ragnarok) et à la fin (Mordo)."
+  },
+  "rag": {
+   "d": "Thor se retrouve gladiateur sur Sakaar pendant qu’Hela s’empare d’Asgard.",
+   "c": "2 scènes : en milieu de générique (mène directement à Infinity War) et à la fin (gag)."
+  },
+  "nf2": {
+   "t": "Bloc Netflix 2 : Jessica Jones S2 à S3",
+   "d": "La deuxième vague de séries Netflix. Daredevil S3 en est le sommet."
+  },
+  "amw": {
+   "d": "Scott et Hope cherchent Janet dans le Royaume quantique.",
+   "c": "2 scènes : en milieu de générique (très importante, se rattache à Infinity War) et à la fin (gag)."
+  },
+  "iw": {
+   "d": "Thanos traque les Pierres d’Infinité. Presque tous les héros s’opposent à lui.",
+   "m": "Presque tous les héros, Thanos",
+   "c": "1 scène à la fin : aperçu de Captain Marvel et d’Endgame."
+  },
+  "aos7": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 7",
+   "d": "Se déroule en parallèle d’Infinity War."
+  },
+  "aos8": {
+   "t": "Agents of S.H.I.E.L.D. – Partie 8",
+   "d": "À partir d’ici, la série suit sa propre voie et ignore Endgame.",
+   "n": "La saison 7 remonte aux années 30, mais se place juste après la saison 6.",
+   "y": "2019 / voyages dans le temps"
+  },
+  "eg": {
+   "d": "Les Avengers restants tentent un casse à travers le temps pour annuler le claquement de doigts de Thanos.",
+   "m": "Tous les Avengers, Thanos",
+   "w": "Conclusion de la Saga de l’Infini. Presque tout ce qui suit s’appuie dessus.",
+   "c": "Pas de scène. À la fin, il n’y a qu’un bruit."
+  },
+  "loki": {
+   "d": "Le Loki de 2012 est capturé par la TVA et découvre le secret de la chronologie.",
+   "n": "L’épisode 1 reprend juste après la fuite de Loki dans Endgame.",
+   "w": "Très important pour le multivers, Quantumania et Deadpool & Wolverine.",
+   "c": "Pas de scènes après le générique.",
+   "y": "hors du temps"
+  },
+  "whatif": {
+   "d": "Des histoires animées « et si… » venues d’autres univers, racontées par le Gardien.",
+   "m": "Le Gardien, Captain Carter et de nombreux variants",
+   "w": "Surtout facultatif. Certains variants reviennent plus tard.",
+   "c": "Sans importance pour l’histoire principale.",
+   "y": "Multivers"
+  },
+  "mz": {
+   "d": "Série animée : les héros survivants combattent des Avengers zombifiés.",
+   "m": "Kamala Khan, Yelena Belova, Kate Bishop et d’autres",
+   "w": "Facultatif. Se déroule dans l’univers zombie de What If...?.",
+   "c": "Aucune info confirmée.",
+   "y": "un autre univers"
+  },
+  "wv": {
+   "d": "Wanda et Vision vivent dans une idylle de sitcom qui ne peut pas être réelle.",
+   "w": "Important pour Multiverse of Madness, Agatha All Along, The Marvels et VisionQuest.",
+   "c": "Scènes dans les épisodes 7 et 8 (milieu de générique) et 2 scènes dans l’épisode 9. Celles du final comptent."
+  },
+  "sc": {
+   "d": "Shang-Chi doit affronter son père, le chef des Dix Anneaux.",
+   "c": "2 scènes : en milieu de générique (aperçu important avec des caméos) et à la fin (Xialing)."
+  },
+  "fws": {
+   "d": "Sam Wilson se débat avec l’héritage de Cap, Bucky avec son passé.",
+   "w": "Important pour Brave New World et Thunderbolts*.",
+   "c": "Épisode 6 : 1 scène en milieu de générique (Sharon Carter)."
+  },
+  "ffh": {
+   "d": "Un voyage scolaire en Europe – et Mystério apparaît.",
+   "c": "2 scènes : en milieu de générique (extrêmement importante, mène à No Way Home) et à la fin (surprise)."
+  },
+  "et": {
+   "d": "Des êtres immortels qui vivent sur Terre depuis des millénaires se réunissent.",
+   "c": "2 scènes : en milieu de générique (nouveaux personnages) et à la fin (aperçu de Blade)."
+  },
+  "nwh": {
+   "d": "Un sort raté ouvre le multivers à d’anciens méchants de Spider-Man.",
+   "m": "Peter Parker, Doctor Strange, MJ, Ned et de nombreux retours",
+   "w": "Très important pour Spider-Man: Brand New Day.",
+   "c": "1 scène en milieu de générique (lien avec Venom). Au cinéma, une bande-annonce suivait à la fin."
+  },
+  "mom": {
+   "d": "Strange protège America Chavez, qui peut sauter d’un univers à l’autre.",
+   "c": "2 scènes : en milieu de générique (nouveau personnage, aperçu) et à la fin (gag)."
+  },
+  "hawk": {
+   "d": "Clint Barton veut juste fêter Noël et se retrouve dans le pétrin avec Kate Bishop.",
+   "w": "Mène à Echo et poursuit l’histoire de Yelena de Black Widow.",
+   "c": "Épisode 6 : scène à la fin, un gag musical.",
+   "y": "Noël 2024"
+  },
+  "mk": {
+   "d": "Steven Grant découvre qu’il partage son corps avec un mercenaire.",
+   "w": "Largement indépendant.",
+   "c": "Épisode 6 : 1 scène en milieu de générique, importante pour l’avenir de Moon Knight."
+  },
+  "wf": {
+   "d": "Le Wakanda pleure T’Challa et découvre le royaume sous-marin de Namor.",
+   "w": "Présente Riri Williams (Ironheart).",
+   "c": "1 scène en milieu de générique, très émouvante et importante."
+  },
+  "echo": {
+   "d": "Maya Lopez rentre chez elle et s’attaque au Caïd.",
+   "m": "Maya Lopez, Wilson Fisk, Daredevil (caméo)",
+   "w": "Pont vers Daredevil: Born Again.",
+   "c": "Final (épisode 5) : 1 scène en milieu de générique qui mène à Daredevil: Born Again. Rien à la fin."
+  },
+  "sh": {
+   "d": "L’avocate Jennifer Walters devient She-Hulk. Une comédie qui brise le quatrième mur.",
+   "m": "Jennifer Walters, Bruce Banner, Daredevil (invité)",
+   "w": "Plutôt indépendant.",
+   "c": "Presque chaque épisode a une courte scène drôle dans le générique."
+  },
+  "msm": {
+   "d": "Adolescente et fan des Avengers, Kamala Khan obtient soudain ses propres pouvoirs.",
+   "w": "Important pour The Marvels.",
+   "c": "Épisode 6 : 1 scène en milieu de générique, mène directement à The Marvels."
+  },
+  "tlt": {
+   "d": "Thor rencontre Gorr le Boucher des dieux – et Jane en Mighty Thor.",
+   "c": "2 scènes : en milieu de générique (aperçu) et à la fin (Jane)."
+  },
+  "ih": {
+   "d": "L’inventrice Riri Williams construit sa propre armure et se heurte à la magie.",
+   "w": "Relie technologie et magie, avec un aperçu de la suite.",
+   "c": "Le final a une scène importante dans le générique."
+  },
+  "wbn": {
+   "d": "Épisode spécial d’horreur en noir et blanc : des chasseurs de monstres s’affrontent lors d’une chasse dangereuse.",
+   "w": "Indépendant.",
+   "c": "Pas de scène dans le générique."
+  },
+  "ghs": {
+   "d": "Mantis et Drax enlèvent Kevin Bacon comme cadeau de Noël pour Quill.",
+   "w": "Petits détails qui comptent dans Vol. 3.",
+   "c": "Sans importance pour l’histoire."
+  },
+  "qm": {
+   "d": "La famille atterrit dans le Royaume quantique et rencontre Kang.",
+   "c": "2 scènes : en milieu de générique (important pour l’histoire de Kang) et à la fin (lien avec Loki)."
+  },
+  "gotg3": {
+   "d": "Les Gardiens doivent sauver Rocket et découvrent son passé.",
+   "c": "2 scènes : en milieu de générique (nouveaux Gardiens) et à la fin (Star-Lord)."
+  },
+  "si": {
+   "d": "Nick Fury revient pour révéler une infiltration skrull sur Terre.",
+   "w": "Contexte pour Nick Fury dans The Marvels.",
+   "c": "Pas de scène dans le générique."
+  },
+  "marvels": {
+   "d": "Carol Danvers, Monica Rambeau et Kamala Khan échangent sans cesse leurs places.",
+   "c": "1 scène en milieu de générique, un aperçu important des X-Men."
+  },
+  "dw": {
+   "d": "La TVA arrache Deadpool à son univers. Et il a justement besoin de Wolverine.",
+   "w": "S’appuie sur Loki.",
+   "c": "1 scène en milieu de générique (montage émouvant) et 1 à la fin (gag)."
+  },
+  "aaa": {
+   "d": "Agatha Harkness parcourt la Route des Sorcières avec un cercle de sorcières.",
+   "w": "Suite de WandaVision.",
+   "c": "Pas de scène dans le générique."
+  },
+  "dba": {
+   "d": "Matt Murdock contre Wilson Fisk, désormais maire de New York.",
+   "n": "Sa place officielle est ici. Pour l’ordre exact, regarde la saison 2 après Thunderbolts*.",
+   "w": "Prolonge les séries Netflix et mène à The Punisher: One Last Kill.",
+   "c": "Saison 1, épisode 9 : 1 scène en milieu de générique (Punisher, importante). Saison 2 : aucune."
+  },
+  "bnw": {
+   "d": "La première mission de Sam Wilson en tant que Captain America. Le président Ross cache un secret.",
+   "c": "1 scène à la fin : aperçu du multivers."
+  },
+  "tb": {
+   "d": "Yelena et d’autres marginaux tombent dans un piège et doivent coopérer.",
+   "c": "2 scènes : en milieu de générique (gag) et à la fin (très importante, aperçu de Doomsday)."
+  },
+  "ff": {
+   "d": "Dans un monde rétro façon années 60, les Quatre Fantastiques affrontent Galactus.",
+   "w": "La famille joue un grand rôle dans Avengers: Doomsday.",
+   "c": "2 scènes : en milieu de générique (importante, Doctor Doom) et à la fin (court gag).",
+   "y": "Terre-828"
+  },
+  "wm": {
+   "d": "L’acteur Simon Williams veut décrocher le rôle principal d’un remake de super-héros.",
+   "w": "Indépendant. Tu connais Trevor depuis Iron Man 3 et Shang-Chi.",
+   "c": "Pas de scène dans le générique."
+  },
+  "pun": {
+   "d": "L’épisode spécial de Frank Castle entre Born Again et Brand New Day.",
+   "w": "Fait suite à Daredevil: Born Again.",
+   "c": "Pas de scène dans le générique."
+  },
+  "vq": {
+   "d": "Le Vision blanc cherche son identité. Conclusion de la trilogie WandaVision.",
+   "m": "Le Vision blanc",
+   "w": "Conclut WandaVision et Agatha All Along.",
+   "c": "Final : 2 scènes après le générique. Regarde jusqu’au bout."
+  },
+  "bnd": {
+   "d": "Peter Parker repart de zéro après que plus personne ne se souvient de lui.",
+   "n": "Pas encore placé officiellement sur la chronologie.",
+   "w": "Suite directe de No Way Home.",
+   "c": "1 scène tout à la fin, rien en milieu de générique. Courte, surtout pour les complétistes.",
+   "y": "probablement 2028"
+  },
+  "doom": {
+   "d": "Les Avengers contre Doctor Doom.",
+   "c": "Pas encore sorti."
+  }
+ }
+}

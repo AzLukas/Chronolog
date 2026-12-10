@@ -1,0 +1,621 @@
+{
+ "lang": "English",
+ "locale": "en-GB",
+ "langLabel": "Language",
+ "nav": {
+  "start": "Overview",
+  "list": "Checklist",
+  "infos": "Good to know",
+  "profile": "Profile"
+ },
+ "st": {
+  "titles": "titles complete",
+  "films": "films",
+  "eps": "series episodes",
+  "left": "left to watch",
+  "strip": "Progress per title, tap to jump there"
+ },
+ "next": {
+  "label": "Up next:",
+  "go": "Jump there",
+  "done": "You've watched everything. Respect!"
+ },
+ "calc": {
+  "h": "Time calculator",
+  "perDay": "Minutes per day",
+  "variant": "What do you want to watch?",
+  "day": "1 day",
+  "days": "{n} days",
+  "sub": "About {h} left. At {pd} minutes a day you'll be done on {date}.",
+  "done": "All watched already!"
+ },
+ "soon": {
+  "h": "Coming soon",
+  "in": "in {n} days",
+  "tomorrow": "tomorrow",
+  "today": "today",
+  "out": "out now",
+  "rel": "Release",
+  "de": "Germany",
+  "us": "US",
+  "relS": "On Disney+"
+ },
+ "start": {
+  "eras": "Progress by era",
+  "how": "How it works",
+  "eraDone": "{a} of {b} titles complete",
+  "howto": [
+   [
+    "Tick off",
+    "The big box ticks off a whole title. For series you can also do it per season or episode, under “Tick off episodes”."
+   ],
+   [
+    "Open the info",
+    "Under “Info & credits” every title tells you what it's about, who's in it, what it matters for, whether to watch the credits and whether they spoil anything later."
+   ],
+   [
+    "Optional titles",
+    "Some titles are not officially on the timeline. You can hide them in the checklist."
+   ],
+   [
+    "Saving",
+    "Without a profile, your progress stays in this browser. With a profile (top right), it is on every device."
+   ]
+  ]
+ },
+ "list": {
+  "h": "Checklist",
+  "p": "All films and series in chronological order. Jump to an era above.",
+  "all": "All",
+  "allEras": "All eras",
+  "chooseEra": "Choose era",
+  "stat": "{a} of {b} titles complete · runtime approx. {t}, {l} of it left",
+  "empty": "Nothing matches your filter.",
+  "scope": "Scope"
+ },
+ "f": {
+  "all": "All",
+  "films": "Films",
+  "series": "Series",
+  "hide": "Hide watched",
+  "search": "Search titles …",
+  "kind": "Type"
+ },
+ "k": {
+  "Film": "Film",
+  "Serie": "Series",
+  "Special": "Special",
+  "Spiel": "Video game"
+ },
+ "it": {
+  "optional": "optional",
+  "set": "set: {y}",
+  "eps": "{a} / {b} episodes",
+  "mark": "Mark {t} as watched",
+  "info": "Info & credits",
+  "epsSum": "Tick off episodes",
+  "season": "Season {n}",
+  "ep": "Episode",
+  "toggle": "toggle all",
+  "catch": "Catch up now:",
+  "catchItem": "the credits scene of {t}",
+  "and": " and ",
+  "catchOne": "It no longer spoils anything.",
+  "catchMany": "They no longer spoil anything.",
+  "approx": "approx.",
+  "spok": "Credits: no spoilers",
+  "spq": "Credits: unknown",
+  "spw": "Credits scene spoils – watch it later",
+  "sp0": "No credits scene",
+  "sp1": "Credits: small scene, no spoilers",
+  "sp2": "Credits: stay seated, no spoilers",
+  "part": "Part {a} of {b}",
+  "jump": "Set slightly earlier than the title before it – the official timeline still places it here."
+ },
+ "i": {
+  "cast": "Key characters",
+  "size": "Length",
+  "runtime": "Runtime",
+  "released": "Released",
+  "set": "Set in",
+  "imp": "Matters for",
+  "credits": "Credits",
+  "spoil": "Spoils later?",
+  "nEps": "{n} episodes",
+  "parts": " in {n} parts",
+  "special": "Single special",
+  "film": "Feature film",
+  "min": "{m} minutes",
+  "range": "Episodes between {a} and {b} min, {t} in total",
+  "avg": "approx. {m} min per episode, approx. {t} in total",
+  "left": "{t} left",
+  "game": "Video game",
+  "play": "approx. {t} of play (main story)"
+ },
+ "cr": {
+  "0": "Not needed",
+  "1": "Worth it",
+  "2": "Important",
+  "q": "Unclear"
+ },
+ "sp": {
+  "yes": "Yes – watch later",
+  "no": "No",
+  "noD": "Only teases what comes next. Gives nothing away from later titles in the list.",
+  "noneD": "No scene, so no spoiler either.",
+  "q": "Unclear",
+  "qD": "No confirmed info."
+ },
+ "inf": {
+  "h": "Good to know",
+  "p": "How long it all takes, a few numbers and answers to the most common questions.",
+  "paths": "How much do you want to watch?",
+  "note": "Runtimes include credits. Series episodes are mostly averages, hence “approx.”.",
+  "faq": "FAQ",
+  "facts": "Quick facts",
+  "fFilms": "films",
+  "fSeries": "series (official)",
+  "fEps": "official episodes",
+  "fEpsAll": "episodes incl. optional",
+  "fLong": "longest film: {t}",
+  "fShort": "shortest film: {t}",
+  "fDays": "approx. {n} days",
+  "fDaysD": "non-stop, absolutely everything"
+ },
+ "foot": {
+  "reset": "Reset everything",
+  "fan": "Unofficial fan project – not affiliated with Marvel, Disney or Lucasfilm. All titles and trademarks belong to their respective owners.",
+  "privH": "Privacy",
+  "priv": "Without a profile, your progress is only saved in your browser. With a profile, your username, a check value of your password (not the password itself) and your ticks are stored in this site’s storage. This site shows no ads and uses no trackers; claude.ai, the platform it runs on, has its own privacy rules. Don’t use a password you use anywhere else. You can delete your profile at any time.",
+  "asOf": "Data as of {date}"
+ },
+ "dlg": {
+  "close": "Close",
+  "rT": "Reset everything?",
+  "rP": "All ticks for this franchise will be deleted. This cannot be undone.",
+  "rYes": "Yes, reset",
+  "cancel": "Cancel",
+  "ok": "OK"
+ },
+ "home": {
+  "h": "What do you want to watch?",
+  "p": "Pick a franchise. You get every film and series in the right order to tick off – with runtimes, spoiler-free info and a viewing plan for every day.",
+  "live": "Available",
+  "soon": "Coming soon",
+  "open": "Open",
+  "ideasH": "Coming up",
+  "ideasP": "These franchises will be added step by step.",
+  "back": "All franchises",
+  "fr": {
+   "mcu": {
+    "t": "Marvel Cinematic Universe",
+    "d": "From Captain America in World War II to Avengers: Doomsday."
+   },
+   "sw": {
+    "t": "Star Wars",
+    "d": "Every episode, series and game – from the High Republic to The Rise of Skywalker."
+   },
+   "hp": {
+    "t": "Wizarding World",
+    "d": "Harry Potter and Fantastic Beasts in the order of events."
+   },
+   "lotr": {
+    "t": "Middle-earth",
+    "d": "The Lord of the Rings, The Hobbit and The Rings of Power."
+   },
+   "dc": {
+    "t": "DC Universe",
+    "d": "The new DCU and the older DC films, sorted separately."
+   },
+   "xmen": {
+    "t": "X-Men",
+    "d": "The X-Men films with their different timelines."
+   },
+   "trek": {
+    "t": "Star Trek",
+    "d": "Every series and film, sorted by when the story takes place."
+   },
+   "bond": {
+    "t": "James Bond",
+    "d": "Every 007 film, grouped by actor."
+   },
+   "mv": {
+    "t": "Monsterverse",
+    "d": "Godzilla, Kong and Monarch in the right order."
+   },
+   "ff": {
+    "t": "Fast & Furious",
+    "d": "The saga isn't set in release order – sorted properly here."
+   }
+  },
+  "todo": "{a} of {b} titles watched",
+  "scope": "Your scope: {v}",
+  "left": "{n} titles left · approx. {h}",
+  "done": "All watched!",
+  "cur": "Up to date",
+  "stale": "Not up to date",
+  "test": "Test · admin only",
+  "new": "New: {t}"
+ },
+ "plan": {
+  "h": "Your viewing plan",
+  "p": "From today, about {pd} minutes a day, option “{v}”. Films are never split – those days run a bit longer.",
+  "day": "Day {n}",
+  "over": "longer than planned",
+  "mark": "Mark as watched",
+  "more": "Show {n} more days",
+  "empty": "Everything in this option is already watched.",
+  "ep": "Episode {a}",
+  "eps": "Episodes {a}–{b}",
+  "sum": "{n} days · done on {date}"
+ },
+ "prof": {
+  "h": "Your profile",
+  "hi": "Hi, {name}!",
+  "series": "Your franchises",
+  "scope": "Scope: {v}",
+  "open": "Open",
+  "watchedH": "Fully watched",
+  "startedH": "In progress",
+  "none": "Nothing yet.",
+  "hours": "watched",
+  "left": "left",
+  "films": "films",
+  "eps": "episodes",
+  "guest": "You're not logged in. Your progress is only saved in this browser.",
+  "loggedIn": "Signed in as {name}. Your progress is stored in your profile – on another device, just sign in with your username and password.",
+  "noDb": "Profiles are unavailable right now. Your progress stays in this browser for the moment.",
+  "createH": "New profile",
+  "createP": "Pick a username and a password. Use them to log in on any device – on this one you stay logged in.",
+  "user": "Username",
+  "createBtn": "Create profile",
+  "loginH": "Log in",
+  "loginP": "Enter your username and your password.",
+  "loginBtn": "Log in",
+  "logout": "Log out",
+  "errName": "Usernames need 3 to 20 characters: letters, numbers, _ or -.",
+  "errTaken": "This username is already taken.",
+  "errNet": "That didn't work. Please try again in a moment.",
+  "busy": "One moment …",
+  "took": "Your earlier progress from this browser was moved into your profile.",
+  "pw": "Password",
+  "pw2": "Repeat password",
+  "pwCur": "Current password (or old key)",
+  "pwNew": "New password",
+  "changePw": "Change password",
+  "savePw": "Save",
+  "pwSaved": "Password changed.",
+  "pwNote": "Remember your password well – it can't be reset.",
+  "show": "show",
+  "errPw": "The password needs at least 8 characters.",
+  "errPw2": "The passwords don't match.",
+  "errLogin": "Username or password is wrong.",
+  "legacy": "You logged in with your old key. Set a password you can remember now.",
+  "del": "Delete profile",
+  "delT": "Really delete your profile?",
+  "delP": "Your username, progress, votes and feedback chat will be deleted. This cannot be undone.",
+  "delYes": "Yes, delete",
+  "noWrite": "You can't create or save a profile on this page right now. Your progress stays in this browser.",
+  "admin": "Admin",
+  "tabLogin": "Log in",
+  "tabCreate": "Sign up",
+  "noAcc": "No account yet?",
+  "hasAcc": "Already have an account?",
+  "more": "Show {n} more",
+  "delDone": "Your data has been deleted.",
+  "delDoneT": "Profile deleted",
+  "delDoneP": "Your account, including progress, votes and feedback chat, has been deleted. You are now signed out.",
+  "noSeries": "Your series appear here as soon as you tick off your first title.",
+  "noSeriesL": "Choose a series →"
+ },
+ "tagline": "Watch film franchises in the right order and tick them off",
+ "navS": {
+  "start": "Overview",
+  "list": "List",
+  "infos": "Info"
+ },
+ "toast": {
+  "marked": "“{t}” ticked off",
+  "unmarked": "“{t}” unticked",
+  "day": "Day ticked off",
+  "reset": "Progress reset",
+  "undo": "Undo",
+  "undone": "Undone"
+ },
+ "theme": {
+  "label": "Appearance",
+  "system": "Automatic",
+  "dark": "Dark",
+  "light": "Light"
+ },
+ "onb": {
+  "h": "How much do you want to watch?",
+  "p": "You can change this any time under “Scope”.",
+  "rec": "Recommended",
+  "go": "Let's go"
+ },
+ "cont": {
+  "h": "Continue watching",
+  "start": "Start with",
+  "next": "Up next",
+  "mark": "Mark as watched",
+  "open": "Show in list",
+  "c2": "Stay until the very end – something important happens in the credits.",
+  "c1": "A small gag waits in the credits.",
+  "c0": "You can skip the credits.",
+  "cq": "Let the credits run just in case.",
+  "sp": "Careful: watch the credits scene later – it spoils a later film.",
+  "done": "All watched!"
+ },
+ "plat": {
+  "dp": "Disney+",
+  "buy": "Buy/rent",
+  "cin": "In cinemas",
+  "label": "Where to watch",
+  "note": "Availability may differ by country.",
+  "jw": "Where to stream",
+  "jwNote": "Shows current providers in the US on JustWatch (external site)."
+ },
+ "rate": {
+  "label": "Your rating",
+  "seen": "Watched on {date}",
+  "star": "{n} of 5 stars",
+  "seenL": "Watched on",
+  "saved": "Date saved"
+ },
+ "stats": {
+  "recentH": "Recently watched",
+  "streakL": "day streak",
+  "avgL": "Avg. rating"
+ },
+ "cele": {
+  "era": "{t} done!",
+  "all": "{t} fully watched!",
+  "sub": "Great – keep going."
+ },
+ "share": {
+  "btn": "Share progress",
+  "h": "Your progress as an image",
+  "p": "Save the image, or long-press / right-click it to share.",
+  "save": "Save image",
+  "saved": "Saved.",
+  "fail": "Saving didn't work right now – long-press or right-click the image instead.",
+  "watched": "watched",
+  "titles": "titles complete",
+  "hours": "hours watched"
+ },
+ "vote": {
+  "btn": "I want this!",
+  "voted": "Wished",
+  "count": "{n} votes",
+  "count1": "1 vote",
+  "hint": "Vote for the franchise you want next.",
+  "fail": "Voting isn't possible right now.",
+  "login": "You need to be signed in to claude.ai to vote."
+ },
+ "order": {
+  "label": "Order",
+  "chrono": "Chronological",
+  "release": "Release order",
+  "relH": "Release order",
+  "relP": "Every title in the order it came out – ideal for a first watch. Credits scenes don't spoil anything here."
+ },
+ "imp": {
+  "label": "Series",
+  "all": "All series",
+  "must": "Essential only",
+  "nofun": "Skip just-for-fun",
+  "tmust": "Essential for the story",
+  "topt": "Optional",
+  "tfun": "Just for fun"
+ },
+ "ov": {
+  "left": "{h} left",
+  "next": "Up next: {t}",
+  "done": "Done!",
+  "sum": "{n} titles left · approx. {h} · Up next: {t}"
+ },
+ "ics": {
+  "btn": "Add to calendar",
+  "saved": "Calendar file saved",
+  "copyT": "Calendar entry",
+  "copyP": "Saving didn't work. Copy the text into a file ending in .ics and open it.",
+  "sum": "In cinemas: {t}",
+  "sumS": "Premiere: {t}",
+  "from": "Added by Chronolog – your checklist for watching film franchises in the right order.",
+  "alarm": "In cinemas tomorrow: {t}",
+  "alarmS": "On Disney+ tomorrow: {t}"
+ },
+ "run": {
+  "btn": "New run",
+  "T": "Start a new run?",
+  "P": "All ticks in this franchise are removed. Ratings, dates and your stats are kept.",
+  "yes": "Yes, start over",
+  "n": "Run {n}",
+  "done": "Run {n} started – enjoy!"
+ },
+ "later": {
+  "h": "Coming later",
+  "p": "We're working on these. They'll arrive at some point – no date yet.",
+  "items": [
+   [
+    "Search by character",
+    "Find every title with Loki, Nick Fury and more."
+   ],
+   [
+    "Short recaps",
+    "One spoiler-free line before each film: what should you remember?"
+   ],
+   [
+    "Compare with friends",
+    "See progress side by side – only if both allow it."
+   ]
+  ]
+ },
+ "tour": {
+  "askH": "Quick tour?",
+  "askP": "We'll show you how Chronolog works in one minute.",
+  "yes": "Start tour",
+  "no": "No thanks",
+  "back": "Back",
+  "next": "Next",
+  "done": "Let's go",
+  "end": "End tour",
+  "again": "Take the tour again",
+  "count": "{a} of {b}",
+  "steps": [
+   [
+    "Welcome to Chronolog",
+    "Tick off film franchises in the right order. The tour takes just a minute."
+   ],
+   [
+    "Pick a franchise",
+    "Tap a franchise to open its timeline. More franchises are on the way."
+   ],
+   [
+    "Language, theme, profile",
+    "Top right you switch between light and dark and choose your language. Your profile saves your progress across devices."
+   ],
+   [
+    "Your progress",
+    "See how much you have watched and how much is left."
+   ],
+   [
+    "How much do you want to watch?",
+    "Films only, with the key series, or absolutely everything. You can change this any time."
+   ],
+   [
+    "Your viewing plan",
+    "Enter how many minutes a day you want to watch. The site works out when you will finish and plans every day."
+   ],
+   [
+    "Tick off",
+    "Use the box to tick off a title. “Info & credits” tells you what it is about and whether to stay for the credits. Series can be ticked episode by episode."
+   ],
+   [
+    "Filter and search",
+    "Pick an era, switch between chronological and release order, or search for a title."
+   ],
+   [
+    "Navigation",
+    "Switch between overview, checklist and good to know here."
+   ],
+   [
+    "All set!",
+    "Enjoy watching. You can take the tour again any time under “Good to know”."
+   ]
+  ]
+ },
+ "act": {
+  "set": "Make active franchise",
+  "on": "Active franchise ✓",
+  "label": "Active",
+  "done": "“{t}” is now your active franchise",
+  "off": "No active franchise",
+  "more": "More",
+  "moreP": "\"New run\" starts over and keeps counting the hours you have watched. \"Reset everything\" deletes all progress for this series, including ratings and dates."
+ },
+ "today": {
+  "btn": "Watch today",
+  "h": "Watch today",
+  "p": "Your plan for today · {t} (at {pd} minutes a day)",
+  "mark": "Mark all as watched"
+ },
+ "cal": {
+  "h": "Add to calendar",
+  "google": "Google Calendar",
+  "outlook": "Outlook.com",
+  "office": "Outlook (work/school)",
+  "file": "Apple Calendar & others (file)",
+  "note": "Google and Outlook open the event ready to go – just save it there. For Apple Calendar and other apps a calendar file is saved; open it afterwards to add the event."
+ },
+ "games": {
+  "l": "Include video games",
+  "s": "Video games"
+ },
+ "fb": {
+  "h": "Suggestions & feedback",
+  "p": "Tell us what you are missing or what could be better. Replies appear here. Please don’t share private data.",
+  "empty": "No messages yet. Go ahead!",
+  "ph": "Your suggestion …",
+  "send": "Send",
+  "sent": "Sent",
+  "fail": "That didn't work. Please try again later.",
+  "team": "Chronolog team",
+  "you": "You"
+ },
+ "adm": {
+  "h": "Admin area",
+  "hMod": "Moderation",
+  "inbox": "Inbox",
+  "new": "Unread",
+  "done": "Done",
+  "none": "Nothing here.",
+  "reply": "Reply",
+  "replyPh": "Your reply …",
+  "close": "Mark as done",
+  "reopen": "Reopen",
+  "stats": "Stats",
+  "sUsers": "accounts",
+  "sProg": "with progress",
+  "sThreads": "conversations",
+  "sOpen": "open",
+  "votes": "“Coming up” vote",
+  "banner": "Announcement for everyone",
+  "bannerP": "Shown at the top of every page until visitors dismiss it.",
+  "bannerOn": "Show",
+  "bannerOff": "Remove announcement",
+  "mods": "Moderators",
+  "modsP": "Moderators can read and answer the inbox.",
+  "modAdd": "Add",
+  "users": "Accounts",
+  "saved": "Saved",
+  "noUser": "That username doesn't exist.",
+  "delT": "Really delete?",
+  "delThrP": "The whole conversation will be deleted.",
+  "delUserP": "The account “{n}” will be deleted together with its progress, votes and chat. The person will no longer be able to sign in.",
+  "del": "Delete",
+  "someone": "Unknown",
+  "sVoters": "have voted",
+  "delData": "Delete data",
+  "privH": "Privacy",
+  "privP": "You can't see visitors' progress: it is kept in a private area per person. Only you and editors can change the announcement.",
+  "bannerLink": "Link (optional)",
+  "bannerUntil": "Show until (optional)",
+  "bannerMore": "Learn more",
+  "bannerTill": "Shown up to and including {d}.",
+  "bannerOver": "Expired on {d} – no longer shown.",
+  "bannerBad": "The link must start with https://."
+ },
+ "badge": {
+  "h": "Badges",
+  "first": "First tick",
+  "n": "{n} titles",
+  "era": "{t} complete",
+  "grp": "{t} complete",
+  "all": "{t} finished",
+  "none": "None yet. Tick off your first title!",
+  "open": "Still to earn: {n}"
+ },
+ "mins": {
+  "btn": "I have … minutes",
+  "h": "How much time do you have?",
+  "p": "We'll show you what's next and fits into that time.",
+  "unit": "minutes",
+  "res": "Fits into {x} minutes: {t}",
+  "none": "The next part, \"{t}\", runs {m}, which does not fit.",
+  "mark": "Mark all as watched"
+ },
+ "langSoon": "Coming soon",
+ "fbst": {
+  "label": "Status",
+  "new": "New",
+  "review": "In review",
+  "done": "Done",
+  "rejected": "Declined",
+  "newP": "Your suggestion has arrived and will be read soon.",
+  "reviewP": "We are taking a closer look at your suggestion.",
+  "doneP": "Your suggestion has been implemented – thank you!",
+  "rejectedP": "We won’t implement this suggestion. The reason is in the conversation."
+ }
+}

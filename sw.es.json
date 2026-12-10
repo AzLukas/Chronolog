@@ -1,0 +1,550 @@
+{
+ "name": "Star Wars",
+ "title": "Cronología de Star Wars para marcar",
+ "intro": "Todas las películas y series de Star Wars, y los principales videojuegos, en orden cronológico: de la Alta República a El ascenso de Skywalker. Con episodios sueltos para marcar (a diciembre de 2026).",
+ "variants": {
+  "films": {
+   "t": "Solo películas",
+   "d": "{n} películas, la historia principal"
+  },
+  "key": {
+   "t": "Películas + series clave",
+   "d": "Con The Clone Wars, Obi-Wan Kenobi, Rebels, Andor, The Mandalorian y Ahsoka"
+  },
+  "official": {
+   "t": "Todas las películas y series",
+   "d": "Las {n} películas y series"
+  }
+ },
+ "soon": {
+  "ahs2": {
+   "t": "Ahsoka – Temporada 2"
+  },
+  "sf": {
+   "t": "Star Wars: Starfighter"
+  }
+ },
+ "sp": {},
+ "faq": [
+  [
+   "¿Qué significan ABY y DBY?",
+   "ABY = antes de la batalla de Yavin, DBY = después de la batalla de Yavin, es decir, la destrucción de la primera Estrella de la Muerte en el Episodio IV. Así cuenta los años Star Wars."
+  ],
+  [
+   "¿Orden cronológico o de estreno?",
+   "Si es tu primera vez con Star Wars, suele ser mejor empezar por el Episodio IV (orden de estreno): así el gran giro del Episodio V impacta más. El orden cronológico vale la pena si ya conoces las películas."
+  ],
+  [
+   "¿Por qué The Clone Wars está tan troceada?",
+   "Los episodios no se estrenaron en el orden de la historia. Esta lista los ordena según ocurren de verdad, por eso algunos saltan de un lado a otro."
+  ],
+  [
+   "¿Tengo que jugar a los videojuegos?",
+   "No. Forman parte de la historia oficial, pero solo aparecen si marcas «Incluir videojuegos» en el resumen. El tiempo de juego es una estimación aproximada de la historia principal."
+  ],
+  [
+   "¿Hay escenas tras los créditos?",
+   "Casi nunca en Star Wars. Excepciones en esta lista: The Mandalorian, episodio 2x8 (¡quédate!) y El libro de Boba Fett, episodio 7."
+  ]
+ ],
+ "eras": {
+  "hohe": {
+   "t": "La Alta República y antes",
+   "p": "Los Jedi en la cima de su poder, mucho antes de que empiece la saga Skywalker.",
+   "y": "hasta 32 ABY"
+  },
+  "fall": {
+   "t": "La caída de los Jedi",
+   "p": "Anakin Skywalker, las Guerras Clon y el ascenso del Emperador.",
+   "y": "32–19 ABY"
+  },
+  "imperium": {
+   "t": "El reinado del Imperio",
+   "p": "Los Jedi casi han desaparecido. En secreto se forma la Rebelión.",
+   "y": "19–0 ABY"
+  },
+  "rebellion": {
+   "t": "La era de la Rebelión",
+   "p": "Luke, Leia y Han contra Darth Vader y la Estrella de la Muerte.",
+   "y": "0–4 DBY"
+  },
+  "republik": {
+   "t": "La Nueva República",
+   "p": "Tras la caída del Imperio: mandalorianos, cazarrecompensas y restos del Imperio.",
+   "y": "9–11 DBY"
+  },
+  "ordnung": {
+   "t": "El ascenso de la Primera Orden",
+   "p": "Treinta años después: Rey, Finn, Kylo Ren y el final de la saga Skywalker.",
+   "y": "34–35 DBY"
+  }
+ },
+ "items": {
+  "_tcw": {
+   "m": "Anakin Skywalker, Ahsoka Tano, Obi-Wan Kenobi, Captain Rex, Count Dooku, Maul",
+   "c": "No hay escena tras los créditos.",
+   "d": "Las Guerras Clon de cerca: Anakin, Obi-Wan, su padawan Ahsoka y los soldados clon luchan contra los separatistas en muchos frentes.",
+   "w": "El corazón de la historia entre los Episodios II y III. Sin The Clone Wars, Rebels, The Bad Batch y Ahsoka se entienden a medias.",
+   "t": "The Clone Wars"
+  },
+  "_toj": {
+   "m": "Ahsoka Tano, Count Dooku, Qui-Gon Jinn, Yaddle",
+   "c": "No hay escena tras los créditos.",
+   "d": "Episodios animados cortos sobre Jedi de distintas épocas, sobre todo Ahsoka Tano y el Conde Dooku.",
+   "w": "Un buen extra, no es necesario para la historia principal.",
+   "t": "Tales of the Jedi"
+  },
+  "_toe": {
+   "m": "Morgan Elsbeth, Barriss Offee, Gran Inquisidor",
+   "c": "No hay escena tras los créditos.",
+   "d": "Episodios animados cortos sobre dos mujeres del lado oscuro: Morgan Elsbeth y Barriss Offee.",
+   "w": "Contexto para Ahsoka y los Inquisidores. Opcional.",
+   "t": "Tales of the Empire"
+  },
+  "_tuw": {
+   "m": "Asajj Ventress, Cad Bane",
+   "c": "No hay escena tras los créditos.",
+   "d": "Episodios animados cortos sobre dos villanos: la exasesina Asajj Ventress y el cazarrecompensas Cad Bane.",
+   "w": "Un buen extra para fans de The Clone Wars. Opcional.",
+   "t": "Tales of the Underworld"
+  },
+  "_reb": {
+   "m": "Ezra Bridger, Kanan Jarrus, Hera Syndulla, Sabine Wren, Ahsoka Tano, Gran Almirante Thrawn",
+   "c": "No hay escena tras los créditos.",
+   "d": "Una pequeña tripulación a bordo de la nave Ghost lucha contra el Imperio: el germen de la Rebelión.",
+   "w": "Imprescindible para la serie Ahsoka, que la continúa directamente.",
+   "t": "Star Wars Rebels"
+  },
+  "_mando": {
+   "m": "Din Djarin, Grogu, Bo-Katan Kryze, Moff Gideon, Cara Dune",
+   "c": "No hay escena tras los créditos.",
+   "d": "Un mandaloriano solitario y el expósito Grogu recorren la galaxia tras la caída del Imperio.",
+   "w": "Punto de partida de la era de la Nueva República. Base para la película y Ahsoka.",
+   "t": "The Mandalorian"
+  },
+  "_res": {
+   "m": "Kazuda Xiono, Poe Dameron, Captain Phasma, Neeku",
+   "c": "No hay escena tras los créditos.",
+   "d": "El joven piloto Kaz espía para la Resistencia en una estación de repostaje, justo antes de que ataque la Primera Orden.",
+   "w": "Serie animada ligera para público joven. No es necesaria para las películas.",
+   "t": "Star Wars Resistance"
+  },
+  "aco": {
+   "t": "The Acolyte",
+   "y": "132 ABY",
+   "m": "Maestro Sol, Osha, Mae, Qimir",
+   "c": "No hay escena tras los créditos.",
+   "d": "Una serie de misteriosos asesinatos de Jedi lleva a un Maestro Jedi hasta su antigua aprendiz, en pleno apogeo de la Alta República.",
+   "w": "Transcurre unos cien años antes del Episodio I y muestra a los Jedi en la cima de su poder."
+  },
+  "toj1": {
+   "t": "Tales of the Jedi (Episodios 2, 3 y 1)",
+   "y": "Décadas antes del Episodio I",
+   "n": "Los episodios 2 y 3 muestran al joven Dooku; el 1, la infancia de Ahsoka."
+  },
+  "toj2": {
+   "t": "Tales of the Jedi (Episodio 4)",
+   "y": "32 ABY",
+   "n": "Dooku tras la muerte de Qui-Gon, poco después del Episodio I."
+  },
+  "toj3": {
+   "t": "Tales of the Jedi (Episodios 5 y 6)",
+   "y": "19 ABY",
+   "n": "Ahsoka tras el final de las Guerras Clon."
+  },
+  "tuw2": {
+   "t": "Tales of the Underworld (Episodios 4–6)",
+   "y": "Juventud de Cad Bane",
+   "n": "Los episodios de Cad Bane: transcurren en su juventud, mucho antes de las Guerras Clon."
+  },
+  "tuw1": {
+   "t": "Tales of the Underworld (Episodios 1–3)",
+   "y": "Poco después de las Guerras Clon",
+   "n": "Los episodios de Ventress: transcurren después de las Guerras Clon."
+  },
+  "toe1": {
+   "t": "Tales of the Empire (Episodio 1)",
+   "y": "Guerras Clon",
+   "n": "El pasado de Morgan Elsbeth durante las Guerras Clon."
+  },
+  "toe2": {
+   "t": "Tales of the Empire (Episodios 4–5)",
+   "y": "19 ABY",
+   "n": "Barriss Offee poco después de la caída de los Jedi."
+  },
+  "toe3": {
+   "t": "Tales of the Empire (Episodio 6)",
+   "y": "Época del Imperio",
+   "n": "Barriss Offee años después."
+  },
+  "toe4": {
+   "t": "Tales of the Empire (Episodio 2)",
+   "y": "Época del Imperio",
+   "n": "Morgan Elsbeth bajo el Imperio."
+  },
+  "toe5": {
+   "t": "Tales of the Empire (Episodio 3)",
+   "y": "Época de la Nueva República",
+   "n": "Morgan Elsbeth tras la caída del Imperio."
+  },
+  "tpm": {
+   "t": "Star Wars: Episodio I – La amenaza fantasma",
+   "y": "32 ABY",
+   "m": "Qui-Gon Jinn, Obi-Wan Kenobi, Anakin Skywalker, Padmé Amidala, Darth Maul, Palpatine",
+   "c": "No hay escena tras los créditos.",
+   "d": "Dos Jedi descubren al joven Anakin Skywalker en Tatooine mientras un Sith oculto sacude la República.",
+   "w": "El comienzo de la saga Skywalker."
+  },
+  "aotc": {
+   "t": "Star Wars: Episodio II – El ataque de los clones",
+   "y": "22 ABY",
+   "m": "Anakin Skywalker, Padmé Amidala, Obi-Wan Kenobi, Count Dooku, Jango Fett",
+   "c": "No hay escena tras los créditos.",
+   "d": "Diez años después: Anakin protege a Padmé, Obi-Wan descubre un ejército clon secreto y empieza la guerra.",
+   "w": "El comienzo de las Guerras Clon."
+  },
+  "tcwf": {
+   "t": "Star Wars: The Clone Wars (película)",
+   "y": "22 ABY",
+   "m": "Anakin Skywalker, Ahsoka Tano, Obi-Wan Kenobi, Jabba the Hutt",
+   "c": "No hay escena tras los créditos.",
+   "d": "Anakin recibe una aprendiz: Ahsoka Tano. Juntos deben rescatar al hijo secuestrado de Jabba el Hutt.",
+   "w": "El arranque de la serie The Clone Wars."
+  },
+  "tcw01": {
+   "t": "The Clone Wars – Episodio 2x16",
+   "y": "22–19 ABY",
+   "n": "Transcurre antes de la película de The Clone Wars; por eso este episodio va primero."
+  },
+  "tcw02": {
+   "t": "The Clone Wars – Episodio 1x16",
+   "y": "22–19 ABY",
+   "n": "También transcurre antes de la película."
+  },
+  "tcw05": {
+   "t": "The Clone Wars – Episodios 1x1–1x21 (sin 1x16)",
+   "y": "22–19 ABY",
+   "n": "Casi toda la temporada 1 seguida. El episodio 1x16 ya lo has visto antes."
+  },
+  "tcw18": {
+   "t": "The Clone Wars – Episodios 4x1–4x19",
+   "y": "22–19 ABY",
+   "n": "A partir de aquí, la temporada 4 va casi seguida."
+  },
+  "tcw25": {
+   "t": "The Clone Wars – Episodios 7x1–7x4",
+   "y": "22–19 ABY",
+   "n": "El arco de The Bad Batch (7x1–7x4) transcurre después de los episodios 7x5–7x8."
+  },
+  "tcw26": {
+   "t": "The Clone Wars – Episodios 7x9–7x12",
+   "y": "22–19 ABY",
+   "n": "El gran final, paralelo al Episodio III. Míralo sin falta después de la película."
+  },
+  "rots": {
+   "t": "Star Wars: Episodio III – La venganza de los Sith",
+   "y": "19 ABY",
+   "m": "Anakin Skywalker, Obi-Wan Kenobi, Padmé Amidala, Palpatine, Yoda",
+   "c": "No hay escena tras los créditos.",
+   "d": "Las Guerras Clon terminan, Anakin se convierte en Darth Vader y la República se transforma en el Imperio.",
+   "w": "El punto de inflexión de toda la saga."
+  },
+  "tbb": {
+   "t": "The Bad Batch",
+   "y": "19–18 ABY",
+   "m": "Hunter, Wrecker, Tech, Echo, Omega, Crosshair",
+   "c": "No hay escena tras los créditos.",
+   "d": "Un escuadrón de clones especiales se niega a obedecer al Imperio tras la guerra y se lleva a una niña misteriosa.",
+   "w": "Muestra cómo la República se convierte en el Imperio. Opcional, pero muy querida."
+  },
+  "maul": {
+   "t": "Maul – Shadow Lord (Temporada 1)",
+   "y": "aprox. 18 ABY",
+   "m": "Maul, Devon Izara, Eeko-Dio Daki, Captain Lawson",
+   "c": "No hay escena tras los créditos.",
+   "d": "Maul reconstruye su sindicato criminal en un planeta lejos del Imperio y conoce a una joven aprendiz Jedi desilusionada.",
+   "w": "El camino de Maul entre The Clone Wars y Solo. Opcional."
+  },
+  "jfo": {
+   "t": "Star Wars Jedi: Fallen Order (videojuego)",
+   "y": "14 ABY",
+   "m": "Cal Kestis, BD-1, Cere Junda, Segunda Hermana",
+   "d": "El padawan Jedi Cal Kestis se esconde del Imperio hasta que encuentra un holocrón que podría salvar a los Jedi.",
+   "w": "Videojuego. Forma parte de la historia oficial, pero es opcional."
+  },
+  "solo": {
+   "t": "Solo: A Star Wars Story",
+   "y": "13–10 ABY",
+   "m": "Han Solo, Chewbacca, Lando Calrissian, Qi’ra, Beckett",
+   "c": "No hay escena tras los créditos.",
+   "d": "El joven Han Solo conoce a Chewbacca, gana el Halcón Milenario y planea su primer gran golpe.",
+   "w": "La historia de origen de Han. No es necesaria para la historia principal."
+  },
+  "obi": {
+   "t": "Obi-Wan Kenobi",
+   "y": "9 ABY",
+   "m": "Obi-Wan Kenobi, Darth Vader, la joven Leia, Reva",
+   "c": "No hay escena tras los créditos.",
+   "d": "Obi-Wan vive escondido en Tatooine hasta que debe intervenir una última vez y se enfrenta de nuevo a Vader.",
+   "w": "Une los Episodios III y IV."
+  },
+  "jsv": {
+   "t": "Star Wars Jedi: Survivor (videojuego)",
+   "y": "9 ABY",
+   "m": "Cal Kestis, BD-1, Cere Junda, Bode Akuna",
+   "d": "Cinco años después de Fallen Order, Cal Kestis busca un lugar donde él y sus amigos puedan escapar del Imperio.",
+   "w": "Videojuego, secuela de Fallen Order. Opcional."
+  },
+  "reb1": {
+   "t": "Star Wars Rebels (Temporada 1–2)",
+   "y": "5–3 ABY",
+   "n": "Temporadas 1 y 2: Ahsoka reaparece."
+  },
+  "reb2": {
+   "t": "Star Wars Rebels (Temporada 3–4)",
+   "y": "2–0 ABY",
+   "n": "Temporadas 3 y 4: entra en juego Thrawn. El epílogo lleva directamente a Ahsoka."
+  },
+  "andor": {
+   "t": "Andor (Temporada 1–2)",
+   "y": "5–0 ABY",
+   "m": "Cassian Andor, Mon Mothma, Luthen Rael, Dedra Meero, K-2SO",
+   "c": "No hay escena tras los créditos.",
+   "d": "Un ladrón llamado Cassian Andor se convierte poco a poco en rebelde. Seria, política y sin Jedi.",
+   "w": "Conduce directamente a Rogue One. Muchos la consideran la mejor serie de Star Wars."
+  },
+  "vim": {
+   "t": "Vader Immortal (videojuego)",
+   "y": "Entre el Episodio III y el IV",
+   "m": "Darth Vader, ZO-E3, Vaneé",
+   "d": "Aventura en realidad virtual: como contrabandista en Mustafar, te ves envuelto en los planes de Darth Vader.",
+   "w": "Videojuego para gafas de realidad virtual. Opcional."
+  },
+  "ro": {
+   "t": "Rogue One: A Star Wars Story",
+   "y": "0 ABY",
+   "m": "Jyn Erso, Cassian Andor, K-2SO, Orson Krennic, Darth Vader",
+   "c": "No hay escena tras los créditos.",
+   "d": "Un grupo de rebeldes intenta robar los planos de la Estrella de la Muerte.",
+   "w": "Termina justo antes del Episodio IV."
+  },
+  "anh": {
+   "t": "Star Wars: Episodio IV – Una nueva esperanza",
+   "y": "0 ABY",
+   "m": "Luke Skywalker, Leia Organa, Han Solo, Obi-Wan Kenobi, Darth Vader",
+   "c": "No hay escena tras los créditos.",
+   "d": "El granjero Luke Skywalker se ve arrastrado a la lucha contra el Imperio y la Estrella de la Muerte.",
+   "w": "La película con la que empezó todo en 1977."
+  },
+  "esb": {
+   "t": "Star Wars: Episodio V – El Imperio contraataca",
+   "y": "3 DBY",
+   "m": "Luke Skywalker, Leia Organa, Han Solo, Yoda, Darth Vader, Lando Calrissian",
+   "c": "No hay escena tras los créditos.",
+   "d": "El Imperio persigue a los rebeldes, Luke busca al Maestro Yoda y descubre algo que lo cambia todo.",
+   "w": "Considerada por muchos la mejor película de Star Wars."
+  },
+  "out": {
+   "t": "Star Wars Outlaws (videojuego)",
+   "y": "3 DBY",
+   "m": "Kay Vess, Nix, ND-5, Jabba the Hutt",
+   "d": "La ladrona Kay Vess y su compañero Nix intentan un gran golpe en los bajos fondos de la galaxia.",
+   "w": "Videojuego de mundo abierto. Opcional."
+  },
+  "rotj": {
+   "t": "Star Wars: Episodio VI – El retorno del Jedi",
+   "y": "4 DBY",
+   "m": "Luke Skywalker, Leia Organa, Han Solo, Darth Vader, Emperador Palpatine",
+   "c": "No hay escena tras los créditos.",
+   "d": "Rescatan a Han, los rebeldes atacan la segunda Estrella de la Muerte y Luke se enfrenta a Vader y al Emperador.",
+   "w": "El cierre de la trilogía original."
+  },
+  "bf2": {
+   "t": "Star Wars Battlefront II (videojuego)",
+   "y": "4 DBY",
+   "m": "Iden Versio, Del Meeko, Luke Skywalker",
+   "d": "La campaña cuenta la historia de Iden Versio, una soldado imperial de élite, tras la batalla de Endor.",
+   "w": "Videojuego. La campaña forma parte de la historia oficial. Opcional."
+  },
+  "sqd": {
+   "t": "Star Wars: Squadrons (videojuego)",
+   "y": "4–5 DBY",
+   "m": "Lindon Javes, Hera Syndulla, Terisa Kerrill",
+   "d": "Juego de pilotos: vuelas alternativamente para la Nueva República y para el Imperio.",
+   "w": "Videojuego. Opcional."
+  },
+  "mando1": {
+   "t": "The Mandalorian (1x1–2x4)",
+   "y": "9 DBY",
+   "n": "La temporada 1 y la primera mitad de la temporada 2."
+  },
+  "mando2": {
+   "t": "The Mandalorian (2x5–2x8)",
+   "y": "9 DBY",
+   "c": "En el episodio 2x8, quédate tras los créditos: la escena lleva directamente a El libro de Boba Fett.",
+   "n": "Segunda mitad de la temporada 2."
+  },
+  "mando3": {
+   "t": "The Mandalorian (Temporada 3)",
+   "y": "9 DBY",
+   "n": "Mira primero El libro de Boba Fett: allí pasa algo importante para Din Djarin."
+  },
+  "bobf": {
+   "t": "El libro de Boba Fett",
+   "y": "9 DBY",
+   "m": "Boba Fett, Fennec Shand, Din Djarin, Grogu",
+   "c": "El episodio 7 tiene una escena corta durante los créditos. Sin spoilers.",
+   "d": "Boba Fett quiere hacerse con el antiguo imperio de Jabba en Tatooine. A partir de la mitad también aparece el mandaloriano.",
+   "w": "Los episodios 5 a 7 son importantes para la temporada 3 de The Mandalorian."
+  },
+  "mag": {
+   "t": "The Mandalorian & Grogu",
+   "y": "Tras la temporada 3",
+   "m": "Din Djarin, Grogu, Ward, Rotta the Hutt",
+   "c": "No hay escena tras los créditos.",
+   "d": "Din Djarin y Grogu emprenden una nueva aventura para la Nueva República: la primera película de Star Wars en cines desde 2019.",
+   "w": "Continúa The Mandalorian en la gran pantalla."
+  },
+  "ahs": {
+   "t": "Ahsoka (Temporada 1)",
+   "y": "aprox. 9–11 DBY",
+   "m": "Ahsoka Tano, Sabine Wren, Hera Syndulla, Baylan Skoll, Thrawn",
+   "c": "No hay escena tras los créditos.",
+   "d": "Ahsoka Tano busca al Gran Almirante Thrawn y a Ezra Bridger, desaparecido desde Rebels.",
+   "w": "Continuación directa de Rebels. La temporada 2 llega en enero de 2027."
+  },
+  "skc": {
+   "t": "Skeleton Crew",
+   "y": "aprox. 9 DBY",
+   "m": "Wim, Fern, Neel, KB, Jod Na Nawood",
+   "c": "No hay escena tras los créditos.",
+   "d": "Cuatro niños se pierden en la galaxia con una nave y buscan el camino de vuelta a casa.",
+   "w": "Aventura al estilo de los años 80. No es necesaria para la historia principal.",
+   "n": "Transcurre más o menos a la vez que The Mandalorian y Ahsoka; el orden sigue la cronología oficial."
+  },
+  "res2": {
+   "t": "Star Wars Resistance (1x20–1x21)",
+   "y": "34 DBY",
+   "n": "El final de la temporada 1 transcurre durante El despertar de la Fuerza."
+  },
+  "bfr": {
+   "t": "Battlefront II: Resurrection (DLC)",
+   "y": "34 DBY",
+   "m": "Iden Versio, Kylo Ren",
+   "d": "Una breve ampliación de la campaña de Battlefront II: Iden Versio justo antes de El despertar de la Fuerza.",
+   "w": "Ampliación gratuita de Battlefront II. Opcional."
+  },
+  "tfa": {
+   "t": "Star Wars: El despertar de la Fuerza",
+   "y": "34 DBY",
+   "m": "Rey, Finn, Poe Dameron, Kylo Ren, Han Solo, Leia Organa",
+   "c": "No hay escena tras los créditos.",
+   "d": "Treinta años después del Episodio VI, la chatarrera Rey y el soldado desertor Finn se ven arrastrados a la lucha contra la Primera Orden.",
+   "w": "El comienzo de la trilogía de secuelas."
+  },
+  "tlj": {
+   "t": "Star Wars: Los últimos Jedi",
+   "y": "34 DBY",
+   "m": "Rey, Luke Skywalker, Kylo Ren, Poe Dameron, Leia Organa",
+   "c": "No hay escena tras los créditos.",
+   "d": "Rey busca a Luke Skywalker mientras la Resistencia huye de la Primera Orden.",
+   "w": "La parte central de la trilogía de secuelas."
+  },
+  "tros": {
+   "t": "Star Wars: El ascenso de Skywalker",
+   "y": "35 DBY",
+   "m": "Rey, Kylo Ren, Finn, Poe Dameron, Palpatine",
+   "c": "No hay escena tras los créditos.",
+   "d": "La batalla final entre la Resistencia y la Primera Orden, y el final de la saga Skywalker.",
+   "w": "El cierre de la saga Skywalker."
+  },
+  "tcw03": {
+   "t": "The Clone Wars – Episodio 3x1",
+   "y": "22–19 ABY"
+  },
+  "tcw04": {
+   "t": "The Clone Wars – Episodio 3x3",
+   "y": "22–19 ABY"
+  },
+  "tcw06": {
+   "t": "The Clone Wars – Episodios 2x1–2x3",
+   "y": "22–19 ABY"
+  },
+  "tcw07": {
+   "t": "The Clone Wars – Episodios 2x17–2x19",
+   "y": "22–19 ABY"
+  },
+  "tcw08": {
+   "t": "The Clone Wars – Episodios 2x4–2x14",
+   "y": "22–19 ABY"
+  },
+  "tcw09": {
+   "t": "The Clone Wars – Episodios 2x20–2x22",
+   "y": "22–19 ABY"
+  },
+  "tcw10": {
+   "t": "The Clone Wars – Episodios 3x5–3x7",
+   "y": "22–19 ABY"
+  },
+  "tcw11": {
+   "t": "The Clone Wars – Episodio 3x2",
+   "y": "22–19 ABY"
+  },
+  "tcw12": {
+   "t": "The Clone Wars – Episodio 3x4",
+   "y": "22–19 ABY"
+  },
+  "tcw13": {
+   "t": "The Clone Wars – Episodio 3x8",
+   "y": "22–19 ABY"
+  },
+  "tcw14": {
+   "t": "The Clone Wars – Episodio 1x22",
+   "y": "22–19 ABY"
+  },
+  "tcw15": {
+   "t": "The Clone Wars – Episodios 3x9–3x11",
+   "y": "22–19 ABY"
+  },
+  "tcw16": {
+   "t": "The Clone Wars – Episodio 2x15",
+   "y": "22–19 ABY"
+  },
+  "tcw17": {
+   "t": "The Clone Wars – Episodios 3x12–3x22",
+   "y": "22–19 ABY"
+  },
+  "tcw19": {
+   "t": "The Clone Wars – Episodios 4x20–4x22",
+   "y": "22–19 ABY"
+  },
+  "tcw20": {
+   "t": "The Clone Wars – Episodios 5x2–5x13",
+   "y": "22–19 ABY"
+  },
+  "tcw21": {
+   "t": "The Clone Wars – Episodio 5x1",
+   "y": "22–19 ABY"
+  },
+  "tcw22": {
+   "t": "The Clone Wars – Episodios 5x14–5x20",
+   "y": "22–19 ABY"
+  },
+  "tcw23": {
+   "t": "The Clone Wars – Episodios 6x1–6x13",
+   "y": "22–19 ABY"
+  },
+  "tcw24": {
+   "t": "The Clone Wars – Episodios 7x5–7x8",
+   "y": "22–19 ABY"
+  },
+  "res1": {
+   "t": "Star Wars Resistance (1x1–1x19)",
+   "y": "34 DBY"
+  },
+  "res3": {
+   "t": "Star Wars Resistance (Temporada 2)",
+   "y": "34 DBY"
+  }
+ }
+}

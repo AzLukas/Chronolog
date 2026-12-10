@@ -1,0 +1,621 @@
+{
+ "lang": "Deutsch",
+ "locale": "de-DE",
+ "langLabel": "Sprache",
+ "nav": {
+  "start": "Übersicht",
+  "list": "Checkliste",
+  "infos": "Wissenswertes",
+  "profile": "Profil"
+ },
+ "st": {
+  "titles": "Titel komplett",
+  "films": "Filme",
+  "eps": "Serienfolgen",
+  "left": "noch zu schauen",
+  "strip": "Fortschritt pro Titel, antippen zum Hinspringen"
+ },
+ "next": {
+  "label": "Als Nächstes:",
+  "go": "Hinspringen",
+  "done": "Alles geschaut. Respekt!"
+ },
+ "calc": {
+  "h": "Zeit-Rechner",
+  "perDay": "Minuten pro Tag",
+  "variant": "Was willst du schauen?",
+  "day": "1 Tag",
+  "days": "{n} Tage",
+  "sub": "Noch ca. {h} offen. Bei {pd} Minuten täglich bist du am {date} fertig.",
+  "done": "Schon alles geschaut!"
+ },
+ "soon": {
+  "h": "Demnächst",
+  "in": "in {n} Tagen",
+  "tomorrow": "morgen",
+  "today": "heute",
+  "out": "läuft schon",
+  "rel": "Kinostart",
+  "de": "Deutschland",
+  "us": "USA",
+  "relS": "Start auf Disney+"
+ },
+ "start": {
+  "eras": "Fortschritt nach Epoche",
+  "how": "So funktioniert's",
+  "eraDone": "{a} von {b} Titeln komplett",
+  "howto": [
+   [
+    "Abhaken",
+    "Das große Kästchen hakt einen ganzen Titel ab. Bei Serien geht das auch pro Staffel oder Folge, unter „Folgen abhaken“."
+   ],
+   [
+    "Infos aufklappen",
+    "Unter „Infos & Abspann“ steht bei jedem Titel, worum es geht, wer mitspielt, wofür er wichtig ist, ob du den Abspann schauen solltest und ob er etwas Späteres verrät."
+   ],
+   [
+    "Optionale Titel",
+    "Manche Titel gehören nicht offiziell zur Zeitachse. Du kannst sie in der Checkliste ausblenden."
+   ],
+   [
+    "Speichern",
+    "Ohne Profil bleibt dein Fortschritt in diesem Browser. Mit einem Profil (oben rechts) ist er auf jedem Gerät da."
+   ]
+  ]
+ },
+ "list": {
+  "h": "Checkliste",
+  "p": "Alle Filme und Serien in chronologischer Reihenfolge. Oben kannst du auf eine Epoche springen.",
+  "all": "Alle",
+  "allEras": "Alle Epochen",
+  "chooseEra": "Epoche wählen",
+  "stat": "{a} von {b} Titeln komplett · Laufzeit ca. {t}, davon noch {l} offen",
+  "empty": "Nichts passt zu deinem Filter.",
+  "scope": "Umfang"
+ },
+ "f": {
+  "all": "Alle",
+  "films": "Filme",
+  "series": "Serien",
+  "hide": "Gesehene ausblenden",
+  "search": "Titel suchen …",
+  "kind": "Art"
+ },
+ "k": {
+  "Film": "Film",
+  "Serie": "Serie",
+  "Special": "Special",
+  "Spiel": "Videospiel"
+ },
+ "it": {
+  "optional": "optional",
+  "set": "spielt: {y}",
+  "eps": "{a} / {b} Folgen",
+  "mark": "{t} als gesehen markieren",
+  "info": "Infos & Abspann",
+  "epsSum": "Folgen abhaken",
+  "season": "Staffel {n}",
+  "ep": "Folge",
+  "toggle": "alle umschalten",
+  "catch": "Jetzt nachholen:",
+  "catchItem": "die Abspann-Szene von {t}",
+  "and": " und ",
+  "catchOne": "Jetzt verrät sie nichts mehr.",
+  "catchMany": "Jetzt verraten sie nichts mehr.",
+  "approx": "ca.",
+  "spok": "Abspann: kein Spoiler",
+  "spq": "Abspann: unbekannt",
+  "spw": "Abspann-Szene spoilert – Szene später ansehen",
+  "sp0": "Keine Abspann-Szene",
+  "sp1": "Abspann: kleine Szene, kein Spoiler",
+  "sp2": "Abspann: sitzen bleiben, kein Spoiler",
+  "part": "Teil {a} von {b}",
+  "jump": "Spielt etwas früher als der Titel davor – die offizielle Zeitachse ordnet ihn trotzdem hier ein."
+ },
+ "i": {
+  "cast": "Wichtige Figuren",
+  "size": "Umfang",
+  "runtime": "Laufzeit",
+  "released": "Erschienen",
+  "set": "Spielt",
+  "imp": "Wichtig für",
+  "credits": "Abspann",
+  "spoil": "Spoilert später?",
+  "nEps": "{n} Folgen",
+  "parts": " in {n} Abschnitten",
+  "special": "Einzelnes Special",
+  "film": "Spielfilm",
+  "min": "{m} Minuten",
+  "range": "Folgen zwischen {a} und {b} min, zusammen {t}",
+  "avg": "ca. {m} min pro Folge, zusammen ca. {t}",
+  "left": "noch {t} offen",
+  "game": "Videospiel",
+  "play": "ca. {t} Spielzeit (Hauptstory)"
+ },
+ "cr": {
+  "0": "Nicht nötig",
+  "1": "Lohnt sich",
+  "2": "Wichtig",
+  "q": "Unklar"
+ },
+ "sp": {
+  "yes": "Ja – erst später schauen",
+  "no": "Nein",
+  "noD": "Kündigt nur an, was als Nächstes kommt. Verrät nichts aus späteren Titeln der Liste.",
+  "noneD": "Keine Szene, also auch kein Spoiler.",
+  "q": "Unklar",
+  "qD": "Keine gesicherten Infos."
+ },
+ "inf": {
+  "h": "Wissenswertes",
+  "p": "Wie lange alles dauert, ein paar Zahlen und Antworten auf die häufigsten Fragen.",
+  "paths": "Wie viel willst du schauen?",
+  "note": "Laufzeiten mit Abspann. Bei Serienfolgen ist es meist ein Durchschnittswert, deshalb „ca.“.",
+  "faq": "Häufige Fragen",
+  "facts": "Kurzfakten",
+  "fFilms": "Filme",
+  "fSeries": "Serien (offiziell)",
+  "fEps": "Folgen offiziell",
+  "fEpsAll": "Folgen mit optionalen",
+  "fLong": "längster Film: {t}",
+  "fShort": "kürzester Film: {t}",
+  "fDays": "ca. {n} Tage",
+  "fDaysD": "ohne Pause, wirklich alles"
+ },
+ "foot": {
+  "reset": "Alles zurücksetzen",
+  "fan": "Inoffizielles Fan-Projekt – nicht verbunden mit Marvel, Disney oder Lucasfilm. Alle Titel und Marken gehören ihren jeweiligen Inhabern.",
+  "privH": "Datenschutz",
+  "priv": "Ohne Profil wird dein Fortschritt nur in deinem Browser gespeichert. Mit Profil werden dein Benutzername, ein Prüfwert deines Passworts (nicht das Passwort selbst) und deine Häkchen im Speicher dieser Seite abgelegt. Diese Seite zeigt keine Werbung und nutzt keine Tracker; die Plattform claude.ai, auf der sie liegt, hat eigene Datenschutzregeln. Verwende kein Passwort, das du auch woanders nutzt. Dein Profil kannst du jederzeit im Profil löschen.",
+  "asOf": "Stand der Daten: {date}"
+ },
+ "dlg": {
+  "close": "Schließen",
+  "rT": "Alles zurücksetzen?",
+  "rP": "Alle Häkchen dieser Reihe werden gelöscht. Das lässt sich nicht rückgängig machen.",
+  "rYes": "Ja, zurücksetzen",
+  "cancel": "Abbrechen",
+  "ok": "OK"
+ },
+ "home": {
+  "h": "Was willst du schauen?",
+  "p": "Wähle eine Reihe. Du bekommst alle Filme und Serien in der richtigen Reihenfolge zum Abhaken – mit Laufzeiten, Infos ohne Spoiler und einem Schauplan für jeden Tag.",
+  "live": "Verfügbar",
+  "soon": "Kommt bald",
+  "open": "Öffnen",
+  "ideasH": "Das kommt noch",
+  "ideasP": "Diese Reihen kommen nach und nach dazu.",
+  "back": "Alle Reihen",
+  "fr": {
+   "mcu": {
+    "t": "Marvel Cinematic Universe",
+    "d": "Von Captain America im Zweiten Weltkrieg bis Avengers: Doomsday."
+   },
+   "sw": {
+    "t": "Star Wars",
+    "d": "Alle Episoden, Serien und Spiele – von der Hohen Republik bis zum Aufstieg Skywalkers."
+   },
+   "hp": {
+    "t": "Wizarding World",
+    "d": "Harry Potter und Phantastische Tierwesen in der Reihenfolge der Ereignisse."
+   },
+   "lotr": {
+    "t": "Mittelerde",
+    "d": "Der Herr der Ringe, Der Hobbit und Die Ringe der Macht."
+   },
+   "dc": {
+    "t": "DC-Universum",
+    "d": "Das neue DCU und die älteren DC-Filme, getrennt sortiert."
+   },
+   "xmen": {
+    "t": "X-Men",
+    "d": "Die X-Men-Filme mit ihren verschiedenen Zeitlinien."
+   },
+   "trek": {
+    "t": "Star Trek",
+    "d": "Alle Serien und Filme, sortiert nach der Handlungszeit."
+   },
+   "bond": {
+    "t": "James Bond",
+    "d": "Alle 007-Filme, nach Darsteller gruppiert."
+   },
+   "mv": {
+    "t": "Monsterverse",
+    "d": "Godzilla, Kong und Monarch in der richtigen Reihenfolge."
+   },
+   "ff": {
+    "t": "Fast & Furious",
+    "d": "Die Reihe spielt nicht in Erscheinungsreihenfolge – hier richtig sortiert."
+   }
+  },
+  "todo": "{a} von {b} Titeln geschaut",
+  "scope": "Dein Umfang: {v}",
+  "left": "noch {n} Titel · ca. {h}",
+  "done": "Alles geschaut!",
+  "cur": "Aktuell",
+  "stale": "Nicht aktuell",
+  "test": "Test · nur Admin",
+  "new": "Neu: {t}"
+ },
+ "plan": {
+  "h": "Dein Schauplan",
+  "p": "Ab heute, ca. {pd} Minuten pro Tag, Variante „{v}“. Filme werden nicht geteilt – an solchen Tagen wird es etwas länger.",
+  "day": "Tag {n}",
+  "over": "länger als geplant",
+  "mark": "Als geschaut abhaken",
+  "more": "{n} weitere Tage zeigen",
+  "empty": "Für diese Variante ist schon alles geschaut.",
+  "ep": "Folge {a}",
+  "eps": "Folgen {a}–{b}",
+  "sum": "{n} Tage · fertig am {date}"
+ },
+ "prof": {
+  "h": "Dein Profil",
+  "hi": "Hallo, {name}!",
+  "series": "Deine Reihen",
+  "scope": "Umfang: {v}",
+  "open": "Öffnen",
+  "watchedH": "Komplett geschaut",
+  "startedH": "Angefangen",
+  "none": "Noch nichts.",
+  "hours": "geschaut",
+  "left": "noch offen",
+  "films": "Filme",
+  "eps": "Folgen",
+  "guest": "Du bist nicht angemeldet. Dein Fortschritt wird nur in diesem Browser gespeichert.",
+  "loggedIn": "Angemeldet als {name}. Dein Fortschritt liegt in deinem Profil – auf einem anderen Gerät meldest du dich einfach mit Benutzername und Passwort an.",
+  "noDb": "Profile sind gerade nicht erreichbar. Dein Fortschritt bleibt vorerst in diesem Browser.",
+  "createH": "Neues Profil",
+  "createP": "Wähle einen Benutzernamen und ein Passwort. Damit meldest du dich auf jedem Gerät an – auf diesem Gerät bleibst du angemeldet.",
+  "user": "Benutzername",
+  "createBtn": "Profil erstellen",
+  "loginH": "Anmelden",
+  "loginP": "Gib deinen Benutzernamen und dein Passwort ein.",
+  "loginBtn": "Anmelden",
+  "logout": "Abmelden",
+  "errName": "Der Benutzername braucht 3 bis 20 Zeichen: Buchstaben, Zahlen, _ oder -.",
+  "errTaken": "Dieser Benutzername ist schon vergeben.",
+  "errNet": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
+  "busy": "Einen Moment …",
+  "took": "Dein bisheriger Fortschritt aus diesem Browser wurde ins Profil übernommen.",
+  "pw": "Passwort",
+  "pw2": "Passwort wiederholen",
+  "pwCur": "Aktuelles Passwort (oder alter Key)",
+  "pwNew": "Neues Passwort",
+  "changePw": "Passwort ändern",
+  "savePw": "Speichern",
+  "pwSaved": "Passwort geändert.",
+  "pwNote": "Merk dir dein Passwort gut – es lässt sich nicht zurücksetzen.",
+  "show": "anzeigen",
+  "errPw": "Das Passwort braucht mindestens 8 Zeichen.",
+  "errPw2": "Die Passwörter stimmen nicht überein.",
+  "errLogin": "Benutzername oder Passwort stimmt nicht.",
+  "legacy": "Du hast dich noch mit deinem alten Key angemeldet. Leg jetzt ein Passwort fest, das du dir merken kannst.",
+  "del": "Profil löschen",
+  "delT": "Profil wirklich löschen?",
+  "delP": "Dein Benutzername, dein Fortschritt, deine Stimmen und dein Vorschläge-Chat werden gelöscht. Das lässt sich nicht rückgängig machen.",
+  "delYes": "Ja, löschen",
+  "noWrite": "Auf dieser Seite kannst du gerade kein Profil anlegen oder speichern. Dein Fortschritt bleibt in diesem Browser.",
+  "admin": "Admin",
+  "tabLogin": "Anmelden",
+  "tabCreate": "Registrieren",
+  "noAcc": "Noch kein Konto?",
+  "hasAcc": "Schon ein Konto?",
+  "more": "+ {n} weitere anzeigen",
+  "delDone": "Deine Daten wurden gelöscht.",
+  "delDoneT": "Profil gelöscht",
+  "delDoneP": "Dein Konto mit Fortschritt, Stimmen und Vorschläge-Chat wurde gelöscht. Du bist jetzt abgemeldet.",
+  "noSeries": "Hier erscheinen deine Reihen, sobald du den ersten Titel abgehakt hast.",
+  "noSeriesL": "Reihe auswählen →"
+ },
+ "tagline": "Filmreihen in der richtigen Reihenfolge schauen und abhaken",
+ "navS": {
+  "start": "Übersicht",
+  "list": "Liste",
+  "infos": "Infos"
+ },
+ "toast": {
+  "marked": "„{t}“ abgehakt",
+  "unmarked": "„{t}“ wieder offen",
+  "day": "Tag abgehakt",
+  "reset": "Fortschritt zurückgesetzt",
+  "undo": "Rückgängig",
+  "undone": "Rückgängig gemacht"
+ },
+ "theme": {
+  "label": "Darstellung",
+  "system": "Automatisch",
+  "dark": "Dunkel",
+  "light": "Hell"
+ },
+ "onb": {
+  "h": "Wie viel willst du schauen?",
+  "p": "Du kannst das später jederzeit unter „Umfang“ ändern.",
+  "rec": "Empfohlen",
+  "go": "Los geht's"
+ },
+ "cont": {
+  "h": "Weiterschauen",
+  "start": "Los geht's mit",
+  "next": "Als Nächstes",
+  "mark": "Als geschaut abhaken",
+  "open": "In der Liste zeigen",
+  "c2": "Bis ganz zum Ende sitzen bleiben – im Abspann kommt etwas Wichtiges.",
+  "c1": "Im Abspann wartet ein kleiner Gag.",
+  "c0": "Den Abspann kannst du überspringen.",
+  "cq": "Lass den Abspann zur Sicherheit laufen.",
+  "sp": "Achtung: Die Abspann-Szene erst später schauen – sie verrät etwas aus einem späteren Film.",
+  "done": "Alles geschaut!"
+ },
+ "plat": {
+  "dp": "Disney+",
+  "buy": "Kauf/Leihe",
+  "cin": "Im Kino",
+  "label": "Wo schauen",
+  "note": "Verfügbarkeit kann je nach Land abweichen.",
+  "jw": "Wo streamen?",
+  "jwNote": "Zeigt die aktuellen Anbieter in Deutschland auf JustWatch (externe Seite)."
+ },
+ "rate": {
+  "label": "Deine Bewertung",
+  "seen": "Gesehen am {date}",
+  "star": "{n} von 5 Sternen",
+  "seenL": "Gesehen am",
+  "saved": "Datum gespeichert"
+ },
+ "stats": {
+  "recentH": "Zuletzt gesehen",
+  "streakL": "Tage am Stück",
+  "avgL": "Ø Bewertung"
+ },
+ "cele": {
+  "era": "{t} geschafft!",
+  "all": "{t} komplett geschaut!",
+  "sub": "Stark – weiter so."
+ },
+ "share": {
+  "btn": "Fortschritt teilen",
+  "h": "Dein Fortschritt als Bild",
+  "p": "Speichere das Bild, oder halte es gedrückt bzw. nutze einen Rechtsklick, um es zu teilen.",
+  "save": "Bild speichern",
+  "saved": "Gespeichert.",
+  "fail": "Speichern ging gerade nicht – halte das Bild gedrückt oder nutze einen Rechtsklick.",
+  "watched": "geschaut",
+  "titles": "Titel komplett",
+  "hours": "Stunden geschaut"
+ },
+ "vote": {
+  "btn": "Will ich!",
+  "voted": "Gewünscht",
+  "count": "{n} Stimmen",
+  "count1": "1 Stimme",
+  "hint": "Stimm ab, welche Reihe als Nächstes kommen soll.",
+  "fail": "Abstimmen ist gerade nicht möglich.",
+  "login": "Zum Abstimmen musst du bei claude.ai angemeldet sein."
+ },
+ "order": {
+  "label": "Reihenfolge",
+  "chrono": "Chronologisch",
+  "release": "Nach Erscheinen",
+  "relH": "Nach Erscheinen",
+  "relP": "Alle Titel in der Reihenfolge, in der sie herauskamen – ideal fürs erste Mal. Abspann-Szenen spoilern hier nichts."
+ },
+ "imp": {
+  "label": "Serien",
+  "all": "Alle Serien",
+  "must": "Nur Pflicht",
+  "nofun": "Ohne reinen Spaß",
+  "tmust": "Wichtig für die Story",
+  "topt": "Optional",
+  "tfun": "Reiner Spaß"
+ },
+ "ov": {
+  "left": "noch {h}",
+  "next": "Als Nächstes: {t}",
+  "done": "Geschafft!",
+  "sum": "Noch {n} Titel · ca. {h} · Als Nächstes: {t}"
+ },
+ "ics": {
+  "btn": "In den Kalender",
+  "saved": "Kalender-Datei gespeichert",
+  "copyT": "Kalender-Eintrag",
+  "copyP": "Speichern hat nicht geklappt. Kopiere den Text in eine Datei mit der Endung .ics und öffne sie.",
+  "sum": "Kinostart: {t}",
+  "sumS": "Start: {t}",
+  "from": "Eintrag von Chronolog – deiner Checkliste, um Film-Reihen in der richtigen Reihenfolge zu schauen.",
+  "alarm": "Morgen im Kino: {t}",
+  "alarmS": "Morgen auf Disney+: {t}"
+ },
+ "run": {
+  "btn": "Neuer Durchgang",
+  "T": "Neuen Durchgang starten?",
+  "P": "Alle Häkchen dieser Reihe werden entfernt. Bewertungen, Datumsangaben und deine Statistik bleiben erhalten.",
+  "yes": "Ja, neu starten",
+  "n": "Durchgang {n}",
+  "done": "Durchgang {n} gestartet – viel Spaß!"
+ },
+ "later": {
+  "h": "Kommt noch",
+  "p": "Daran wird gearbeitet. Es kommt irgendwann, ein Datum gibt es noch nicht.",
+  "items": [
+   [
+    "Suche nach Figuren",
+    "Finde alle Titel mit Loki, Nick Fury und Co."
+   ],
+   [
+    "Kurz-Zusammenfassungen",
+    "Ein spoilerfreier Satz vor jedem Film: Was solltest du noch wissen?"
+   ],
+   [
+    "Mit Freunden vergleichen",
+    "Fortschritt nebeneinander sehen – nur, wenn beide das erlauben."
+   ]
+  ]
+ },
+ "tour": {
+  "askH": "Kurze Tour?",
+  "askP": "Wir zeigen dir in einer Minute, wie Chronolog funktioniert.",
+  "yes": "Tour starten",
+  "no": "Nein danke",
+  "back": "Zurück",
+  "next": "Weiter",
+  "done": "Los geht's",
+  "end": "Tour beenden",
+  "again": "Tour noch mal ansehen",
+  "count": "{a} von {b}",
+  "steps": [
+   [
+    "Willkommen bei Chronolog",
+    "Hier hakst du Filmreihen in der richtigen Reihenfolge ab. Die Tour dauert nur eine Minute."
+   ],
+   [
+    "Reihe wählen",
+    "Tippe auf eine Reihe, um ihre Zeitachse zu öffnen. Weitere Reihen kommen nach und nach dazu."
+   ],
+   [
+    "Sprache, Design, Profil",
+    "Oben rechts stellst du Hell oder Dunkel und die Sprache ein. Im Profil speicherst du deinen Fortschritt für alle Geräte."
+   ],
+   [
+    "Dein Fortschritt",
+    "Hier siehst du, wie viel du schon geschaut hast und wie viel noch fehlt."
+   ],
+   [
+    "Wie viel willst du schauen?",
+    "Nur die Filme, mit den wichtigsten Serien oder wirklich alles. Du kannst das jederzeit ändern."
+   ],
+   [
+    "Dein Tagesplan",
+    "Gib ein, wie viele Minuten du pro Tag schauen willst. Die Seite rechnet aus, wann du fertig bist, und plant jeden Tag."
+   ],
+   [
+    "Abhaken",
+    "Mit dem Kästchen hakst du einen Titel ab. Unter „Infos & Abspann“ steht, worum es geht und ob du nach dem Abspann sitzen bleiben solltest. Bei Serien geht es auch Folge für Folge."
+   ],
+   [
+    "Filtern und suchen",
+    "Wähle eine Epoche, wechsle zwischen chronologisch und nach Erscheinen oder suche nach einem Titel."
+   ],
+   [
+    "Navigation",
+    "Hier wechselst du zwischen Übersicht, Checkliste und Wissenswertes."
+   ],
+   [
+    "Fertig!",
+    "Viel Spaß beim Schauen. Die Tour findest du jederzeit wieder unter „Wissenswertes“."
+   ]
+  ]
+ },
+ "act": {
+  "set": "Als aktive Reihe festlegen",
+  "on": "Aktive Reihe ✓",
+  "label": "Aktiv",
+  "done": "„{t}“ ist jetzt deine aktive Reihe",
+  "off": "Keine aktive Reihe mehr",
+  "more": "Mehr",
+  "moreP": "„Neuer Durchgang“ fängt von vorn an und zählt die bisher geschauten Stunden weiter. „Alles zurücksetzen“ löscht den Fortschritt dieser Reihe komplett, auch Bewertungen und Daten."
+ },
+ "today": {
+  "btn": "Heute schauen",
+  "h": "Heute schauen",
+  "p": "Dein Plan für heute · {t} (bei {pd} Minuten am Tag)",
+  "mark": "Alles als geschaut abhaken"
+ },
+ "cal": {
+  "h": "In den Kalender",
+  "google": "Google Kalender",
+  "outlook": "Outlook.com",
+  "office": "Outlook (Arbeit/Schule)",
+  "file": "Apple Kalender & andere (Datei)",
+  "note": "Google und Outlook öffnen den fertigen Termin – dort nur noch speichern. Für Apple Kalender und andere Apps wird eine Kalender-Datei gespeichert; öffne sie danach, um den Termin zu übernehmen."
+ },
+ "games": {
+  "l": "Videospiele einbeziehen",
+  "s": "Videospiele"
+ },
+ "fb": {
+  "h": "Vorschläge & Feedback",
+  "p": "Schreib uns, was dir fehlt oder was besser sein könnte. Die Antwort erscheint hier. Bitte keine privaten Daten schreiben.",
+  "empty": "Noch keine Nachrichten. Leg einfach los!",
+  "ph": "Dein Vorschlag …",
+  "send": "Senden",
+  "sent": "Gesendet",
+  "fail": "Das hat nicht geklappt. Versuch es später noch mal.",
+  "team": "Chronolog-Team",
+  "you": "Du"
+ },
+ "adm": {
+  "h": "Admin-Bereich",
+  "hMod": "Moderation",
+  "inbox": "Postfach",
+  "new": "Ungelesen",
+  "done": "Erledigt",
+  "none": "Nichts da.",
+  "reply": "Antworten",
+  "replyPh": "Deine Antwort …",
+  "close": "Als erledigt markieren",
+  "reopen": "Wieder öffnen",
+  "stats": "Statistik",
+  "sUsers": "Konten",
+  "sProg": "mit Fortschritt",
+  "sThreads": "Unterhaltungen",
+  "sOpen": "offen",
+  "votes": "Abstimmung „Das kommt noch“",
+  "banner": "Ankündigung für alle",
+  "bannerP": "Erscheint oben auf jeder Seite, bis Besucher sie wegklicken.",
+  "bannerOn": "Anzeigen",
+  "bannerOff": "Ankündigung entfernen",
+  "mods": "Moderatoren",
+  "modsP": "Moderatoren können das Postfach lesen und antworten.",
+  "modAdd": "Hinzufügen",
+  "users": "Konten",
+  "saved": "Gespeichert",
+  "noUser": "Diesen Benutzernamen gibt es nicht.",
+  "delT": "Wirklich löschen?",
+  "delThrP": "Die ganze Unterhaltung wird gelöscht.",
+  "delUserP": "Das Konto „{n}“ wird mit Fortschritt, Stimmen und Chat gelöscht. Die Person kann sich danach nicht mehr anmelden.",
+  "del": "Löschen",
+  "someone": "Unbekannt",
+  "sVoters": "haben abgestimmt",
+  "delData": "Daten löschen",
+  "privH": "Datenschutz",
+  "privP": "Den Fortschritt der Besucher siehst du nicht: Er liegt in einem privaten Bereich pro Person. Die Ankündigung können nur du und Bearbeiter ändern.",
+  "bannerLink": "Link (optional)",
+  "bannerUntil": "Anzeigen bis (optional)",
+  "bannerMore": "Mehr erfahren",
+  "bannerTill": "Wird bis einschließlich {d} angezeigt.",
+  "bannerOver": "Abgelaufen am {d} – wird nicht mehr angezeigt.",
+  "bannerBad": "Der Link muss mit https:// beginnen."
+ },
+ "badge": {
+  "h": "Abzeichen",
+  "first": "Erster Haken",
+  "n": "{n} Titel",
+  "era": "{t} komplett",
+  "grp": "{t} komplett",
+  "all": "{t} durchgeschaut",
+  "none": "Noch keine. Hak deinen ersten Titel ab!",
+  "open": "Noch offen: {n}"
+ },
+ "mins": {
+  "btn": "Ich habe … Minuten",
+  "h": "Wie viel Zeit hast du?",
+  "p": "Wir zeigen dir, was als Nächstes dran ist und in diese Zeit passt.",
+  "unit": "Minuten",
+  "res": "Passt in {x} Minuten: {t}",
+  "none": "Der nächste Teil „{t}“ dauert {m}, das passt nicht hinein.",
+  "mark": "Alles als geschaut abhaken"
+ },
+ "langSoon": "Kommt bald",
+ "fbst": {
+  "label": "Status",
+  "new": "Neu",
+  "review": "In Prüfung",
+  "done": "Umgesetzt",
+  "rejected": "Abgelehnt",
+  "newP": "Dein Vorschlag ist angekommen und wird bald gelesen.",
+  "reviewP": "Wir schauen uns deinen Vorschlag gerade genauer an.",
+  "doneP": "Dein Vorschlag wurde umgesetzt – danke!",
+  "rejectedP": "Diesen Vorschlag setzen wir nicht um. Die Begründung steht im Verlauf."
+ }
+}
