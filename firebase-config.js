@@ -3,10 +3,10 @@
 // Werte aus: Firebase-Konsole → Projekteinstellungen → Allgemein → Meine Apps → SDK-Einrichtung (Config).
 // Solange apiKey leer ist, läuft die Seite ohne Profile (Fortschritt nur im Browser).
 window.FIREBASE_CONFIG = {
-  apiKey: "",
+  apiKey: "AIzaSyBzIoWqRBtbYHAsQaPCeGahMjMzowOozp8",
   authDomain: "chronolog-ab17d.firebaseapp.com",
   projectId: "chronolog-ab17d",
   storageBucket: "chronolog-ab17d.firebasestorage.app",
-  messagingSenderId: "",
-  appId: ""
+  messagingSenderId: "578942109398",
+  appId: "1:578942109398:web:8923557edc778372402b77"
 };
