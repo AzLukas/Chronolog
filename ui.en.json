@@ -260,7 +260,8 @@
   "empty": "Everything in this option is already watched.",
   "ep": "Episode {a}",
   "eps": "Episodes {a}–{b}",
-  "sum": "{n} days · done on {date}"
+  "sum": "{n} days · done on {date}",
+  "sumS": "{d} · done {date}"
  },
  "prof": {
   "h": "Your profile",
@@ -364,7 +365,9 @@
   "sp": "Careful: watch the credits scene later – it spoils a later film.",
   "done": "All watched!",
   "nextQ": "Up for the next franchise?",
-  "nextFr": "Continue with {t} →"
+  "nextFr": "Continue with {t} →",
+  "hStart": "Your start",
+  "sp2": "Watch the film, but save the credits scene for after “{t}” – otherwise it spoils too much."
  },
  "plat": {
   "dp": "Disney+",
@@ -461,6 +464,10 @@
   "p": "We're working on these. They'll arrive at some point – no date yet.",
   "items": [
    [
+    "Viewing plan in your calendar",
+    "Add your daily plan to Google, Outlook or Apple Calendar with one tap."
+   ],
+   [
     "Search by character",
     "Find every title with Loki, Nick Fury and more."
    ],
@@ -514,8 +521,8 @@
   "moreP": "\"New run\" starts over and keeps counting the hours you have watched. \"Reset everything\" deletes all progress for this series, including ratings and dates."
  },
  "today": {
-  "btn": "Watch today",
-  "h": "Watch today",
+  "btn": "What should I watch today?",
+  "h": "What should I watch today?",
   "p": "Your plan for today · {t} (at {pd} minutes a day)",
   "mark": "Mark all as watched"
  },
@@ -600,9 +607,9 @@
  "mins": {
   "btn": "I have … minutes",
   "h": "How much time do you have?",
-  "p": "We'll show you what's next and fits into that time.",
+  "p": "Starts with your minutes per day. Got more or less time today? Just change it.",
   "unit": "minutes",
-  "res": "Fits into {x} minutes: {t}",
+  "res": "Today · {t} in total",
   "none": "The next part, \"{t}\", runs {m}, which does not fit.",
   "mark": "Mark all as watched"
  },
@@ -638,5 +645,12 @@
   "inUse": "This Google account already belongs to another Chronolog profile.",
   "fail": "Signing in with Google didn’t work. Please try again.",
   "welcome": "Welcome, {name}!"
+ },
+ "wd": {
+  "h": "Viewing days",
+  "only": "Watching only on: {w}.",
+  "min": "Keep at least one day.",
+  "days": "{n} viewing days",
+  "sum": "{d} · done on {date}"
  }
 }

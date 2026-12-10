@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronolog</title>
-<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, starting with the Marvel Cinematic Universe. People tick off films, series and single episodes in chronological or release order, see runtimes, credit-scene spoiler hints and a daily watch plan, and can link to JustWatch to find where each title streams. Six languages, optional profile with username and password.">
+<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. German, English and Spanish, optional profile with username and password.">
 <link rel="artifact-thumbnail" href="thumb.png">
+<!-- Als App installierbar (nur GitHub-Version) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141416">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chronolog">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -62,20 +70,18 @@
           <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
           <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
         </div>
-        <div class="res" id="calcRes">–</div>
-        <p class="small" id="calcSub"></p>
+        <p class="vlab" data-i="wd.h" style="margin:14px 0 6px"></p>
+        <div class="wdays" id="wdays" role="group"></div>
         <div class="row" id="planQuick"></div>
         <h3 data-i="plan.h"></h3>
-        <p class="small" id="planP" style="margin-top:-6px"></p>
         <p id="planSum"></p>
+        <p class="small" id="planP"></p>
         <div class="plan" id="plan"></div>
         <div class="row"><button class="btn" id="planMore"></button></div>
+        <h3 data-i="start.eras"></h3>
+        <div class="eras" id="eraCards"></div>
       </div>
     </details>
-  </div></div>
-  <div class="band sec" style="padding-top:0"><div class="wrap">
-    <h2 data-i="start.eras"></h2>
-    <div class="eras" id="eraCards"></div>
   </div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap">
     <h2 class="h3s" data-i="soon.h"></h2>
@@ -109,9 +115,8 @@
 
 <section id="v-infos" hidden>
   <header class="band ehead"><div class="wrap"><h1 data-i="inf.h"></h1><p data-i="inf.p"></p></div></header>
-  <div class="band sec"><div class="wrap g2">
-    <div class="box"><h3 data-i="inf.paths"></h3><div class="paths" id="paths"></div><p class="small" data-i="inf.note"></p></div>
-    <div class="box faq"><h3 data-i="inf.faq"></h3><div id="faq"></div></div>
+  <div class="band sec"><div class="wrap">
+    <div class="box faq"><h3 data-i="inf.faq"></h3><div id="faq"></div><p class="small" data-i="inf.note" style="margin:12px 0 0"></p></div>
   </div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap"><h2 data-i="inf.facts"></h2><div class="facts" id="facts"></div></div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap">
@@ -161,8 +166,7 @@
   <details><summary data-i="foot.privH"></summary><p data-i="foot.priv"></p></details>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<dialog id="todayDlg" class="onb today"><h3 id="tdH"></h3><p class="small" id="tdP" style="margin:0 0 10px"></p><ul id="tdList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="tdMark" data-i="today.mark"></button><button class="btn" id="tdClose" data-i="dlg.close"></button></div></dialog>
-<dialog id="minsDlg" class="onb today"><h3 data-i="mins.h"></h3><p class="small" data-i="mins.p" style="margin:0 0 10px"></p><div class="mnrow"><div class="chipl" id="mnChips"></div><label class="mnin"><input id="mnIn" type="number" min="5" max="1440" step="5" inputmode="numeric"> <span data-i="mins.unit"></span></label></div><p class="mnres" id="mnRes"></p><ul id="mnList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="mnMark" data-i="mins.mark"></button><button class="btn" id="mnClose" data-i="dlg.close"></button></div></dialog>
+<dialog id="minsDlg" class="onb today"><h3 data-i="today.h"></h3><p class="small" data-i="mins.p" style="margin:0 0 10px"></p><div class="mnrow"><div class="chipl" id="mnChips"></div><label class="mnin"><input id="mnIn" type="number" min="5" max="1440" step="5" inputmode="numeric"> <span data-i="mins.unit"></span></label></div><p class="mnres" id="mnRes"></p><ul id="mnList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="mnMark" data-i="mins.mark"></button><button class="btn" id="mnClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="pwDlg" class="onb pwdlg"><form class="auth" id="fPw"><div class="dhead"><h3 data-i="prof.changePw"></h3><button type="button" class="dx" id="pwX" aria-label="Close">×</button></div><p class="small" id="pwLegacy" style="margin:0" hidden></p>
       <label><span data-i="prof.pwCur"></span><input id="pCur" type="password" autocomplete="current-password" required></label>
       <label><span data-i="prof.pwNew"></span><input id="pNew" type="password" autocomplete="new-password" required></label>
@@ -335,8 +339,8 @@ function itemHtml(it){
   return `<article class="it${it.o?' op':''}${cls}" id="i-${it.id}">
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
-    <div><h3>${esc(tt)}</h3><div class="meta">${tags}</div>${rateHtml(it,f)}${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary>${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}</details>
+    <div><h3>${esc(tt)}</h3><div class="meta">${tags}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
+    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}</details>
     ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -384,8 +388,10 @@ function renderStart(){
     return `<a href="#${e.id}" class="tst${d===k.length?' done':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></a>`}).join('');
   const nx=p.find(it=>frac(it)<1);
   $('next').innerHTML=contHtml(true);
-  $('acts').innerHTML=`<button class="obtn" data-set>${GEAR_ICON}<span>${esc(t('set.btn'))}</span><small>${esc(dl('variants.'+scope+'.t'))} · ${esc(t(order==='release'?'order.release':'order.chrono'))}</small></button><button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`;
-  $('planQuick').innerHTML=nx?`<button class="btn" data-today>${esc(t('today.btn'))}</button><button class="btn" data-mins>${esc(t('mins.btn'))}</button>`:'';
+  // Übersicht: nur Einstellungen, „Was schaue ich heute?“ und – erst nach dem ersten Haken – Teilen
+  $('acts').innerHTML=`<button class="obtn" data-set>${GEAR_ICON}<span>${esc(t('set.btn'))}</span><small>${esc(dl('variants.'+scope+'.t'))} · ${esc(t(order==='release'?'order.release':'order.chrono'))}</small></button>${nx?`<button class="obtn" data-mins>${TODAY_ICON}${esc(t('today.btn'))}</button>`:''}${S.size?`<button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`:''}`;
+  $('planQuick').innerHTML=nx?`<button class="btn" data-mins>${esc(t('today.btn'))}</button>`:'';
+  renderWd();
   $('vopts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id)),n=cnt(its).b;
     return `<label class="vopt"><input type="radio" name="variant" value="${v.id}"${v.id===scope?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',n))}</small></label>`}).join('');
   calc();
@@ -412,21 +418,31 @@ function dayRows(d){
     return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
 }
 let PLAN=null;
-function calc(){calcIn();const ps=$('planSumS');if(ps)ps.textContent=$('calcRes').textContent}
+function calc(){calcIn()}
+// Schautage: Wochentage (0 = Sonntag … 6 = Samstag), an denen geschaut wird; Standard: jeden Tag
+const WD_ALL=[0,1,2,3,4,5,6];
+const getWd=()=>{const w=LS.get('chrono-wd',null);return Array.isArray(w)&&w.length?WD_ALL.filter(d=>w.includes(d)):WD_ALL};
+// Datum des i-ten Schautags ab heute
+function planDates(n){const wd=getWd(),out=[],x=new Date();x.setHours(12,0,0,0);let guard=0;while(out.length<n&&guard<4000){if(wd.includes(x.getDay()))out.push(new Date(x));x.setDate(x.getDate()+1);guard++}return out}
+const wdName=(d,long)=>{const x=new Date(2024,0,7+d);return x.toLocaleDateString(U.locale,{weekday:long?'long':'short'})};
+function renderWd(){const el=$('wdays');if(!el)return;const wd=getWd(),ord=[1,2,3,4,5,6,0];
+  el.setAttribute('aria-label',t('wd.h'));
+  el.innerHTML=ord.map(d=>`<button type="button" class="chipb" data-wd="${d}" aria-pressed="${wd.includes(d)}" aria-label="${esc(wdName(d,true))}">${esc(wdName(d).replace('.',''))}</button>`).join('')}
 function calcIn(){
   LS.set('mcu-pd2',+$('perDay').value||120);
   PLAN=buildPlan();const {pd,days}=PLAN;
-  const vt=dl('variants.'+scope+'.t');
-  $('planP').textContent=t('plan.p',{pd,v:vt});
-  if(!days.length){$('calcRes').textContent=t('calc.done');$('calcSub').textContent='';$('planSum').textContent='';$('plan').innerHTML=`<p class="small">${esc(t('plan.empty'))}</p>`;$('planMore').hidden=true;return}
-  const m=days.reduce((a,d)=>a+d.m,0),dt=i=>{const x=new Date();x.setDate(x.getDate()+i);return x};
-  const endS=dt(days.length-1).toLocaleDateString(U.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('calcRes').textContent=days.length===1?t('calc.day'):t('calc.days',{n:days.length});
-  $('calcSub').textContent=t('calc.sub',{h:fmtH(m),pd,date:endS});
-  const nxt=nextUnit(),openT=(c=>c.b-c.a)(cnt(pool()));
-  $('planSum').innerHTML=`${esc(t('plan.sum',{n:days.length,date:endS}))}<small>${esc(t('ov.sum',{n:openT,h:fmtH(m),t:nxt?title(nxt.it):'–'}))}</small>`;
+  const vt=dl('variants.'+scope+'.t'),wd=getWd();
+  const wdTxt=wd.length===7?'':' '+t('wd.only',{w:[1,2,3,4,5,6,0].filter(d=>wd.includes(d)).map(d=>wdName(d).replace('.','')).join(', ')});
+  $('planP').textContent=t('plan.p',{pd,v:vt})+wdTxt;
+  if(!days.length){$('planSumS').textContent=t('calc.done');$('planSum').textContent=t('calc.done');$('plan').innerHTML=`<p class="small">${esc(t('plan.empty'))}</p>`;$('planMore').hidden=true;return}
+  const dates=planDates(days.length);
+  const endS=dates[dates.length-1].toLocaleDateString(U.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const endShort=dates[dates.length-1].toLocaleDateString(U.locale,{day:'numeric',month:'short',year:'numeric'});
+  const nd=wd.length<7?t('wd.days',{n:days.length}):days.length===1?t('calc.day'):t('calc.days',{n:days.length});
+  $('planSumS').textContent=t('plan.sumS',{d:nd,date:endShort});
+  $('planSum').innerHTML=`<b>${esc(wd.length<7?t('wd.sum',{d:nd,date:endS}):t('plan.sum',{n:days.length,date:endS}))}</b>`;
   $('plan').innerHTML=days.slice(0,planShow).map((d,i)=>{const over=d.m>pd+30;
-    return `<div class="pday${over?' over':''}"><header><h3>${esc(t('plan.day',{n:i+1}))}</h3><span>${esc(dt(i).toLocaleDateString(U.locale,{weekday:'short',day:'numeric',month:'short'}))} · ${fmt(d.m)}</span></header>${over?`<span class="tag">${esc(t('plan.over'))}</span>`:''}<ul>${dayRows(d)}</ul><button data-day="${i}">${esc(t('plan.mark'))}</button></div>`}).join('');
+    return `<div class="pday${over?' over':''}"><header><h3>${esc(t('plan.day',{n:i+1}))}</h3><span>${esc(dates[i].toLocaleDateString(U.locale,{weekday:'short',day:'numeric',month:'short'}))} · ${fmt(d.m)}</span></header>${over?`<span class="tag">${esc(t('plan.over'))}</span>`:''}<ul>${dayRows(d)}</ul><button data-day="${i}">${esc(t('plan.mark'))}</button></div>`}).join('');
   const rest=days.length-planShow;$('planMore').hidden=rest<=0;$('planMore').textContent=t('plan.more',{n:Math.min(PN(),rest)});
 }
 const FRS={};
@@ -450,7 +466,7 @@ function renderHome(){
     if(!isLive(f))return `<div class="frc soon" style="--c:${f.c}"><div class="art"></div><span class="badge">${esc(t('home.soon'))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p><div class="ft"><b>${esc(t('home.soon'))}</b></div></div></div>`;
     const st=FRS[f.id];
     const info=st&&st.st.size?`<div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</p>`:'';
-    return `<button class="frc" data-fr="${f.id}" style="--c:${f.c}"><div class="art"></div><span class="badge${f.live==='admin'?' test':st&&st.stale&&isAdmin()?' stale':st&&st.stale?' new':''}">${esc(t(f.live==='admin'?'home.test':st&&st.stale?(isAdmin()?'home.stale':'home.new'):'home.cur',{t:st&&st.staleT}))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p>${info}<div class="ft"><span>${getActive()===f.id?`<em class="actl">${esc(t('act.label'))}</em>`:''}</span><b>${esc(t('home.open'))} →</b></div></div></button>`}).join('');
+    return `<button class="frc" data-fr="${f.id}" style="--c:${f.c}"><div class="art"></div>${f.live==='admin'||(st&&st.stale)?`<span class="badge${f.live==='admin'?' test':isAdmin()?' stale':' new'}">${esc(t(f.live==='admin'?'home.test':isAdmin()?'home.stale':'home.new',{t:st&&st.staleT}))}</span>`:''}<div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p>${info}<div class="ft"><span>${getActive()===f.id?`<em class="actl">${esc(t('act.label'))}</em>`:''}</span><b>${esc(t('home.open'))} →</b></div></div></button>`}).join('');
   const mine=LS.get('chrono-votes',[]);
   $('ideas').innerHTML=IDEAS.map(([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<div class="idea" style="--c:${c}"><b>${esc(t('home.fr.'+id+'.t'))}</b><span>${esc(t('home.fr.'+id+'.d'))}</span><div class="vrow"><button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${esc(t(on?'vote.voted':'vote.btn'))}</button>${VOTES?`<small>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</small>`:''}</div></div>`}).join('');
   $('contBox').innerHTML=contHtml();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
@@ -470,8 +486,10 @@ function contHtml(force){
     return `<div class="cont"><div class="cl"><span class="ch">${esc(t('cont.h'))}</span><b>${esc(t('cont.done'))}</b>${o?`<small>${esc(t('cont.nextQ',{t:t('home.fr.'+o.id+'.t')}))}</small>`:''}</div>${o?`<div class="cb"><button class="btn p" data-fr="${o.id}">${esc(t('cont.nextFr',{t:t('home.fr.'+o.id+'.t')}))}</button></div>`:''}</div>`}
   const {it,k}=nu,pr=k.split('|'),last=it.keys.filter(x=>!S.has(x)).length===1;
   const sub=[it.s?(isNaN(pr[1])?pr[1]:t('it.season',{n:pr[1]}))+' · '+t('plan.ep',{a:pr[2]}):'',fmt(kMin(it,k)),it.pl==='cin'?t('plat.cin'):''].filter(Boolean).join(' · ');
-  const hint=it.cr!=='-'&&(!it.s||last)?t('cont.c'+crKey(it)):'';
-  return `<div class="cont"><div class="cl"><span class="ch">${esc(t('cont.h'))} · ${esc(t('home.fr.'+frId+'.t'))}</span><small>${esc(t(started?'cont.next':'cont.start'))}</small><b>${esc(title(it))}</b><small>${esc(sub)}</small>${hint?`<p class="chint c${crKey(it)}">${esc(hint)}</p>`:''}${it.sp?`<p class="chint sp">${esc(t('cont.sp'))}</p>`:''}</div><div class="cb"><button class="btn p" data-cont="${esc(k)}">${esc(t('cont.mark'))}</button><button class="btn" data-go="${it.id}">${esc(t('cont.open'))}</button></div></div>`;
+  // Abspann-Hinweis: bei spoilernden Szenen (nur chronologisch) genau ein Hinweis statt zwei widersprüchlicher
+  const spl=it.sp&&order!=='release'&&(!it.s||last),spAfter=spl?ALL.find(x=>x.id===it.sp):null;
+  const hint=spl?t('cont.sp2',{t:spAfter?title(spAfter):''}):it.cr!=='-'&&(!it.s||last)?t('cont.c'+crKey(it)):'';
+  return `<div class="cont"><div class="cl"><span class="ch">${esc(t(started?'cont.h':'cont.hStart'))} · ${esc(t('home.fr.'+frId+'.t'))}</span><small>${esc(t(started?'cont.next':'cont.start'))}</small><b>${esc(title(it))}</b><small>${esc(sub)}</small>${hint?`<p class="chint ${spl?'sp':'c'+crKey(it)}">${esc(hint)}</p>`:''}</div><div class="cb"><button class="btn p" data-cont="${esc(k)}">${esc(t('cont.mark'))}</button><button class="btn" data-go="${it.id}">${esc(t('cont.open'))}</button></div></div>`;
 }
 let VOTES=null;
 const voterId=()=>{if(PROF&&PROF.vid)return 'v_'+PROF.vid;let v=LS.get('chrono-vid',null);if(!v){v='g_'+rnd();LS.set('chrono-vid',v)}return v};
@@ -565,7 +583,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(
 function streak(days){const set=new Set(days);let d=new Date(),n=0;const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   if(!set.has(key(d)))d.setDate(d.getDate()-1);while(set.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function renderInfos(){
-  $('paths').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id));return `<div class="path"><b>${esc(dl('variants.'+v.id+'.t'))}</b><span>${esc(dl('variants.'+v.id+'.d').replace('{n}',cnt(its).b))}</span><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em></div>`}).join('');
   const core=ALL.filter(it=>!it.o),sum=a=>a.reduce((x,it)=>x+it.min,0),fl=ALL.filter(it=>it.k==='Film'&&!it.approx).sort((a,b)=>b.min-a.min),eps=ALL.filter(it=>it.s);
   const facts=[[core.filter(it=>it.k==='Film').length,t('inf.fFilms')],[new Set(core.filter(it=>it.k==='Serie').map(it=>it.g||it.id)).size,t('inf.fSeries')],[eps.filter(it=>!it.o).reduce((a,it)=>a+it.keys.length,0),t('inf.fEps')],...(eps.some(it=>it.o)?[[eps.reduce((a,it)=>a+it.keys.length,0),t('inf.fEpsAll')]]:[]),[fmt(fl[0].min),t('inf.fLong',{t:title(fl[0])})],[fmt(fl[fl.length-1].min),t('inf.fShort',{t:title(fl[fl.length-1])})],[t('inf.fDays',{n:Math.round(sum(ALL)/1440)}),t('inf.fDaysD')]];
   $('later').innerHTML=(t('later.items')||[]).map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
@@ -768,12 +785,12 @@ document.addEventListener('click',ev=>{
   else if(b.dataset.vote){vote(b.dataset.vote)}
   else if(b.dataset.order){if(b.dataset.order!==order)setOrder(b.dataset.order)}
   else if(b.dataset.share!==undefined){shareImg()}
-  else if(b.dataset.today!==undefined){openToday()}
   else if(b.dataset.mins!==undefined){openMins()}
   else if(b.dataset.set!==undefined){try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
   else if(b.dataset.season){const i=b.dataset.season.lastIndexOf('|'),id=b.dataset.season.slice(0,i).split('|')[0],pre=b.dataset.season+'|',ks=ALL.find(x=>x.id===id).keys.filter(k=>k.startsWith(pre)),on=ks.some(k=>!S.has(k));const msg=(t(on?'toast.marked':'toast.unmarked',{t:title(ALL.find(x=>x.id===id))+' · '+(isNaN(pre.split('|')[1])?pre.split('|')[1]:t('it.season',{n:pre.split('|')[1]}))}));change(()=>{ks.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([id])},msg);updItem(id)}
   else if(b.dataset.f){F.k=b.dataset.f;syncCtl();renderList()}
   else if(b.dataset.pd){$('perDay').value=b.dataset.pd;planShow=PN();calc()}
+  else if(b.dataset.wd){const d=+b.dataset.wd;let w=getWd();w=w.includes(d)?w.filter(x=>x!==d):[...w,d];if(!w.length){toast2(t('wd.min'));return}LS.set('chrono-wd',w.length===7?null:w);planShow=PN();renderWd();calc()}
   else if(b.dataset.day){const d=PLAN&&PLAN.days[+b.dataset.day];if(d){change(()=>{d.u.forEach(u=>S.add(u.k));touch([...new Set(d.u.map(u=>u.it.id))])},t('toast.day'));renderStart();tabs()}}
   else if(b.dataset.fr){openFr(b.dataset.fr)}
   else if(b.id==='planMore'){planShow+=PN();calc()}
@@ -926,21 +943,14 @@ $('tBack').addEventListener('click',()=>{if(TOUR.i>0){TOUR.i--;tourShow()}});
 $('tSkip').addEventListener('click',tourEnd);
 addEventListener('resize',tourPlace);addEventListener('scroll',tourPlace,{passive:true});
 document.addEventListener('keydown',e=>{if(TOUR.on&&e.key==='Escape')tourEnd()});
-// ---- Heute schauen: nur der heutige Tag aus dem Plan ----
-function openToday(){if(!PLAN||!PLAN.days.length)return;const d=PLAN.days[0];
-  $('tdH').textContent=t('today.h');$('tdP').textContent=t('today.p',{t:fmt(d.m),pd:PLAN.pd});$('tdList').innerHTML=dayRows(d);
-  try{$('todayDlg').showModal()}catch(e){$('todayDlg').setAttribute('open','')}}
-$('tdClose').addEventListener('click',()=>dlgClose($('todayDlg')));
-$('todayDlg').addEventListener('click',e=>{if(e.target.closest('[data-go]'))dlgClose($('todayDlg'))});
-$('tdMark').addEventListener('click',()=>{const d=PLAN&&PLAN.days[0];dlgClose($('todayDlg'));if(d){change(()=>{d.u.forEach(u=>S.add(u.k));touch([...new Set(d.u.map(u=>u.it.id))])},t('toast.day'));toastNext();renderStart();tabs()}});
-// ---- Ich habe X Minuten: die nächsten Teile, die genau in die Zeit passen ----
+// ---- Was schaue ich heute? Startet mit den Minuten pro Tag; die Zeit lässt sich für heute ändern ----
 let MINSEL=[];
-function minsPick(x){const out=[];let tot=0;for(const it of pool())for(const k of it.keys){if(S.has(k))continue;const m=kMin(it,k);if(tot+m>x)return {out,tot,next:out.length?null:{it,m}};const pr=k.split('|');out.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m});tot+=m}return {out,tot,next:null}}
-function renderMins(){const x=Math.max(5,Math.min(1440,+$('mnIn').value||0)),r=minsPick(x);MINSEL=r.out;LS.set('chrono-mins',x);
+function minsPick(x){const out=[];let tot=0;for(const it of pool())for(const k of it.keys){if(S.has(k))continue;const m=kMin(it,k);if(tot+m>x*1.15)return {out,tot,next:out.length?null:{it,m}};const pr=k.split('|');out.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m});tot+=m}return {out,tot,next:null}}
+function renderMins(){const x=Math.max(5,Math.min(1440,+$('mnIn').value||0)),r=minsPick(x);MINSEL=r.out;
   document.querySelectorAll('#mnChips [data-mn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mn===x));
   $('mnRes').textContent=r.out.length?t('mins.res',{t:fmt(r.tot),x}):r.next?t('mins.none',{t:title(r.next.it),m:fmt(r.next.m)}):t('calc.done');
   $('mnList').innerHTML=r.out.length?dayRows({u:r.out}):'';$('mnMark').hidden=!r.out.length}
-function openMins(){$('mnIn').value=LS.get('chrono-mins',45);renderMins();try{$('minsDlg').showModal()}catch(e){$('minsDlg').setAttribute('open','')}}
+function openMins(){$('mnIn').value=Math.max(5,+$('perDay').value||120);renderMins();try{$('minsDlg').showModal()}catch(e){$('minsDlg').setAttribute('open','')}}
 $('mnChips').innerHTML=[30,45,60,90,120,180].map(n=>`<button type="button" class="chipb" data-mn="${n}">${n}</button>`).join('');
 $('mnChips').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(b){$('mnIn').value=b.dataset.mn;renderMins()}});
 $('mnIn').addEventListener('input',renderMins);
@@ -965,8 +975,8 @@ function toastRate(it){const el=$('toast');if(!it||frac(it)<1||el.hidden)return;
   el.insertAdjacentHTML('beforeend',`<span class="trate"><small>${esc(t('rate.ask'))}</small>${[1,2,3,4,5].map(n=>`<button class="tst2" data-rate="${it.id}|${n}" aria-label="${esc(t('rate.star',{n}))}">★</button>`).join('')}</span>`);
   clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},12000)}
 // ---- Nach dem Abhaken: was als Nächstes kommt ----
-function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;const ds=fld(nu.it,'d');
-  el.insertAdjacentHTML('beforeend',`<small class="tnext"><b>${esc(t('next.label'))} ${esc(title(nu.it))}</b>${ds?' – '+esc(ds):''}</small>`);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},9000)}
+function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;
+  el.insertAdjacentHTML('beforeend',`<small class="tnext">${esc(t('next.label'))} <b>${esc(title(nu.it))}</b></small>`);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},9000)}
 // Höhe der festen Kopfzeile merken (für Abstände beim Springen)
 const topH=()=>{const u=$('util').offsetHeight,tn=$('tabsNav');return u+(innerWidth>600&&getComputedStyle(tn).display!=='none'?tn.offsetHeight:0)};
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--uh',$('util').offsetHeight+'px')).observe($('util'));
@@ -1050,6 +1060,8 @@ async function start(){
 }
 start();
 }
+// Als App installierbar: Service Worker nur auf der eigenen https-Seite (nicht auf claude.ai)
+if('serviceWorker' in navigator&&!window.claude&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
