@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronolog</title>
-<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. With a profile they can compare progress with friends or watch a franchise together. German, English and Spanish.">
+<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. With a profile they can compare progress with friends. German, English and Spanish.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <!-- Als App installierbar (nur GitHub-Version) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -60,7 +60,6 @@
     <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p><p class="pstreak" id="pstreak" hidden></p></div>
     <div id="next"></div>
     <div id="catchBox"></div>
-    <div id="togBox"></div>
     <div class="acts" id="acts"></div>
     <nav class="tline" id="strip"></nav>
     <div class="eranel" id="eraPanel" hidden></div>
@@ -416,7 +415,7 @@ function renderStart(){
   // Zeitstrahl: eine Station pro Epoche, Breite nach Laufzeit; ein Tipp zeigt Restzeit und nächsten Titel
   $('strip').innerHTML=ERAS.map(e=>{const its=e.items.filter(inScope);if(!its.length)return '';const k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length,m=its.reduce((a,it)=>a+it.min,0),y=dl('eras.'+e.id+'.y');
     return `<button type="button" data-era="${e.id}" aria-expanded="${ERA_OPEN===e.id}" class="tst${d===k.length?' done':''}${ERA_OPEN===e.id?' on':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></button>`}).join('');
-  renderEraPanel();renderCatch();renderTog();
+  renderEraPanel();renderCatch();
   const nx=p.find(it=>frac(it)<1);
   $('next').innerHTML=contHtml(true);
   // Übersicht: nur Einstellungen, „Was schaue ich heute?“ und – erst nach dem ersten Haken – Teilen
@@ -713,7 +712,7 @@ function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
 async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),share:getShare(),friends:getFriends(),tg:getTg(),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),share:getShare(),friends:getFriends(),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -726,7 +725,6 @@ async function pullProfile(takeGuest){
   }
   if(snap.exists){const x=snap.data();if(typeof x.share==='boolean'&&LS.get(uKey('chrono-share'),null)===null)LS.set(uKey('chrono-share'),x.share);
     if(Array.isArray(x.friends))LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),...x.friends.map(String)])].slice(0,30));
-    if(x.tg&&typeof x.tg==='object'&&!Object.keys(getTg()).length)LS.set(uKey('chrono-tg'),x.tg);
     if(x.recap&&typeof x.recap==='object'){const r=LS.get(recapKey(),{})||{};for(const [y,v] of Object.entries(x.recap))if(!r[y])r[y]=v;LS.set(recapKey(),r)}}
   {const rp=snap.exists?snap.data().pins:undefined;if(Array.isArray(rp)&&!(LS.get(pinKey(),[])||[]).length)LS.set(pinKey(),rp.map(String).slice(0,3))}
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
@@ -748,7 +746,7 @@ async function initCloud(){
   dbState=DB?'on':'off';}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
-  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadTog().then(()=>{if(page==='start')renderStart()})}}
+  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits())}}
   if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
   refreshProfileBits();
 }
@@ -826,7 +824,7 @@ async function changePw(cur,nw,nw2){
   const oldP='p_'+PROF.pid.slice(0,32);PROF={name:PROF.name,lower:PROF.lower,pid:newPid,vid:PROF.vid};LS.set('mcu-prof',PROF);
   if(PROF.vid)syncVotes([oldP]);
 }
-function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;TOG={};SOC.friends={};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
+function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC.friends={};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function refreshProfileBits(){
   document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
@@ -861,7 +859,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}for(const f of Object.keys(getTg())){try{await tgLeave(f)}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
   else if(b.id==='bGLink'&&PROF){gLink()}
 });
@@ -1127,12 +1125,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
   else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('shared').doc(id).delete().catch(()=>{});await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
   catch(x){toast2(t('fb.fail'))}});
 // =====================================================================
-// ---- Freunde vergleichen, gemeinsam schauen, Jahresrückblick, Benachrichtigungen ----
+// ---- Freunde vergleichen, Jahresrückblick, Benachrichtigungen ----
 // =====================================================================
 const uKey=k=>k+(PROF?'@'+PROF.lower:'');
 const getShare=()=>!!(PROF&&LS.get(uKey('chrono-share'),false));
 const getFriends=()=>(LS.get(uKey('chrono-friends'),[])||[]).filter(x=>typeof x==='string').slice(0,30);
-const getTg=()=>{const g=LS.get(uKey('chrono-tg'),{})||{};return typeof g==='object'&&!Array.isArray(g)?g:{}};
 const frTitle=(f)=>t('home.fr.'+f+'.t');
 const itName=(d,it,fid)=>{if(fid===frId&&ALL&&ALL.includes(it))return head(it).t;const g=it.g;return it.t[lang]||it.t.en||it.t.de||g||it.id};
 // Fortschritt aller Reihen aus dem Browser, wie er auch ins Profil geht
@@ -1163,68 +1160,23 @@ async function renderSoc(){const el=$('pSoc');if(!el)return;
       inner+=`<div class="cmp"><h4>${esc(frTitle(f.id))}</h4><div class="cbar"><span>${esc(t('soc.you'))}</span><div class="meter"><i style="width:${c.pa}%"></i></div><b>${c.pa} %</b></div><div class="cbar them"><span>${esc(x.name)}</span><div class="meter"><i style="width:${c.pb}%"></i></div><b>${c.pb} %</b></div>
         <p class="small">${esc(lead)} · ${esc(t('soc.both',{n:c.both}))}</p>${c.onlyB.length?`<p class="small">${esc(t('soc.only',{n:x.name}))} ${esc(c.onlyB.slice(0,3).join(', '))}${c.onlyB.length>3?' '+esc(t('soc.more',{n:c.onlyB.length-3})):''}</p>`:''}</div>`}
     rows+=`<div class="frd"><header><b>${esc(x.name||n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header>${inner||`<p class="small">${esc(t('soc.nothing'))}</p>`}</div>`}
-  const tg=getTg(),groups=Object.entries(tg).filter(([f])=>liveFr().some(x=>x.id===f));
-  const gRows=groups.map(([f,code])=>{const g=TOG[f];const others=g?(g.members||[]).filter(m=>m.lower!==PROF.lower).map(m=>m.name):[];
-    return `<div class="frd"><header><b>${esc(frTitle(f))}</b><span class="code">${esc(t('tg.code'))}: <b>${esc(code)}</b></span></header><p class="small">${esc(g?(others.length?t('tg.with',{n:others.join(', ')}):t('tg.alone')):t('soc.loading'))}</p><div class="row" style="margin:6px 0 0"><button class="btn sm" data-fr="${f}">${esc(t('prof.open'))} →</button><button class="btn sm" data-tgcopy="${esc(code)}">${esc(t('tg.copy'))}</button><button class="btn sm r" data-tgleave="${f}">${esc(t('tg.leave'))}</button></div></div>`}).join('');
-  const freeFr=liveFr().filter(f=>!tg[f.id]);
-  el.innerHTML=`<details class="box fbbox socbox"${SOC.open?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span></summary>
-    <p class="small" style="margin:8px 0 10px">${esc(t('soc.p'))}</p>
-    <label class="tog"><input type="checkbox" data-shareme${share?' checked':''}> <span>${esc(t('soc.share'))}</span></label>
-    ${share?`<form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('soc.add'))}"><button class="btn" type="submit">${esc(t('soc.add'))}</button></form>${rows||`<p class="small">${esc(t('soc.none'))}</p>`}`:`<p class="small">${esc(t('soc.off'))}</p>`}
-    </details>
-    <details class="box fbbox socbox"${SOC.tgOpen?' open':''} id="tgBox"><summary><span class="ph">${esc(t('tg.h'))}</span>${groups.length?` <small class="bcnt">${groups.length}</small>`:''}</summary>
-    <p class="small" style="margin:8px 0 10px">${esc(t('tg.p'))}</p>${gRows}
-    ${freeFr.length?`<form class="fbform row1" id="tgNew"><select id="tgFr" aria-label="${esc(t('tg.fr'))}">${freeFr.map(f=>`<option value="${f.id}"${f.id===frId?' selected':''}>${esc(frTitle(f.id))}</option>`).join('')}</select><button class="btn" type="submit">${esc(t('tg.create'))}</button></form>
-    <form class="fbform row1" id="tgJoin"><input id="tgCode" maxlength="6" autocapitalize="characters" placeholder="${esc(t('tg.codePh'))}" aria-label="${esc(t('tg.join'))}"><button class="btn" type="submit">${esc(t('tg.join'))}</button></form>`:''}</details>`;
-  el.querySelectorAll('details.socbox').forEach(d=>d.addEventListener('toggle',()=>{if(d.id==='tgBox')SOC.tgOpen=d.open;else SOC.open=d.open}))}
-async function refreshSoc(){await Promise.all([loadFriends(),loadTog()]);if(page==='profil')renderSoc()}
+  el.innerHTML=`<details class="box fbbox socbox"${SOC.open?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span>${fl.length?` <small class="bcnt">${fl.length}</small>`:''}</summary>
+    <p class="small">${esc(t('soc.p'))}</p>
+    <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
+    ${rows||`<p class="small">${esc(t('soc.none'))}</p>`}
+    <div class="shbox"><label class="tog"><input type="checkbox" data-shareme${share?' checked':''}> <span>${esc(t('soc.share'))}</span></label><p class="small">${esc(t(share?'soc.shareOn':'soc.shareOff'))}</p></div>
+    </details>`;
+  el.querySelectorAll('details.socbox').forEach(d=>d.addEventListener('toggle',()=>{SOC.open=d.open}))}
+async function refreshSoc(){await loadFriends();if(page==='profil')renderSoc()}
 document.addEventListener('change',async e=>{if(!e.target.matches('[data-shareme]')||!PROF)return;LS.set(uKey('chrono-share'),e.target.checked);push();await pushShared();if(e.target.checked){SOC.open=true;await loadFriends()}renderSoc();toast2(t(e.target.checked?'soc.onT':'soc.offT'))});
 document.addEventListener('submit',async e=>{const f=e.target;
   if(f.id==='frForm'){e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF)return;if(n===PROF.lower){toast2(t('soc.self'));return}
     try{const u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}}catch(x){toast2(t('fb.fail'));return}
     LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),n])]);push();await loadFriends();SOC.open=true;renderSoc()}
-  else if(f.id==='tgNew'){e.preventDefault();await tgCreate($('tgFr').value)}
-  else if(f.id==='tgJoin'){e.preventDefault();await tgJoin($('tgCode').value)}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-unfriend],[data-tgleave],[data-tgcopy],[data-tgdone]');if(!b)return;
+});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-unfriend]');if(!b)return;
   if(b.dataset.unfriend){LS.set(uKey('chrono-friends'),getFriends().filter(x=>x!==b.dataset.unfriend));delete SOC.friends[b.dataset.unfriend];push();renderSoc()}
-  else if(b.dataset.tgleave){open(t('tg.leaveT'),t('tg.leaveP'),[[t('tg.leave'),async()=>{await tgLeave(b.dataset.tgleave);close()},1],[t('dlg.cancel'),close]],null)}
-  else if(b.dataset.tgcopy){try{await navigator.clipboard.writeText(b.dataset.tgcopy);toast2(t('tg.copied'))}catch(x){open(t('tg.code'),t('tg.codeP'),[[t('dlg.close'),close]],b.dataset.tgcopy)}}
-  else if(b.dataset.tgdone){await tgDone(b.dataset.tgdone)}});
-
-// ---- Gemeinsam schauen: eine Gruppe pro Reihe, Beitritt per Code, gemeinsam abgehakt in together/<code> ----
-let TOG={};
-const tgMe=()=>({lower:PROF.lower,name:PROF.name,uid:PROF.vid||null});
-function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(6);crypto.getRandomValues(r);return [...r].map(v=>A[v%A.length]).join('')}
-const setTg=(f,code)=>{const g=getTg();if(code)g[f]=code;else delete g[f];LS.set(uKey('chrono-tg'),g);push()};
-async function loadTog(){TOG={};if(!DB||!PROF)return;let changed=false;
-  for(const [f,code] of Object.entries(getTg())){try{const d=await DB.collection('together').doc(code).get();if(!d.exists||!(d.data().members||[]).some(m=>m.lower===PROF.lower)){setTg(f,null);continue}TOG[f]=d.data();if(await tgMerge(f,TOG[f]))changed=true}catch(e){}}
-  if(changed){if(D)switchNS();push();if(page==='start')renderStart();tabs()}}
-// gemeinsam Geschautes in den eigenen Fortschritt übernehmen
-async function tgMerge(f,g){const d=prep(await load(`data/${f}.json`)),k=skey(d,f),have=new Set(LS.get(k,[])||[]),add=(g.done||[]).filter(x=>typeof x==='string'&&!have.has(x));if(!add.length)return false;
-  const meta=LS.get(k+'-meta',{})||{},td=today(),ids=new Set(add.map(x=>x.split('|')[0]));add.forEach(x=>have.add(x));ids.forEach(id=>{meta[id]={...(meta[id]||{}),d:(meta[id]||{}).d||td}});
-  LS.set(k,[...have]);LS.set(k+'-meta',meta);LS.set(k+'-ts',Date.now());if(f===frId){S=have;META=meta}return true}
-async function tgCreate(f){if(!DB||!PROF||!liveFr().some(x=>x.id===f))return;let code='';
-  for(let i=0;i<5;i++){const c=genCode();try{const d=await DB.collection('together').doc(c).get();if(!d.exists){code=c;break}}catch(e){}}
-  if(!code){toast2(t('fb.fail'));return}
-  try{await DB.collection('together').doc(code).set({code,fr:f,owner:PROF.lower,members:[tgMe()],uids:[PROF.vid||PROF.lower],done:[],ts:Date.now()});setTg(f,code);SOC.tgOpen=true;await loadTog();renderSoc();open(t('tg.madeT'),t('tg.madeP'),[[t('dlg.ok'),close]],code)}catch(e){toast2(t('fb.fail'))}}
-async function tgJoin(raw){const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!DB||!PROF||code.length!==6){toast2(t('tg.bad'));return}
-  try{const ref=DB.collection('together').doc(code),d=await ref.get();if(!d.exists){toast2(t('tg.bad'));return}const g=d.data();
-    if(!liveFr().some(x=>x.id===g.fr)){toast2(t('tg.bad'));return}if(getTg()[g.fr]&&getTg()[g.fr]!==code){toast2(t('tg.already',{t:frTitle(g.fr)}));return}
-    if((g.members||[]).length>=8){toast2(t('tg.full'));return}
-    if(!(g.members||[]).some(m=>m.lower===PROF.lower))await ref.set({...g,members:[...(g.members||[]),tgMe()],uids:[...(g.uids||[]),PROF.vid||PROF.lower],ts:Date.now()});
-    setTg(g.fr,code);SOC.tgOpen=true;await loadTog();renderSoc();toast2(t('tg.joined',{t:frTitle(g.fr)}))}catch(e){toast2(t('fb.fail'))}}
-async function tgLeave(f){const code=getTg()[f];if(!code)return;try{const ref=DB.collection('together').doc(code),d=await ref.get();if(d.exists){const g=d.data(),me=PROF.vid||PROF.lower,mem=(g.members||[]).filter(m=>m.lower!==PROF.lower);
-  if(!mem.length)await ref.delete();else await ref.set({...g,members:mem,uids:(g.uids||[]).filter(x=>x!==me),ts:Date.now()})}}catch(e){}
-  setTg(f,null);delete TOG[f];renderSoc();if(page==='start')renderStart()}
-// nächster Teil, den die Gruppe noch nicht zusammen geschaut hat
-function tgNext(){const g=TOG[frId];if(!g)return null;const done=new Set(g.done||[]);for(const it of pool()){const k=it.keys.find(x=>!done.has(x));if(k)return {it,k}}return null}
-async function tgDone(k){const g=TOG[frId],code=getTg()[frId];if(!g||!code)return;const id=k.split('|')[0],it=ALL.find(x=>x.id===id);
-  try{const ref=DB.collection('together').doc(code),d=await ref.get();if(!d.exists){await loadTog();renderStart();return}const cur=d.data(),done=[...new Set([...(cur.done||[]),k])];
-    await ref.set({...cur,done,last:{k,by:PROF.name,ts:Date.now()},ts:Date.now()});TOG[frId]={...cur,done}}catch(e){toast2(t('fb.fail'));return}
-  change(()=>{S.add(k);touch([id])},t('tg.doneT',{t:head(it).t}));toastNext();if(page==='start'){renderStart();tabs()}}
-function renderTog(){const el=$('togBox');if(!el)return;const g=TOG[frId];if(!g||!PROF){el.innerHTML='';return}
-  const others=(g.members||[]).filter(m=>m.lower!==PROF.lower).map(m=>m.name),nu=tgNext();
-  el.innerHTML=`<div class="togc"><span class="ch">👥 ${esc(others.length?t('tg.with',{n:others.join(', ')}):t('tg.alone'))}</span>${nu?`<b>${esc(head(nu.it).t)}</b><small>${esc([nu.it.s?(isNaN(nu.k.split('|')[1])?nu.k.split('|')[1]:t('it.season',{n:nu.k.split('|')[1]}))+' · '+t('plan.ep',{a:nu.k.split('|')[2]}):'',fmt(kMin(nu.it,nu.k))].filter(Boolean).join(' · '))}</small><div class="cb"><button class="btn p" data-tgdone="${esc(nu.k)}">${esc(t('tg.mark'))}</button></div>`:`<b>${esc(t('cont.done'))}</b>`}${g.last&&g.last.by&&g.last.by!==PROF.name?`<small>${esc(t('tg.last',{n:g.last.by,t:(()=>{const x=ALL.find(y=>y.id===String(g.last.k).split('|')[0]);return x?head(x).t:''})()}))}</small>`:''}</div>`}
+});
 
 // ---- Jahresrückblick: wird berechnet und im Profil gespeichert; sichtbar vorerst nur für Admins ----
 async function recapCalc(y){const out={y,titles:0,min:0,days:0,streak:0,top:[],fr:{},months:{}};const rated=[];let allDays=new Set();

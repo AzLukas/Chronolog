@@ -11,9 +11,9 @@ Die Seite lässt sich wie eine App auf den Startbildschirm legen und öffnet dan
 
 Dateien dafür: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. Nach größeren Änderungen in `sw.js` die Zahl in `CACHE` erhöhen (z. B. `chronolog-v2`), damit alle Geräte die neue Fassung laden.
 
-## Neue Datenbank-Regeln (Freunde & gemeinsam schauen)
+## Datenbank-Regeln (Freunde)
 
-Für „Mit Freunden vergleichen“ (`shared/<name>`) und „Gemeinsam schauen“ (`together/<CODE>`) gibt es neue Regeln in `firestore.rules`. Nach dem Mergen den Inhalt von `firestore.rules` in der Firebase-Konsole unter **Firestore → Regeln** einfügen und veröffentlichen – sonst funktionieren die beiden Funktionen nicht.
+Für „Freunde“ (`shared/<name>`) gibt es Regeln in `firestore.rules`. Nach dem Mergen den Inhalt von `firestore.rules` in der Firebase-Konsole unter **Firestore → Regeln** einfügen und veröffentlichen. „Gemeinsam schauen“ wurde am 10.12.2026 entfernt; die Regel für `together/` ist nur noch für alte Einträge da.
 
 Benachrichtigungen: Im Profil unter „Benachrichtigungen“ einschalten. Erinnert am Tag vorher und am Starttag an Kino- und Serienstarts aus „Demnächst“. Am zuverlässigsten in der installierten App (Android/Chrome prüft auch im Hintergrund, iPhone beim Öffnen der App).
 
