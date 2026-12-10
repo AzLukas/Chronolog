@@ -61,7 +61,9 @@
     "Speichern",
     "Ohne Profil bleibt dein Fortschritt in diesem Browser. Mit einem Profil (oben rechts) ist er auf jedem Gerät da."
    ]
-  ]
+  ],
+  "pline": "{p} % geschafft · {a} von {b} Titeln · noch ca. {h}",
+  "plineDone": "Alles geschaut – {a} von {b} Titeln"
  },
  "list": {
   "h": "Checkliste",
@@ -79,7 +81,8 @@
   "series": "Serien",
   "hide": "Gesehene ausblenden",
   "search": "Titel suchen …",
-  "kind": "Art"
+  "kind": "Art",
+  "menu": "Filter & Reihenfolge"
  },
  "k": {
   "Film": "Film",
@@ -307,7 +310,8 @@
   "delDoneP": "Dein Konto mit Fortschritt, Stimmen und Vorschläge-Chat wurde gelöscht. Du bist jetzt abgemeldet.",
   "noSeries": "Hier erscheinen deine Reihen, sobald du den ersten Titel abgehakt hast.",
   "noSeriesL": "Reihe auswählen →",
-  "errMany": "Zu viele Versuche. Warte kurz und versuch es dann noch einmal."
+  "errMany": "Zu viele Versuche. Warte kurz und versuch es dann noch einmal.",
+  "details": "Statistik und Verlauf"
  },
  "tagline": "Filmreihen in der richtigen Reihenfolge schauen und abhaken",
  "navS": {
@@ -331,7 +335,7 @@
  },
  "onb": {
   "h": "Wie viel willst du schauen?",
-  "p": "Du kannst das später jederzeit unter „Umfang“ ändern.",
+  "p": "Du kannst das später jederzeit unter „Einstellungen“ ändern.",
   "rec": "Empfohlen",
   "go": "Los geht's"
  },
@@ -468,43 +472,19 @@
   "steps": [
    [
     "Willkommen bei Chronolog",
-    "Hier hakst du Filmreihen in der richtigen Reihenfolge ab. Die Tour dauert nur eine Minute."
+    "Hier hakst du Filmreihen in der richtigen Reihenfolge ab. Tippe auf eine Reihe, um anzufangen."
    ],
    [
-    "Reihe wählen",
-    "Tippe auf eine Reihe, um ihre Zeitachse zu öffnen. Weitere Reihen kommen nach und nach dazu."
+    "Als Nächstes",
+    "Oben in der Übersicht steht immer, was du als Nächstes schaust. Ein Tipp auf „Als geschaut abhaken“, und es geht weiter. Umfang und Reihenfolge stellst du unter „Einstellungen“ ein."
    ],
    [
-    "Sprache, Design, Profil",
-    "Oben rechts stellst du Hell oder Dunkel und die Sprache ein. Im Profil speicherst du deinen Fortschritt für alle Geräte."
-   ],
-   [
-    "Dein Fortschritt",
-    "Hier siehst du, wie viel du schon geschaut hast und wie viel noch fehlt."
-   ],
-   [
-    "Wie viel willst du schauen?",
-    "Nur die Filme, mit den wichtigsten Serien oder wirklich alles. Du kannst das jederzeit ändern."
-   ],
-   [
-    "Dein Tagesplan",
-    "Gib ein, wie viele Minuten du pro Tag schauen willst. Die Seite rechnet aus, wann du fertig bist, und plant jeden Tag."
-   ],
-   [
-    "Abhaken",
-    "Mit dem Kästchen hakst du einen Titel ab. Unter „Infos & Abspann“ steht, worum es geht und ob du nach dem Abspann sitzen bleiben solltest. Bei Serien geht es auch Folge für Folge."
-   ],
-   [
-    "Filtern und suchen",
-    "Wähle eine Epoche, wechsle zwischen chronologisch und nach Erscheinen oder suche nach einem Titel."
-   ],
-   [
-    "Navigation",
-    "Hier wechselst du zwischen Übersicht, Checkliste und Wissenswertes."
+    "Die Checkliste",
+    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, unter „Infos & Abspann“ stehen Abspann-Hinweise und Folgen."
    ],
    [
     "Fertig!",
-    "Viel Spaß beim Schauen. Die Tour findest du jederzeit wieder unter „Wissenswertes“."
+    "Im Profil speicherst du deinen Fortschritt für alle Geräte. Die Tour findest du jederzeit wieder unter „Wissenswertes“."
    ]
   ]
  },
@@ -597,7 +577,9 @@
   "grp": "{t} komplett",
   "all": "{t} durchgeschaut",
   "none": "Noch keine. Hak deinen ersten Titel ab!",
-  "open": "Noch offen: {n}"
+  "open": "Noch offen: {n}",
+  "pickHint": "Tippe auf bis zu 3 Abzeichen, um sie oben in deinem Profil zu zeigen.",
+  "max": "Du kannst höchstens 3 Abzeichen anzeigen. Nimm erst eins weg."
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -619,5 +601,13 @@
   "reviewP": "Wir schauen uns deinen Vorschlag gerade genauer an.",
   "doneP": "Dein Vorschlag wurde umgesetzt – danke!",
   "rejectedP": "Diesen Vorschlag setzen wir nicht um. Die Begründung steht im Verlauf."
+ },
+ "plan2": {
+  "h": "Planen"
+ },
+ "set": {
+  "h": "Einstellungen",
+  "ok": "Fertig",
+  "btn": "Einstellungen"
  }
 }

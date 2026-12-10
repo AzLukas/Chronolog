@@ -61,7 +61,9 @@
     "Saving",
     "Without a profile, your progress stays in this browser. With a profile (top right), it is on every device."
    ]
-  ]
+  ],
+  "pline": "{p} % done · {a} of {b} titles · about {h} to go",
+  "plineDone": "All watched – {a} of {b} titles"
  },
  "list": {
   "h": "Checklist",
@@ -79,7 +81,8 @@
   "series": "Series",
   "hide": "Hide watched",
   "search": "Search titles …",
-  "kind": "Type"
+  "kind": "Type",
+  "menu": "Filter & order"
  },
  "k": {
   "Film": "Film",
@@ -307,7 +310,8 @@
   "delDoneP": "Your account, including progress, votes and feedback chat, has been deleted. You are now signed out.",
   "noSeries": "Your series appear here as soon as you tick off your first title.",
   "noSeriesL": "Choose a series →",
-  "errMany": "Too many attempts. Wait a moment and try again."
+  "errMany": "Too many attempts. Wait a moment and try again.",
+  "details": "Stats and history"
  },
  "tagline": "Watch film franchises in the right order and tick them off",
  "navS": {
@@ -331,7 +335,7 @@
  },
  "onb": {
   "h": "How much do you want to watch?",
-  "p": "You can change this any time under “Scope”.",
+  "p": "You can change this any time under “Settings”.",
   "rec": "Recommended",
   "go": "Let's go"
  },
@@ -468,43 +472,19 @@
   "steps": [
    [
     "Welcome to Chronolog",
-    "Tick off film franchises in the right order. The tour takes just a minute."
+    "Tick off film franchises in the right order. Tap a franchise to get started."
    ],
    [
-    "Pick a franchise",
-    "Tap a franchise to open its timeline. More franchises are on the way."
+    "Up next",
+    "The overview always shows what to watch next. Tap “Mark as watched” to move on. Change the scope and order under “Settings”."
    ],
    [
-    "Language, theme, profile",
-    "Top right you switch between light and dark and choose your language. Your profile saves your progress across devices."
-   ],
-   [
-    "Your progress",
-    "See how much you have watched and how much is left."
-   ],
-   [
-    "How much do you want to watch?",
-    "Films only, with the key series, or absolutely everything. You can change this any time."
-   ],
-   [
-    "Your viewing plan",
-    "Enter how many minutes a day you want to watch. The site works out when you will finish and plans every day."
-   ],
-   [
-    "Tick off",
-    "Use the box to tick off a title. “Info & credits” tells you what it is about and whether to stay for the credits. Series can be ticked episode by episode."
-   ],
-   [
-    "Filter and search",
-    "Pick an era, switch between chronological and release order, or search for a title."
-   ],
-   [
-    "Navigation",
-    "Switch between overview, checklist and good to know here."
+    "The checklist",
+    "Every title in order. Use the box to tick it off; “Info & credits” has post-credits hints and episodes."
    ],
    [
     "All set!",
-    "Enjoy watching. You can take the tour again any time under “Good to know”."
+    "Your profile saves your progress across devices. You can take the tour again any time under “Good to know”."
    ]
   ]
  },
@@ -597,7 +577,9 @@
   "grp": "{t} complete",
   "all": "{t} finished",
   "none": "None yet. Tick off your first title!",
-  "open": "Still to earn: {n}"
+  "open": "Still to earn: {n}",
+  "pickHint": "Tap up to 3 badges to show them at the top of your profile.",
+  "max": "You can show up to 3 badges. Remove one first."
  },
  "mins": {
   "btn": "I have … minutes",
@@ -619,5 +601,13 @@
   "reviewP": "We are taking a closer look at your suggestion.",
   "doneP": "Your suggestion has been implemented – thank you!",
   "rejectedP": "We won’t implement this suggestion. The reason is in the conversation."
+ },
+ "plan2": {
+  "h": "Plan"
+ },
+ "set": {
+  "h": "Settings",
+  "ok": "Done",
+  "btn": "Settings"
  }
 }

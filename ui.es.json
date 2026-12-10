@@ -61,7 +61,9 @@
     "Guardar",
     "Sin perfil, tu progreso se queda en este navegador. Con un perfil (arriba a la derecha) lo tienes en cualquier dispositivo."
    ]
-  ]
+  ],
+  "pline": "{p} % hecho · {a} de {b} títulos · quedan unas {h}",
+  "plineDone": "Todo visto: {a} de {b} títulos"
  },
  "list": {
   "h": "Lista",
@@ -79,7 +81,8 @@
   "series": "Series",
   "hide": "Ocultar vistos",
   "search": "Buscar títulos …",
-  "kind": "Tipo"
+  "kind": "Tipo",
+  "menu": "Filtro y orden"
  },
  "k": {
   "Film": "Película",
@@ -307,7 +310,8 @@
   "delDoneP": "Se han borrado tu cuenta, tu progreso, tus votos y tu chat de sugerencias. Has cerrado sesión.",
   "noSeries": "Tus sagas aparecerán aquí en cuanto marques tu primer título.",
   "noSeriesL": "Elegir una saga →",
-  "errMany": "Demasiados intentos. Espera un momento y vuelve a intentarlo."
+  "errMany": "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
+  "details": "Estadísticas e historial"
  },
  "tagline": "Ve sagas de películas en el orden correcto y márcalas",
  "navS": {
@@ -331,7 +335,7 @@
  },
  "onb": {
   "h": "¿Cuánto quieres ver?",
-  "p": "Puedes cambiarlo cuando quieras en «Alcance».",
+  "p": "Puedes cambiarlo cuando quieras en «Ajustes».",
   "rec": "Recomendado",
   "go": "Vamos"
  },
@@ -468,43 +472,19 @@
   "steps": [
    [
     "Bienvenido a Chronolog",
-    "Marca sagas en el orden correcto. El tour dura solo un minuto."
+    "Aquí marcas sagas en el orden correcto. Toca una saga para empezar."
    ],
    [
-    "Elige una saga",
-    "Toca una saga para abrir su línea temporal. Llegarán más sagas."
+    "A continuación",
+    "Arriba en el resumen siempre ves qué toca ver ahora. Toca «Marcar como visto» y sigues. El alcance y el orden se cambian en «Ajustes»."
    ],
    [
-    "Idioma, tema, perfil",
-    "Arriba a la derecha cambias entre claro y oscuro y eliges el idioma. Tu perfil guarda el progreso en todos tus dispositivos."
-   ],
-   [
-    "Tu progreso",
-    "Mira cuánto has visto y cuánto te queda."
-   ],
-   [
-    "¿Cuánto quieres ver?",
-    "Solo películas, con las series clave o absolutamente todo. Puedes cambiarlo cuando quieras."
-   ],
-   [
-    "Tu plan",
-    "Indica cuántos minutos al día quieres ver. La web calcula cuándo terminarás y planifica cada día."
-   ],
-   [
-    "Marcar",
-    "Con la casilla marcas un título. En «Info y créditos» ves de qué trata y si debes esperar a los créditos. Las series se pueden marcar episodio a episodio."
-   ],
-   [
-    "Filtrar y buscar",
-    "Elige una época, cambia entre orden cronológico y de estreno o busca un título."
-   ],
-   [
-    "Navegación",
-    "Aquí cambias entre resumen, lista y datos útiles."
+    "La lista",
+    "Aquí están todos los títulos en orden. Marca la casilla al verlos; en «Info y créditos» hay escenas poscréditos y episodios."
    ],
    [
     "¡Listo!",
-    "Disfruta. Puedes repetir el tour cuando quieras en «Datos útiles»."
+    "En tu perfil guardas el progreso para todos tus dispositivos. Puedes repetir el tour cuando quieras en «Datos útiles»."
    ]
   ]
  },
@@ -597,7 +577,9 @@
   "grp": "{t} completa",
   "all": "{t} terminada",
   "none": "Aún ninguna. ¡Marca tu primer título!",
-  "open": "Por conseguir: {n}"
+  "open": "Por conseguir: {n}",
+  "pickHint": "Toca hasta 3 insignias para mostrarlas arriba en tu perfil.",
+  "max": "Puedes mostrar como máximo 3 insignias. Quita una primero."
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -619,5 +601,13 @@
   "reviewP": "Estamos revisando tu sugerencia con más detalle.",
   "doneP": "Tu sugerencia ya está hecha. ¡Gracias!",
   "rejectedP": "No vamos a hacer esta sugerencia. El motivo está en la conversación."
+ },
+ "plan2": {
+  "h": "Planificar"
+ },
+ "set": {
+  "h": "Ajustes",
+  "ok": "Listo",
+  "btn": "Ajustes"
  }
 }
