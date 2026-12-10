@@ -625,5 +625,18 @@
   "h": "Settings",
   "ok": "Done",
   "btn": "Settings"
+ },
+ "g": {
+  "or": "or",
+  "login": "Sign in with Google",
+  "nameH": "Choose your username",
+  "nameP": "Others see it in votes and the chat. Your Google address stays private.",
+  "nameBtn": "Create profile",
+  "link": "Connect Google",
+  "linked": "Connected to Google",
+  "linkedT": "Your account is now connected to Google. From now on you can also sign in with Google.",
+  "inUse": "This Google account already belongs to another Chronolog profile.",
+  "fail": "Signing in with Google didn’t work. Please try again.",
+  "welcome": "Welcome, {name}!"
  }
 }
