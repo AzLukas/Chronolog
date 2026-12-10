@@ -199,7 +199,10 @@ const cache={};
 const load=p=>cache[p]||(cache[p]=fetch(p.replace(/^data\//,'')).then(r=>{if(!r.ok)throw new Error(p);return r.json()}));
 const loadOpt=p=>load(p).catch(()=>({items:{}}));
 
-let lang=LS.get('mcu-lang',null)||'en';if(!LANGS.includes(lang))lang='en';
+// Sprache: zuerst die im Menü gewählte, sonst die Browsersprache (de/en/es), sonst Englisch
+const browserLang=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']))
+  {const c=String(l||'').toLowerCase().split('-')[0];if(LANGS.includes(c))return c}return 'en'};
+let lang=LS.get('chrono-lang',null);if(!LANGS.includes(lang))lang=browserLang();
 let frId=LS.get('mcu-fr','mcu');
 let U,UDE,D,DL,DEN,DDE,ALL,ERAS,KEY,S=new Set();
 const F={k:'all',opt:true,hide:false,q:''};
@@ -732,7 +735,7 @@ $('hideDone').addEventListener('change',e=>{F.hide=e.target.checked;renderList()
 $('q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();renderList()});
 
 window.addEventListener('hashchange',()=>{$('toast').hidden=true;UNDO=null;show();if(pending){const id=pending;pending=null;reveal(id)}else window.scrollTo(0,0)});
-async function setLang(l){lang=l;LS.set('mcu-lang',lang);await start()}
+async function setLang(l){lang=l;LS.set('chrono-lang',lang);await start()}
 // Aktion im Profil für eine bestimmte Reihe: die Reihe zuerst laden, ohne die Seite zu wechseln
 async function useFr(id){if(id!==frId&&liveFr().some(f=>f.id===id)){frId=id;LS.set('mcu-fr',frId);D=null;await loadAll();applyStatic()}}
 async function profAct(id,a){if(a==='active'){LS.set(actKey(),getActive()===id?null:id);push();await useFr(id);renderProfile();toast2(t(getActive()?'act.done':'act.off',{t:t('home.fr.'+id+'.t')}));return}await useFr(id);if(a==='share')shareImg();else if(a==='run')newRun();else doReset()}
