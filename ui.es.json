@@ -55,7 +55,7 @@
    ],
    [
     "Títulos opcionales",
-    "Algunos títulos no forman parte oficial de la línea temporal. Puedes ocultarlos en la lista."
+    "Algunos títulos no forman parte oficial de la cronología. Tú decides si aparecen en Ajustes → «¿Qué quieres ver?»."
    ],
    [
     "Guardar",
@@ -72,12 +72,14 @@
   "all": "Todas",
   "allEras": "Todas las épocas",
   "chooseEra": "Elegir época",
-  "stat": "{a} de {b} títulos completos · duración aprox. {t}, quedan {l}",
+  "stat": "{a} de {b} títulos vistos · faltan aprox. {l}",
   "empty": "Nada coincide con tu filtro.",
   "scope": "Alcance",
   "eraDone": "los {n} títulos vistos",
   "where": "¿Dónde voy?",
-  "swipe": "Consejo: desliza un título a la derecha para marcarlo"
+  "swipe": "Consejo: desliza un título a la derecha para marcarlo",
+  "stat0": "{b} títulos · duración aprox. {t}",
+  "legend": "⭐ clave para la historia · 🍿 en cines · ⚠️ deja la escena poscréditos para después · Más sobre cada título en «Info y créditos»"
  },
  "f": {
   "all": "Todo",
@@ -122,7 +124,9 @@
   "cs1": "escena corta",
   "cs2": "¡quédate sentado!",
   "csq": "créditos: sin datos",
-  "csw": "los créditos hacen spoiler – míralos después"
+  "csw": "los créditos hacen spoiler – míralos después",
+  "epOne": "Episodio {e}",
+  "epMany": "Episodios {e}"
  },
  "i": {
   "cast": "Personajes clave",
@@ -160,7 +164,7 @@
  },
  "inf": {
   "h": "Datos útiles",
-  "p": "Cuánto dura todo, algunas cifras y respuestas a las preguntas más frecuentes.",
+  "p": "Algunas cifras y respuestas a las preguntas más frecuentes.",
   "paths": "¿Cuánto quieres ver?",
   "note": "Duraciones con créditos. Los episodios de series suelen ser un promedio, por eso «aprox.».",
   "faq": "Preguntas frecuentes",
@@ -172,7 +176,9 @@
   "fLong": "película más larga: {t}",
   "fShort": "película más corta: {t}",
   "fDays": "aprox. {n} días",
-  "fDaysD": "sin parar, absolutamente todo"
+  "fDaysD": "sin parar, absolutamente todo",
+  "fSeriesN": "series",
+  "fEpsN": "episodios"
  },
  "foot": {
   "reset": "Restablecer todo",
@@ -248,11 +254,12 @@
   "stale": "No actualizado",
   "test": "Prueba · solo admin",
   "new": "Nuevo: {t}",
-  "allH": "Todas las sagas"
+  "allH": "Todas las sagas",
+  "size": "{n} títulos · aprox. {h}"
  },
  "plan": {
   "h": "Tu plan",
-  "p": "Desde hoy, unos {pd} minutos al día, opción «{v}». Las películas nunca se dividen: esos días duran un poco más.",
+  "p": "{pd} min al día · las películas nunca se dividen.",
   "day": "Día {n}",
   "over": "más largo de lo previsto",
   "mark": "Marcar como visto",
@@ -416,7 +423,8 @@
   "hint": "Vota qué saga quieres que llegue después.",
   "fail": "Ahora mismo no se puede votar.",
   "login": "Para votar tienes que haber iniciado sesión en claude.ai.",
-  "needLogin": "Inicia sesión en tu perfil para votar."
+  "needLogin": "Inicia sesión en tu perfil para votar.",
+  "all": "Ver todas ({n} más)"
  },
  "order": {
   "label": "Orden",
@@ -474,10 +482,6 @@
    [
     "Resúmenes breves",
     "Una frase sin spoilers antes de cada película: ¿qué deberías recordar?"
-   ],
-   [
-    "Comparar con amigos",
-    "Ver el progreso lado a lado, solo si ambos lo permiten."
    ]
   ]
  },
@@ -611,7 +615,8 @@
   "unit": "minutos",
   "res": "Hoy · {t} en total",
   "none": "La siguiente parte, «{t}», dura {m}; no cabe.",
-  "mark": "Marcar todo como visto"
+  "mark": "Marcar todo como visto",
+  "resOver": "Hoy · {t}, un poco más que tu tiempo"
  },
  "langSoon": "Próximamente",
  "fbst": {
@@ -651,6 +656,111 @@
   "only": "Solo ves: {w}.",
   "min": "Deja al menos un día.",
   "days": "{n} días de ver",
-  "sum": "{d} · terminas el {date}"
+  "sum": "{d} · terminas el {date}",
+  "free": "Hoy no es uno de tus días para ver. El próximo es el {d}, aunque claro que puedes ver algo igualmente."
+ },
+ "recent": {
+  "h": "Marcados hace poco:",
+  "undo": "Desmarcar «{t}»"
+ },
+ "era": {
+  "open": "Abrir en la lista"
+ },
+ "cu": {
+  "h": "Recupéralo ahora",
+  "p": "La escena poscréditos de «{t}» ya no desvela nada después de «{a}».",
+  "done": "Hecho",
+  "ok": "Genial, hecho.",
+  "toast": "Recupera ahora: la escena poscréditos de {t}"
+ },
+ "link": {
+  "btn": "Copiar enlace a este título",
+  "copied": "Enlace copiado.",
+  "h": "Enlace a este título",
+  "p": "Copia el enlace y compártelo. Abre Chronolog directamente en este título."
+ },
+ "rstat": {
+  "top": "Tu top 5",
+  "era": "Valoración media por época",
+  "n": "{n} valorados"
+ },
+ "soc": {
+  "h": "Comparar con amigos",
+  "p": "Ved vuestro progreso lado a lado. Solo funciona si los dos activáis la opción de compartir; se cuenta con tu propio alcance.",
+  "login": "Inicia sesión para comparar con amigos y ver juntos.",
+  "share": "Otros pueden ver mi progreso",
+  "off": "Activa compartir para añadir amigos.",
+  "add": "Añadir",
+  "none": "Aún no hay amigos. Escribe un nombre de usuario arriba.",
+  "remove": "Quitar a {n}",
+  "loading": "Cargando …",
+  "notShared": "{n} no ha activado compartir.",
+  "fail": "No se ha podido cargar ahora.",
+  "you": "Tú",
+  "ahead": "{n} va {k} títulos por delante",
+  "youAhead": "Vas {k} títulos por delante",
+  "even": "Vais igualados",
+  "both": "vistos por los dos: {n}",
+  "only": "Solo {n}:",
+  "more": "y {n} más",
+  "nothing": "Aún no hay nada que comparar.",
+  "self": "Ese eres tú.",
+  "onT": "Compartir activado: tus amigos ya pueden compararse contigo.",
+  "offT": "Compartir desactivado."
+ },
+ "tg": {
+  "h": "Ver juntos",
+  "p": "Ved una saga juntos: un plan común, y quien toque «Visto juntos» lo marca para todos. Crea un grupo y comparte el código.",
+  "code": "Código",
+  "codeP": "Envía este código a los demás. Lo escriben en su perfil, en «Ver juntos».",
+  "copy": "Copiar código",
+  "copied": "Código copiado.",
+  "leave": "Salir",
+  "leaveT": "¿Salir del grupo?",
+  "leaveP": "Tu propio progreso se mantiene. Los demás siguen sin ti.",
+  "fr": "Saga",
+  "create": "Crear grupo",
+  "codePh": "Código, p. ej. K7M2QX",
+  "join": "Unirse",
+  "madeT": "Grupo creado",
+  "madeP": "Envía este código a todos los que vean contigo. Lo escriben en su perfil, en «Ver juntos».",
+  "bad": "Ese código no existe.",
+  "already": "Ya estás en un grupo para {t}.",
+  "full": "El grupo está lleno (máximo 8).",
+  "joined": "Ahora ves {t} en grupo.",
+  "with": "Junto con {n}",
+  "alone": "Ver juntos: esperando a los demás",
+  "mark": "Visto juntos",
+  "doneT": "«{t}» marcado para todos",
+  "last": "Último marcado por {n}: {t}"
+ },
+ "recap": {
+  "h": "Tu {y}",
+  "titles": "títulos vistos",
+  "hours": "vistos",
+  "days": "días con algo visto",
+  "streak": "días seguidos (récord)",
+  "month": "Mes más activo: {m}",
+  "fav": "más tiempo: {t}",
+  "top": "Mejor valorados:",
+  "admH": "Resumen del año (vista previa)",
+  "admP": "Se calcula y guarda para todas las cuentas, pero aún no se ha publicado: solo lo ven los administradores.",
+  "all": "Todas las cuentas ({n})",
+  "line": "{n} títulos · {h} · {d} días"
+ },
+ "notif": {
+  "h": "Notificaciones",
+  "p": "Chronolog te avisa el día antes y el mismo día de los estrenos en cines y plataformas.",
+  "l": "Avisarme de estrenos en cines y plataformas",
+  "note": "Funciona mejor con Chronolog instalado como app. En iPhone, el aviso aparece al abrir la app.",
+  "denied": "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en los ajustes del navegador.",
+  "no": "Lo siento, no funciona sin tu permiso.",
+  "onT": "Avisos activados.",
+  "offT": "Avisos desactivados.",
+  "today": "Hoy en cines: {t}",
+  "tomorrow": "Mañana en cines: {t}",
+  "todayS": "Desde hoy en streaming: {t}",
+  "tomorrowS": "Desde mañana en streaming: {t}",
+  "body": "{t} · Chronolog"
  }
 }

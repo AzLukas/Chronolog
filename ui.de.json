@@ -55,7 +55,7 @@
    ],
    [
     "Optionale Titel",
-    "Manche Titel gehören nicht offiziell zur Zeitachse. Du kannst sie in der Checkliste ausblenden."
+    "Manche Titel gehören nicht offiziell zur Zeitachse. Ob du sie siehst, legst du in den Einstellungen unter „Was willst du schauen?“ fest."
    ],
    [
     "Speichern",
@@ -72,12 +72,14 @@
   "all": "Alle",
   "allEras": "Alle Epochen",
   "chooseEra": "Epoche wählen",
-  "stat": "{a} von {b} Titeln komplett · Laufzeit ca. {t}, davon noch {l} offen",
+  "stat": "{a} von {b} Titeln geschaut · noch ca. {l}",
   "empty": "Nichts passt zu deinem Filter.",
   "scope": "Umfang",
   "eraDone": "alle {n} Titel geschaut",
   "where": "Wo stehe ich?",
-  "swipe": "Tipp: Titel nach rechts wischen zum Abhaken"
+  "swipe": "Tipp: Titel nach rechts wischen zum Abhaken",
+  "stat0": "{b} Titel · Laufzeit ca. {t}",
+  "legend": "⭐ wichtig für die Story · 🍿 im Kino · ⚠️ Abspann-Szene erst später schauen · Mehr zu jedem Titel unter „Infos & Abspann“"
  },
  "f": {
   "all": "Alle",
@@ -122,7 +124,9 @@
   "cs1": "kleine Szene",
   "cs2": "sitzen bleiben!",
   "csq": "Abspann unbekannt",
-  "csw": "Abspann spoilert – später ansehen"
+  "csw": "Abspann spoilert – später ansehen",
+  "epOne": "Folge {e}",
+  "epMany": "Folgen {e}"
  },
  "i": {
   "cast": "Wichtige Figuren",
@@ -160,7 +164,7 @@
  },
  "inf": {
   "h": "Wissenswertes",
-  "p": "Wie lange alles dauert, ein paar Zahlen und Antworten auf die häufigsten Fragen.",
+  "p": "Ein paar Zahlen und Antworten auf die häufigsten Fragen.",
   "paths": "Wie viel willst du schauen?",
   "note": "Laufzeiten mit Abspann. Bei Serienfolgen ist es meist ein Durchschnittswert, deshalb „ca.“.",
   "faq": "Häufige Fragen",
@@ -172,7 +176,9 @@
   "fLong": "längster Film: {t}",
   "fShort": "kürzester Film: {t}",
   "fDays": "ca. {n} Tage",
-  "fDaysD": "ohne Pause, wirklich alles"
+  "fDaysD": "ohne Pause, wirklich alles",
+  "fSeriesN": "Serien",
+  "fEpsN": "Folgen"
  },
  "foot": {
   "reset": "Alles zurücksetzen",
@@ -248,11 +254,12 @@
   "stale": "Nicht aktuell",
   "test": "Test · nur Admin",
   "new": "Neu: {t}",
-  "allH": "Alle Reihen"
+  "allH": "Alle Reihen",
+  "size": "{n} Titel · ca. {h}"
  },
  "plan": {
   "h": "Dein Schauplan",
-  "p": "Ab heute, ca. {pd} Minuten pro Tag, Variante „{v}“. Filme werden nicht geteilt – an solchen Tagen wird es etwas länger.",
+  "p": "{pd} Min. pro Tag · Filme werden nicht geteilt.",
   "day": "Tag {n}",
   "over": "länger als geplant",
   "mark": "Als geschaut abhaken",
@@ -416,7 +423,8 @@
   "hint": "Stimm ab, welche Reihe als Nächstes kommen soll.",
   "fail": "Abstimmen ist gerade nicht möglich.",
   "login": "Zum Abstimmen musst du bei claude.ai angemeldet sein.",
-  "needLogin": "Melde dich im Profil an, um abzustimmen."
+  "needLogin": "Melde dich im Profil an, um abzustimmen.",
+  "all": "Alle anzeigen ({n} weitere)"
  },
  "order": {
   "label": "Reihenfolge",
@@ -474,10 +482,6 @@
    [
     "Kurz-Zusammenfassungen",
     "Ein spoilerfreier Satz vor jedem Film: Was solltest du noch wissen?"
-   ],
-   [
-    "Mit Freunden vergleichen",
-    "Fortschritt nebeneinander sehen – nur, wenn beide das erlauben."
    ]
   ]
  },
@@ -611,7 +615,8 @@
   "unit": "Minuten",
   "res": "Heute dran · zusammen {t}",
   "none": "Der nächste Teil „{t}“ dauert {m}, das passt nicht hinein.",
-  "mark": "Alles als geschaut abhaken"
+  "mark": "Alles als geschaut abhaken",
+  "resOver": "Heute dran · {t}, etwas länger als deine Zeit"
  },
  "langSoon": "Kommt bald",
  "fbst": {
@@ -651,6 +656,111 @@
   "only": "Geschaut wird nur: {w}.",
   "min": "Mindestens ein Tag muss bleiben.",
   "days": "{n} Schautage",
-  "sum": "{d} · fertig am {date}"
+  "sum": "{d} · fertig am {date}",
+  "free": "Heute ist kein Schautag. Dein nächster Schautag ist {d} – du kannst aber natürlich trotzdem schauen."
+ },
+ "recent": {
+  "h": "Zuletzt abgehakt:",
+  "undo": "Haken bei „{t}“ entfernen"
+ },
+ "era": {
+  "open": "In der Checkliste öffnen"
+ },
+ "cu": {
+  "h": "Jetzt nachholen",
+  "p": "Die Abspann-Szene von „{t}“ verrät nach „{a}“ nichts mehr.",
+  "done": "Erledigt",
+  "ok": "Gut, erledigt.",
+  "toast": "Jetzt nachholen: die Abspann-Szene von {t}"
+ },
+ "link": {
+  "btn": "Link zu diesem Titel kopieren",
+  "copied": "Link kopiert.",
+  "h": "Link zu diesem Titel",
+  "p": "Kopiere den Link und schick ihn weiter. Er öffnet Chronolog direkt bei diesem Titel."
+ },
+ "rstat": {
+  "top": "Deine Top 5",
+  "era": "Ø Bewertung pro Epoche",
+  "n": "{n} bewertet"
+ },
+ "soc": {
+  "h": "Mit Freunden vergleichen",
+  "p": "Seht euren Fortschritt nebeneinander. Das geht nur, wenn ihr beide die Freigabe einschaltet – gezählt wird mit deinem Umfang.",
+  "login": "Melde dich an, um mit Freunden zu vergleichen und gemeinsam zu schauen.",
+  "share": "Andere dürfen meinen Fortschritt sehen",
+  "off": "Schalte die Freigabe ein, um Freunde hinzuzufügen.",
+  "add": "Hinzufügen",
+  "none": "Noch keine Freunde. Gib oben einen Benutzernamen ein.",
+  "remove": "{n} entfernen",
+  "loading": "Wird geladen …",
+  "notShared": "{n} hat den Vergleich nicht freigegeben.",
+  "fail": "Konnte gerade nicht geladen werden.",
+  "you": "Du",
+  "ahead": "{n} ist {k} Titel voraus",
+  "youAhead": "Du bist {k} Titel voraus",
+  "even": "Ihr seid gleichauf",
+  "both": "beide gesehen: {n}",
+  "only": "Nur {n}:",
+  "more": "und {n} weitere",
+  "nothing": "Noch nichts zum Vergleichen.",
+  "self": "Das bist du selbst.",
+  "onT": "Freigabe an – Freunde können dich jetzt vergleichen.",
+  "offT": "Freigabe aus."
+ },
+ "tg": {
+  "h": "Gemeinsam schauen",
+  "p": "Schaut eine Reihe zusammen: ein gemeinsamer Plan, und wer „Zusammen geschaut“ antippt, hakt es für alle ab. Erstelle eine Gruppe und schick den Code weiter.",
+  "code": "Code",
+  "codeP": "Schick diesen Code an die anderen. Sie geben ihn im Profil unter „Gemeinsam schauen“ ein.",
+  "copy": "Code kopieren",
+  "copied": "Code kopiert.",
+  "leave": "Verlassen",
+  "leaveT": "Gruppe verlassen?",
+  "leaveP": "Dein eigener Fortschritt bleibt. Die anderen schauen ohne dich weiter.",
+  "fr": "Reihe",
+  "create": "Gruppe erstellen",
+  "codePh": "Code, z. B. K7M2QX",
+  "join": "Beitreten",
+  "madeT": "Gruppe erstellt",
+  "madeP": "Schick diesen Code an alle, die mitschauen. Sie geben ihn im Profil unter „Gemeinsam schauen“ ein.",
+  "bad": "Diesen Code gibt es nicht.",
+  "already": "Für {t} bist du schon in einer Gruppe.",
+  "full": "Die Gruppe ist voll (höchstens 8).",
+  "joined": "Du schaust {t} jetzt gemeinsam.",
+  "with": "Gemeinsam mit {n}",
+  "alone": "Gemeinsam schauen – noch wartest du auf die anderen",
+  "mark": "Zusammen geschaut",
+  "doneT": "„{t}“ für alle abgehakt",
+  "last": "Zuletzt abgehakt von {n}: {t}"
+ },
+ "recap": {
+  "h": "Dein Jahr {y}",
+  "titles": "Titel geschaut",
+  "hours": "geschaut",
+  "days": "Schautage",
+  "streak": "Tage am Stück (Rekord)",
+  "month": "Stärkster Monat: {m}",
+  "fav": "meiste Zeit: {t}",
+  "top": "Am besten bewertet:",
+  "admH": "Jahresrückblick (Vorschau)",
+  "admP": "Wird für alle Konten berechnet und gespeichert, ist aber noch nicht freigegeben – nur Admins sehen ihn.",
+  "all": "Alle Konten ({n})",
+  "line": "{n} Titel · {h} · {d} Schautage"
+ },
+ "notif": {
+  "h": "Benachrichtigungen",
+  "p": "Chronolog erinnert dich am Tag vorher und am Starttag an neue Kinostarts und Serienstarts.",
+  "l": "Bei Kinostarts und Serienstarts erinnern",
+  "note": "Geht am zuverlässigsten, wenn Chronolog als App installiert ist. Auf dem iPhone kommt die Erinnerung, sobald du die App öffnest.",
+  "denied": "Benachrichtigungen sind für diese Seite blockiert. Du kannst sie in den Einstellungen deines Browsers erlauben.",
+  "no": "Ohne deine Erlaubnis geht es leider nicht.",
+  "onT": "Erinnerungen an.",
+  "offT": "Erinnerungen aus.",
+  "today": "Heute im Kino: {t}",
+  "tomorrow": "Morgen im Kino: {t}",
+  "todayS": "Ab heute zu streamen: {t}",
+  "tomorrowS": "Ab morgen zu streamen: {t}",
+  "body": "{t} · Chronolog"
  }
 }

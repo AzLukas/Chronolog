@@ -551,3 +551,73 @@ details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
 .wdays .chipb{min-width:0;padding:6px 0;font-size:14px}
 .toast>span:first-child{flex:1 1 0}
 @media(max-width:600px){.acts .obtn{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:14px}}
+/* 10.12.2026 Abend – übersichtlicher */
+/* Startseite: Reihen-Karten ohne großes Muster, Abstimmung als Liste */
+.frc{min-height:0}
+.frc .art{height:8px}
+.frc .badge{position:static;align-self:flex-start;margin:14px 0 -8px 20px}
+.frc .frn{font-weight:600;opacity:1}
+.ideal{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.idea1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 10px 10px 14px;background:var(--card)}
+.idea1 .it1{display:grid;min-width:0}
+.idea1 b{font-family:Oswald,sans-serif;font-size:18px;font-weight:600;line-height:1.2}
+.idea1 small{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idea1 em{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+.idea1 .vbtn{min-height:40px;padding:6px 12px}
+@media(max-width:600px){.idea1 .vbtn span{display:none}.idea1 .vbtn{padding:6px 10px}}
+#ideas .more{margin-top:8px}#ideas .more>summary{cursor:pointer;font-weight:600;padding:8px 0}
+/* Übersicht: Einleitung ganz lesbar, Epochen-Panel, Nachholen */
+.hero #hIntro{display:block;-webkit-line-clamp:unset;overflow:visible}
+button.tst{font:inherit;text-align:left;cursor:pointer}
+.tst.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent)}
+.eranel{margin-top:10px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--hdi) 8%,transparent);border:1px solid color-mix(in srgb,var(--hdi) 18%,transparent)}
+.eranel h3{font-size:22px}.eranel p{margin:6px 0 0}.eranel .enl{color:var(--hdi)}
+.eranel .btn{margin-top:12px;background:transparent;color:var(--hdi);border-color:color-mix(in srgb,var(--hdi) 35%,transparent);text-decoration:none;display:inline-flex}
+.catchc{margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(227,38,47,.18);border:1px solid rgba(227,38,47,.5);display:grid;gap:4px;justify-items:start}
+.catchc p{margin:0}.catchc .btn{background:transparent;color:var(--hdi);border-color:color-mix(in srgb,var(--hdi) 40%,transparent);margin-top:6px}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+/* Liste: Seriennamen, Legende, zuletzt abgehakt */
+.it h3 .hsub{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--mut);margin-top:2px}
+.legend{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mut);margin:4px 0 8px;line-height:1.45}
+.legend span{flex:1}.legend .lx{border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;min-width:32px;min-height:32px}
+.recentl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mut);margin:0 0 8px}
+.recentl:empty{display:none}
+.recentl .rc{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}
+.recentl .rc a{color:var(--ink);text-decoration:none;font-weight:600;padding:5px 4px 5px 12px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recentl .rc button{border:0;background:transparent;color:var(--mut);font-size:18px;min-width:34px;min-height:34px;cursor:pointer}
+.cplink{margin-top:10px;font-size:15px}
+.wdfree{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:15px}
+/* Kurzfakten als Raster */
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fact b{font-size:24px}.fact span{font-size:14px}}
+/* Computer: Titel und Schilder in einer Zeile */
+@media(min-width:900px){.it{padding:12px 0;gap:2px 14px}.it>div:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}.it>div:last-child>*{flex-basis:100%}.it>div:last-child>h3,.it>div:last-child>.meta{flex-basis:auto}.it h3{padding-top:0}}
+/* Bewertungen auswerten */
+.top5{margin:0;padding-left:22px;display:grid;gap:6px}.top5 li{display:flex;justify-content:space-between;gap:10px}.top5 a{color:inherit;font-weight:600}
+.top5 em,.recent em{font-style:normal;color:#e0a73a;white-space:nowrap}.top5 em i{color:var(--line);font-style:normal}
+.erat{list-style:none;margin:0;padding:0;display:grid;gap:6px}.erat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.erat small{color:var(--mut);grid-column:1}.erat b{grid-row:1/3;grid-column:2;align-self:center}
+/* Freunde, gemeinsam schauen, Rückblick, Benachrichtigungen */
+#pSoc,#pNotif{display:grid;gap:16px;margin-top:16px}#pSoc:empty,#pNotif:empty{display:none}
+.socbox .ph{font-family:Oswald,sans-serif;font-size:24px;font-weight:600}
+#pSoc .fbbox{margin-top:0}
+div.socbox{padding:16px 18px}
+.socbox .row1{display:flex;gap:8px;margin:10px 0}.socbox .row1 input,.socbox .row1 select{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.frd{border-top:1px solid var(--line);padding:12px 0 4px;display:grid;gap:8px}
+.frd header{display:flex;justify-content:space-between;align-items:center;gap:10px}.frd header b{font-size:18px}
+.frd .lx{border:0;background:transparent;color:var(--mut);font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+.frd .code{font-size:15px;color:var(--mut)}.frd .code b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--ink);font-size:16px}
+.cmp h4{font-size:16px;margin:2px 0 6px}.cmp p{margin:4px 0 0}
+.cbar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.cbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbar b{text-align:right}.cbar .meter{margin:0}
+.cbar.them .meter i{background:#3b82f6}
+.togc{margin-top:12px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,#3b82f6 22%,transparent);border:1px solid color-mix(in srgb,#3b82f6 55%,transparent);display:grid;gap:3px}
+.togc .ch{font-size:13px;font-weight:700;color:#93c5fd}.togc b{font-family:Oswald,Impact,sans-serif;font-size:24px;font-weight:600;line-height:1.15}
+.togc small{color:color-mix(in srgb,var(--hdi) 72%,transparent);font-size:15px}.togc .cb{margin-top:8px}
+.recap{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 10px;background:var(--bg)}
+.recap .ch{font-size:13px;font-weight:700;color:var(--red)}.recap p{margin:6px 0 0}
+/* 10.12.2026: Abstimmungsliste – nicht mehr als Kachel-Raster, nichts hängt über */
+#ideas{display:block;min-width:0}
+#ideas .ideal,#ideas .more{min-width:0;max-width:100%}
+.idea1{min-width:0}
+.idea1 small{display:block;white-space:normal;overflow:visible;-webkit-line-clamp:2;line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.idea1 b{overflow-wrap:anywhere}
+@media(max-width:600px){.idea1{grid-template-columns:minmax(0,1fr) auto;padding:10px 8px 10px 12px}.idea1 em{grid-column:1;grid-row:2;font-size:13px}.idea1 .vbtn{grid-column:2;grid-row:1/span 2}}
