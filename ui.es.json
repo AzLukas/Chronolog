@@ -718,7 +718,9 @@
   "fpTop": "Títulos favoritos",
   "rm": "Dejar de ser amigos",
   "rmT": "¿Dejar de ser amigo de {n}?",
-  "rmP": "Ya no os veréis mutuamente. Podéis enviaros una nueva solicitud cuando queráis."
+  "rmP": "Ya no os veréis mutuamente. Podéis enviaros una nueva solicitud cuando queráis.",
+  "noUser": "No existe ninguna cuenta «{n}». Revisa el nombre de usuario.",
+  "reLogin": "Cierra sesión, vuelve a entrar y prueba otra vez."
  },
  "recap": {
   "h": "Tu {y}",

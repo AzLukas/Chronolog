@@ -718,7 +718,9 @@
   "fpTop": "Favourite titles",
   "rm": "Remove friend",
   "rmT": "Remove {n} as a friend?",
-  "rmP": "You will no longer see each other. You can send a new request at any time."
+  "rmP": "You will no longer see each other. You can send a new request at any time.",
+  "noUser": "There’s no account called “{n}”. Check the username.",
+  "reLogin": "Please sign out and back in once, then try again."
  },
  "recap": {
   "h": "Your {y}",

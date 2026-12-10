@@ -1130,7 +1130,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
 // =====================================================================
 const uKey=k=>k+(PROF?'@'+PROF.lower:'');
 // Freunde: Anfrage (freq/<anVid>_<vonVid>) → angenommen (friend/<vidA>_<vidB>, a<b). Nur Freunde sehen shared/<name>.
-const myVid=()=>PROF?(PROF.vid||null):null;
+// eigene Kennung: in Firebase immer die uid des angemeldeten Kontos
+const errCode=x=>x&&(x.code||x.message)?` (${String(x.code||x.message).replace(/^firestore\//,'').slice(0,60)})`:'';
+const myVid=()=>PROF?((typeof FBM!=='undefined'&&FBM&&FA&&FA.currentUser&&FA.currentUser.uid)||PROF.vid||null):null;
 const pairId=(a,b)=>a<b?a+'_'+b:b+'_'+a;
 let SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};
 const getFriends=()=>SOC.list.map(x=>x.lower);
@@ -1198,14 +1200,14 @@ async function refreshSoc(){await loadFriends();if(page==='profil')renderSoc()}
 // Anfrage schicken
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='frForm')return;e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF||!DB)return;
   if(n===PROF.lower){toast2(t('soc.self'));return}if(SOC.list.some(x=>x.lower===n)){toast2(t('soc.already'));return}if(SOC.out.some(r=>r.to===n)){toast2(t('soc.pending',{n}));return}
-  let u;try{u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}}catch(x){toast2(t('fb.fail'));return}
-  const ud=u.data(),vid=ud.vid||ud.uid||null,me=myVid();if(!vid||!me){toast2(t('soc.noVid',{n:ud.name||n}));return}
+  let u;try{u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('soc.noUser',{n}));return}}catch(x){toast2(t('fb.fail')+errCode(x));return}
+  const ud=u.data(),vid=ud.uid||ud.vid||null,me=myVid();if(!me){toast2(t('soc.reLogin'));return}if(!vid){toast2(t('soc.noVid',{n:ud.name||n}));return}
   const back=SOC.inc.find(r=>r.fromVid===vid);if(back){await frAccept(back.id);return}
-  try{await DB.collection('freq').doc(vid+'_'+me).set({from:PROF.lower,fromName:PROF.name,fromVid:me,to:n,toName:String(ud.name||n),toVid:vid,ts:Date.now()})}catch(x){toast2(t('fb.fail'));return}
+  try{await DB.collection('freq').doc(vid+'_'+me).set({from:PROF.lower,fromName:PROF.name,fromVid:me,to:n,toName:String(ud.name||n),toVid:vid,ts:Date.now()})}catch(x){toast2(t('fb.fail')+errCode(x));return}
   $('frName').value='';toast2(t('soc.sent',{n:ud.name||n}));SOC.open=true;await refreshSoc()});
 async function frAccept(id){const r=SOC.inc.find(x=>x.id===id),me=myVid();if(!r||!me)return;const a=me<r.fromVid?me:r.fromVid,b=me<r.fromVid?r.fromVid:me,iA=a===me;
   try{await DB.collection('friend').doc(a+'_'+b).set({a,b,la:iA?PROF.lower:r.from,lb:iA?r.from:PROF.lower,na:iA?PROF.name:(r.fromName||r.from),nb:iA?(r.fromName||r.from):PROF.name,ts:Date.now()});
-    await DB.collection('freq').doc(id).delete().catch(()=>{});await DB.collection('freq').doc(r.fromVid+'_'+me).delete().catch(()=>{})}catch(x){toast2(t('fb.fail'));return}
+    await DB.collection('freq').doc(id).delete().catch(()=>{});await DB.collection('freq').doc(r.fromVid+'_'+me).delete().catch(()=>{})}catch(x){toast2(t('fb.fail')+errCode(x));return}
   toast2(t('soc.accepted',{n:r.fromName||r.from}));await refreshSoc();pushShared()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-facc],[data-fdec],[data-fprof],[data-funf],#avPick,#avDel');if(!b)return;
   if(b.dataset.facc)await frAccept(b.dataset.facc);
