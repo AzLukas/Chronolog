@@ -34,14 +34,12 @@
   <div class="band wel"><div class="wrap">
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
-    <p data-i="home.p"></p>
     <div id="contBox"></div>
     <div class="frs" id="frCards"></div>
   </div></div>
   <div class="band sec"><div class="wrap">
-    <h2 data-i="home.ideasH"></h2>
-    <p class="small" style="margin-top:-6px" data-i="home.ideasP"></p>
-    <p class="small" data-i="vote.hint" style="margin:-2px 0 0"></p>
+    <h2 class="h3s" data-i="home.ideasH"></h2>
+    <p class="small" data-i="vote.hint" style="margin:-4px 0 8px"></p>
     <div class="ideas" id="ideas"></div>
   </div></div>
 </section>
@@ -50,47 +48,39 @@
   <header class="band hero"><div class="wrap">
     <h1 id="hTitle"></h1>
     <p id="hIntro"></p>
-    <div class="stats">
-      <div class="big" id="pct">0 %</div>
-      <div class="stat"><b id="sTitles"></b><span data-i="st.titles"></span></div>
-      <div class="stat"><b id="sFilms"></b><span data-i="st.films"></span></div>
-      <div class="stat"><b id="sEps"></b><span data-i="st.eps"></span></div>
-      <div class="stat"><b id="sLeft"></b><span id="sLeftL"></span></div>
-    </div>
+    <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p></div>
+    <div id="next"></div>
+    <div class="acts" id="acts"></div>
     <nav class="tline" id="strip"></nav>
-    <div class="next" id="next"></div>
   </div></header>
-  <div class="band sec"><div class="wrap g2">
-    <div class="box">
-      <h3 data-i="calc.h"></h3>
-      <div class="calc">
-        <label for="perDay" data-i="calc.perDay"></label>
-        <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
-        <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
+  <div class="band sec"><div class="wrap">
+    <details class="box planbox" id="planBox"><summary><span class="ph" data-i="plan2.h"></span><span class="pss" id="planSumS"></span></summary>
+      <div class="planin">
+        <div class="calc">
+          <label for="perDay" data-i="calc.perDay"></label>
+          <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
+          <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
+        </div>
+        <div class="res" id="calcRes">–</div>
+        <p class="small" id="calcSub"></p>
+        <div class="row" id="planQuick"></div>
+        <h3 data-i="plan.h"></h3>
+        <p class="small" id="planP" style="margin-top:-6px"></p>
+        <p id="planSum"></p>
+        <div class="plan" id="plan"></div>
+        <div class="row"><button class="btn" id="planMore"></button></div>
       </div>
-      <p class="vlab" data-i="order.label"></p>
-      <div class="seg segord" role="group" data-ordseg style="margin-bottom:12px"><button data-order="chrono" data-i="order.chrono"></button><button data-order="release" data-i="order.release"></button></div>
-      <p class="vlab" data-i="calc.variant"></p>
-      <div class="vopts" id="vopts" role="radiogroup"></div>
-      <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
-      <div class="res" id="calcRes">–</div>
-      <p class="small" id="calcSub"></p>
-    </div>
-    <div class="col"><div class="box"><h3 data-i="soon.h"></h3><div class="soon" id="soon"></div></div></div>
-  </div></div>
-  <div class="band sec" style="padding-top:0"><div class="wrap">
-    <h2 data-i="plan.h"></h2>
-    <p class="small" id="planP" style="margin-top:-6px"></p>
-    <p id="planSum"></p>
-    <div class="plan" id="plan"></div>
-    <div class="row"><button class="btn" id="planMore"></button></div>
+    </details>
   </div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap">
     <h2 data-i="start.eras"></h2>
     <div class="eras" id="eraCards"></div>
   </div></div>
+  <div class="band sec" style="padding-top:0"><div class="wrap">
+    <h2 class="h3s" data-i="soon.h"></h2>
+    <div class="soon soons" id="soon"></div>
+  </div></div>
 </section>
-
 <section id="v-list" hidden>
   <header class="band ehead"><div class="wrap">
     <h1 id="eT"></h1><p id="eP"></p>
@@ -98,6 +88,7 @@
   </div></header>
   <div class="bar"><div class="wrap">
     <nav class="chips" id="eraChips"></nav>
+    <details class="fmenu"><summary data-i="f.menu"></summary><div class="fin">
     <div class="seg segord" role="group" data-ordseg><button data-order="chrono" data-i="order.chrono"></button><button data-order="release" data-i="order.release"></button></div>
     <div class="seg" role="group" id="segKind">
       <button data-f="all" aria-pressed="true" data-i="f.all"></button>
@@ -106,6 +97,7 @@
     </div>
     <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.s"></span></label>
     <label class="tog"><input type="checkbox" id="hideDone"> <span data-i="f.hide"></span></label>
+    </div></details>
     <input class="q" id="q" type="search">
   </div></div>
   <div class="band" style="padding-top:8px"><div class="wrap"><div id="list"></div><div class="pager" id="pager"></div></div></div>
@@ -131,6 +123,7 @@
 <section id="v-profil" hidden>
   <header class="band ehead"><div class="wrap">
     <div class="phead"><span class="av anon" id="avBig"></span><h1 id="pName"></h1></div>
+    <div class="pins" id="pPins"></div>
     <p class="sync" id="pSync"><i></i><span></span></p>
     <div class="row" id="pActs" style="margin-top:14px"></div>
   </div></header>
@@ -152,6 +145,7 @@
       <p class="small swap"><span data-i="prof.hasAcc"></span> <button type="button" class="lnk" data-auth="login" data-i="prof.tabLogin"></button></p></form>
   </div></div></div>
   <div class="band sec"><div class="wrap">
+    <div id="pBdg"></div>
     <h2 data-i="prof.series"></h2>
     <div id="pFrs" style="display:grid;gap:16px"></div>
     <div id="pFb"></div>
@@ -173,11 +167,18 @@
       <label><span data-i="prof.pw2"></span><input id="pNew2" type="password" autocomplete="new-password" required></label>
       <label class="tog showpw"><input type="checkbox"> <span data-i="prof.show"></span></label>
       <button class="btn p" type="submit" data-i="prof.savePw"></button><p class="err" id="pwErr"></p></form></dialog>
+<dialog id="setDlg" class="onb setdlg"><div class="dhead"><h3 data-i="set.h"></h3><button type="button" class="dx" id="setX" aria-label="Close">×</button></div>
+  <p class="vlab" data-i="order.label"></p>
+  <div class="seg segord" role="group" data-ordseg style="margin-bottom:12px"><button data-order="chrono" data-i="order.chrono"></button><button data-order="release" data-i="order.release"></button></div>
+  <p class="vlab" data-i="calc.variant"></p>
+  <div class="vopts" id="vopts" role="radiogroup"></div>
+  <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
+  <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="calDlg" class="onb cald"><h3 data-i="cal.h"></h3><p class="small" id="calP" style="margin:0 0 12px"></p><div class="calopts" id="calOpts"></div><p class="small" data-i="cal.note" style="margin:12px 0 0"></p><div class="row" style="margin:12px 0 0"><button class="btn" id="calClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="tourAsk" class="onb tourask"><h3 data-i="tour.askH"></h3><p data-i="tour.askP" style="margin:0 0 16px"></p><div class="row" style="margin:0"><button class="btn p" id="tourYes" data-i="tour.yes"></button><button class="btn" id="tourNo" data-i="tour.no"></button></div></dialog>
 <div id="tour" hidden><div class="tspot" id="tSpot"></div><div class="tbox" id="tBox" role="dialog" aria-modal="false" aria-labelledby="tH"><span class="tstep" id="tStep"></span><h3 id="tH"></h3><p id="tP"></p><div class="trow"><button class="btn" id="tBack" data-i="tour.back"></button><button class="btn p" id="tNext"></button></div><button class="tx" id="tSkip" data-i="tour.end"></button></div></div>
 <div class="cele" id="cele" hidden><div class="celec"><b id="celeT"></b><span data-i="cele.sub"></span></div></div>
-<dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
+<dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><p class="vlab" data-i="onb.timeH" style="margin-top:14px"></p><div class="mnrow" style="margin-bottom:14px"><div class="chipl" id="onbMin"></div><label class="mnin"><input id="onbPd" type="number" min="10" max="1440" step="10" inputmode="numeric"> <span data-i="onb.timeU"></span></label></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
 <dialog id="shareDlg" class="shared"><h3 data-i="share.h"></h3><p class="small" data-i="share.p" style="margin:0 0 10px"></p><img id="shareImg" alt=""><div class="row"><button class="btn p" id="shareSave" data-i="share.save"></button><button class="btn" id="shareClose" data-i="dlg.close"></button></div><p id="shareMsg" class="small"></p></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
@@ -290,6 +291,7 @@ function applyStatic(){
   $('faq').innerHTML=(dl('faq')||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 }
 const CLOCK_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 8 4.5 8 8.5s-8 4.5-8 8.5M16 3.5c0 4-8 4.5-8 8.5s8 4.5 8 8.5"/></svg>';
+const GEAR_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
 const TODAY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 const SHARE_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
 const TH_ICON={system:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>',dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>'};
@@ -317,14 +319,17 @@ function infoHtml(it){
 function itemHtml(it){
   const sn=(D.soon||[]).find(x=>x.id===it.id),f=frac(it),cls=f===1?' done':f>0?' part':'',y=fld(it,'y'),nt=fld(it,'n')||(sn?soonText(sn):''),tt=title(it);
   const gr=grpOf(it),gi=gr.indexOf(it),dup=gi>0&&order!=='release',g0=gr[0];
-  const tags=[`<span class="tag k">${esc(t('k.'+it.k))}</span>`,gr.length>1?`<span class="tag part">${esc(t('it.part',{a:gi+1,b:gr.length}))}</span>`:'',it.o?`<span class="tag o">${esc(t('it.optional'))}</span>`:'',`<span class="tag">${it.est?esc(t('it.approx'))+' ':''}${fmt(it.min)}</span>`,y?`<span class="tag">${esc(t('it.set',{y}))}</span>`:'',it.pl==='cin'?`<span class="tag pl pl-cin">${esc(t('plat.cin'))}</span>`:it.k==='Spiel'?'':jwLink(it,'tag pl jw'),dup&&it.cr===g0.cr&&!it.sp?'':spTag(it),it.imp&&!dup?`<span class="tag imp imp-${it.imp}">${esc(t('imp.t'+it.imp))}</span>`:'',it.s&&it.keys.length>1?`<span class="tag" data-c="${it.id}">${esc(t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length}))}</span>`:''].join('');
+  const TG=[`<span class="tag k">${esc(t('k.'+it.k))}</span>`,gr.length>1?`<span class="tag part">${esc(t('it.part',{a:gi+1,b:gr.length}))}</span>`:'',it.o?`<span class="tag o">${esc(t('it.optional'))}</span>`:'',`<span class="tag">${it.est?esc(t('it.approx'))+' ':''}${fmt(it.min)}</span>`,y?`<span class="tag">${esc(t('it.set',{y}))}</span>`:'',it.pl==='cin'?`<span class="tag pl pl-cin">${esc(t('plat.cin'))}</span>`:it.k==='Spiel'?'':jwLink(it,'tag pl jw'),dup&&it.cr===g0.cr&&!it.sp?'':spTag(it),it.imp&&!dup?`<span class="tag imp imp-${it.imp}">${esc(t('imp.t'+it.imp))}</span>`:'',it.s&&it.keys.length>1?`<span class="tag" data-c="${it.id}">${esc(t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length}))}</span>`:''];
+  // sichtbar: Art, Teil n/N, Laufzeit, Folgen, „Im Kino“, Pflicht-Schild; alles andere unter „Infos“
+  const TGs=TG.map((x,i)=>[0,1,3,8].includes(i)||(i===5&&it.pl==='cin')||(i===7&&it.imp==='must')?x:'');
+  const tags=TGs.join(''),tagsMore=TG.filter((x,i)=>x&&!TGs[i]).join('');
   const ca=(order==='release'?[]:(D.catch||{})[it.id]||[]).filter(id=>{const x=ALL.find(y=>y.id===id);return x&&frac(x)>0});
   const catchHtml=ca.length?`<p class="catch"><strong>${esc(t('it.catch'))}</strong> ${ca.map(id=>{const x=ALL.find(y=>y.id===id);return esc(t('it.catchItem',{t:'\u0001'+id+'\u0002'})).replace('\u0001'+id+'\u0002',`<a href="#${x.era}" data-go="${x.id}">${esc(title(x))}</a>`)}).join(esc(t('it.and')))}. ${esc(t(ca.length>1?'it.catchMany':'it.catchOne'))}</p>`:'';
   return `<article class="it${it.o?' op':''}${cls}" id="i-${it.id}">
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
-    <div><h3>${esc(tt)}</h3><div class="meta">${tags}</div>${rateHtml(it,f)}<p class="d">${esc(fld(it,'d'))}</p>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary><p class="dm">${esc(fld(it,'d'))}</p>${infoHtml(it)}</details>
+    <div><h3>${esc(tt)}</h3><div class="meta">${tags}</div>${rateHtml(it,f)}${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
+    <details><summary>${esc(t('it.info'))}</summary>${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}</details>
     ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -361,17 +366,15 @@ function updItem(id){
 }
 function renderStart(){
   const p=pool(),films=p.filter(it=>it.k==='Film'),epK=p.filter(it=>it.s).flatMap(it=>it.keys),allK=p.flatMap(it=>it.keys);
-  $('pct').textContent=(allK.length?Math.round(allK.filter(k=>S.has(k)).length/allK.length*100):0)+' %';
-  {const c=cnt(p);$('sTitles').textContent=c.a+' / '+c.b}
-  $('sFilms').textContent=films.filter(it=>S.has(it.id)).length+' / '+films.length;
-  $('sEps').textContent=epK.filter(k=>S.has(k)).length+' / '+epK.length;
-  $('sLeft').textContent=t('it.approx')+' '+fmtH(p.reduce((a,it)=>a+left(it),0));
-  $('sLeftL').textContent=t('st.left');
+  {const c=cnt(p),pc=allK.length?Math.round(allK.filter(k=>S.has(k)).length/allK.length*100):0,lm=p.reduce((a,it)=>a+left(it),0);
+   $('pbar').style.width=pc+'%';$('pline').textContent=t(c.a>=c.b?'start.plineDone':'start.pline',{p:pc,a:c.a,b:c.b,h:fmtH(lm)})}
   // Zeitstrahl: eine Station pro Epoche, Breite nach Laufzeit
   $('strip').innerHTML=ERAS.map(e=>{const its=e.items.filter(inScope);if(!its.length)return '';const k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length,m=its.reduce((a,it)=>a+it.min,0),y=dl('eras.'+e.id+'.y');
     return `<a href="#${e.id}" class="tst${d===k.length?' done':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></a>`}).join('');
   const nx=p.find(it=>frac(it)<1);
-  $('next').innerHTML=(nx?`<span>${esc(t('next.label'))} <strong>${esc(title(nx))}</strong></span><button class="rbtn" data-go="${nx.id}">${esc(t('next.go'))}</button>`:`<strong>${esc(t('next.done'))}</strong>`)+(nx?`<button class="obtn" data-today>${TODAY_ICON}${esc(t('today.btn'))}</button><button class="obtn" data-mins>${CLOCK_ICON}${esc(t('mins.btn'))}</button>`:'')+`<button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`;
+  $('next').innerHTML=contHtml(true);
+  $('acts').innerHTML=`<button class="obtn" data-set>${GEAR_ICON}<span>${esc(t('set.btn'))}</span><small>${esc(dl('variants.'+scope+'.t'))} · ${esc(t(order==='release'?'order.release':'order.chrono'))}</small></button><button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`;
+  $('planQuick').innerHTML=nx?`<button class="btn" data-today>${esc(t('today.btn'))}</button><button class="btn" data-mins>${esc(t('mins.btn'))}</button>`:'';
   $('vopts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id)),n=cnt(its).b;
     return `<label class="vopt"><input type="radio" name="variant" value="${v.id}"${v.id===scope?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',n))}</small></label>`}).join('');
   calc();
@@ -398,7 +401,8 @@ function dayRows(d){
     return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
 }
 let PLAN=null;
-function calc(){
+function calc(){calcIn();const ps=$('planSumS');if(ps)ps.textContent=$('calcRes').textContent}
+function calcIn(){
   LS.set('mcu-pd2',+$('perDay').value||120);
   PLAN=buildPlan();const {pd,days}=PLAN;
   const vt=dl('variants.'+scope+'.t');
@@ -434,7 +438,7 @@ function renderHome(){
   $('frCards').innerHTML=FRANCHISES.map(f=>{const tt=t('home.fr.'+f.id+'.t'),d=t('home.fr.'+f.id+'.d');
     if(!isLive(f))return `<div class="frc soon" style="--c:${f.c}"><div class="art"></div><span class="badge">${esc(t('home.soon'))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p><div class="ft"><b>${esc(t('home.soon'))}</b></div></div></div>`;
     const st=FRS[f.id];
-    const info=st?`<p><strong>${esc(t('home.scope',{v:st.scName}))}</strong></p><div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(t('home.todo',{a:st.a,b:st.b}))}<br>${esc(st.a>=st.b?t('home.done'):t('home.left',{n:st.b-st.a,h:fmtH(st.lm)}))}</p>`:'';
+    const info=st&&st.st.size?`<div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</p>`:'';
     return `<button class="frc" data-fr="${f.id}" style="--c:${f.c}"><div class="art"></div><span class="badge${f.live==='admin'?' test':st&&st.stale&&isAdmin()?' stale':st&&st.stale?' new':''}">${esc(t(f.live==='admin'?'home.test':st&&st.stale?(isAdmin()?'home.stale':'home.new'):'home.cur',{t:st&&st.staleT}))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p>${info}<div class="ft"><span>${getActive()===f.id?`<em class="actl">${esc(t('act.label'))}</em>`:''}</span><b>${esc(t('home.open'))} →</b></div></div></button>`}).join('');
   const mine=LS.get('chrono-votes',[]);
   $('ideas').innerHTML=IDEAS.map(([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<div class="idea" style="--c:${c}"><b>${esc(t('home.fr.'+id+'.t'))}</b><span>${esc(t('home.fr.'+id+'.d'))}</span><div class="vrow"><button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${esc(t(on?'vote.voted':'vote.btn'))}</button>${VOTES?`<small>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</small>`:''}</div></div>`}).join('');
@@ -449,8 +453,8 @@ function soonText(s){const reg=s.dates||{xx:s.date};return t(s.kind==='stream'?'
 function nextUnit(){
   for(const it of pool()){const k=it.keys.find(x=>!S.has(x));if(k)return {it,k}}return null;
 }
-function contHtml(){
-  if(!D||!ALL||!S.size)return '';const nu=nextUnit(),started=true;
+function contHtml(force){
+  if(!D||!ALL||(!S.size&&!force))return '';const nu=nextUnit(),started=S.size>0;
   if(!nu)return `<div class="cont"><div class="cl"><span class="ch">${esc(t('cont.h'))}</span><b>${esc(t('cont.done'))}</b></div></div>`;
   const {it,k}=nu,pr=k.split('|'),last=it.keys.filter(x=>!S.has(x)).length===1;
   const sub=[it.s?(isNaN(pr[1])?pr[1]:t('it.season',{n:pr[1]}))+' · '+t('plan.ep',{a:pr[2]}):'',fmt(kMin(it,k)),it.pl==='cin'?t('plat.cin'):''].filter(Boolean).join(' · ');
@@ -498,13 +502,16 @@ function renderProfile(){
       return `<div class="chipl">${head}</div>${rest.length?`<details class="more"><summary>${esc(t('prof.more',{n:rest.length}))}</summary><div class="chipl">${rest.map(u=>chip(u,part)).join('')}</div></details>`:''}`};
     return `<div class="pfr"><header><h2>${esc(t('home.fr.'+f.id+'.t'))}</h2><span>${esc(t('prof.scope',{v:st.scName}))}${st.runs.n>1?' · '+esc(t('run.n',{n:st.runs.n})):''}</span></header>
       <div class="meter"><i style="width:${st.p}%"></i></div>
+      <p class="pline2">${esc(t('start.pline',{p:st.p,a:st.a,b:st.b,h:fmtH(st.lm)}))}</p>
+      <details class="pdet"><summary>${esc(t('prof.details'))}</summary>
       <div class="pstats"><div><b>${st.p} %</b><span>${esc(t('home.todo',{a:st.a,b:st.b}))}</span></div><div><b>${st.films[0]} / ${st.films[1]}</b><span>${esc(t('prof.films'))}</span></div><div><b>${st.eps[0]} / ${st.eps[1]}</b><span>${esc(t('prof.eps'))}</span></div><div><b>${fmtH(st.wm+(st.runs.min||0))}</b><span>${esc(t('prof.hours'))}</span></div><div><b>${fmtH(st.lm)}</b><span>${esc(t('prof.left'))}</span></div><div><b>${streak(st.days||[])}</b><span>${esc(t('stats.streakL'))}</span></div><div><b>${avg}${rated.length?' ★':''}</b><span>${esc(t('stats.avgL'))}</span></div></div>
       <h3>${esc(t('stats.recentH'))}</h3>${recent?`<ul class="recent">${recent}</ul>`:`<p class="small" style="margin:0">${esc(t('prof.none'))}</p>`}
       <h3>${esc(t('prof.watchedH'))}</h3>${chips(full,false)}
       <h3>${esc(t('prof.startedH'))}</h3>${chips(started,true)}
-      ${badgeHtml(f,st,units)}
+      </details>
       <div class="row" style="margin:0"><button class="btn p" data-fr="${f.id}">${esc(t('prof.open'))} →</button><button class="btn${getActive()===f.id?' on':''}" data-pact="active" data-pfr="${f.id}" aria-pressed="${getActive()===f.id}">${esc(t(getActive()===f.id?'act.on':'act.set'))}</button><button class="btn" data-pact="share" data-pfr="${f.id}">${esc(t('share.btn'))}</button></div>
       <details class="more pmore"><summary>${esc(t('act.more'))}</summary><p class="small">${esc(t('act.moreP'))}</p><div class="row" style="margin:0"><button class="btn" data-pact="run" data-pfr="${f.id}">${esc(t('run.btn'))}</button><button class="btn r" data-pact="reset" data-pfr="${f.id}">${esc(t('foot.reset'))}</button></div></details></div>`}).join('');
+  renderBadges();
 }
 // ---- Abzeichen: werden aus dem Fortschritt berechnet, nichts extra gespeichert ----
 function badgeList(f,st,units){
@@ -518,6 +525,30 @@ function badgeList(f,st,units){
 function badgeHtml(f,st,units){const B=badgeList(f,st,units),ok=B.filter(b=>b.ok),no=B.filter(b=>!b.ok);
   const one=b=>`<li class="${b.ok?'ok':''}" title="${esc(b.n)}"><i aria-hidden="true">${esc(b.ic)}</i><span>${esc(b.n)}</span></li>`;
   return `<h3>${esc(t('badge.h'))} <small class="bcnt">${ok.length} / ${B.length}</small></h3>${ok.length?`<ul class="badges">${ok.map(one).join('')}</ul>`:`<p class="small" style="margin:0">${esc(t('badge.none'))}</p>`}${no.length?`<details class="more"><summary>${esc(t('badge.open',{n:no.length}))}</summary><ul class="badges">${no.map(one).join('')}</ul></details>`:''}`}
+// ---- Abzeichen fürs ganze Profil (alle Reihen zusammen); bis zu 3 lassen sich oben im Profil anzeigen ----
+const pinKey=()=>'chrono-pins'+(PROF?'@'+PROF.lower:'');
+function allBadges(){const B=[];let tot=0,any=false;
+  for(const f of liveFr()){const st=FRS[f.id];if(!st)continue;tot+=st.a;any=any||st.st.size>0}
+  B.push({id:'first',ic:'✓',n:t('badge.first'),ok:any});
+  for(const n of [10,25,50,100,250])B.push({id:'n'+n,ic:String(n),n:t('badge.n',{n}),ok:tot>=n});
+  for(const f of liveFr()){const st=FRS[f.id];if(!st)continue;const ex=(o,k)=>(o[k]||{}).t;
+    for(const e of st.d.eras){const its=e.items.filter(it=>st.its.includes(it));if(cnt(its).b<5)continue;
+      B.push({id:f.id+':e:'+e.id,ic:'◆',n:t('badge.era',{t:ex(st.lx.eras||{},e.id)||ex(st.lde.eras||{},e.id)||e.id}),ok:its.every(it=>it.keys.every(k=>st.st.has(k)))})}
+    const gm={};st.d._all.forEach(it=>{if(it.g)(gm[it.g]=gm[it.g]||[]).push(it)});
+    for(const [g,its] of Object.entries(gm)){if(its.length<2||!its.some(it=>st.its.includes(it)))continue;const nm=ex(st.lx.items||{},'_'+g)||ex(st.lde.items||{},'_'+g)||g;
+      B.push({id:f.id+':g:'+g,ic:'▣',n:t('badge.grp',{t:nm}),ok:its.every(it=>it.keys.every(k=>st.st.has(k)))})}
+    B.push({id:f.id+':all',ic:'★',n:t('badge.all',{t:t('home.fr.'+f.id+'.t')}),ok:st.b>0&&st.a>=st.b})}
+  return B}
+function renderBadges(){const el=$('pBdg');if(!el)return;const B=allBadges(),ok=B.filter(b=>b.ok),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>ok.some(b=>b.id===id)).slice(0,3);
+  const one=(b,pick)=>`<li class="${b.ok?'ok':''}${pins.includes(b.id)?' pin':''}">${pick?`<button type="button" data-pin="${esc(b.id)}" aria-pressed="${pins.includes(b.id)}">`:'<span>'}<i aria-hidden="true">${esc(b.ic)}</i><span>${esc(b.n)}</span>${pick?'</button>':'</span>'}</li>`;
+  el.innerHTML=`<details class="box bdgbox"${renderBadges.open?' open':''}><summary><span class="ph">${esc(t('badge.h'))}</span><small class="bcnt">${ok.length} / ${B.length}</small></summary>
+    ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t('badge.pickHint'))}</p><ul class="badges">${ok.map(b=>one(b,!!PROF)).join('')}</ul>`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
+    ${no.length?`<details class="more"><summary>${esc(t('badge.open',{n:no.length}))}</summary><ul class="badges">${no.map(b=>one(b,false)).join('')}</ul></details>`:''}</details>`;
+  el.querySelector('details.bdgbox').addEventListener('toggle',e=>{renderBadges.open=e.target.open});
+  $('pPins').innerHTML=pins.map(id=>{const b=ok.find(x=>x.id===id);return `<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;let pins=LS.get(pinKey(),[])||[];
+  if(pins.includes(id))pins=pins.filter(x=>x!==id);else{if(pins.length>=3){toast2(t('badge.max'));return}pins=[...pins,id]}
+  LS.set(pinKey(),pins);push();renderBadges()});
 function streak(days){const set=new Set(days);let d=new Date(),n=0;const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   if(!set.has(key(d)))d.setDate(d.getDate()-1);while(set.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function renderInfos(){
@@ -561,9 +592,18 @@ function show(){
 function askScope(){
   const rec=D.recommended||'official';
   $('onbOpts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id));return `<label class="vopt"><input type="radio" name="onbv" value="${v.id}"${v.id===rec?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}${v.id===rec?` <span class="rec">${esc(t('onb.rec'))}</span>`:''}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',cnt(its).b))}</small></label>`}).join('');
+  const pd=LS.get('mcu-pd2',null)||60;$('onbPd').value=pd;
+  $('onbMin').innerHTML=[30,60,90,120,180].map(n=>`<button type="button" class="chipb" data-onbpd="${n}" aria-pressed="${n===+pd}">${n}</button>`).join('');
   try{$('onb').showModal()}catch(e){$('onb').setAttribute('open','')}
 }
-$('onbF').addEventListener('submit',()=>{const v=$('onbF').querySelector('input[name=onbv]:checked');LS.set(KEY+'-asked',true);if(v)setScope(v.value);render()});
+// Zeit pro Tag gleich beim ersten Öffnen wählen
+$('onbMin').addEventListener('click',e=>{const b=e.target.closest('[data-onbpd]');if(!b)return;$('onbPd').value=b.dataset.onbpd;$('onbMin').querySelectorAll('[data-onbpd]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('onbPd').addEventListener('input',()=>$('onbMin').querySelectorAll('[data-onbpd]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.onbpd===+$('onbPd').value)));
+$('onbF').addEventListener('submit',()=>{const v=$('onbF').querySelector('input[name=onbv]:checked');LS.set(KEY+'-asked',true);if(v)setScope(v.value);
+  const pd=Math.min(1440,Math.max(10,Math.round(+$('onbPd').value||60)));LS.set('mcu-pd2',pd);$('perDay').value=pd;planShow=PN();
+  // danach direkt den Plan zeigen
+  if(page!=='start')location.hash='start';render();
+  setTimeout(()=>{const b=$('planBox');if(b){b.open=true;b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},page==='start'?60:450)});
 $('onb').addEventListener('cancel',()=>LS.set(KEY+'-asked',true));
 function go(id){
   const it=ALL.find(x=>x.id===id);if(!it)return;
@@ -593,7 +633,7 @@ function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
 async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,active:LS.get(actKey(),null)});if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[])});if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -604,6 +644,7 @@ async function pullProfile(takeGuest){
     else if(!r&&takeGuest&&LS.get(g,[]).length&&!LS.get(k,[]).length&&(snap.exists||snap.metadata?.fromCache===false)){LS.set(k,LS.get(g,[]));{const gs=LS.get(g+'-scope',null);if(gs)LS.set(k+'-scope',gs)}LS.set(k+'-runs',LS.get(g+'-runs',null));LS.set(k+'-meta',LS.get(g+'-meta',{}));LS.set(k+'-days',LS.get(g+'-days',[]));LS.set(k+'-ts',Date.now());pushNeeded=true;flash=t('prof.took')}
     else if(lts>(r?.ts||0)&&LS.get(k,[]).length)pushNeeded=true;
   }
+  {const rp=snap.exists?snap.data().pins:undefined;if(Array.isArray(rp)&&!(LS.get(pinKey(),[])||[]).length)LS.set(pinKey(),rp.map(String).slice(0,3))}
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
   if(FBM){if(PROF.vid!==PROF.pid){PROF.vid=PROF.pid;LS.set('mcu-prof',PROF)}if(rv!==PROF.pid)pushNeeded=true}
@@ -692,12 +733,13 @@ document.addEventListener('click',ev=>{
   if(b.dataset.all){const it=ALL.find(x=>x.id===b.dataset.all),on=frac(it)<1;change(()=>{it.keys.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([it.id])},t(on?'toast.marked':'toast.unmarked',{t:title(it)}));if(on)toastNext();if(F.hide&&on)renderList();else updItem(it.id);tabs()}
   else if(b.dataset.k){const k=b.dataset.k,id=k.split('|')[0],on=!S.has(k);change(()=>{on?S.add(k):S.delete(k);if(on)touch([id])},null);updItem(id)}
   else if(b.dataset.rate){const [id,n]=b.dataset.rate.split('|');const m=META[id]||{};META[id]={...m,r:m.r===+n?0:+n};save();updItem(id)}
-  else if(b.dataset.cont){const k=b.dataset.cont,id=k.split('|')[0],it=ALL.find(x=>x.id===id);change(()=>{S.add(k);touch([id])},t('toast.marked',{t:title(it)}));toastNext();renderHome();frStats().then(renderHome)}
+  else if(b.dataset.cont){const k=b.dataset.cont,id=k.split('|')[0],it=ALL.find(x=>x.id===id);change(()=>{S.add(k);touch([id])},t('toast.marked',{t:title(it)}));toastNext();if(page==='start'){renderStart();tabs()}else{renderHome();frStats().then(renderHome)}}
   else if(b.dataset.vote){vote(b.dataset.vote)}
   else if(b.dataset.order){if(b.dataset.order!==order)setOrder(b.dataset.order)}
   else if(b.dataset.share!==undefined){shareImg()}
   else if(b.dataset.today!==undefined){openToday()}
   else if(b.dataset.mins!==undefined){openMins()}
+  else if(b.dataset.set!==undefined){try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
   else if(b.dataset.season){const i=b.dataset.season.lastIndexOf('|'),id=b.dataset.season.slice(0,i).split('|')[0],pre=b.dataset.season+'|',ks=ALL.find(x=>x.id===id).keys.filter(k=>k.startsWith(pre)),on=ks.some(k=>!S.has(k));const msg=(t(on?'toast.marked':'toast.unmarked',{t:title(ALL.find(x=>x.id===id))+' · '+(isNaN(pre.split('|')[1])?pre.split('|')[1]:t('it.season',{n:pre.split('|')[1]}))}));change(()=>{ks.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([id])},msg);updItem(id)}
   else if(b.dataset.f){F.k=b.dataset.f;syncCtl();renderList()}
   else if(b.dataset.pd){$('perDay').value=b.dataset.pd;planShow=PN();calc()}
@@ -815,15 +857,9 @@ function newRun(){open(t('run.T')+' ('+dl('name')+')',t('run.P'),[[t('run.yes'),
   const nr={n:(r.n||1)+1,min:(r.min||0)+wm};LS.set(KEY+'-runs',nr);S=new Set();UNDO=null;save();close();render();toast2(t('run.done',{n:nr.n}))},1],[t('dlg.cancel'),close]],null)}
 // ---- Tour beim ersten Besuch ----
 const TOUR={on:false,i:0,steps:[
-  {p:'willkommen'},
   {p:'willkommen',el:'#frCards'},
-  {p:'willkommen',el:'.utr'},
-  {p:'start',el:'.stats'},
-  {p:'start',el:'#vopts'},
-  {p:'start',el:'#plan',alt:'#calcRes'},
+  {p:'start',el:'#next',alt:'.prog'},
   {p:'liste',el:'#list .it'},
-  {p:'liste',el:'.bar'},
-  {p:'liste',el:'#tabsNav'},
   {p:'willkommen'}]};
 const dlgClose=d=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 function tourStart(){dlgClose($('tourAsk'));TOUR.on=true;TOUR.i=0;$('tour').hidden=false;tourShow()}
@@ -879,6 +915,9 @@ $('mnIn').addEventListener('input',renderMins);
 $('mnClose').addEventListener('click',()=>dlgClose($('minsDlg')));
 $('minsDlg').addEventListener('click',e=>{if(e.target.closest('[data-go]'))dlgClose($('minsDlg'))});
 $('mnMark').addEventListener('click',()=>{const u=MINSEL;dlgClose($('minsDlg'));if(u.length){change(()=>{u.forEach(x=>S.add(x.k));touch([...new Set(u.map(x=>x.it.id))])},t('toast.day'));toastNext();renderStart();tabs()}});
+// ---- Einstellungen-Fenster ----
+$('setX').addEventListener('click',()=>dlgClose($('setDlg')));$('setOk').addEventListener('click',()=>dlgClose($('setDlg')));
+$('setDlg').addEventListener('close',()=>{if(page==='start')renderStart()});
 // ---- Nach dem Abhaken: was als Nächstes kommt ----
 function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;const ds=fld(nu.it,'d');
   el.insertAdjacentHTML('beforeend',`<small class="tnext"><b>${esc(t('next.label'))} ${esc(title(nu.it))}</b>${ds?' – '+esc(ds):''}</small>`);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true;UNDO=null},9000)}
@@ -904,9 +943,11 @@ async function loadFb(){if(!DB||!fbId())return;try{const d=await DB.collection('
 const fbTime=ts=>new Date(ts).toLocaleString(U.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const bubbles=(msgs,me)=>(msgs||[]).map(m=>`<div class="msg ${m.by===me?'me':'them'}"><b>${esc(m.by==='a'?(m.n||t('fb.team')):(m.n||''))}</b><p>${esc(m.t)}</p><small>${esc(fbTime(m.ts))}</small></div>`).join('');
 function renderFb(){const el=$('pFb');if(!el)return;if(!PROF||!DB){el.innerHTML='';return}
-  el.innerHTML=`<div class="box fbbox"><h3>${esc(t('fb.h'))}${FB&&FB.msgs&&FB.msgs.length?' '+stChip(FB):''}</h3>${FB&&FB.msgs&&FB.msgs.length?`<p class="small" style="margin:0 0 6px">${esc(t('fbst.'+stOf(FB)+'P'))}</p>`:''}<p class="small" style="margin:0 0 10px">${esc(t('fb.p'))}</p>
+  if(renderFb.open===undefined)renderFb.open=fbUnread();
+  el.innerHTML=`<details class="box fbbox"${renderFb.open||fbUnread()?' open':''}><summary><span class="ph">${esc(t('fb.h'))}</span>${FB&&FB.msgs&&FB.msgs.length?' '+stChip(FB):''}${fbUnread()?` <span class="new">${esc(t('adm.new'))}</span>`:''}</summary>${FB&&FB.msgs&&FB.msgs.length?`<p class="small" style="margin:0 0 6px">${esc(t('fbst.'+stOf(FB)+'P'))}</p>`:''}<p class="small" style="margin:0 0 10px">${esc(t('fb.p'))}</p>
    <div class="chat" id="fbChat">${FB&&FB.msgs&&FB.msgs.length?bubbles(FB.msgs,'u'):`<p class="small">${esc(t('fb.empty'))}</p>`}</div>
-   <form id="fbForm" class="fbform"><textarea id="fbText" maxlength="1000" rows="3" placeholder="${esc(t('fb.ph'))}" aria-label="${esc(t('fb.h'))}"></textarea><button class="btn p" type="submit">${esc(t('fb.send'))}</button></form><p class="small err" id="fbErr"></p></div>`;
+   <form id="fbForm" class="fbform"><textarea id="fbText" maxlength="1000" rows="3" placeholder="${esc(t('fb.ph'))}" aria-label="${esc(t('fb.h'))}"></textarea><button class="btn p" type="submit">${esc(t('fb.send'))}</button></form><p class="small err" id="fbErr"></p></details>`;
+  el.querySelector('details.fbbox').addEventListener('toggle',e=>{renderFb.open=e.target.open});
   const c=$('fbChat');c.scrollTop=c.scrollHeight;
   if(fbUnread()){FB.seenU=Date.now();DB.collection('feedback').doc(fbId()).update({seenU:FB.seenU}).catch(()=>{});refreshProfileBits()}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='fbForm')return;e.preventDefault();const tx=$('fbText').value.trim().slice(0,1000);if(!tx)return;
@@ -923,7 +964,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
   const inbox=th.length?th.map(x=>{const last=(x.msgs||[])[x.msgs.length-1]||{};return `<details class="thr${['done','rejected'].includes(stOf(x))?' closed':''}" data-thr="${esc(x.id)}"${ADM.open[x.id]?' open':''}><summary><b>${esc(x.name||'?')}</b>${unread(x)?`<span class="new">${esc(t('adm.new'))}</span>`:''}${stChip(x)}<small>${esc(String(last.t||'').slice(0,80))}</small><em>${x.ts?esc(fbTime(x.ts)):''}</em></summary>
     <div class="chat">${bubbles(x.msgs,'a')}</div><form class="fbform" data-reply="${esc(x.id)}"><textarea maxlength="1000" rows="2" placeholder="${esc(t('adm.replyPh'))}" aria-label="${esc(t('adm.reply'))}"></textarea><button class="btn p" type="submit">${esc(t('adm.reply'))}</button></form>
     <div class="row" style="margin:6px 0 0"><label class="stsel"><span>${esc(t('fbst.label'))}</span><select data-st="${esc(x.id)}">${STS.map(k=>`<option value="${k}"${stOf(x)===k?' selected':''}>${esc(t('fbst.'+k))}</option>`).join('')}</select></label>${isAdmin()?`<button class="btn r" data-adm="delthr" data-id="${esc(x.id)}">${esc(t('adm.del'))}</button>`:''}</div></details>`}).join(''):`<p class="small">${esc(t('adm.none'))}</p>`;
-  let html=`<div class="box adm"><h3>${esc(t(isAdmin()?'adm.h':'adm.hMod'))}</h3><h4>${esc(t('adm.inbox'))} <span class="cnt">${th.filter(unread).length}</span></h4>${inbox}`;
+  let html=`<details class="box adm"${ADM.box?' open':''}><summary><span class="ph">${esc(t(isAdmin()?'adm.h':'adm.hMod'))}</span>${th.filter(unread).length?` <span class="new">${th.filter(unread).length}</span>`:''}</summary><h4>${esc(t('adm.inbox'))} <span class="cnt">${th.filter(unread).length}</span></h4>${inbox}`;
   if(isAdmin()){
     let users=[],votes={},prog=0;try{users=(await DB.collection('users').get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
     try{prog=(await DB.collection('progress').get()).docs.length}catch(e){}
@@ -938,7 +979,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
       <h4>${esc(t('adm.mods'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.modsP'))}</p><div class="chipl">${(ROLES.mods||[]).map(m=>`<span class="modc">${esc(m)} <button data-adm="modDel" data-id="${esc(m)}" aria-label="${esc(t('adm.del'))}">×</button></span>`).join('')||`<span class="small">${esc(t('adm.none'))}</span>`}</div>
       <form class="fbform row1" id="modForm"><input id="modName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
       <h4>${esc(t('adm.users'))}</h4><ul class="ulist">${users.sort((a,b)=>(b.created||0)-(a.created||0)).map(u=>`<li><b>${esc(u.name||u.id)}</b>${ADMINS.includes(u.id)?' <span class="okd">Admin</span>':(ROLES.mods||[]).includes(u.id)?' <span class="okd">Mod</span>':''}<em>${u.created?esc(fmtDay(new Date(u.created).toISOString().slice(0,10))):''}</em>${ADMINS.includes(u.id)?'':`<button class="btn r sm" data-adm="userDel" data-id="${esc(u.id)}">${esc(t('adm.del'))}</button>`}</li>`).join('')}</ul>`}
-  el.innerHTML=html+'</div>';
+  el.innerHTML=html+'</details>';el.querySelector('details.adm').addEventListener('toggle',e=>{ADM.box=e.target.open});
   el.querySelectorAll('details.thr').forEach(d=>d.addEventListener('toggle',async()=>{ADM.open[d.dataset.thr]=d.open;if(d.open){const x=th.find(y=>y.id===d.dataset.thr);if(x&&unread(x)){x.seenA=Date.now();try{await DB.collection('feedback').doc(x.id).update({seenA:x.seenA})}catch(e){}const n=d.querySelector('.new');if(n)n.remove()}const c=d.querySelector('.chat');c.scrollTop=c.scrollHeight}}));
 }
 document.addEventListener('submit',async e=>{const f=e.target;if(!isMod())return;

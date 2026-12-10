@@ -456,3 +456,50 @@ html{scroll-padding-top:calc(var(--uh,57px) + 64px)}
 /* Ankündigung: Link und Formular */
 .banner a{color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap}
 .bnform{display:grid;gap:8px}.bnform label{display:grid;gap:3px;font-size:14px}.bnform input{min-height:38px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px}
+/* ===== Aufgeräumte Oberfläche ===== */
+/* Übersicht: Fortschritt als eine Zeile */
+.prog{margin-top:18px;max-width:640px}
+.pbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--hdi) 16%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--red);border-radius:inherit;transition:width .4s}
+.prog p{margin:8px 0 0;font-weight:600;color:var(--hdi)}
+.hero .cont{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.acts .obtn small{font-weight:400;opacity:.75;margin-left:2px}
+.hero .tline{margin-top:18px}
+/* Planen: zugeklappter Kasten */
+.planbox{padding:0}
+.planbox>summary,.bdgbox>summary,.fbbox>summary,.adm>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;min-height:56px}
+.planbox>summary::-webkit-details-marker,.bdgbox>summary::-webkit-details-marker,.fbbox>summary::-webkit-details-marker,.adm>summary::-webkit-details-marker{display:none}
+.planbox>summary,.bdgbox>summary,.fbbox>summary,.adm>summary{color:var(--ink)}
+.planbox>summary::before,.bdgbox>summary::before,.fbbox>summary::before,.adm>summary::before{color:var(--red)}
+.ph{font-family:Oswald,Impact,sans-serif;font-size:22px;font-weight:600}
+.pss{color:var(--mut);font-size:15px}
+.planin{padding:0 18px 18px}
+.planin h3{margin-top:18px}
+details.bdgbox,details.fbbox,details.adm{padding:0}
+details.bdgbox>*:not(summary),details.fbbox>*:not(summary),details.adm>*:not(summary){margin-left:18px;margin-right:18px}
+details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
+#pBdg{margin-bottom:18px}#pFb,#pAdmin{margin-top:16px}
+/* Demnächst kompakt */
+.h3s{font-size:20px}
+.soons>div{padding:8px 0}
+.soons .small{font-size:13px}
+/* Checkliste: Filter im Menü */
+.fmenu{position:relative}
+.fmenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;display:flex;align-items:center;font-weight:600;font-size:15px;background:var(--card);color:var(--ink)}
+.fmenu>summary::-webkit-details-marker{display:none}
+.fmenu .fin{position:absolute;z-index:25;top:calc(100% + 6px);left:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);min-width:340px}
+@media(max-width:600px){.fmenu .fin{position:fixed;left:12px;right:12px;top:auto;min-width:0}}
+.meta.mm{margin:2px 0 8px}
+.dd{margin:0 0 8px}
+/* Profil */
+.pins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pins:empty{display:none}
+.pinc{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px 4px 4px;background:color-mix(in srgb,var(--red) 14%,transparent);font-weight:600;font-size:14px}
+.pinc i{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;padding:0 4px}
+.badges li button{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer}
+.badges li.pin{outline:2px solid var(--red);outline-offset:1px}
+.pline2{margin:8px 0 4px;font-weight:600}
+.pdet{margin:4px 0 10px}.pdet>summary{cursor:pointer;color:var(--red);font-weight:600;min-height:36px;display:flex;align-items:center}
+
+.hero #hIntro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#planBox{scroll-margin-top:calc(var(--uh,64px) + 64px)}
