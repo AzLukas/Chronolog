@@ -614,7 +614,6 @@ div.socbox{padding:16px 18px}
 .togc small{color:color-mix(in srgb,var(--hdi) 72%,transparent);font-size:15px}.togc .cb{margin-top:8px}
 .recap{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 10px;background:var(--bg)}
 .recap .ch{font-size:13px;font-weight:700;color:var(--red)}.recap p{margin:6px 0 0}
-.recap .ch{font-size:13px;font-weight:700;color:var(--red)}.recap p{margin:6px 0 0}
 /* 10.12.2026: Abstimmungsliste – nicht mehr als Kachel-Raster, nichts hängt über */
 #ideas{display:block;min-width:0}
 #ideas .ideal,#ideas .more{min-width:0;max-width:100%}
