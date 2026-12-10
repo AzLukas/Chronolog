@@ -1,0 +1,57 @@
+rules_version = '2';
+// Chronolog – Firestore-Regeln. In der Firebase-Konsole unter Firestore → Regeln einfügen und veröffentlichen.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    // Admin = Besitzer des Kontos "admin"
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(db)/documents/users/admin)
+        && get(/databases/$(db)/documents/users/admin).data.uid == me();
+    }
+    function isMod() {
+      return isAdmin() || (signedIn()
+        && exists(/databases/$(db)/documents/config/roles)
+        && me() in get(/databases/$(db)/documents/config/roles).data.get('modUids', []));
+    }
+
+    // Konten: users/<name klein> = {name, uid, vid, created}
+    match /users/{name} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.auth.token.email == name + '@users.chronolog.app'
+        && request.resource.data.uid == me()
+        && request.resource.data.keys().hasOnly(['name', 'uid', 'vid', 'created'])
+        && request.resource.data.name.lower() == name;
+      allow update: if signedIn() && resource.data.uid == me() && request.resource.data.uid == me();
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // Fortschritt: progress/<uid>
+    match /progress/{uid} {
+      allow read, write: if signedIn() && uid == me();
+      allow read, delete: if isAdmin();
+    }
+
+    // Stimmen: votes/v_<uid> – Ergebnis sieht jeder
+    match /votes/{id} {
+      allow read: if true;
+      allow write: if signedIn() && id == 'v_' + me();
+      allow delete: if isAdmin();
+    }
+
+    // Vorschläge-Chat: feedback/f_<uid>
+    match /feedback/{id} {
+      allow read, write: if signedIn() && id == 'f_' + me();
+      allow read, update: if isMod();
+      allow delete: if isAdmin();
+    }
+
+    // Ankündigung und Moderatoren: lesen alle, ändern nur der Admin
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

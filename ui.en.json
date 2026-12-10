@@ -306,7 +306,8 @@
   "delDoneT": "Profile deleted",
   "delDoneP": "Your account, including progress, votes and feedback chat, has been deleted. You are now signed out.",
   "noSeries": "Your series appear here as soon as you tick off your first title.",
-  "noSeriesL": "Choose a series →"
+  "noSeriesL": "Choose a series →",
+  "errMany": "Too many attempts. Wait a moment and try again."
  },
  "tagline": "Watch film franchises in the right order and tick them off",
  "navS": {
@@ -391,7 +392,8 @@
   "count1": "1 vote",
   "hint": "Vote for the franchise you want next.",
   "fail": "Voting isn't possible right now.",
-  "login": "You need to be signed in to claude.ai to vote."
+  "login": "You need to be signed in to claude.ai to vote.",
+  "needLogin": "Sign in on your profile to vote."
  },
  "order": {
   "label": "Order",
