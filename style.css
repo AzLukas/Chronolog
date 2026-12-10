@@ -614,3 +614,11 @@ div.socbox{padding:16px 18px}
 .togc small{color:color-mix(in srgb,var(--hdi) 72%,transparent);font-size:15px}.togc .cb{margin-top:8px}
 .recap{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 10px;background:var(--bg)}
 .recap .ch{font-size:13px;font-weight:700;color:var(--red)}.recap p{margin:6px 0 0}
+.recap .ch{font-size:13px;font-weight:700;color:var(--red)}.recap p{margin:6px 0 0}
+/* 10.12.2026: Abstimmungsliste – nicht mehr als Kachel-Raster, nichts hängt über */
+#ideas{display:block;min-width:0}
+#ideas .ideal,#ideas .more{min-width:0;max-width:100%}
+.idea1{min-width:0}
+.idea1 small{display:block;white-space:normal;overflow:visible;-webkit-line-clamp:2;line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.idea1 b{overflow-wrap:anywhere}
+@media(max-width:600px){.idea1{grid-template-columns:minmax(0,1fr) auto;padding:10px 8px 10px 12px}.idea1 em{grid-column:1;grid-row:2;font-size:13px}.idea1 .vbtn{grid-column:2;grid-row:1/span 2}}
