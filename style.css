@@ -621,3 +621,15 @@ div.socbox{padding:16px 18px}
 .idea1 small{display:block;white-space:normal;overflow:visible;-webkit-line-clamp:2;line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .idea1 b{overflow-wrap:anywhere}
 @media(max-width:600px){.idea1{grid-template-columns:minmax(0,1fr) auto;padding:10px 8px 10px 12px}.idea1 em{grid-column:1;grid-row:2;font-size:13px}.idea1 .vbtn{grid-column:2;grid-row:1/span 2}}
+/* 10.12.2026: E-Mail für „Passwort vergessen“ */
+#pMail .mailf{display:grid;gap:10px;margin-top:4px}
+#pMail .mlst{margin:6px 0 10px}
+#pMail .mlst.ok::before{content:"✓ ";color:#2e9e5b;font-weight:700}
+.fgwrap .lnk{font-size:15px}
+#fgOk{color:var(--fg,inherit);background:rgba(46,158,91,.12);border-radius:8px;padding:10px 12px}
+#fLogin .err:empty,#fFg .err:empty{display:none}
+#pMail .mlok{color:#2e9e5b;font-weight:700;font-size:16px}
+details.socbox>form,details.socbox>.mlst,details.socbox>.btn,details.socbox>p{margin-left:18px;margin-right:18px}
+details.socbox>:last-child{margin-bottom:16px}
+/* Überschriften der aufklappbaren Kästen bleiben neben dem Pfeil */
+.planbox>summary .ph,.bdgbox>summary .ph,.fbbox>summary .ph,.adm>summary .ph{flex:1 1 0;min-width:0}

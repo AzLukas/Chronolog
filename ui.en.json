@@ -762,5 +762,32 @@
   "todayS": "Streaming from today: {t}",
   "tomorrowS": "Streaming from tomorrow: {t}",
   "body": "{t} · Chronolog"
+ },
+ "mail": {
+  "forgot": "Forgot password?",
+  "userOrMail": "Username or email",
+  "loginP": "Enter your username (or your saved email) and your password.",
+  "pwNote": "Remember your password. You can only reset it if you add an email in your profile later.",
+  "h": "Add an email",
+  "p": "Optional: with an email you can reset your password if you forget it. Others can't see your address.",
+  "addr": "Email address",
+  "send": "Send confirmation email",
+  "sentT": "Email sent – click the link inside.",
+  "pending": "Confirmation email sent to {mail}. The address only counts after you click the link. Then sign in once more – with the email and your password.",
+  "again": "Different address / send again",
+  "has": "Saved: {mail}. You can sign in with username or email and reset your password.",
+  "change": "Change email",
+  "errAddr": "That isn't a valid email address.",
+  "errSame": "This email is already saved.",
+  "errUsed": "This email already belongs to another account.",
+  "errCfg": "Sending emails isn't set up yet. Please report it via suggestions.",
+  "useMail": "Username or password is wrong. If you added and confirmed an email, sign in with the email.",
+  "relogin": "Email confirmed. Now sign in with your email and password.",
+  "fgH": "Reset password",
+  "fgP": "Enter the email you saved in your profile. You'll get a link to set a new password.",
+  "fgBtn": "Send link",
+  "fgNoAt": "Please enter your email address. Without a saved email the password can't be reset.",
+  "fgOk": "If an account belongs to {mail}, an email is on its way. Check your spam folder too.",
+  "priv": "Without a profile your progress is only stored in your browser. With a profile your username and checkmarks are stored with Google Firebase; nobody sees your password itself. An email address is only stored if you add one for “Forgot password” or sign in with Google – it's used only for that and never shown to others. This site shows no ads and uses no trackers. You can delete your profile at any time."
  }
 }

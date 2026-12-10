@@ -762,5 +762,32 @@
   "todayS": "Ab heute zu streamen: {t}",
   "tomorrowS": "Ab morgen zu streamen: {t}",
   "body": "{t} · Chronolog"
+ },
+ "mail": {
+  "forgot": "Passwort vergessen?",
+  "userOrMail": "Benutzername oder E-Mail",
+  "loginP": "Gib deinen Benutzernamen (oder deine hinterlegte E-Mail) und dein Passwort ein.",
+  "pwNote": "Merk dir dein Passwort gut. Zurücksetzen kannst du es nur, wenn du später im Profil eine E-Mail hinterlegst.",
+  "h": "E-Mail hinterlegen",
+  "p": "Freiwillig: Mit einer E-Mail kannst du dein Passwort zurücksetzen, falls du es vergisst. Andere sehen deine Adresse nicht.",
+  "addr": "E-Mail-Adresse",
+  "send": "Bestätigungsmail senden",
+  "sentT": "Mail ist unterwegs – klick auf den Link darin.",
+  "pending": "Bestätigungsmail an {mail} geschickt. Erst nach dem Klick auf den Link gilt die Adresse. Danach meldest du dich einmal neu an – mit der E-Mail und deinem Passwort.",
+  "again": "Andere Adresse / nochmal senden",
+  "has": "Hinterlegt: {mail}. Du kannst dich mit Benutzername oder E-Mail anmelden und dein Passwort zurücksetzen.",
+  "change": "E-Mail ändern",
+  "errAddr": "Das ist keine gültige E-Mail-Adresse.",
+  "errSame": "Diese E-Mail ist schon hinterlegt.",
+  "errUsed": "Diese E-Mail gehört schon zu einem anderen Konto.",
+  "errCfg": "E-Mail-Versand ist noch nicht eingerichtet. Bitte melde das über die Vorschläge.",
+  "useMail": "Benutzername oder Passwort stimmt nicht. Falls du eine E-Mail hinterlegt und bestätigt hast, melde dich mit der E-Mail an.",
+  "relogin": "E-Mail bestätigt. Melde dich jetzt mit deiner E-Mail und deinem Passwort an.",
+  "fgH": "Passwort zurücksetzen",
+  "fgP": "Gib die E-Mail ein, die du im Profil hinterlegt hast. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.",
+  "fgBtn": "Link senden",
+  "fgNoAt": "Bitte gib deine E-Mail-Adresse ein. Ohne hinterlegte E-Mail lässt sich das Passwort leider nicht zurücksetzen.",
+  "fgOk": "Falls zu {mail} ein Konto gehört, ist jetzt eine Mail unterwegs. Schau auch im Spam-Ordner nach.",
+  "priv": "Ohne Profil wird dein Fortschritt nur in deinem Browser gespeichert. Mit Profil werden dein Benutzername und deine Häkchen bei Google Firebase gespeichert; das Passwort selbst sieht niemand. Eine E-Mail-Adresse wird nur gespeichert, wenn du sie freiwillig für „Passwort vergessen“ hinterlegst oder dich mit Google anmeldest – sie wird nur dafür genutzt und anderen nicht angezeigt. Diese Seite zeigt keine Werbung und nutzt keine Tracker. Dein Profil kannst du jederzeit im Profil löschen."
  }
 }
