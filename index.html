@@ -139,6 +139,7 @@
       <label><span data-i="prof.user"></span><input id="lName" autocomplete="username" autocapitalize="none" maxlength="20" required></label>
       <label><span data-i="prof.pw"></span><input id="lKey" type="password" autocomplete="current-password" spellcheck="false" required></label>
       <label class="tog showpw"><input type="checkbox"> <span data-i="prof.show"></span></label>
+      <p class="small fgwrap" hidden style="margin:0"><button type="button" class="lnk" id="bForgot" data-i="mail.forgot"></button></p>
       <button class="btn p" type="submit" data-i="prof.loginBtn"></button><p class="err" id="lErr"></p><div class="gwrap" hidden><span class="gor" data-i="g.or"></span><button type="button" class="btn gbtn" data-glogin><svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i="g.login"></span></button></div>
       <p class="small swap"><span data-i="prof.noAcc"></span> <button type="button" class="lnk" data-auth="create" data-i="prof.tabCreate"></button></p></form>
     <form class="auth" id="fCreate" hidden><p class="small" data-i="prof.createP" style="margin:0"></p>
@@ -154,6 +155,7 @@
     <div id="pBdg"></div>
     <h2 data-i="prof.series"></h2>
     <div id="pFrs" style="display:grid;gap:16px"></div>
+    <div id="pMail"></div>
     <div id="pSoc"></div>
     <div id="pNotif"></div>
     <div id="pFb"></div>
@@ -187,6 +189,7 @@
 <div class="cele" id="cele" hidden><div class="celec"><b id="celeT"></b><span data-i="cele.sub"></span></div></div>
 <dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><p class="vlab" data-i="onb.timeH" style="margin-top:14px"></p><div class="mnrow" style="margin-bottom:14px"><div class="chipl" id="onbMin"></div><label class="mnin"><input id="onbPd" type="number" min="10" max="1440" step="10" inputmode="numeric"> <span data-i="onb.timeU"></span></label></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
 <dialog id="shareDlg" class="shared"><h3 data-i="share.h"></h3><p class="small" data-i="share.p" style="margin:0 0 10px"></p><img id="shareImg" alt=""><div class="row"><button class="btn p" id="shareSave" data-i="share.save"></button><button class="btn" id="shareClose" data-i="dlg.close"></button></div><p id="shareMsg" class="small"></p></dialog>
+<dialog id="fgDlg" class="onb pwdlg"><form class="auth" id="fFg"><div class="dhead"><h3 data-i="mail.fgH"></h3><button type="button" class="dx" id="fgX" aria-label="Close">×</button></div><p class="small" data-i="mail.fgP" style="margin:0"></p><label><span data-i="mail.addr"></span><input id="fgMail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label><button class="btn p" type="submit" data-i="mail.fgBtn"></button><p class="err" id="fgErr"></p><p class="small" id="fgOk" hidden style="margin:0"></p></form></dialog>
 <dialog id="gnDlg" class="onb pwdlg"><form class="auth" id="fGn"><h3 data-i="g.nameH"></h3><p class="small" data-i="g.nameP" style="margin:0"></p><label><span data-i="prof.user"></span><input id="gnName" autocomplete="username" autocapitalize="none" maxlength="20" required></label><button class="btn p" type="submit" data-i="g.nameBtn"></button><button class="btn" type="button" id="gnCancel" data-i="dlg.cancel"></button><p class="err" id="gnErr"></p></form></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
@@ -226,6 +229,11 @@ const isAdmin=()=>!!(PROF&&ADMINS.includes(PROF.lower));
 const FBM=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&window.firebase&&!(window.claude&&window.claude.use));
 let FA=null;
 const fbMail=l=>l+'@users.chronolog.app';
+// E-Mail des Passwort-Zugangs: Ersatz-Adresse oder (nach Bestätigung) die echte E-Mail
+const pwMail=()=>{const u=FA&&FA.currentUser,p=u&&(u.providerData||[]).find(x=>x.providerId==='password');return (p&&p.email)||fbMail(PROF.lower)};
+const gLinkedOnly=()=>{const u=FA&&FA.currentUser;return !!u&&!(u.providerData||[]).some(x=>x.providerId==='password')};
+const realMail=m=>!!m&&!/@users\.chronolog\.app$/i.test(m);
+const mailBack=()=>({url:location.origin+location.pathname+'#profil'});
 const G_ICON='<svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const gProv=()=>new firebase.auth.GoogleAuthProvider();
 const gProvs=()=>((FA&&FA.currentUser&&FA.currentUser.providerData)||[]).map(x=>x.providerId);
@@ -310,6 +318,7 @@ function applyStatic(){
   $('hTitle').textContent=dl('title');$('hIntro').textContent=dl('intro');
   $('howto').innerHTML=(t('start.howto')||[]).map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
   $('faq').innerHTML=(dl('faq')||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  if(FBM){$('lName').maxLength=120;$('lName').setAttribute('autocomplete','username email');$('lName').previousElementSibling.textContent=t('mail.userOrMail');document.querySelectorAll('[data-i="prof.loginP"]').forEach(el=>el.textContent=t('mail.loginP'));document.querySelectorAll('[data-i="prof.pwNote"]').forEach(el=>el.textContent=t('mail.pwNote'));document.querySelectorAll('[data-i="foot.priv"]').forEach(el=>el.textContent=t('mail.priv'));document.querySelectorAll('.fgwrap').forEach(x=>x.hidden=false)}
 }
 const CLOCK_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 8 4.5 8 8.5s-8 4.5-8 8.5M16 3.5c0 4-8 4.5-8 8.5s8 4.5 8 8.5"/></svg>';
 const GEAR_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
@@ -541,7 +550,7 @@ async function vote(id){
 }
 function toast2(m){const el=$('toast');el.innerHTML=`<span>${esc(m)}</span>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,3500)}
 function renderProfile(){
-  setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin();renderSoc();renderNotif();if(PROF&&DB&&!renderProfile.soc){renderProfile.soc=1;refreshSoc().then(()=>setTimeout(()=>{renderProfile.soc=0},20000))}},0);
+  setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin();renderMail();renderSoc();renderNotif();if(PROF&&DB&&!renderProfile.soc){renderProfile.soc=1;refreshSoc().then(()=>setTimeout(()=>{renderProfile.soc=0},20000))}},0);
   $('pName').textContent=PROF?t('prof.hi',{name:PROF.name})+(isAdmin()?' · '+t('prof.admin'):''):t('prof.h');
   $('pSync').className='sync'+(PROF?' on':'');
   $('pSync').querySelector('span').textContent=(writeFail&&PROF?t('prof.noWrite'):PROF?t('prof.loggedIn',{name:PROF.name}):dbState==='off'?t('prof.noDb'):t('prof.guest'))+(flash?' '+flash:'');
@@ -787,9 +796,15 @@ async function gLink(){const u=FA&&FA.currentUser;if(!u){toast2(t('prof.errNet')
 async function login(name,pw){
   const lower=name.trim().toLowerCase();
   if(!DB)throw t('prof.noDb');
-  if(FBM){let cred;try{cred=await FA.signInWithEmailAndPassword(fbMail(lower),pw)}catch(e){throw fbErr(e)}
-    const ex=await DB.collection('users').doc(lower).get();if(!ex.exists){FA.signOut().catch(()=>{});throw t('prof.errLogin')}
-    const uid=cred.user.uid;PROF={name:String(ex.data().name||name.trim()),lower,pid:uid,vid:uid};LS.set('mcu-prof',PROF);
+  if(FBM){const byMail=lower.includes('@');let cred;
+    try{cred=await FA.signInWithEmailAndPassword(byMail?lower:fbMail(lower),pw)}
+    catch(e){if(!byMail&&/wrong-password|user-not-found|invalid-credential|invalid-login/.test((e&&e.code)||'')){let ux=null;try{ux=await DB.collection('users').doc(lower).get()}catch(_){}if(ux&&ux.exists&&ux.data().mail)throw t('mail.useMail')}throw fbErr(e)}
+    const uid=cred.user.uid;let ex=null;
+    if(byMail){try{const q=await DB.collection('users').where('uid','==',uid).limit(1).get();ex=q.docs&&q.docs[0]}catch(e){}}
+    else{try{ex=await DB.collection('users').doc(lower).get()}catch(e){}}
+    if(!ex||!ex.exists){FA.signOut().catch(()=>{});throw t('prof.errLogin')}
+    const lw=ex.id;PROF={name:String(ex.data().name||lw),lower:lw,pid:uid,vid:uid};LS.set('mcu-prof',PROF);
+    if(byMail){try{localStorage.removeItem('chrono-mailpend@'+lw)}catch(e){}if(!ex.data().mail)DB.collection('users').doc(lw).update({mail:true}).catch(()=>{})}
     await pullProfile(true);switchNS();syncVotes([]);await loadFb();return}
   const ex=await DB.collection('users').doc(lower).get();
   if(!ex.exists)throw ex.metadata?.fromCache?t('prof.errNet'):t('prof.errLogin');
@@ -801,7 +816,7 @@ async function login(name,pw){
 function linkVid(have){if(DB&&PROF&&PROF.vid&&have!==PROF.vid)DB.collection('users').doc(PROF.lower).update({vid:PROF.vid}).catch(()=>{})}
 async function changePw(cur,nw,nw2){
   if(nw.length<8)throw t('prof.errPw');if(nw!==nw2)throw t('prof.errPw2');
-  if(FBM){const u=FA&&FA.currentUser;if(!u)throw t('prof.errNet');try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),cur))}catch(e){throw fbErr(e)}try{await u.updatePassword(nw)}catch(e){throw fbErr(e)}return}
+  if(FBM){const u=FA&&FA.currentUser;if(!u)throw t('prof.errNet');try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),cur))}catch(e){throw fbErr(e)}try{await u.updatePassword(nw)}catch(e){throw fbErr(e)}return}
   const ref=DB.collection('users').doc(PROF.lower),ex=await ref.get();if(!ex.exists)throw t('prof.errNet');
   const r=await verify(ex.data(),PROF.lower,cur);if(!r||r.pid!==PROF.pid)throw t('prof.errLogin');
   const newPid=await pbk(nw,'pid|'+PROF.lower,IT),old=await DB.collection('progress').doc(PROF.pid).get();
@@ -846,7 +861,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbMail(PROF.lower),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}for(const f of Object.keys(getTg())){try{await tgLeave(f)}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}for(const f of Object.keys(getTg())){try{await tgLeave(f)}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
   else if(b.id==='bGLink'&&PROF){gLink()}
 });
@@ -1245,6 +1260,43 @@ document.addEventListener('change',async e=>{if(!e.target.matches('[data-notif]'
     try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){try{const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted')await reg.periodicSync.register('chrono-soon',{minInterval:12*3600*1000})}catch(x){}}}catch(x){}
     await notifSync();toast2(t('notif.onT'))}
   else{LS.set('chrono-notify',false);try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.unregister('chrono-soon')}catch(x){}toast2(t('notif.offT'))}renderNotif()});
+// ---- E-Mail hinterlegen + Passwort vergessen (nur Firebase-Version) ----
+const maskMail=m=>{const [a,b]=String(m).split('@');return (a.length<=2?a[0]+'•':a.slice(0,2)+'•••')+'@'+b};
+let MAIL_EDIT=false,MAIL_OPEN=false;
+function renderMail(){const el=$('pMail');if(!el)return;const u=FBM&&PROF&&FA&&FA.currentUser;
+  if(!u||gLinkedOnly()){el.innerHTML='';return}
+  if(!renderMail.busy&&Date.now()-(renderMail.at||0)>15000){renderMail.busy=1;renderMail.at=Date.now();
+    u.reload().then(()=>{renderMail.busy=0;if(!PROF)return;const m=pwMail();if(realMail(m)){try{localStorage.removeItem('chrono-mailpend@'+PROF.lower)}catch(e){}if(DB)DB.collection('users').doc(PROF.lower).get().then(d=>{if(d.exists&&!d.data().mail)d.ref.update({mail:true}).catch(()=>{})}).catch(()=>{})}if(page==='profil')drawMail()})
+    .catch(e=>{renderMail.busy=0;const c=(e&&e.code)||'';if(PROF&&/user-token-expired|user-disabled|user-not-found|invalid-user-token/.test(c)){try{localStorage.removeItem('chrono-mailpend@'+PROF.lower)}catch(x){}logout();setTimeout(()=>{location.hash='profil';toast2(t('mail.relogin'))},50)}})}
+  drawMail()}
+function drawMail(){const el=$('pMail');const u=FBM&&PROF&&FA&&FA.currentUser;if(!el)return;if(!u||gLinkedOnly()){el.innerHTML='';return}
+  if(el.contains(document.activeElement)&&el.querySelector('form'))return;
+  const m=pwMail(),has=realMail(m),pend=LS.get('chrono-mailpend@'+PROF.lower,null);
+  const form=`<form class="auth mailf" id="fMail"><label><span>${esc(t('mail.addr'))}</span><input id="mlAddr" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label><label><span>${esc(t('prof.pw'))}</span><input id="mlPw" type="password" autocomplete="current-password" required></label><button class="btn p" type="submit">${esc(t('mail.send'))}</button><p class="err"></p></form>`;
+  let body;
+  if(pend&&pend!==m)body=`<p class="small mlst">${esc(t('mail.pending',{mail:pend}))}</p>${MAIL_EDIT?form:`<button type="button" class="btn sm" data-mailedit>${esc(t('mail.again'))}</button>`}`;
+  else if(has)body=`<p class="small mlst ok">${esc(t('mail.has',{mail:maskMail(m)}))}</p>${MAIL_EDIT?form:`<button type="button" class="btn sm" data-mailedit>${esc(t('mail.change'))}</button>`}`;
+  else body=`<p class="small" style="margin:6px 18px 10px">${esc(t('mail.p'))}</p>${form}`;
+  el.innerHTML=`<details class="box fbbox socbox"${MAIL_OPEN||MAIL_EDIT||(pend&&pend!==m)?' open':''}><summary><span class="ph">${esc(t('mail.h'))}</span>${has?`<small class="mlok">✓</small>`:''}</summary>${body}</details>`;
+  el.querySelector('details').addEventListener('toggle',e=>{MAIL_OPEN=e.target.open})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mailedit]')){MAIL_EDIT=true;drawMail();const a=$('mlAddr');if(a)a.focus()}});
+async function setMail(mail,pw){mail=mail.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)||!realMail(mail))throw t('mail.errAddr');
+  const u=FA&&FA.currentUser;if(!u)throw t('prof.errNet');if(mail===pwMail())throw t('mail.errSame');
+  try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),pw))}catch(e){throw fbErr(e)}
+  FA.languageCode=lang;
+  try{await u.verifyBeforeUpdateEmail(mail,mailBack())}catch(e){const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')throw t('mail.errUsed');if(c==='auth/invalid-email')throw t('mail.errAddr');if(/operation-not-allowed|unauthorized-continue-uri|invalid-continue-uri/.test(c))throw t('mail.errCfg');throw fbErr(e)}
+  LS.set('chrono-mailpend@'+PROF.lower,mail);if(DB)DB.collection('users').doc(PROF.lower).update({mail:true}).catch(()=>{})}
+document.addEventListener('submit',async e=>{if(e.target.id!=='fMail')return;e.preventDefault();const f=e.target;busy(f,true);
+  try{await setMail($('mlAddr').value,$('mlPw').value);MAIL_EDIT=false;if(document.activeElement)document.activeElement.blur();drawMail();toast2(t('mail.sentT'))}
+  catch(x){f.querySelector('.err').textContent=typeof x==='string'?x:t('prof.errNet');f.querySelector('button[type=submit]').disabled=false}});
+$('bForgot').addEventListener('click',()=>{const v=$('lName').value.trim();$('fgMail').value=v.includes('@')?v:'';$('fgErr').textContent='';$('fgOk').hidden=true;$('fFg').querySelector('button[type=submit]').disabled=false;try{$('fgDlg').showModal()}catch(e){$('fgDlg').setAttribute('open','')}setTimeout(()=>$('fgMail').focus(),50)});
+$('fgX').addEventListener('click',()=>dlgClose($('fgDlg')));
+$('fFg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),m=$('fgMail').value.trim().toLowerCase();$('fgOk').hidden=true;
+  if(!m.includes('@')||!realMail(m)){$('fgErr').textContent=t('mail.fgNoAt');return}
+  busy(f,true);FA.languageCode=lang;
+  try{await FA.sendPasswordResetEmail(m,mailBack())}catch(x){const c=(x&&x.code)||'';if(c!=='auth/user-not-found'){$('fgErr').textContent=c==='auth/invalid-email'?t('mail.errAddr'):c==='auth/too-many-requests'?t('prof.errMany'):t('prof.errNet');b.disabled=false;return}}
+  $('fgErr').textContent='';$('fgOk').textContent=t('mail.fgOk',{mail:m});$('fgOk').hidden=false;b.disabled=false});
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
   $('boot').hidden=true;applyStatic();show();

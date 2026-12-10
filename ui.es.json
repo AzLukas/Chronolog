@@ -762,5 +762,32 @@
   "todayS": "Desde hoy en streaming: {t}",
   "tomorrowS": "Desde mañana en streaming: {t}",
   "body": "{t} · Chronolog"
+ },
+ "mail": {
+  "forgot": "¿Olvidaste la contraseña?",
+  "userOrMail": "Usuario o correo",
+  "loginP": "Escribe tu usuario (o tu correo guardado) y tu contraseña.",
+  "pwNote": "Recuerda bien tu contraseña. Solo podrás restablecerla si luego guardas un correo en tu perfil.",
+  "h": "Guardar correo",
+  "p": "Opcional: con un correo puedes restablecer tu contraseña si la olvidas. Nadie más ve tu dirección.",
+  "addr": "Correo electrónico",
+  "send": "Enviar correo de confirmación",
+  "sentT": "Correo enviado: haz clic en el enlace.",
+  "pending": "Correo de confirmación enviado a {mail}. La dirección solo vale después de hacer clic en el enlace. Luego vuelve a iniciar sesión con el correo y tu contraseña.",
+  "again": "Otra dirección / reenviar",
+  "has": "Guardado: {mail}. Puedes entrar con usuario o correo y restablecer tu contraseña.",
+  "change": "Cambiar correo",
+  "errAddr": "No es un correo válido.",
+  "errSame": "Este correo ya está guardado.",
+  "errUsed": "Este correo ya pertenece a otra cuenta.",
+  "errCfg": "El envío de correos aún no está configurado. Avísanos en las sugerencias.",
+  "useMail": "Usuario o contraseña incorrectos. Si guardaste y confirmaste un correo, entra con el correo.",
+  "relogin": "Correo confirmado. Ahora inicia sesión con tu correo y tu contraseña.",
+  "fgH": "Restablecer contraseña",
+  "fgP": "Escribe el correo que guardaste en tu perfil. Recibirás un enlace para elegir una nueva contraseña.",
+  "fgBtn": "Enviar enlace",
+  "fgNoAt": "Escribe tu correo. Sin un correo guardado no se puede restablecer la contraseña.",
+  "fgOk": "Si {mail} pertenece a una cuenta, va un correo en camino. Revisa también la carpeta de spam.",
+  "priv": "Sin perfil, tu progreso solo se guarda en tu navegador. Con perfil, tu usuario y tus marcas se guardan en Google Firebase; nadie ve tu contraseña. Solo se guarda un correo si lo añades para «Olvidé la contraseña» o entras con Google; solo se usa para eso y no se muestra a otros. Esta página no tiene anuncios ni rastreadores. Puedes borrar tu perfil en cualquier momento."
  }
 }
