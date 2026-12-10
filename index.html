@@ -127,7 +127,7 @@
 
 <section id="v-profil" hidden>
   <header class="band ehead"><div class="wrap">
-    <div class="phead"><span class="av anon" id="avBig"></span><h1 id="pName"></h1></div>
+    <div class="phead"><span class="av anon" id="avBig"></span><div><h1 id="pName"></h1><div class="row avbtns" id="avBtns"></div></div></div>
     <div class="pins" id="pPins"></div>
     <p class="sync" id="pSync"><i></i><span></span></p>
     <div class="row" id="pActs" style="margin-top:14px"></div>
@@ -182,6 +182,8 @@
   <div class="vopts" id="vopts" role="radiogroup"></div>
   <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
+<dialog id="fpDlg" class="onb fpdlg"></dialog>
+<input type="file" id="avFile" accept="image/*" hidden>
 <dialog id="calDlg" class="onb cald"><h3 data-i="cal.h"></h3><p class="small" id="calP" style="margin:0 0 12px"></p><div class="calopts" id="calOpts"></div><p class="small" data-i="cal.note" style="margin:12px 0 0"></p><div class="row" style="margin:12px 0 0"><button class="btn" id="calClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="tourAsk" class="onb tourask"><h3 data-i="tour.askH"></h3><p data-i="tour.askP" style="margin:0 0 16px"></p><div class="row" style="margin:0"><button class="btn p" id="tourYes" data-i="tour.yes"></button><button class="btn" id="tourNo" data-i="tour.no"></button></div></dialog>
 <div id="tour" hidden><div class="tspot" id="tSpot"></div><div class="tbox" id="tBox" role="dialog" aria-modal="false" aria-labelledby="tH"><span class="tstep" id="tStep"></span><h3 id="tH"></h3><p id="tP"></p><div class="trow"><button class="btn" id="tBack" data-i="tour.back"></button><button class="btn p" id="tNext"></button></div><button class="tx" id="tSkip" data-i="tour.end"></button></div></div>
@@ -712,7 +714,7 @@ function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
 async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),share:getShare(),friends:getFriends(),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -723,9 +725,7 @@ async function pullProfile(takeGuest){
     else if(!r&&takeGuest&&LS.get(g,[]).length&&!LS.get(k,[]).length&&(snap.exists||snap.metadata?.fromCache===false)){LS.set(k,LS.get(g,[]));{const gs=LS.get(g+'-scope',null);if(gs)LS.set(k+'-scope',gs)}LS.set(k+'-runs',LS.get(g+'-runs',null));LS.set(k+'-meta',LS.get(g+'-meta',{}));LS.set(k+'-days',LS.get(g+'-days',[]));LS.set(k+'-ts',Date.now());pushNeeded=true;flash=t('prof.took')}
     else if(lts>(r?.ts||0)&&LS.get(k,[]).length)pushNeeded=true;
   }
-  if(snap.exists){const x=snap.data();if(typeof x.share==='boolean'&&LS.get(uKey('chrono-share'),null)===null)LS.set(uKey('chrono-share'),x.share);
-    if(Array.isArray(x.friends))LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),...x.friends.map(String)])].slice(0,30));
-    if(x.recap&&typeof x.recap==='object'){const r=LS.get(recapKey(),{})||{};for(const [y,v] of Object.entries(x.recap))if(!r[y])r[y]=v;LS.set(recapKey(),r)}}
+  if(snap.exists){const x=snap.data();    if(x.recap&&typeof x.recap==='object'){const r=LS.get(recapKey(),{})||{};for(const [y,v] of Object.entries(x.recap))if(!r[y])r[y]=v;LS.set(recapKey(),r)}}
   {const rp=snap.exists?snap.data().pins:undefined;if(Array.isArray(rp)&&!(LS.get(pinKey(),[])||[]).length)LS.set(pinKey(),rp.map(String).slice(0,3))}
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
@@ -746,7 +746,7 @@ async function initCloud(){
   dbState=DB?'on':'off';}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
-  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits())}}
+  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadFriends().then(()=>refreshProfileBits());avLoad()}}
   if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
   refreshProfileBits();
 }
@@ -824,12 +824,13 @@ async function changePw(cur,nw,nw2){
   const oldP='p_'+PROF.pid.slice(0,32);PROF={name:PROF.name,lower:PROF.lower,pid:newPid,vid:PROF.vid};LS.set('mcu-prof',PROF);
   if(PROF.vid)syncVotes([oldP]);
 }
-function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC.friends={};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
+function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function refreshProfileBits(){
   document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
-  for(const id of ['avSmall','avBig']){const el=$(id);if(ini)el.textContent=ini;else el.innerHTML=PERSON;el.classList.toggle('anon',!ini)}
-  $('profLink').classList.toggle('dot',!!(PROF&&fbUnread()));
+  const av=myAv();for(const id of ['avSmall','avBig']){const el=$(id);if(av)el.innerHTML=`<img src="${av}" alt="">`;else if(ini)el.textContent=ini;else el.innerHTML=PERSON;el.classList.toggle('anon',!ini);el.classList.toggle('img',!!av)}
+  {const ab=$('avBtns');if(ab)ab.innerHTML=PROF&&DB?`<button type="button" class="btn sm avb" id="avPick">${esc(t(av?'av.change':'av.add'))}</button>${av?`<button type="button" class="btn sm avb" id="avDel">${esc(t('av.remove'))}</button>`:''}`:''}
+  $('profLink').classList.toggle('dot',!!(PROF&&(fbUnread()||SOC.inc.length)));
   if(page==='profil')renderProfile();else if(page==='home')renderHome();
 }
 
@@ -859,7 +860,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}await frCleanup();try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
   else if(b.id==='bGLink'&&PROF){gLink()}
 });
@@ -1128,18 +1129,32 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
 // ---- Freunde vergleichen, Jahresrückblick, Benachrichtigungen ----
 // =====================================================================
 const uKey=k=>k+(PROF?'@'+PROF.lower:'');
-const getShare=()=>!!(PROF&&LS.get(uKey('chrono-share'),false));
-const getFriends=()=>(LS.get(uKey('chrono-friends'),[])||[]).filter(x=>typeof x==='string').slice(0,30);
+// Freunde: Anfrage (freq/<anVid>_<vonVid>) → angenommen (friend/<vidA>_<vidB>, a<b). Nur Freunde sehen shared/<name>.
+const myVid=()=>PROF?(PROF.vid||null):null;
+const pairId=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+let SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};
+const getFriends=()=>SOC.list.map(x=>x.lower);
+const getShare=()=>!!(PROF&&SOC.list.length);
 const frTitle=(f)=>t('home.fr.'+f+'.t');
 const itName=(d,it,fid)=>{if(fid===frId&&ALL&&ALL.includes(it))return head(it).t;const g=it.g;return it.t[lang]||it.t.en||it.t.de||g||it.id};
 // Fortschritt aller Reihen aus dem Browser, wie er auch ins Profil geht
 async function myFr(){const out={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);out[f.id]={keys:LS.get(k,[])||[],scope:LS.get(k+'-scope',null),games:!!LS.get(k+'-games',false),meta:LS.get(k+'-meta',{})||{},days:LS.get(k+'-days',[])||[]}}return out}
-// Freigabe: shared/<name> enthält nur, was zum Vergleichen nötig ist
+// Was Freunde sehen: Fortschritt, zuletzt gesehen, Lieblingstitel, angeheftete Abzeichen
 async function pushShared(){if(!DB||!PROF)return;const ref=DB.collection('shared').doc(PROF.lower);
-  try{if(!getShare()){await ref.delete().catch(()=>{});return}const m=await myFr(),fr={};for(const [id,x] of Object.entries(m))fr[id]={keys:x.keys,scope:x.scope,games:x.games};
-    await ref.set({name:PROF.name,lower:PROF.lower,uid:PROF.vid||null,fr,ts:Date.now()})}catch(e){}}
-let SOC={friends:{},open:false,tgOpen:false,busy:false};
-async function loadFriends(){if(!DB||!PROF)return;const out={};for(const n of getFriends()){try{const d=await DB.collection('shared').doc(n).get();out[n]=d.exists?d.data():null}catch(e){out[n]=undefined}}SOC.friends=out}
+  try{if(!getShare()){if(SOC.loaded)await ref.delete().catch(()=>{});return}const m=await myFr(),fr={};
+    for(const [id,x] of Object.entries(m)){const me=Object.entries(x.meta||{}).filter(([,v])=>v&&typeof v==='object');
+      const recent=me.filter(([,v])=>v.d).sort((a,b)=>(b[1].ts||Date.parse(b[1].d)||0)-(a[1].ts||Date.parse(a[1].d)||0)).slice(0,5).map(([k])=>k);
+      const top=me.filter(([,v])=>v.r>=4).sort((a,b)=>b[1].r-a[1].r).slice(0,5).map(([k,v])=>[k,v.r]);
+      fr[id]={keys:x.keys,scope:x.scope,games:x.games,recent,top}}
+    await ref.set({name:PROF.name,lower:PROF.lower,uid:myVid(),fr,pins:(LS.get(pinKey(),[])||[]).slice(0,3),ts:Date.now()})}catch(e){}}
+async function loadFriends(){if(!DB||!PROF||!myVid())return;const me=myVid();
+  const q=async(c,f)=>{try{return (await DB.collection(c).where(f,'==',me).get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){return []}};
+  const [fa,fb,inc,out]=await Promise.all([q('friend','a'),q('friend','b'),q('freq','toVid'),q('freq','fromVid')]);
+  SOC.list=[...fa,...fb].map(x=>{const iA=x.a===me;return {id:x.id,lower:iA?x.lb:x.la,name:(iA?x.nb:x.na)||(iA?x.lb:x.la),vid:iA?x.b:x.a}}).filter(x=>x.lower).sort((a,b)=>a.name.localeCompare(b.name));
+  SOC.inc=inc;SOC.out=out;SOC.loaded=true;
+  await Promise.all([...SOC.list.map(async f=>{try{const d=await DB.collection('shared').doc(f.lower).get();SOC.data[f.lower]=d.exists?d.data():null}catch(e){SOC.data[f.lower]=undefined}}),
+    ...[...SOC.list.map(f=>f.lower),...inc.map(r=>r.from)].map(async n=>{try{const u=await DB.collection('users').doc(n).get();SOC.av[n]=u.exists?okAv(u.data().av):''}catch(e){}})]);
+  pushShared();$('profLink').classList.toggle('dot',!!(PROF&&(fbUnread()||SOC.inc.length)))}
 // Vergleich für eine Reihe: beide mit DEINEM Umfang gezählt, damit es fair ist
 async function cmpFr(fid,mine,their){const d=prep(await load(`data/${fid}.json`));const sc=mine.scope&&d.variants.some(v=>v.id===mine.scope)?mine.scope:defScope(d);
   const its=d._all.filter(it=>it.k==='Spiel'?mine.games:inV(d,it,sc)),A=new Set(mine.keys||[]),B=new Set((their&&their.keys)||[]);
@@ -1149,35 +1164,79 @@ async function cmpFr(fid,mine,their){const d=prep(await load(`data/${fid}.json`)
   const seen=new Set(),onlyB=[];for(const it of its){if(fb(it)===1&&fa(it)<1){const nm=it.g&&it.s&&it.s.every(([s])=>!isNaN(s))?(await groupName(fid,it.g))||itName(d,it,fid):itName(d,it,fid);if(!seen.has(nm)){seen.add(nm);onlyB.push(nm)}}}
   return {pa,pb,a:ca.a,b:cb.a,n:ca.b,both,onlyB}}
 async function groupName(fid,g){try{const L=await loadOpt(`data/${fid}.${lang}.json`);const x=(L.items||{})['_'+g];if(x&&x.t)return x.t;const de=await load(`data/${fid}.de.json`);return ((de.items||{})['_'+g]||{}).t||''}catch(e){return ''}}
+// ---- Profilbild: auf 160×160 verkleinert, als Bild-Text im Konto gespeichert ----
+const okAv=v=>typeof v==='string'&&v.length<40000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';
+const myAv=()=>PROF?okAv(LS.get(uKey('chrono-av'),'')):'';
+const avHtml=(name,av,cls)=>`<span class="av ${cls||''}${av?' img':''}">${av?`<img src="${av}" alt="">`:esc((String(name||'?')[0]||'?').toUpperCase())}</span>`;
+async function avResize(file){const url=URL.createObjectURL(file);try{const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+  const S=160,c=document.createElement('canvas');c.width=c.height=S;const w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);
+  let qy=.85,d=c.toDataURL('image/jpeg',qy);while(d.length>30000&&qy>.4){qy-=.15;d=c.toDataURL('image/jpeg',qy)}return d}finally{URL.revokeObjectURL(url)}}
+async function avSave(d){if(!DB||!PROF)return;try{await DB.collection('users').doc(PROF.lower).update({av:d});LS.set(uKey('chrono-av'),d);refreshProfileBits();toast2(t(d?'av.saved':'av.removed'))}catch(e){toast2(t('av.fail'))}}
+async function avLoad(){if(!DB||!PROF)return;try{const u=await DB.collection('users').doc(PROF.lower).get();if(u.exists){const v=okAv(u.data().av);if(v!==myAv()){LS.set(uKey('chrono-av'),v);refreshProfileBits()}}}catch(e){}}
+document.addEventListener('change',async e=>{if(e.target.id!=='avFile'||!PROF)return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!/^image\//.test(f.type)){toast2(t('av.type'));return}try{await avSave(await avResize(f))}catch(x){toast2(t('av.fail'))}});
+// ---- Freunde-Kasten ----
+const frRow=(f)=>{const x=SOC.data[f.lower];let sum='';
+  if(x&&x.fr){const parts=liveFr().map(fr=>{const th=x.fr[fr.id];return th&&(th.keys||[]).length?`${frTitle(fr.id)}: ${(th.keys||[]).length}`:''}).filter(Boolean);sum=parts.length?parts.join(' · '):t('soc.nothingYet')}
+  else sum=x===undefined?t('soc.loading'):t('soc.nothingYet');
+  return `<div class="frd frrow"><button type="button" class="frbtn" data-fprof="${esc(f.lower)}">${avHtml(f.name,SOC.av[f.lower],'sm')}<span><b>${esc(f.name)}</b><small>${esc(sum)}</small></span><span class="go" aria-hidden="true">›</span></button></div>`};
 async function renderSoc(){const el=$('pSoc');if(!el)return;
   if(!PROF||!DB){el.innerHTML=PROF||dbState==='off'?'':`<div class="box socbox"><h3 class="ph">${esc(t('soc.h'))}</h3><p class="small" style="margin:6px 0 0">${esc(t('soc.login'))}</p></div>`;return}
-  const share=getShare(),fl=getFriends(),mine=await myFr();
-  let rows='';for(const n of fl){const x=SOC.friends[n];
-    if(x===undefined&&!(n in SOC.friends)){rows+=`<div class="frd"><header><b>${esc(n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header><p class="small">${esc(t('soc.loading'))}</p></div>`;continue}
-    if(!x){rows+=`<div class="frd"><header><b>${esc(n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header><p class="small">${esc(t(x===null?'soc.notShared':'soc.fail',{n}))}</p></div>`;continue}
-    let inner='';for(const f of liveFr()){const my=mine[f.id],th=(x.fr||{})[f.id];if(!(my&&my.keys.length)&&!(th&&(th.keys||[]).length))continue;const c=await cmpFr(f.id,my||{keys:[]},th);
-      const diff=c.b-c.a,lead=diff>0?t('soc.ahead',{n:x.name,k:diff}):diff<0?t('soc.youAhead',{k:-diff}):t('soc.even');
-      inner+=`<div class="cmp"><h4>${esc(frTitle(f.id))}</h4><div class="cbar"><span>${esc(t('soc.you'))}</span><div class="meter"><i style="width:${c.pa}%"></i></div><b>${c.pa} %</b></div><div class="cbar them"><span>${esc(x.name)}</span><div class="meter"><i style="width:${c.pb}%"></i></div><b>${c.pb} %</b></div>
-        <p class="small">${esc(lead)} · ${esc(t('soc.both',{n:c.both}))}</p>${c.onlyB.length?`<p class="small">${esc(t('soc.only',{n:x.name}))} ${esc(c.onlyB.slice(0,3).join(', '))}${c.onlyB.length>3?' '+esc(t('soc.more',{n:c.onlyB.length-3})):''}</p>`:''}</div>`}
-    rows+=`<div class="frd"><header><b>${esc(x.name||n)}</b><button type="button" class="lx" data-unfriend="${esc(n)}" aria-label="${esc(t('soc.remove',{n}))}">×</button></header>${inner||`<p class="small">${esc(t('soc.nothing'))}</p>`}</div>`}
-  el.innerHTML=`<details class="box fbbox socbox"${SOC.open?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span>${fl.length?` <small class="bcnt">${fl.length}</small>`:''}</summary>
+  const inc=SOC.inc.map(r=>`<div class="frd frq">${avHtml(r.fromName||r.from,SOC.av[r.from],'sm')}<p><b>${esc(r.fromName||r.from)}</b> ${esc(t('soc.reqIn'))}</p><div class="row"><button class="btn p sm" data-facc="${esc(r.id)}">${esc(t('soc.accept'))}</button><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.decline'))}</button></div></div>`).join('');
+  const out=SOC.out.map(r=>`<div class="frd frq out"><p>${esc(t('soc.pending',{n:r.toName||r.to}))}</p><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.cancel'))}</button></div>`).join('');
+  const cnt=SOC.list.length+(SOC.inc.length?0:0);
+  el.innerHTML=`<details class="box fbbox socbox"${SOC.open||SOC.inc.length?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span>${SOC.inc.length?` <span class="new">${SOC.inc.length}</span>`:cnt?` <small class="bcnt">${cnt}</small>`:''}</summary>
     <p class="small">${esc(t('soc.p'))}</p>
     <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
-    ${rows||`<p class="small">${esc(t('soc.none'))}</p>`}
-    <div class="shbox"><label class="tog"><input type="checkbox" data-shareme${share?' checked':''}> <span>${esc(t('soc.share'))}</span></label><p class="small">${esc(t(share?'soc.shareOn':'soc.shareOff'))}</p></div>
+    ${inc?`<h4 class="frh">${esc(t('soc.reqH'))}</h4>${inc}`:''}
+    ${SOC.list.length?`<h4 class="frh">${esc(t('soc.listH'))}</h4>${SOC.list.map(frRow).join('')}`:(SOC.loaded?`<p class="small">${esc(t('soc.none'))}</p>`:`<p class="small">${esc(t('soc.loading'))}</p>`)}
+    ${out}
     </details>`;
   el.querySelectorAll('details.socbox').forEach(d=>d.addEventListener('toggle',()=>{SOC.open=d.open}))}
 async function refreshSoc(){await loadFriends();if(page==='profil')renderSoc()}
-document.addEventListener('change',async e=>{if(!e.target.matches('[data-shareme]')||!PROF)return;LS.set(uKey('chrono-share'),e.target.checked);push();await pushShared();if(e.target.checked){SOC.open=true;await loadFriends()}renderSoc();toast2(t(e.target.checked?'soc.onT':'soc.offT'))});
-document.addEventListener('submit',async e=>{const f=e.target;
-  if(f.id==='frForm'){e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF)return;if(n===PROF.lower){toast2(t('soc.self'));return}
-    try{const u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}}catch(x){toast2(t('fb.fail'));return}
-    LS.set(uKey('chrono-friends'),[...new Set([...getFriends(),n])]);push();await loadFriends();SOC.open=true;renderSoc()}
-});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-unfriend]');if(!b)return;
-  if(b.dataset.unfriend){LS.set(uKey('chrono-friends'),getFriends().filter(x=>x!==b.dataset.unfriend));delete SOC.friends[b.dataset.unfriend];push();renderSoc()}
-});
-
+// Anfrage schicken
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='frForm')return;e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF||!DB)return;
+  if(n===PROF.lower){toast2(t('soc.self'));return}if(SOC.list.some(x=>x.lower===n)){toast2(t('soc.already'));return}if(SOC.out.some(r=>r.to===n)){toast2(t('soc.pending',{n}));return}
+  let u;try{u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('adm.noUser'));return}}catch(x){toast2(t('fb.fail'));return}
+  const ud=u.data(),vid=ud.vid||ud.uid||null,me=myVid();if(!vid||!me){toast2(t('soc.noVid',{n:ud.name||n}));return}
+  const back=SOC.inc.find(r=>r.fromVid===vid);if(back){await frAccept(back.id);return}
+  try{await DB.collection('freq').doc(vid+'_'+me).set({from:PROF.lower,fromName:PROF.name,fromVid:me,to:n,toName:String(ud.name||n),toVid:vid,ts:Date.now()})}catch(x){toast2(t('fb.fail'));return}
+  $('frName').value='';toast2(t('soc.sent',{n:ud.name||n}));SOC.open=true;await refreshSoc()});
+async function frAccept(id){const r=SOC.inc.find(x=>x.id===id),me=myVid();if(!r||!me)return;const a=me<r.fromVid?me:r.fromVid,b=me<r.fromVid?r.fromVid:me,iA=a===me;
+  try{await DB.collection('friend').doc(a+'_'+b).set({a,b,la:iA?PROF.lower:r.from,lb:iA?r.from:PROF.lower,na:iA?PROF.name:(r.fromName||r.from),nb:iA?(r.fromName||r.from):PROF.name,ts:Date.now()});
+    await DB.collection('freq').doc(id).delete().catch(()=>{});await DB.collection('freq').doc(r.fromVid+'_'+me).delete().catch(()=>{})}catch(x){toast2(t('fb.fail'));return}
+  toast2(t('soc.accepted',{n:r.fromName||r.from}));await refreshSoc();pushShared()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-facc],[data-fdec],[data-fprof],[data-funf],#avPick,#avDel');if(!b)return;
+  if(b.dataset.facc)await frAccept(b.dataset.facc);
+  else if(b.dataset.fdec){try{await DB.collection('freq').doc(b.dataset.fdec).delete()}catch(x){}await refreshSoc()}
+  else if(b.dataset.fprof)openFp(b.dataset.fprof);
+  else if(b.dataset.funf){const f=SOC.list.find(x=>x.lower===b.dataset.funf);if(!f)return;open(t('soc.rmT',{n:f.name}),t('soc.rmP',{n:f.name}),[[t('soc.rm'),async()=>{try{await DB.collection('friend').doc(f.id).delete()}catch(x){}close();dlgClose($('fpDlg'));delete SOC.data[f.lower];await refreshSoc()},1],[t('dlg.cancel'),close]],null)}
+  else if(b.id==='avPick')$('avFile').click();
+  else if(b.id==='avDel')avSave('')});
+// beim Löschen des eigenen Profils: Freundschaften und Anfragen entfernen
+async function frCleanup(){if(!DB||!myVid())return;const me=myVid();for(const [c,f] of [['friend','a'],['friend','b'],['freq','toVid'],['freq','fromVid']]){try{for(const d of (await DB.collection(c).where(f,'==',me).get()).docs)await DB.collection(c).doc(d.id).delete().catch(()=>{})}catch(e){}}}
+// ---- Profil eines Freundes ----
+async function openFp(n){const f=SOC.list.find(x=>x.lower===n);if(!f)return;const x=SOC.data[n],dl2=$('fpDlg');
+  let body='';
+  if(!x||!x.fr)body=`<p class="small">${esc(t('soc.nothingYet'))}</p>`;
+  else{const mine=await myFr(),B=allBadges();const pins=(x.pins||[]).map(id=>B.find(b=>b.id===id)).filter(Boolean);
+    if(pins.length)body+=`<div class="pins">${pins.map(b=>`<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`).join('')}</div>`;
+    for(const fr of liveFr()){const th=x.fr[fr.id];if(!th||!(th.keys||[]).length)continue;const d=prep(await load(`data/${fr.id}.json`)),c=await cmpFr(fr.id,mine[fr.id]||{keys:[]},th);
+      const nm=id=>{const it=d._all.find(z=>z.id===id);return it?itName(d,it,fr.id):''};
+      const rec=(th.recent||[]).map(nm).filter(Boolean),top=(th.top||[]).map(([id,r])=>[nm(id),r]).filter(z=>z[0]);
+      const diff=c.b-c.a,lead=diff>0?t('soc.ahead',{n:f.name,k:diff}):diff<0?t('soc.youAhead',{k:-diff}):t('soc.even');
+      body+=`<section class="fpfr"><h4>${esc(frTitle(fr.id))}</h4>
+        <div class="cbar them"><span>${esc(f.name)}</span><div class="meter"><i style="width:${c.pb}%"></i></div><b>${c.pb} %</b></div>
+        <div class="cbar"><span>${esc(t('soc.you'))}</span><div class="meter"><i style="width:${c.pa}%"></i></div><b>${c.pa} %</b></div>
+        <p class="small">${esc(lead)} · ${esc(t('soc.both',{n:c.both}))}</p>
+        ${rec.length?`<h5>${esc(t('soc.fpRecent'))}</h5><ul class="fpl">${rec.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`:''}
+        ${top.length?`<h5>${esc(t('soc.fpTop'))}</h5><ul class="fpl">${top.map(([z,r])=>`<li>${esc(z)} <span class="stars" aria-label="${r}/5">${'★'.repeat(r)}</span></li>`).join('')}</ul>`:''}
+        ${c.onlyB.length?`<p class="small">${esc(t('soc.only',{n:f.name}))} ${esc(c.onlyB.slice(0,3).join(', '))}${c.onlyB.length>3?' '+esc(t('soc.more',{n:c.onlyB.length-3})):''}</p>`:''}</section>`}
+    if(!body.includes('fpfr'))body+=`<p class="small">${esc(t('soc.nothingYet'))}</p>`}
+  dl2.innerHTML=`<div class="dhead"><div class="fph">${avHtml(f.name,SOC.av[n],'')}<h3>${esc(f.name)}</h3></div><button type="button" class="dx" id="fpX" aria-label="${esc(t('dlg.close'))}">×</button></div>${body}
+    <div class="row" style="margin:14px 0 0"><button class="btn r sm" data-funf="${esc(n)}">${esc(t('soc.rm'))}</button></div>`;
+  $('fpX').addEventListener('click',()=>dlgClose(dl2));try{dl2.showModal()}catch(e){dl2.setAttribute('open','')}}
 // ---- Jahresrückblick: wird berechnet und im Profil gespeichert; sichtbar vorerst nur für Admins ----
 async function recapCalc(y){const out={y,titles:0,min:0,days:0,streak:0,top:[],fr:{},months:{}};const rated=[];let allDays=new Set();
   for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id),keys=new Set(LS.get(k,[])||[]),meta=LS.get(k+'-meta',{})||{},days=LS.get(k+'-days',[])||[];

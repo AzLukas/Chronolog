@@ -686,16 +686,12 @@
  },
  "soc": {
   "h": "Friends",
-  "p": "Add friends by their username and compare your progress. You see each other as soon as you both turn on sharing below.",
+  "p": "Send friends a request using their username. Once they accept, you can see each other’s profile and progress – nobody else can.",
   "login": "Sign in to add friends.",
-  "share": "Others may see my progress",
-  "off": "Turn on sharing to add friends.",
-  "add": "Add",
-  "none": "No friends yet. Enter a username above.",
+  "add": "Send request",
+  "none": "No friends yet. Send a request above.",
   "remove": "Remove {n}",
   "loading": "Loading …",
-  "notShared": "{n} hasn’t turned on sharing yet. As soon as they do, your comparison shows up here.",
-  "fail": "Could not be loaded right now.",
   "you": "You",
   "ahead": "{n} is {k} titles ahead",
   "youAhead": "You are {k} titles ahead",
@@ -705,11 +701,24 @@
   "more": "and {n} more",
   "nothing": "Nothing to compare yet.",
   "self": "That's you.",
-  "onT": "Sharing on – friends can compare with you now.",
-  "offT": "Sharing off.",
   "addPh": "Your friend’s username",
-  "shareOn": "Your friends can see your progress.",
-  "shareOff": "Your friends only see your progress once you turn this on."
+  "reqH": "Requests",
+  "reqIn": "wants to be your friend.",
+  "accept": "Accept",
+  "decline": "Decline",
+  "pending": "Request sent to {n} – waiting for an answer.",
+  "cancel": "Withdraw",
+  "sent": "Request sent to {n}.",
+  "already": "You are already friends.",
+  "noVid": "{n} needs to sign in once more before you can send a request.",
+  "accepted": "You and {n} are now friends.",
+  "listH": "Your friends",
+  "nothingYet": "Nothing ticked off yet.",
+  "fpRecent": "Recently watched",
+  "fpTop": "Favourite titles",
+  "rm": "Remove friend",
+  "rmT": "Remove {n} as a friend?",
+  "rmP": "You will no longer see each other. You can send a new request at any time."
  },
  "recap": {
   "h": "Your {y}",
@@ -766,5 +775,14 @@
   "fgNoAt": "Please enter your email address. Without a saved email the password can't be reset.",
   "fgOk": "If an account belongs to {mail}, an email is on its way. Check your spam folder too.",
   "priv": "Without a profile your progress is only stored in your browser. With a profile your username and checkmarks are stored with Google Firebase; nobody sees your password itself. An email address is only stored if you add one for “Forgot password” or sign in with Google – it's used only for that and never shown to others. This site shows no ads and uses no trackers. You can delete your profile at any time."
+ },
+ "av": {
+  "add": "Add profile picture",
+  "change": "Change profile picture",
+  "remove": "Remove",
+  "saved": "Profile picture saved.",
+  "removed": "Profile picture removed.",
+  "fail": "The picture could not be saved.",
+  "type": "Please choose an image."
  }
 }

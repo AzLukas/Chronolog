@@ -686,16 +686,12 @@
  },
  "soc": {
   "h": "Freunde",
-  "p": "Füge Freunde über ihren Benutzernamen hinzu und vergleicht euren Fortschritt. Ihr seht euch gegenseitig, sobald ihr beide unten die Freigabe einschaltet.",
+  "p": "Schick Freunden eine Anfrage über ihren Benutzernamen. Sobald sie annehmen, seht ihr gegenseitig euer Profil und euren Fortschritt – sonst niemand.",
   "login": "Melde dich an, um Freunde hinzuzufügen.",
-  "share": "Andere dürfen meinen Fortschritt sehen",
-  "off": "Schalte die Freigabe ein, um Freunde hinzuzufügen.",
-  "add": "Hinzufügen",
-  "none": "Noch keine Freunde. Gib oben einen Benutzernamen ein.",
+  "add": "Anfrage senden",
+  "none": "Noch keine Freunde. Schick oben eine Anfrage.",
   "remove": "{n} entfernen",
   "loading": "Wird geladen …",
-  "notShared": "{n} hat die Freigabe noch nicht eingeschaltet. Sobald {n} das tut, seht ihr euren Vergleich hier.",
-  "fail": "Konnte gerade nicht geladen werden.",
   "you": "Du",
   "ahead": "{n} ist {k} Titel voraus",
   "youAhead": "Du bist {k} Titel voraus",
@@ -705,11 +701,24 @@
   "more": "und {n} weitere",
   "nothing": "Noch nichts zum Vergleichen.",
   "self": "Das bist du selbst.",
-  "onT": "Freigabe an – Freunde können dich jetzt vergleichen.",
-  "offT": "Freigabe aus.",
   "addPh": "Benutzername deines Freundes",
-  "shareOn": "Deine Freunde sehen deinen Fortschritt.",
-  "shareOff": "Deine Freunde sehen deinen Fortschritt erst, wenn du das einschaltest."
+  "reqH": "Anfragen",
+  "reqIn": "möchte mit dir befreundet sein.",
+  "accept": "Annehmen",
+  "decline": "Ablehnen",
+  "pending": "Anfrage an {n} gesendet – wartet auf Antwort.",
+  "cancel": "Zurückziehen",
+  "sent": "Anfrage an {n} gesendet.",
+  "already": "Ihr seid schon befreundet.",
+  "noVid": "{n} muss sich einmal neu anmelden, bevor du eine Anfrage schicken kannst.",
+  "accepted": "Du bist jetzt mit {n} befreundet.",
+  "listH": "Deine Freunde",
+  "nothingYet": "Noch nichts abgehakt.",
+  "fpRecent": "Zuletzt gesehen",
+  "fpTop": "Lieblingstitel",
+  "rm": "Freundschaft beenden",
+  "rmT": "Freundschaft mit {n} beenden?",
+  "rmP": "Ihr seht danach gegenseitig nichts mehr voneinander. Ihr könnt euch jederzeit wieder eine Anfrage schicken."
  },
  "recap": {
   "h": "Dein Jahr {y}",
@@ -766,5 +775,14 @@
   "fgNoAt": "Bitte gib deine E-Mail-Adresse ein. Ohne hinterlegte E-Mail lässt sich das Passwort leider nicht zurücksetzen.",
   "fgOk": "Falls zu {mail} ein Konto gehört, ist jetzt eine Mail unterwegs. Schau auch im Spam-Ordner nach.",
   "priv": "Ohne Profil wird dein Fortschritt nur in deinem Browser gespeichert. Mit Profil werden dein Benutzername und deine Häkchen bei Google Firebase gespeichert; das Passwort selbst sieht niemand. Eine E-Mail-Adresse wird nur gespeichert, wenn du sie freiwillig für „Passwort vergessen“ hinterlegst oder dich mit Google anmeldest – sie wird nur dafür genutzt und anderen nicht angezeigt. Diese Seite zeigt keine Werbung und nutzt keine Tracker. Dein Profil kannst du jederzeit im Profil löschen."
+ },
+ "av": {
+  "add": "Profilbild hinzufügen",
+  "change": "Profilbild ändern",
+  "remove": "Entfernen",
+  "saved": "Profilbild gespeichert.",
+  "removed": "Profilbild entfernt.",
+  "fail": "Das Bild konnte nicht gespeichert werden.",
+  "type": "Bitte wähle ein Bild aus."
  }
 }
