@@ -652,3 +652,30 @@ details.socbox>:last-child{margin-bottom:16px}
 .socbox .frd:first-of-type{border-top:0}
 .shbox{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .shbox .tog{margin:0}.shbox p.small{margin:6px 0 0!important}
+/* ===== Profilbilder und Freunde ===== */
+.av.img{background:var(--card);overflow:hidden;padding:0}
+.av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.av.sm{width:40px;height:40px;font-size:18px}
+.phead>div{display:grid;gap:8px;min-width:0}
+.avbtns{margin:0;gap:8px}.avbtns:empty{display:none}
+.avb{background:transparent;color:var(--hdi);border-color:color-mix(in srgb,var(--hdi) 35%,transparent)}
+.frh{margin:14px 0 4px;font-size:15px;color:var(--mut);font-weight:700}
+.frrow{padding:0;border-top:1px solid var(--line)}
+.frbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;cursor:pointer;min-height:56px}
+.frbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
+.frbtn>span:nth-child(2){display:grid;flex:1;min-width:0}
+.frbtn b{font-size:17px}.frbtn small{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frbtn .go{font-size:26px;color:var(--mut);line-height:1}
+.frq{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;padding:10px 0}
+.frq p{margin:0}.frq .row{grid-column:1/-1;margin:0;gap:8px}
+.frq.out{grid-template-columns:1fr auto;color:var(--mut);font-size:14px}
+.fpdlg{width:min(520px,94vw)}
+.fph{display:flex;align-items:center;gap:12px}.fph .av{width:56px;height:56px;font-size:26px}.fph h3{margin:0}
+.fpdlg .pins{margin:12px 0 4px}
+.fpfr{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.fpfr h4{margin:0 0 8px;font-size:17px}.fpfr h5{margin:12px 0 4px;font-size:14px;color:var(--mut)}
+.fpl{margin:0;padding-left:18px;display:grid;gap:2px;font-size:15px}
+.fpl .stars{color:#e0a100;font-size:13px;letter-spacing:1px}
+.socbox #frForm{flex-wrap:wrap}.socbox #frForm input{flex:1 1 200px}.socbox #frForm .btn{flex:0 0 auto}
+@media(max-width:600px){.socbox #frForm .btn{flex:1 1 100%}}
+.fpdlg .dx:focus:not(:focus-visible){outline:none}
