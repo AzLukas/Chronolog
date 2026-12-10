@@ -260,7 +260,8 @@
   "empty": "Für diese Variante ist schon alles geschaut.",
   "ep": "Folge {a}",
   "eps": "Folgen {a}–{b}",
-  "sum": "{n} Tage · fertig am {date}"
+  "sum": "{n} Tage · fertig am {date}",
+  "sumS": "{d} · fertig am {date}"
  },
  "prof": {
   "h": "Dein Profil",
@@ -364,7 +365,9 @@
   "sp": "Achtung: Die Abspann-Szene erst später schauen – sie verrät etwas aus einem späteren Film.",
   "done": "Alles geschaut!",
   "nextQ": "Lust auf die nächste Reihe?",
-  "nextFr": "Weiter mit {t} →"
+  "nextFr": "Weiter mit {t} →",
+  "hStart": "Dein Start",
+  "sp2": "Film bis zum Ende schauen – die Abspann-Szene aber erst nach „{t}“, sonst verrät sie zu viel."
  },
  "plat": {
   "dp": "Disney+",
@@ -461,6 +464,10 @@
   "p": "Daran wird gearbeitet. Es kommt irgendwann, ein Datum gibt es noch nicht.",
   "items": [
    [
+    "Schauplan in den Kalender",
+    "Deinen Tagesplan mit einem Tipp in Google, Outlook oder Apple Kalender übernehmen."
+   ],
+   [
     "Suche nach Figuren",
     "Finde alle Titel mit Loki, Nick Fury und Co."
    ],
@@ -514,8 +521,8 @@
   "moreP": "„Neuer Durchgang“ fängt von vorn an und zählt die bisher geschauten Stunden weiter. „Alles zurücksetzen“ löscht den Fortschritt dieser Reihe komplett, auch Bewertungen und Daten."
  },
  "today": {
-  "btn": "Heute schauen",
-  "h": "Heute schauen",
+  "btn": "Was schaue ich heute?",
+  "h": "Was schaue ich heute?",
   "p": "Dein Plan für heute · {t} (bei {pd} Minuten am Tag)",
   "mark": "Alles als geschaut abhaken"
  },
@@ -600,9 +607,9 @@
  "mins": {
   "btn": "Ich habe … Minuten",
   "h": "Wie viel Zeit hast du?",
-  "p": "Wir zeigen dir, was als Nächstes dran ist und in diese Zeit passt.",
+  "p": "Startet mit deinen Minuten pro Tag. Hast du heute mehr oder weniger Zeit, ändere sie einfach.",
   "unit": "Minuten",
-  "res": "Passt in {x} Minuten: {t}",
+  "res": "Heute dran · zusammen {t}",
   "none": "Der nächste Teil „{t}“ dauert {m}, das passt nicht hinein.",
   "mark": "Alles als geschaut abhaken"
  },
@@ -638,5 +645,12 @@
   "inUse": "Dieses Google-Konto gehört schon zu einem anderen Chronolog-Profil.",
   "fail": "Die Anmeldung mit Google hat nicht geklappt. Versuch es noch einmal.",
   "welcome": "Willkommen, {name}!"
+ },
+ "wd": {
+  "h": "Schautage",
+  "only": "Geschaut wird nur: {w}.",
+  "min": "Mindestens ein Tag muss bleiben.",
+  "days": "{n} Schautage",
+  "sum": "{d} · fertig am {date}"
  }
 }

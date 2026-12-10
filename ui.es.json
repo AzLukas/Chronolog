@@ -260,7 +260,8 @@
   "empty": "Ya has visto todo lo de esta opción.",
   "ep": "Episodio {a}",
   "eps": "Episodios {a}–{b}",
-  "sum": "{n} días · terminas el {date}"
+  "sum": "{n} días · terminas el {date}",
+  "sumS": "{d} · terminas el {date}"
  },
  "prof": {
   "h": "Tu perfil",
@@ -364,7 +365,9 @@
   "sp": "Atención: mira la escena de los créditos más tarde, revela algo de una película posterior.",
   "done": "¡Todo visto!",
   "nextQ": "¿Te apetece la siguiente saga?",
-  "nextFr": "Seguir con {t} →"
+  "nextFr": "Seguir con {t} →",
+  "hStart": "Tu inicio",
+  "sp2": "Mira la película, pero deja la escena poscréditos para después de «{t}»: si no, desvela demasiado."
  },
  "plat": {
   "dp": "Disney+",
@@ -461,6 +464,10 @@
   "p": "Estamos trabajando en ello. Llegará en algún momento, aún sin fecha.",
   "items": [
    [
+    "Plan en tu calendario",
+    "Añade tu plan diario a Google, Outlook o Apple Calendar con un toque."
+   ],
+   [
     "Buscar por personaje",
     "Encuentra todos los títulos con Loki, Nick Fury y más."
    ],
@@ -514,8 +521,8 @@
   "moreP": "«Nueva vuelta» empieza de cero y sigue sumando las horas vistas. «Restablecer todo» borra todo el progreso de esta saga, también valoraciones y fechas."
  },
  "today": {
-  "btn": "Ver hoy",
-  "h": "Ver hoy",
+  "btn": "¿Qué veo hoy?",
+  "h": "¿Qué veo hoy?",
   "p": "Tu plan para hoy · {t} (con {pd} minutos al día)",
   "mark": "Marcar todo como visto"
  },
@@ -600,9 +607,9 @@
  "mins": {
   "btn": "Tengo … minutos",
   "h": "¿Cuánto tiempo tienes?",
-  "p": "Te mostramos lo siguiente que cabe en ese tiempo.",
+  "p": "Empieza con tus minutos al día. Si hoy tienes más o menos tiempo, cámbialo.",
   "unit": "minutos",
-  "res": "Cabe en {x} minutos: {t}",
+  "res": "Hoy · {t} en total",
   "none": "La siguiente parte, «{t}», dura {m}; no cabe.",
   "mark": "Marcar todo como visto"
  },
@@ -638,5 +645,12 @@
   "inUse": "Esta cuenta de Google ya pertenece a otro perfil de Chronolog.",
   "fail": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
   "welcome": "¡Bienvenido, {name}!"
+ },
+ "wd": {
+  "h": "Días para ver",
+  "only": "Solo ves: {w}.",
+  "min": "Deja al menos un día.",
+  "days": "{n} días de ver",
+  "sum": "{d} · terminas el {date}"
  }
 }

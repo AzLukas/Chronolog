@@ -1,6 +1,16 @@
 # Chronolog
 A website to see what to watch next
 
+## Als App installieren
+
+Die Seite lässt sich wie eine App auf den Startbildschirm legen und öffnet dann ohne Browserleiste. Die zuletzt geladene Fassung lässt sich auch ohne Internet öffnen.
+
+- **iPhone/iPad (Safari):** Teilen-Symbol → „Zum Home-Bildschirm“
+- **Android (Chrome):** Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“
+- **Computer (Chrome/Edge):** Installieren-Symbol rechts in der Adressleiste
+
+Dateien dafür: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. Nach größeren Änderungen in `sw.js` die Zahl in `CACHE` erhöhen (z. B. `chronolog-v2`), damit alle Geräte die neue Fassung laden.
+
 ## Firebase einrichten
 1. **Konfiguration:** Werte in `firebase-config.js` eintragen (Firebase-Konsole → Projekteinstellungen → Meine Apps → Config).
 2. **Anmeldung:** Authentication → Anmeldemethode → **E-Mail/Passwort** aktivieren.

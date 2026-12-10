@@ -531,3 +531,23 @@ details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .gic{width:20px;height:20px;flex:none}
 .gok{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:8px 4px}
+/* 10.12.2026 – vereinfacht: kompakter Hinweis nach dem Abhaken, Schautage, Epochen im Bereich „Planen“ */
+.toast{gap:6px 12px;padding:10px 10px 10px 14px}
+.toast>span:first-child{flex:1 1 auto;min-width:0}
+.toast .tnext{flex-basis:100%;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast .trate{flex-basis:100%;flex-wrap:nowrap;gap:0;white-space:nowrap}
+.toast .trate small{font-size:14px;margin-right:4px;overflow:hidden;text-overflow:ellipsis}
+.toast .tst2{font-size:22px;min-width:32px;min-height:36px;padding:0}
+@media(max-width:380px){.toast .trate small{display:none}}
+.wdays{display:flex;flex-wrap:wrap;gap:6px}
+.wdays .chipb{min-width:44px;padding:6px 8px}
+#planQuick{margin:14px 0 0}
+#planSum{margin:6px 0 2px;font-size:17px}
+#planP{margin:0 0 10px}
+.planin .eras{margin-top:8px}
+.planin .eracard h2{font-size:22px}
+.it details .rate{margin:10px 0 4px}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:420px}
+.wdays .chipb{min-width:0;padding:6px 0;font-size:14px}
+.toast>span:first-child{flex:1 1 0}
+@media(max-width:600px){.acts .obtn{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:14px}}
