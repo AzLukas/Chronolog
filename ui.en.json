@@ -337,7 +337,9 @@
   "h": "How much do you want to watch?",
   "p": "You can change this any time under “Settings”.",
   "rec": "Recommended",
-  "go": "Let's go"
+  "go": "Show my plan",
+  "timeH": "How much time do you have per day?",
+  "timeU": "minutes per day"
  },
  "cont": {
   "h": "Continue watching",

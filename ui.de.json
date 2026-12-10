@@ -337,7 +337,9 @@
   "h": "Wie viel willst du schauen?",
   "p": "Du kannst das später jederzeit unter „Einstellungen“ ändern.",
   "rec": "Empfohlen",
-  "go": "Los geht's"
+  "go": "Meinen Plan zeigen",
+  "timeH": "Wie viel Zeit hast du pro Tag?",
+  "timeU": "Minuten pro Tag"
  },
  "cont": {
   "h": "Weiterschauen",

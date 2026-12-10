@@ -178,7 +178,7 @@
 <dialog id="tourAsk" class="onb tourask"><h3 data-i="tour.askH"></h3><p data-i="tour.askP" style="margin:0 0 16px"></p><div class="row" style="margin:0"><button class="btn p" id="tourYes" data-i="tour.yes"></button><button class="btn" id="tourNo" data-i="tour.no"></button></div></dialog>
 <div id="tour" hidden><div class="tspot" id="tSpot"></div><div class="tbox" id="tBox" role="dialog" aria-modal="false" aria-labelledby="tH"><span class="tstep" id="tStep"></span><h3 id="tH"></h3><p id="tP"></p><div class="trow"><button class="btn" id="tBack" data-i="tour.back"></button><button class="btn p" id="tNext"></button></div><button class="tx" id="tSkip" data-i="tour.end"></button></div></div>
 <div class="cele" id="cele" hidden><div class="celec"><b id="celeT"></b><span data-i="cele.sub"></span></div></div>
-<dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
+<dialog id="onb" class="onb"><form method="dialog" id="onbF"><h3 data-i="onb.h"></h3><p class="small" data-i="onb.p" style="margin:0 0 12px"></p><div class="vopts" id="onbOpts"></div><p class="vlab" data-i="onb.timeH" style="margin-top:14px"></p><div class="mnrow" style="margin-bottom:14px"><div class="chipl" id="onbMin"></div><label class="mnin"><input id="onbPd" type="number" min="10" max="1440" step="10" inputmode="numeric"> <span data-i="onb.timeU"></span></label></div><button class="btn p" type="submit" data-i="onb.go"></button></form></dialog>
 <dialog id="shareDlg" class="shared"><h3 data-i="share.h"></h3><p class="small" data-i="share.p" style="margin:0 0 10px"></p><img id="shareImg" alt=""><div class="row"><button class="btn p" id="shareSave" data-i="share.save"></button><button class="btn" id="shareClose" data-i="dlg.close"></button></div><p id="shareMsg" class="small"></p></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
@@ -592,9 +592,18 @@ function show(){
 function askScope(){
   const rec=D.recommended||'official';
   $('onbOpts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id));return `<label class="vopt"><input type="radio" name="onbv" value="${v.id}"${v.id===rec?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}${v.id===rec?` <span class="rec">${esc(t('onb.rec'))}</span>`:''}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',cnt(its).b))}</small></label>`}).join('');
+  const pd=LS.get('mcu-pd2',null)||60;$('onbPd').value=pd;
+  $('onbMin').innerHTML=[30,60,90,120,180].map(n=>`<button type="button" class="chipb" data-onbpd="${n}" aria-pressed="${n===+pd}">${n}</button>`).join('');
   try{$('onb').showModal()}catch(e){$('onb').setAttribute('open','')}
 }
-$('onbF').addEventListener('submit',()=>{const v=$('onbF').querySelector('input[name=onbv]:checked');LS.set(KEY+'-asked',true);if(v)setScope(v.value);render()});
+// Zeit pro Tag gleich beim ersten Öffnen wählen
+$('onbMin').addEventListener('click',e=>{const b=e.target.closest('[data-onbpd]');if(!b)return;$('onbPd').value=b.dataset.onbpd;$('onbMin').querySelectorAll('[data-onbpd]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('onbPd').addEventListener('input',()=>$('onbMin').querySelectorAll('[data-onbpd]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.onbpd===+$('onbPd').value)));
+$('onbF').addEventListener('submit',()=>{const v=$('onbF').querySelector('input[name=onbv]:checked');LS.set(KEY+'-asked',true);if(v)setScope(v.value);
+  const pd=Math.min(1440,Math.max(10,Math.round(+$('onbPd').value||60)));LS.set('mcu-pd2',pd);$('perDay').value=pd;planShow=PN();
+  // danach direkt den Plan zeigen
+  if(page!=='start')location.hash='start';render();
+  setTimeout(()=>{const b=$('planBox');if(b){b.open=true;b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},page==='start'?60:450)});
 $('onb').addEventListener('cancel',()=>LS.set(KEY+'-asked',true));
 function go(id){
   const it=ALL.find(x=>x.id===id);if(!it)return;

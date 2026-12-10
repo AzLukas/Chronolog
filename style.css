@@ -502,3 +502,4 @@ details[open].bdgbox,details[open].fbbox,details[open].adm{padding-bottom:16px}
 .pdet{margin:4px 0 10px}.pdet>summary{cursor:pointer;color:var(--red);font-weight:600;min-height:36px;display:flex;align-items:center}
 
 .hero #hIntro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#planBox{scroll-margin-top:calc(var(--uh,64px) + 64px)}
