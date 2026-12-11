@@ -762,3 +762,11 @@ details.socbox>:last-child{margin-bottom:16px}
 .invc{border-color:var(--red)}
 .recapbox{margin-bottom:16px}
 #privB p,#impB p{margin:0 0 8px}
+/* Ränge als Abzeichen neben dem Namen */
+.rank{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:8px;padding:3px 9px 3px 7px;border-radius:999px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.rank i{font-style:normal;font-size:13px}
+.rank-admin{background:#d71f2a;color:#fff}
+.rank-mod{background:#2f5bd3;color:#fff}
+.rank-tester{background:#f1b31c;color:#1a1300}
+h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
+.frbtn .rank{font-size:10.5px;padding:2px 7px 2px 5px;margin-left:6px;transform:translateY(-1px)}

@@ -255,6 +255,10 @@ const isMod=()=>isAdmin()||!!(PROF&&(ROLES.mods||[]).includes(PROF.lower));
 // Early Access (live:'admin'): Admins, Moderatoren und Tester können es schon öffnen
 const isTester=()=>!!(PROF&&(ROLES.testers||[]).includes(PROF.lower));
 const isEarly=()=>isMod()||isTester();
+// Rang als Abzeichen neben dem Namen (nicht im Text): Admin > Mod > Tester
+const roleOf=n=>{n=String(n||'').toLowerCase();return ADMINS.includes(n)?'admin':(ROLES.mods||[]).includes(n)?'mod':(ROLES.testers||[]).includes(n)?'tester':null};
+const RANK_IC={admin:'👑',mod:'🛡️',tester:'🧪'};
+const roleBadge=n=>{const r=roleOf(n);return r?` <span class="rank rank-${r}" title="${esc(t('role.'+r+'P'))}"><i aria-hidden="true">${RANK_IC[r]}</i>${esc(t('role.'+r))}</span>`:''};
 const isLive=f=>f.live===1||(f.live==='admin'&&isEarly());
 const liveFr=()=>FRANCHISES.filter(isLive);
 const actKey=()=>'chrono-active'+(PROF?'@'+PROF.lower:'');
@@ -577,7 +581,7 @@ function profTabs(){const T=PROF?[['series',t('ptab.series')],['acc',t('ptab.acc
 function renderProfile(){
   profTabs();
   setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin();renderMail();renderSoc();renderNotif();if(PROF&&DB&&!renderProfile.soc){renderProfile.soc=1;refreshSoc().then(()=>setTimeout(()=>{renderProfile.soc=0},20000))}},0);
-  $('pName').textContent=PROF?t('prof.hi',{name:PROF.name})+(isAdmin()?' · '+t('prof.admin'):isTester()&&!isMod()?' · '+t('prof.tester'):''):t('prof.h');
+  $('pName').innerHTML=PROF?esc(t('prof.hi',{name:PROF.name}))+roleBadge(PROF.lower):esc(t('prof.h'));
   $('pSync').className='sync'+(PROF?' on':'');
   $('pSync').querySelector('span').textContent=(writeFail&&PROF?t('prof.noWrite'):PROF?t('prof.loggedIn',{name:PROF.name}):dbState==='off'?t('prof.noDb'):t('prof.guest'))+(flash?' '+flash:'');
   if(writeFail&&PROF)$('pSync').className='sync';
@@ -1139,7 +1143,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
       <form class="fbform row1" id="modForm"><input id="modName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
       <h4>${esc(t('adm.testers'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.testersP'))}</p><div class="chipl">${(ROLES.testers||[]).map(m=>`<span class="modc">${esc(m)} <button data-adm="testDel" data-id="${esc(m)}" aria-label="${esc(t('adm.del'))}">×</button></span>`).join('')||`<span class="small">${esc(t('adm.none'))}</span>`}</div>
       <form class="fbform row1" id="testForm"><input id="testName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
-      <h4>${esc(t('adm.users'))}</h4><ul class="ulist">${users.sort((a,b)=>(b.created||0)-(a.created||0)).map(u=>`<li><b>${esc(u.name||u.id)}</b>${ADMINS.includes(u.id)?' <span class="okd">Admin</span>':(ROLES.mods||[]).includes(u.id)?' <span class="okd">Mod</span>':''}<em>${u.created?esc(fmtDay(new Date(u.created).toISOString().slice(0,10))):''}</em>${ADMINS.includes(u.id)?'':`<button class="btn r sm" data-adm="userDel" data-id="${esc(u.id)}">${esc(t('adm.del'))}</button>`}</li>`).join('')}</ul>`}
+      <h4>${esc(t('adm.users'))}</h4><ul class="ulist">${users.sort((a,b)=>(b.created||0)-(a.created||0)).map(u=>`<li><b>${esc(u.name||u.id)}</b>${roleBadge(u.id)}<em>${u.created?esc(fmtDay(new Date(u.created).toISOString().slice(0,10))):''}</em>${ADMINS.includes(u.id)?'':`<button class="btn r sm" data-adm="userDel" data-id="${esc(u.id)}">${esc(t('adm.del'))}</button>`}</li>`).join('')}</ul>`}
   el.innerHTML=html+'</div>';
   el.querySelectorAll('details.thr').forEach(d=>d.addEventListener('toggle',async()=>{ADM.open[d.dataset.thr]=d.open;if(d.open){const x=th.find(y=>y.id===d.dataset.thr);if(x&&unread(x)){x.seenA=Date.now();try{await DB.collection('feedback').doc(x.id).update({seenA:x.seenA})}catch(e){}const n=d.querySelector('.new');if(n)n.remove()}const c=d.querySelector('.chat');c.scrollTop=c.scrollHeight}}));
 }
@@ -1218,7 +1222,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='avFile'||!PROF)re
 const frRow=(f)=>{const x=SOC.data[f.lower];let sum='';
   if(x&&x.fr){const parts=liveFr().map(fr=>{const th=x.fr[fr.id];return th&&(th.keys||[]).length?`${frTitle(fr.id)}: ${(th.keys||[]).length}`:''}).filter(Boolean);sum=parts.length?parts.join(' · '):t('soc.nothingYet')}
   else sum=x===undefined?t('soc.loading'):t('soc.nothingYet');
-  return `<div class="frd frrow"><button type="button" class="frbtn" data-fprof="${esc(f.lower)}">${avHtml(f.name,SOC.av[f.lower],'sm')}<span><b>${esc(f.name)}</b><small>${esc(sum)}</small></span><span class="go" aria-hidden="true">›</span></button></div>`};
+  return `<div class="frd frrow"><button type="button" class="frbtn" data-fprof="${esc(f.lower)}">${avHtml(f.name,SOC.av[f.lower],'sm')}<span><b>${esc(f.name)}${roleBadge(f.lower)}</b><small>${esc(sum)}</small></span><span class="go" aria-hidden="true">›</span></button></div>`};
 async function renderSoc(){const el=$('pSoc');if(!el)return;
   if(!PROF){el.innerHTML=inviteHtml()+`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'soc.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}
   if(!DB){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0">${esc(t(dbState==='off'?'prof.noDb':'soc.loading'))}</p></div>`;return}
@@ -1280,7 +1284,7 @@ async function openFp(n){const f=SOC.list.find(x=>x.lower===n);if(!f)return;cons
         ${top.length?`<h5>${esc(t('soc.fpTop'))}</h5><ul class="fpl">${top.map(([z,r])=>`<li>${esc(z)} <span class="stars" aria-label="${r}/5">${'★'.repeat(r)}</span></li>`).join('')}</ul>`:''}
         ${c.onlyB.length?`<p class="small">${esc(t('soc.only',{n:f.name}))} ${esc(c.onlyB.slice(0,3).join(', '))}${c.onlyB.length>3?' '+esc(t('soc.more',{n:c.onlyB.length-3})):''}</p>`:''}</section>`}
     if(!body.includes('fpfr'))body+=`<p class="small">${esc(t('soc.nothingYet'))}</p>`}
-  dl2.innerHTML=`<div class="dhead"><div class="fph">${avHtml(f.name,SOC.av[n],'')}<h3>${esc(f.name)}</h3></div><button type="button" class="dx" id="fpX" aria-label="${esc(t('dlg.close'))}">×</button></div>${body}
+  dl2.innerHTML=`<div class="dhead"><div class="fph">${avHtml(f.name,SOC.av[n],'')}<h3>${esc(f.name)}${roleBadge(n)}</h3></div><button type="button" class="dx" id="fpX" aria-label="${esc(t('dlg.close'))}">×</button></div>${body}
     <div class="row" style="margin:14px 0 0"><button class="btn r sm" data-funf="${esc(n)}">${esc(t('soc.rm'))}</button></div>`;
   $('fpX').addEventListener('click',()=>dlgClose(dl2));try{dl2.showModal()}catch(e){dl2.setAttribute('open','')}}
 // ---- Jahresrückblick: wird berechnet und im Profil gespeichert; sichtbar vorerst nur für Admins ----

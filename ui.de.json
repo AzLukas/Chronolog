@@ -872,5 +872,13 @@
   "p4": "Deine Freunde sehen deinen Fortschritt, zuletzt Geschautes, Bewertungen und angeheftete Abzeichen – erst, wenn ihr eine Freundschaftsanfrage angenommen habt. Notizen sieht niemand außer dir.",
   "p5": "Die Seite liegt bei GitHub Pages; GitHub speichert beim Aufruf technisch nötige Daten wie die IP-Adresse. Zum Schutz vor Missbrauch kann Google reCAPTCHA (App Check) eingesetzt werden. Werbung oder Tracker gibt es nicht.",
   "p6": "Du kannst dein Profil mit allen Daten jederzeit im Profil löschen. Bei Fragen zu deinen Daten wende dich an den Verantwortlichen."
+ },
+ "role": {
+  "admin": "Admin",
+  "mod": "Mod",
+  "tester": "Tester",
+  "adminP": "Betreibt die Seite",
+  "modP": "Moderator: beantwortet Vorschläge, sieht Early Access",
+  "testerP": "Tester: sieht Early Access"
  }
 }
