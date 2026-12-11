@@ -2,6 +2,8 @@
  "lang": "Español",
  "locale": "es-ES",
  "langLabel": "Idioma",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Resumen",
   "list": "Lista",
@@ -205,7 +207,6 @@
  "home": {
   "h": "¿Qué quieres ver?",
   "p": "Elige una saga. Tendrás todas las películas y series en el orden correcto para marcar, con duraciones, información sin spoilers y un plan para cada día.",
-  "live": "Disponible",
   "soon": "Próximamente",
   "open": "Abrir",
   "ideasH": "¿Qué saga debería venir después?",
@@ -1070,26 +1071,6 @@
  "all": {
   "h": "{n} universos · {a} de {b} títulos vistos",
   "aria": "{p} por ciento visto"
- },
- "stat": {
-  "h": "Tus estadísticas",
-  "p": "Cuánto has visto y cuándo, en todos los universos.",
-  "link": "Tus estadísticas",
-  "none": "Aún no hay datos: marca tu primer título para empezar.",
-  "total": "visto en total",
-  "titles": "títulos completos",
-  "week": "por semana (últimas 12 semanas)",
-  "days": "días de visionado",
-  "streak": "días seguidos (récord)",
-  "fav": "universo favorito",
-  "chartH": "Horas por mes",
-  "chartA": "Horas vistas por mes, últimos 12 meses",
-  "chartP": "Contado según la fecha en que marcaste cada título.",
-  "month": "Mes",
-  "hours": "Horas",
-  "frH": "Tiempo por universo",
-  "wdH": "Qué días ves",
-  "login": "Inicia sesión para ver tus estadísticas."
  },
  "pub": {
   "h": "Perfil público",

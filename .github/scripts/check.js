@@ -20,11 +20,11 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.json'))) {
   try { json[f] = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); } catch (e) { bad(f, 'kein gültiges JSON – ' + e.message); }
 }
 if (!fail) ok('alle JSON-Dateien');
-// 3) Bedienungstexte: jeder Schlüssel aus ui.de.json auch in en und es
+// 3) Bedienungstexte: jeder Schlüssel aus ui.de.json auch in en, es, zh und ru
 const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? keys(v, p + k + '.') : [p + k]);
 if (json['ui.de.json']) {
   const de = new Set(keys(json['ui.de.json']));
-  for (const l of ['en', 'es']) {
+  for (const l of ['en', 'es', 'zh', 'ru']) {
     const f = `ui.${l}.json`; if (!json[f]) continue;
     const have = new Set(keys(json[f])), miss = [...de].filter(k => !have.has(k));
     if (miss.length) bad(f, `${miss.length} Texte fehlen: ${miss.slice(0, 15).join(', ')}${miss.length > 15 ? ' …' : ''}`); else ok(`${f} vollständig`);

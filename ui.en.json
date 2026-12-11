@@ -2,6 +2,8 @@
  "lang": "English",
  "locale": "en-GB",
  "langLabel": "Language",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Overview",
   "list": "Checklist",
@@ -205,7 +207,6 @@
  "home": {
   "h": "What do you want to watch?",
   "p": "Pick a franchise. You get every film and series in the right order to tick off – with runtimes, spoiler-free info and a viewing plan for every day.",
-  "live": "Available",
   "soon": "Coming soon",
   "open": "Open",
   "ideasH": "Which franchise should come next?",
@@ -1070,26 +1071,6 @@
  "all": {
   "h": "{n} universes · {a} of {b} titles watched",
   "aria": "{p} percent watched"
- },
- "stat": {
-  "h": "Your stats",
-  "p": "How much you watched and when – across all universes.",
-  "link": "Your stats",
-  "none": "No data yet – check off your first title to get started.",
-  "total": "watched in total",
-  "titles": "titles completed",
-  "week": "per week (last 12 weeks)",
-  "days": "watch days",
-  "streak": "days in a row (record)",
-  "fav": "favourite universe",
-  "chartH": "Hours per month",
-  "chartA": "Hours watched per month, last 12 months",
-  "chartP": "Counted by the date you checked a title off.",
-  "month": "Month",
-  "hours": "Hours",
-  "frH": "Time per universe",
-  "wdH": "Which days you watch",
-  "login": "Sign in to see your stats."
  },
  "pub": {
   "h": "Public profile",
