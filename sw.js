@@ -1,9 +1,9 @@
 // Chronolog – Service Worker (nur GitHub-Version): macht die Seite als App installierbar,
 // zeigt die zuletzt geladene Fassung auch ohne Internet und erinnert an Kinostarts/Serienstarts.
 // Immer zuerst das Netz, der Speicher ist nur Ersatz.
-const CACHE='chronolog-v4',META='chronolog-meta';
+const CACHE='chronolog-v5',META='chronolog-meta';
 const CORE=['./','index.html','style.css','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
-  'ui.de.json','ui.en.json','ui.es.json','mcu.json','mcu.de.json','mcu.en.json','mcu.es.json','sw.json','sw.de.json','sw.en.json','sw.es.json'];
+  'ui.de.json','ui.en.json','ui.es.json','mcu.json','mcu.de.json','mcu.en.json','mcu.es.json','sw.json','sw.de.json','sw.en.json','sw.es.json','lotr.json','lotr.de.json','lotr.en.json','lotr.es.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==META).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

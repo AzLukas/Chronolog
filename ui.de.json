@@ -6,7 +6,8 @@
   "start": "Übersicht",
   "list": "Checkliste",
   "infos": "Wissenswertes",
-  "profile": "Profil"
+  "profile": "Profil",
+  "friends": "Freunde"
  },
  "st": {
   "titles": "Titel komplett",
@@ -182,7 +183,7 @@
  },
  "foot": {
   "reset": "Alles zurücksetzen",
-  "fan": "Inoffizielles Fan-Projekt – nicht verbunden mit Marvel, Disney oder Lucasfilm. Alle Titel und Marken gehören ihren jeweiligen Inhabern.",
+  "fan": "Inoffizielles Fan-Projekt – nicht verbunden mit Marvel, Disney, Lucasfilm, Warner Bros. oder Amazon. Alle Titel und Marken gehören ihren jeweiligen Inhabern.",
   "privH": "Datenschutz",
   "priv": "Ohne Profil wird dein Fortschritt nur in deinem Browser gespeichert. Mit Profil werden dein Benutzername, ein Prüfwert deines Passworts (nicht das Passwort selbst) und deine Häkchen im Speicher dieser Seite abgelegt. Diese Seite zeigt keine Werbung und nutzt keine Tracker; die Plattform claude.ai, auf der sie liegt, hat eigene Datenschutzregeln. Verwende kein Passwort, das du auch woanders nutzt. Dein Profil kannst du jederzeit im Profil löschen.",
   "asOf": "Stand der Daten: {date}"
@@ -201,7 +202,7 @@
   "live": "Verfügbar",
   "soon": "Kommt bald",
   "open": "Öffnen",
-  "ideasH": "Das kommt noch",
+  "ideasH": "Welche Reihe soll als Nächstes kommen?",
   "ideasP": "Diese Reihen kommen nach und nach dazu.",
   "back": "Alle Reihen",
   "fr": {
@@ -219,7 +220,7 @@
    },
    "lotr": {
     "t": "Mittelerde",
-    "d": "Der Herr der Ringe, Der Hobbit und Die Ringe der Macht."
+    "d": "Die Ringe der Macht, Der Hobbit und Der Herr der Ringe – in der Reihenfolge der Handlung."
    },
    "dc": {
     "t": "DC-Universum",
@@ -255,7 +256,8 @@
   "test": "Test · nur Admin",
   "new": "Neu: {t}",
   "allH": "Alle Reihen",
-  "size": "{n} Titel · ca. {h}"
+  "size": "{n} Titel · ca. {h}",
+  "admPrev": "Admin-Vorschau"
  },
  "plan": {
   "h": "Dein Schauplan",
@@ -329,7 +331,8 @@
   "noSeries": "Hier erscheinen deine Reihen, sobald du den ersten Titel abgehakt hast.",
   "noSeriesL": "Reihe auswählen →",
   "errMany": "Zu viele Versuche. Warte kurz und versuch es dann noch einmal.",
-  "details": "Statistik und Verlauf"
+  "details": "Statistik und Verlauf",
+  "statBtn": "Statistik"
  },
  "tagline": "Filmreihen in der richtigen Reihenfolge schauen und abhaken",
  "navS": {
@@ -606,7 +609,8 @@
   "none": "Noch keine. Hak deinen ersten Titel ab!",
   "open": "Noch offen: {n}",
   "pickHint": "Tippe auf bis zu 3 Abzeichen, um sie oben in deinem Profil zu zeigen.",
-  "max": "Du kannst höchstens 3 Abzeichen anzeigen. Nimm erst eins weg."
+  "max": "Du kannst höchstens 3 Abzeichen anzeigen. Nimm erst eins weg.",
+  "next": "Als Nächstes"
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -720,7 +724,9 @@
   "rmT": "Freundschaft mit {n} beenden?",
   "rmP": "Ihr seht danach gegenseitig nichts mehr voneinander. Ihr könnt euch jederzeit wieder eine Anfrage schicken.",
   "noUser": "Dieses Konto gibt es nicht. Prüf den Benutzernamen „{n}“.",
-  "reLogin": "Bitte melde dich einmal ab und wieder an und versuch es dann noch einmal."
+  "reLogin": "Bitte melde dich einmal ab und wieder an und versuch es dann noch einmal.",
+  "addH": "Freund hinzufügen",
+  "toLogin": "Zum Anmelden"
  },
  "recap": {
   "h": "Dein Jahr {y}",
@@ -786,5 +792,12 @@
   "removed": "Profilbild entfernt.",
   "fail": "Das Bild konnte nicht gespeichert werden.",
   "type": "Bitte wähle ein Bild aus."
+ },
+ "ptab": {
+  "series": "Reihen & Abzeichen",
+  "acc": "Konto",
+  "chat": "Vorschläge",
+  "admin": "Admin",
+  "mod": "Moderation"
  }
 }

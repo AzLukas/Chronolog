@@ -1,0 +1,154 @@
+{
+ "name": "Middle-earth",
+ "title": "Middle-earth timeline to tick off",
+ "intro": "All Middle-earth films and series in story order – from the Second Age with The Rings of Power through Rohan and The Hobbit to the War of the Ring. With single episodes to tick off (as of December 2026).",
+ "variants": {
+  "films": {
+   "t": "Films only",
+   "d": "{n} films: The Hobbit, The Lord of the Rings and The War of the Rohirrim"
+  },
+  "official": {
+   "t": "Films + The Rings of Power",
+   "d": "All {n} titles – plus the series set in the Second Age"
+  },
+  "all": {
+   "t": "Everything incl. animated classics",
+   "d": "Plus the animated films from 1977, 1978 and 1980 – {n} titles"
+  }
+ },
+ "soon": {
+  "gollum": {
+   "t": "The Lord of the Rings: The Hunt for Gollum"
+  }
+ },
+ "sp": {},
+ "faq": [
+  [
+   "What do S.A. and T.A. mean?",
+   "S.A. is the Second Age, T.A. the Third Age. Tolkien counts the years anew in each age. The Rings of Power is set thousands of years before The Hobbit."
+  ],
+  [
+   "Story order or release order?",
+   "If you are new to Middle-earth, start with The Fellowship of the Ring (release order). Story order works best if you already know the Lord of the Rings films."
+  ],
+  [
+   "Theatrical cut or extended edition?",
+   "Runtimes here are for the theatrical cuts. The extended editions are much longer: almost 4 hours each for The Lord of the Rings, 15 to 25 minutes more per Hobbit film."
+  ],
+  [
+   "What about The Hunt for Gollum?",
+   "The film is set shortly before and during The Fellowship of the Ring. It opens in December 2027 and will be added to the list then. Another film, Shadow of the Past, has been announced but has no date yet."
+  ],
+  [
+   "Are there scenes after the credits?",
+   "No. Neither the films nor The Rings of Power have scenes after the credits."
+  ]
+ ],
+ "eras": {
+  "zweites": {
+   "t": "The Second Age",
+   "p": "Sauron returns, the Rings of Power are forged and Númenor is at the height of its power.",
+   "y": "S.A."
+  },
+  "vorkrieg": {
+   "t": "Before the War of the Ring",
+   "p": "Rohan fights to survive, Bilbo sets out for the Lonely Mountain – and finds a ring.",
+   "y": "T.A. 2758–2941"
+  },
+  "ringkrieg": {
+   "t": "The War of the Ring",
+   "p": "Frodo and the Fellowship set out to destroy the One Ring in Mount Doom.",
+   "y": "T.A. 3001–3021"
+  }
+ },
+ "items": {
+  "rop": {
+   "t": "The Rings of Power (Seasons 1–3)",
+   "d": "Thousands of years before The Hobbit: Galadriel hunts the vanished Sauron while elves, dwarves and men forge the Rings of Power.",
+   "m": "Galadriel, Elrond, Sauron/Annatar, Celebrimbor, Durin IV, Isildur, the Stranger",
+   "w": "Shows how the rings were made and who Sauron is. Not needed for the films, but the only story set in the Second Age.",
+   "c": "No scenes after the credits.",
+   "y": "S.A."
+  },
+  "rohirrim": {
+   "t": "The Lord of the Rings: The War of the Rohirrim",
+   "d": "Anime film about Helm Hammerhand, the legendary king of Rohan, and his daughter Héra in the war against the Dunlendings.",
+   "m": "Helm Hammerhand, Héra, Wulf, Fréaláf",
+   "w": "Explains how Helm's Deep got its name. Stands on its own and is not needed for the other films.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 2758–2759"
+  },
+  "hob1": {
+   "t": "The Hobbit: An Unexpected Journey",
+   "d": "Gandalf talks the hobbit Bilbo Baggins into joining thirteen dwarves to win back the Lonely Mountain from the dragon Smaug.",
+   "m": "Bilbo Baggins, Gandalf, Thorin Oakenshield, Gollum",
+   "w": "This is where Bilbo finds the One Ring.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 2941"
+  },
+  "hob2": {
+   "t": "The Hobbit: The Desolation of Smaug",
+   "d": "The journey leads through Mirkwood and Lake-town to the Lonely Mountain, where Smaug sleeps on his hoard.",
+   "m": "Bilbo Baggins, Thorin Oakenshield, Legolas, Tauriel, Bard, Smaug",
+   "w": "Gandalf uncovers an old threat.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 2941"
+  },
+  "hob3": {
+   "t": "The Hobbit: The Battle of the Five Armies",
+   "d": "Smaug attacks Lake-town, and a war breaks out between dwarves, elves, men and orcs over the treasure in the mountain.",
+   "m": "Bilbo Baggins, Thorin Oakenshield, Bard, Thranduil, Azog",
+   "w": "Ends Bilbo's story and leads straight into The Fellowship of the Ring.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 2941"
+  },
+  "hob77": {
+   "t": "The Hobbit (animated, 1977)",
+   "d": "The whole story of The Hobbit in a short animated TV film.",
+   "m": "Bilbo Baggins, Gandalf, Thorin, Gollum, Smaug",
+   "w": "A separate adaptation, not part of the Peter Jackson films. For fans and collectors only.",
+   "c": "No scene after the credits.",
+   "y": ""
+  },
+  "fotr": {
+   "t": "The Lord of the Rings: The Fellowship of the Ring",
+   "d": "Frodo inherits Bilbo's ring. Gandalf realises it is the One Ring, and nine companions set out for Mordor.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
+   "w": "The War of the Ring begins. The most important film of the series.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 3001–3019"
+  },
+  "ttt": {
+   "t": "The Lord of the Rings: The Two Towers",
+   "d": "The Fellowship is broken: Frodo and Sam follow Gollum to Mordor while the others fight for Rohan.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
+   "w": "The Battle of Helm's Deep.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 3019"
+  },
+  "lotr78": {
+   "t": "The Lord of the Rings (animated, 1978)",
+   "d": "Ralph Bakshi's animated version covers The Fellowship of the Ring and the first half of The Two Towers.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum, Saruman",
+   "w": "A separate adaptation that stops mid-story. For fans and collectors only.",
+   "c": "No scene after the credits.",
+   "y": ""
+  },
+  "rotk": {
+   "t": "The Lord of the Rings: The Return of the King",
+   "d": "Gondor must hold out against Sauron's army while Frodo and Sam reach Mount Doom.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
+   "w": "The grand finale. Won 11 Oscars, including Best Picture.",
+   "c": "No scene after the credits.",
+   "y": "T.A. 3019–3021"
+  },
+  "rotk80": {
+   "t": "The Return of the King (animated, 1980)",
+   "d": "Animated TV film that finishes the story after the 1978 film.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum",
+   "w": "A separate adaptation, not part of the Peter Jackson films. For fans and collectors only.",
+   "c": "No scene after the credits.",
+   "y": ""
+  }
+ }
+}

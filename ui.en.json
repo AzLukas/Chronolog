@@ -6,7 +6,8 @@
   "start": "Overview",
   "list": "Checklist",
   "infos": "Good to know",
-  "profile": "Profile"
+  "profile": "Profile",
+  "friends": "Friends"
  },
  "st": {
   "titles": "titles complete",
@@ -182,7 +183,7 @@
  },
  "foot": {
   "reset": "Reset everything",
-  "fan": "Unofficial fan project – not affiliated with Marvel, Disney or Lucasfilm. All titles and trademarks belong to their respective owners.",
+  "fan": "Unofficial fan project – not affiliated with Marvel, Disney, Lucasfilm, Warner Bros. or Amazon. All titles and trademarks belong to their respective owners.",
   "privH": "Privacy",
   "priv": "Without a profile, your progress is only saved in your browser. With a profile, your username, a check value of your password (not the password itself) and your ticks are stored in this site’s storage. This site shows no ads and uses no trackers; claude.ai, the platform it runs on, has its own privacy rules. Don’t use a password you use anywhere else. You can delete your profile at any time.",
   "asOf": "Data as of {date}"
@@ -201,7 +202,7 @@
   "live": "Available",
   "soon": "Coming soon",
   "open": "Open",
-  "ideasH": "Coming up",
+  "ideasH": "Which franchise should come next?",
   "ideasP": "These franchises will be added step by step.",
   "back": "All franchises",
   "fr": {
@@ -219,7 +220,7 @@
    },
    "lotr": {
     "t": "Middle-earth",
-    "d": "The Lord of the Rings, The Hobbit and The Rings of Power."
+    "d": "The Rings of Power, The Hobbit and The Lord of the Rings – in story order."
    },
    "dc": {
     "t": "DC Universe",
@@ -255,7 +256,8 @@
   "test": "Test · admin only",
   "new": "New: {t}",
   "allH": "All franchises",
-  "size": "{n} titles · approx. {h}"
+  "size": "{n} titles · approx. {h}",
+  "admPrev": "Admin preview"
  },
  "plan": {
   "h": "Your viewing plan",
@@ -329,7 +331,8 @@
   "noSeries": "Your series appear here as soon as you tick off your first title.",
   "noSeriesL": "Choose a series →",
   "errMany": "Too many attempts. Wait a moment and try again.",
-  "details": "Stats and history"
+  "details": "Stats and history",
+  "statBtn": "Stats"
  },
  "tagline": "Watch film franchises in the right order and tick them off",
  "navS": {
@@ -606,7 +609,8 @@
   "none": "None yet. Tick off your first title!",
   "open": "Still to earn: {n}",
   "pickHint": "Tap up to 3 badges to show them at the top of your profile.",
-  "max": "You can show up to 3 badges. Remove one first."
+  "max": "You can show up to 3 badges. Remove one first.",
+  "next": "Up next"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -720,7 +724,9 @@
   "rmT": "Remove {n} as a friend?",
   "rmP": "You will no longer see each other. You can send a new request at any time.",
   "noUser": "There’s no account called “{n}”. Check the username.",
-  "reLogin": "Please sign out and back in once, then try again."
+  "reLogin": "Please sign out and back in once, then try again.",
+  "addH": "Add a friend",
+  "toLogin": "Log in"
  },
  "recap": {
   "h": "Your {y}",
@@ -786,5 +792,12 @@
   "removed": "Profile picture removed.",
   "fail": "The picture could not be saved.",
   "type": "Please choose an image."
+ },
+ "ptab": {
+  "series": "Franchises & badges",
+  "acc": "Account",
+  "chat": "Suggestions",
+  "admin": "Admin",
+  "mod": "Moderation"
  }
 }

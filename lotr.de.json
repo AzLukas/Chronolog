@@ -1,0 +1,154 @@
+{
+ "name": "Mittelerde",
+ "title": "Mittelerde-Zeitachse zum Abhaken",
+ "intro": "Alle Filme und Serien aus Mittelerde in der Reihenfolge der Handlung – vom Zweiten Zeitalter mit Die Ringe der Macht über Rohan und den Hobbit bis zum Ringkrieg. Mit einzelnen Folgen zum Abhaken (Stand Dezember 2026).",
+ "variants": {
+  "films": {
+   "t": "Nur die Filme",
+   "d": "{n} Kinofilme: Der Hobbit, Der Herr der Ringe und Die Schlacht der Rohirrim"
+  },
+  "official": {
+   "t": "Filme + Die Ringe der Macht",
+   "d": "Alle {n} Titel – dazu die Serie aus dem Zweiten Zeitalter"
+  },
+  "all": {
+   "t": "Alles inklusive Zeichentrick-Klassiker",
+   "d": "Dazu die Zeichentrickfilme von 1977, 1978 und 1980 – {n} Titel"
+  }
+ },
+ "soon": {
+  "gollum": {
+   "t": "Der Herr der Ringe: The Hunt for Gollum"
+  }
+ },
+ "sp": {},
+ "faq": [
+  [
+   "Was heißt Z. Z. und D. Z.?",
+   "Z. Z. steht für das Zweite Zeitalter, D. Z. für das Dritte Zeitalter. Tolkien zählt die Jahre in jedem Zeitalter neu. Die Ringe der Macht spielt Tausende Jahre vor dem Hobbit."
+  ],
+  [
+   "Chronologisch oder nach Erscheinen schauen?",
+   "Wer Mittelerde zum ersten Mal sieht, fängt am besten mit Die Gefährten an (Erscheinungsreihenfolge). Chronologisch lohnt sich vor allem, wenn du die Herr-der-Ringe-Filme schon kennst."
+  ],
+  [
+   "Kinofassung oder Extended Edition?",
+   "Die Laufzeiten hier gelten für die Kinofassungen. Die Extended Editions sind deutlich länger: bei Der Herr der Ringe je knapp 4 Stunden, beim Hobbit 15 bis 25 Minuten mehr pro Film."
+  ],
+  [
+   "Was ist mit The Hunt for Gollum?",
+   "Der Film spielt kurz vor und während Die Gefährten. Er kommt im Dezember 2027 ins Kino und wird dann in die Liste eingeordnet. Ein weiterer Film, Shadow of the Past, ist angekündigt, hat aber noch keinen Termin."
+  ],
+  [
+   "Gibt es Szenen nach dem Abspann?",
+   "Nein. Weder die Filme noch Die Ringe der Macht haben Szenen nach dem Abspann."
+  ]
+ ],
+ "eras": {
+  "zweites": {
+   "t": "Das Zweite Zeitalter",
+   "p": "Sauron kehrt zurück, die Ringe der Macht werden geschmiedet und Númenor steht auf dem Höhepunkt seiner Macht.",
+   "y": "Z. Z."
+  },
+  "vorkrieg": {
+   "t": "Vor dem Ringkrieg",
+   "p": "Rohan kämpft ums Überleben, Bilbo bricht zum Einsamen Berg auf – und findet einen Ring.",
+   "y": "D. Z. 2758–2941"
+  },
+  "ringkrieg": {
+   "t": "Der Ringkrieg",
+   "p": "Frodo und die Gefährten ziehen los, um den Einen Ring im Schicksalsberg zu zerstören.",
+   "y": "D. Z. 3001–3021"
+  }
+ },
+ "items": {
+  "rop": {
+   "t": "Die Ringe der Macht (Staffel 1–3)",
+   "d": "Tausende Jahre vor dem Hobbit: Galadriel jagt den verschwundenen Sauron, während Elben, Zwerge und Menschen die Ringe der Macht schmieden.",
+   "m": "Galadriel, Elrond, Sauron/Annatar, Celebrimbor, Durin IV., Isildur, der Fremde",
+   "w": "Zeigt, wie die Ringe entstanden und wer Sauron ist. Für die Filme nicht nötig, aber die einzige Geschichte aus dem Zweiten Zeitalter.",
+   "c": "Keine Szenen nach dem Abspann.",
+   "y": "Z. Z."
+  },
+  "rohirrim": {
+   "t": "Der Herr der Ringe: Die Schlacht der Rohirrim",
+   "d": "Anime-Film über Helm Hammerhand, den legendären König von Rohan, und seine Tochter Héra im Krieg gegen die Dunländer.",
+   "m": "Helm Hammerhand, Héra, Wulf, Fréaláf",
+   "w": "Erklärt, woher Helms Klamm ihren Namen hat. Steht für sich und ist für die anderen Filme nicht nötig.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 2758–2759"
+  },
+  "hob1": {
+   "t": "Der Hobbit: Eine unerwartete Reise",
+   "d": "Gandalf überredet den Hobbit Bilbo Beutlin, mit dreizehn Zwergen den Einsamen Berg vom Drachen Smaug zurückzuerobern.",
+   "m": "Bilbo Beutlin, Gandalf, Thorin Eichenschild, Gollum",
+   "w": "Hier findet Bilbo den Einen Ring.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 2941"
+  },
+  "hob2": {
+   "t": "Der Hobbit: Smaugs Einöde",
+   "d": "Die Reise führt durch den Düsterwald und Seestadt bis zum Einsamen Berg, wo Smaug auf seinem Schatz schläft.",
+   "m": "Bilbo Beutlin, Thorin Eichenschild, Legolas, Tauriel, Bard, Smaug",
+   "w": "Gandalf kommt einer alten Bedrohung auf die Spur.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 2941"
+  },
+  "hob3": {
+   "t": "Der Hobbit: Die Schlacht der Fünf Heere",
+   "d": "Smaug greift Seestadt an, und um den Schatz im Berg bricht ein Krieg zwischen Zwergen, Elben, Menschen und Orks aus.",
+   "m": "Bilbo Beutlin, Thorin Eichenschild, Bard, Thranduil, Azog",
+   "w": "Schließt Bilbos Geschichte ab und führt direkt zu Die Gefährten.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 2941"
+  },
+  "hob77": {
+   "t": "Der Hobbit (Zeichentrickfilm, 1977)",
+   "d": "Die ganze Geschichte des Hobbits in einem kurzen Zeichentrickfilm fürs Fernsehen.",
+   "m": "Bilbo Beutlin, Gandalf, Thorin, Gollum, Smaug",
+   "w": "Eigene Verfilmung, nicht Teil der Peter-Jackson-Reihe. Nur für Fans und Sammler.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": ""
+  },
+  "fotr": {
+   "t": "Der Herr der Ringe: Die Gefährten",
+   "d": "Frodo erbt Bilbos Ring. Gandalf erkennt, dass es der Eine Ring ist, und neun Gefährten machen sich auf den Weg nach Mordor.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
+   "w": "Start des Ringkriegs. Der wichtigste Film der Reihe.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 3001–3019"
+  },
+  "ttt": {
+   "t": "Der Herr der Ringe: Die zwei Türme",
+   "d": "Die Gefährten sind getrennt: Frodo und Sam folgen Gollum nach Mordor, die anderen kämpfen für Rohan.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
+   "w": "Die Schlacht um Helms Klamm.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 3019"
+  },
+  "lotr78": {
+   "t": "Der Herr der Ringe (Zeichentrickfilm, 1978)",
+   "d": "Ralph Bakshis Zeichentrickfassung erzählt Die Gefährten und die erste Hälfte von Die zwei Türme.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum, Saruman",
+   "w": "Eigene Verfilmung, endet mitten in der Geschichte. Nur für Fans und Sammler.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": ""
+  },
+  "rotk": {
+   "t": "Der Herr der Ringe: Die Rückkehr des Königs",
+   "d": "Gondor muss sich gegen Saurons Heer verteidigen, während Frodo und Sam den Schicksalsberg erreichen.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
+   "w": "Das große Finale. Gewann 11 Oscars, darunter Bester Film.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "D. Z. 3019–3021"
+  },
+  "rotk80": {
+   "t": "Die Rückkehr des Königs (Zeichentrickfilm, 1980)",
+   "d": "Zeichentrickfilm fürs Fernsehen, der die Geschichte nach dem Film von 1978 zu Ende erzählt.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum",
+   "w": "Eigene Verfilmung, nicht Teil der Peter-Jackson-Reihe. Nur für Fans und Sammler.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": ""
+  }
+ }
+}
