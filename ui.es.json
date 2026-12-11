@@ -872,5 +872,13 @@
   "p4": "Tus amigos ven tu progreso, lo último que has visto, valoraciones e insignias fijadas, solo después de aceptar una solicitud de amistad. Tus notas solo las ves tú.",
   "p5": "La web está en GitHub Pages; GitHub guarda datos técnicamente necesarios como la dirección IP. Para evitar abusos se puede usar Google reCAPTCHA (App Check). No hay anuncios ni rastreadores.",
   "p6": "Puedes borrar tu perfil con todos los datos en cualquier momento desde el perfil. Para preguntas sobre tus datos, contacta con el responsable."
+ },
+ "role": {
+  "admin": "Admin",
+  "mod": "Mod",
+  "tester": "Tester",
+  "adminP": "Gestiona la web",
+  "modP": "Moderador: responde sugerencias, ve el acceso anticipado",
+  "testerP": "Tester: ve el acceso anticipado"
  }
 }

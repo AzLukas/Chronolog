@@ -872,5 +872,13 @@
   "p4": "Your friends see your progress, recently watched titles, ratings and pinned badges – only after you have accepted a friend request. Nobody but you sees your notes.",
   "p5": "The site is hosted on GitHub Pages; GitHub stores technically necessary data such as your IP address. Google reCAPTCHA (App Check) may be used to prevent abuse. There are no ads or trackers.",
   "p6": "You can delete your profile with all data at any time in your profile. For questions about your data, contact the person responsible."
+ },
+ "role": {
+  "admin": "Admin",
+  "mod": "Mod",
+  "tester": "Tester",
+  "adminP": "Runs the site",
+  "modP": "Moderator: answers suggestions, sees early access",
+  "testerP": "Tester: sees early access"
  }
 }
