@@ -840,14 +840,19 @@
   "streakH": "For watch streaks",
   "streakP": "Unlock them by checking something off several days in a row. Your record: {n} days.",
   "from": "from {n} days",
-  "lockedT": "Still locked – watch {n} days in a row to unlock it.",
+  "lockedT": "🔒 {t}: watch {n} days in a row",
   "st": {
    "flame": "Flame",
    "lava": "Lava",
    "ice": "Ice",
    "diamond": "Diamond",
    "legend": "Legend"
-  }
+  },
+  "preset": "Preset picture",
+  "presetP": "Chronolog logo in many colours and more",
+  "ownP": "A photo from your device",
+  "back": "Back",
+  "locked": "Locked"
  },
  "ptab": {
   "series": "Franchises & badges",

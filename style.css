@@ -771,7 +771,8 @@ details.socbox>:last-child{margin-bottom:16px}
 h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
 .frbtn .rank{font-size:10.5px;padding:2px 7px 2px 5px;margin-left:6px;transform:translateY(-1px)}
 /* ===== 11.12.2026 (2): Profilbilder, Countdown, Merkliste ===== */
-.av svg.avs{width:100%;height:100%;display:block;border-radius:50%}
+.av svg.avs{width:100%;height:100%;display:block;border-radius:50%;stroke:none;stroke-width:0}
+.av.img:has(svg.avs){background:none;border:0;box-shadow:none}
 .avdlg .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;margin:0 0 6px}
 .avdlg .avgrid.sp{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 .avopt{display:grid;justify-items:center;gap:4px;background:none;border:2px solid transparent;border-radius:14px;padding:6px 2px;cursor:pointer;color:inherit}
@@ -790,3 +791,8 @@ h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
 .wlbox{color:var(--ink)}.wlbox .ph{color:var(--ink)}
 .avopt .av{position:relative}.avopt.locked .av svg{filter:grayscale(1) brightness(.75);opacity:.6}
 .avopt .lk{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:18px}
+.avchoice{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.avch{display:grid;justify-items:center;gap:6px;text-align:center;padding:18px 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;font:inherit}
+.avch:hover{border-color:var(--red)}.avch>span:first-child{font-size:34px;line-height:1}.avch .av{width:44px;height:44px}.avch small{color:var(--mut);font-size:13px}
+.avdlg .avgrid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+.avopt.locked .av svg{filter:grayscale(1) brightness(.7);opacity:.55}

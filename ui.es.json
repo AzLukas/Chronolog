@@ -840,14 +840,19 @@
   "streakH": "Por rachas",
   "streakP": "Desbloquéalas marcando algo varios días seguidos. Tu récord: {n} días.",
   "from": "desde {n} días",
-  "lockedT": "Todavía bloqueado: mira {n} días seguidos para desbloquearlo.",
+  "lockedT": "🔒 {t}: mira {n} días seguidos",
   "st": {
    "flame": "Llama",
    "lava": "Lava",
    "ice": "Hielo",
    "diamond": "Diamante",
    "legend": "Leyenda"
-  }
+  },
+  "preset": "Imagen predefinida",
+  "presetP": "Logo de Chronolog en muchos colores y más",
+  "ownP": "Una foto de tu dispositivo",
+  "back": "Atrás",
+  "locked": "Bloqueado"
  },
  "ptab": {
   "series": "Sagas e insignias",
