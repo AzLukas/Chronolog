@@ -105,6 +105,18 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
 
+    // Öffentliches Profil (freiwillig): public/<name> – lesen alle (auch ohne Konto), schreiben nur der Besitzer
+    match /public/{name} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.uid == me()
+        && exists(/databases/$(db)/documents/users/$(name))
+        && get(/databases/$(db)/documents/users/$(name)).data.uid == me()
+        && request.resource.data.keys().hasOnly(['name', 'uid', 'av', 'pins', 'fr', 'total', 'strk', 'ts'])
+        && request.resource.data.get('av', '').size() < 40000;
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
     // Bewertungen für die Community-Wertung: ratings/<uid> = {fr:{reihe:{titel:sterne}}, ts}; lesen alle, schreiben nur man selbst
     match /ratings/{uid} {
       allow read: if true;
