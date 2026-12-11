@@ -458,13 +458,14 @@ function allBadges(){const B=[];let tot=0,any=false;
       B.push({id:f.id+':g:'+g,ic:'▣',n:t('badge.grp',{t:nm}),ok:its.every(it=>it.keys.every(k=>st.st.has(k)))})}
     B.push({id:f.id+':all',ic:'★',n:t('badge.all',{t:t('home.fr.'+f.id+'.t')}),ok:st.b>0&&st.a>=st.b})}
   return B}
-function renderBadges(){const el=$('pBdg');if(!el)return;if(!PROF){el.innerHTML='';$('pPins').innerHTML='';return}const B=allBadges(),ok=B.filter(b=>b.ok),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>ok.some(b=>b.id===id)).slice(0,3);
+let BDG_OPEN=false;const BDG_N=6;
+function renderBadges(){const el=$('pBdg');if(!el)return;{const r=$('pStatRow');if(r)r.style.display=PROF?'':'none'}if(!PROF){el.innerHTML='';$('pPins').innerHTML='';return}const B=allBadges(),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>B.some(b=>b.ok&&b.id===id)).slice(0,3),ok=B.filter(b=>b.ok).sort((x,y)=>pins.includes(y.id)-pins.includes(x.id));
   const one=(b,pick)=>`<li class="${b.ok?'ok':''}${pins.includes(b.id)?' pin':''}">${pick?`<button type="button" data-pin="${esc(b.id)}" aria-pressed="${pins.includes(b.id)}">`:'<span>'}<i aria-hidden="true">${esc(b.ic)}</i><span>${esc(b.n)}</span>${pick?'</button>':'</span>'}</li>`;
   el.innerHTML=`<div class="box bdgbox"><h3 class="ph">${esc(t('badge.h'))} <small class="bcnt">${ok.length} / ${B.length}</small></h3>
-    ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t(PROF?'badge.pickHint':'badge.h'))}</p><ul class="badges">${ok.map(b=>one(b,!!PROF)).join('')}</ul>`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
+    ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t(PROF?'badge.pickHint':'badge.h'))}</p><ul class="badges">${ok.slice(0,BDG_N).map(b=>one(b,!!PROF)).join('')}</ul>${ok.length>BDG_N?`<div class="bmore"${BDG_OPEN?'':' hidden'} id="bdgMore"><ul class="badges">${ok.slice(BDG_N).map(b=>one(b,!!PROF)).join('')}</ul></div><button type="button" class="lnk bmorebtn" data-bmore aria-expanded="${BDG_OPEN}" aria-controls="bdgMore">${esc(t(BDG_OPEN?'badge.less':'badge.more',{n:ok.length-BDG_N}))}</button>`:''}`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
     ${no.length?`<p class="vlab bnext">${esc(t('badge.next'))}</p><ul class="badges">${no.slice(0,3).map(b=>one(b,false)).join('')}</ul>`:''}</div>`;
   $('pPins').innerHTML=pins.map(id=>{const b=ok.find(x=>x.id===id);return `<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`}).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;let pins=LS.get(pinKey(),[])||[];
+document.addEventListener('click',e=>{if(e.target.closest('[data-bmore]')){BDG_OPEN=!BDG_OPEN;renderBadges();return}const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;let pins=LS.get(pinKey(),[])||[];
   if(pins.includes(id))pins=pins.filter(x=>x!==id);else{if(pins.length>=3){toast2(t('badge.max'));return}pins=[...pins,id]}
   LS.set(pinKey(),pins);push();renderBadges()});
 function streak(days){const set=new Set(days);let d=new Date(),n=0;const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
@@ -1406,7 +1407,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.0',PATCH=2,VERSION_PRE=false;
+const VERSION='1.0',PATCH=3,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
@@ -1430,7 +1431,7 @@ const isoDay=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMo
 // ---- Gesamtfortschritt (Startseite) ----
 function allHtml(){const fs=liveFr().filter(f=>FRS[f.id]);if(!fs.some(f=>FRS[f.id].st.size))return '';
   const a=fs.reduce((s,f)=>s+FRS[f.id].a,0),b=fs.reduce((s,f)=>s+FRS[f.id].b,0);
-  return `<div class="allbox"><p class="allh"><b>${esc(t('all.h',{n:fs.length,a,b}))}</b></p><ul>${fs.map(f=>{const st=FRS[f.id];return `<li><button type="button" class="lnk" data-fr="${f.id}">${esc(frTitle(f.id))}</button><div class="meter" role="img" aria-label="${esc(t('all.aria',{p:st.p}))}"><i style="width:${st.p}%;background:${f.c||'var(--red)'}"></i></div><em>${st.p} %</em></li>`}).join('')}</ul><a class="lnk" href="#statistik">📊 ${esc(t('stat.link'))}</a></div>`}
+  return `<div class="allbox"><p class="allh"><b>${esc(t('all.h',{n:fs.length,a,b}))}</b></p><ul>${fs.map(f=>{const st=FRS[f.id];return `<li><button type="button" class="lnk" data-fr="${f.id}">${esc(frTitle(f.id))}</button><div class="meter" role="img" aria-label="${esc(t('all.aria',{p:st.p}))}"><i style="width:${st.p}%;background:${f.c||'var(--red)'}"></i></div><em>${st.p} %</em></li>`}).join('')}</ul>${PROF?`<a class="lnk" href="#statistik">📊 ${esc(t('stat.link'))}</a>`:''}</div>`}
 // ---- Statistik-Seite (#statistik) ----
 async function statData(){const ev=[],perFr={};let totalMin=0,titles=0;const days=new Set();
   for(const f of liveFr()){let d;try{d=prep(await load(`data/${f.id}.json`))}catch(e){continue}const k=skey(d,f.id),st=new Set(LS.get(k,[])),meta=LS.get(k+'-meta',{})||{},runs=LS.get(k+'-runs',null)||{n:1,min:0};
@@ -1447,7 +1448,7 @@ async function statData(){const ev=[],perFr={};let totalMin=0,titles=0;const day
 function barSvg(months){const max=Math.max(60,...months.map(m=>m.min)),W=560,H=200,bw=W/months.length;
   return `<svg class="mchart" viewBox="0 0 ${W} ${H+34}" role="img" aria-label="${esc(t('stat.chartA'))}">${months.map((m,i)=>{const h=Math.round(m.min/max*H);return `<g><rect x="${(i*bw+6).toFixed(1)}" y="${H-h}" width="${(bw-12).toFixed(1)}" height="${Math.max(h,2)}" rx="5" class="${m.min?'bar':'bar0'}"><title>${esc(m.lab+' '+m.y)}: ${esc(fmtH(m.min))}</title></rect>${m.min?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${Math.max(14,H-h-6)}" class="bv">${Math.round(m.min/60)}</text>`:''}<text x="${(i*bw+bw/2).toFixed(1)}" y="${H+22}" class="bl">${esc(m.lab)}</text></g>`}).join('')}</svg>
   <table class="sr-only"><caption>${esc(t('stat.chartA'))}</caption><tr><th>${esc(t('stat.month'))}</th><th>${esc(t('stat.hours'))}</th></tr>${months.map(m=>`<tr><td>${esc(m.lab+' '+m.y)}</td><td>${esc(fmtH(m.min))}</td></tr>`).join('')}</table>`}
-async function renderStats(){const el=$('statBody');if(!el)return;el.innerHTML=`<p class="small">${esc(t('soc.loading'))}</p>`;const s=await statData();
+async function renderStats(){const el=$('statBody');if(!el)return;if(!PROF){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'stat.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}el.innerHTML=`<p class="small">${esc(t('soc.loading'))}</p>`;const s=await statData();
   if(!s.totalMin){el.innerHTML=`<div class="box"><p style="margin:0">${esc(t('stat.none'))}</p></div>`;return}
   const wdN=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(U.locale,{weekday:'short'})),wmax=Math.max(1,...s.wd);
   el.innerHTML=`<div class="pstats big"><div><b>${esc(fmtH(s.totalMin))}</b><span>${esc(t('stat.total'))}</span></div><div><b>${s.titles}</b><span>${esc(t('stat.titles'))}</span></div><div><b>${esc(fmtH(s.perWeek))}</b><span>${esc(t('stat.week'))}</span></div><div><b>${s.days}</b><span>${esc(t('stat.days'))}</span></div><div><b>${s.best}</b><span>${esc(t('stat.streak'))}</span></div>${s.fav?`<div class="txt"><b>${esc(frTitle(s.fav))}</b><span>${esc(t('stat.fav'))}</span></div>`:''}</div>

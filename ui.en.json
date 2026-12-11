@@ -614,7 +614,9 @@
   "next": "Up next",
   "streak": "{n} days in a row",
   "fr1": "First friend",
-  "frN": "{n} friends"
+  "frN": "{n} friends",
+  "more": "Show all (+{n})",
+  "less": "Show less"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -1085,7 +1087,8 @@
   "month": "Month",
   "hours": "Hours",
   "frH": "Time per universe",
-  "wdH": "Which days you watch"
+  "wdH": "Which days you watch",
+  "login": "Sign in to see your stats."
  },
  "pub": {
   "h": "Public profile",

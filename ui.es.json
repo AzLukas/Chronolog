@@ -614,7 +614,9 @@
   "next": "Lo próximo",
   "streak": "{n} días seguidos",
   "fr1": "Primer amigo",
-  "frN": "{n} amigos"
+  "frN": "{n} amigos",
+  "more": "Mostrar todas (+{n})",
+  "less": "Mostrar menos"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -1085,7 +1087,8 @@
   "month": "Mes",
   "hours": "Horas",
   "frH": "Tiempo por universo",
-  "wdH": "Qué días ves"
+  "wdH": "Qué días ves",
+  "login": "Inicia sesión para ver tus estadísticas."
  },
  "pub": {
   "h": "Perfil público",

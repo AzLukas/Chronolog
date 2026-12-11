@@ -614,7 +614,9 @@
   "next": "Als Nächstes",
   "streak": "{n} Tage am Stück",
   "fr1": "Erster Freund",
-  "frN": "{n} Freunde"
+  "frN": "{n} Freunde",
+  "more": "Alle zeigen (+{n})",
+  "less": "Weniger zeigen"
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -1085,7 +1087,8 @@
   "month": "Monat",
   "hours": "Stunden",
   "frH": "Zeit pro Reihe",
-  "wdH": "An welchen Tagen du schaust"
+  "wdH": "An welchen Tagen du schaust",
+  "login": "Melde dich an, um deine Statistik zu sehen."
  },
  "pub": {
   "h": "Öffentliches Profil",
