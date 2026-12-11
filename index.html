@@ -206,7 +206,7 @@
 <script>
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
-// live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, nur Admin-Konten können sie öffnen (Testphase)
+// live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, Admins und Moderatoren können sie öffnen (Testphase)
 const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:'admin',c:'#4a6a2a'}];
 const ADMINS=['admin'];
 const IDEAS=[['hp','#5a3e8c'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
@@ -249,10 +249,11 @@ const gProv=()=>new firebase.auth.GoogleAuthProvider();
 const gProvs=()=>((FA&&FA.currentUser&&FA.currentUser.providerData)||[]).map(x=>x.providerId);
 const gLinked=()=>gProvs().includes('google.com'),gHasPw=()=>!FA||!FA.currentUser||gProvs().includes('password');
 const fbErr=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return t('prof.errTaken');if(/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c))return t('prof.errLogin');if(c==='auth/weak-password')return t('prof.errPw');if(c==='auth/too-many-requests')return t('prof.errMany');return t('prof.errNet')};
-let ROLES={mods:[]},BANNER=null,FB=null;
+let ROLES=LS.get('chrono-roles',null)||{mods:[]},BANNER=null,FB=null;
 const saveRoles=()=>{const m=ROLES.modMap||{};ROLES.modMap=Object.fromEntries((ROLES.mods||[]).filter(n=>m[n]).map(n=>[n,m[n]]));ROLES.modUids=Object.values(ROLES.modMap);return DB.collection('config').doc('roles').set(ROLES)};
 const isMod=()=>isAdmin()||!!(PROF&&(ROLES.mods||[]).includes(PROF.lower));
-const isLive=f=>f.live===1||(f.live==='admin'&&isAdmin());
+// Early Access (live:'admin'): Admins und Moderatoren können es schon öffnen
+const isLive=f=>f.live===1||(f.live==='admin'&&isMod());
 const liveFr=()=>FRANCHISES.filter(isLive);
 const actKey=()=>'chrono-active'+(PROF?'@'+PROF.lower:'');
 const getActive=()=>{const a=LS.get(actKey(),null);return a&&liveFr().some(f=>f.id===a)?a:null};
@@ -1081,8 +1082,8 @@ function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;
 const topH=()=>{const u=$('util').offsetHeight,tn=$('tabsNav');return u+(innerWidth>600&&getComputedStyle(tn).display!=='none'?tn.offsetHeight:0)};
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--uh',$('util').offsetHeight+'px')).observe($('util'));
 // ---- Einstellungen vom Server: Moderatoren, Ankündigung ----
-async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String),modMap:r.data().modMap||{}}:{mods:[]}}catch(e){}
-  try{const b=await DB.collection('config').doc('banner').get();BANNER=b.exists?b.data():null}catch(e){}showBanner();if(page==='profil')renderProfile()}
+async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String),modMap:r.data().modMap||{}}:{mods:[]};LS.set('chrono-roles',{mods:ROLES.mods})}catch(e){}
+  try{const b=await DB.collection('config').doc('banner').get();BANNER=b.exists?b.data():null}catch(e){}showBanner();if(page==='profil')renderProfile();if(page==='home')frStats().then(renderHome)}
 // Status eines Vorschlags: new | review | done | rejected (alte Einträge: open:false = done)
 const STS=['new','review','done','rejected'],stOf=x=>STS.includes(x&&x.st)?x.st:(x&&x.open===false?'done':'new');
 const stChip=x=>{const k=stOf(x);return `<span class="stc st-${k}">${esc(t('fbst.'+k))}</span>`};
