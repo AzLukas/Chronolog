@@ -147,7 +147,8 @@
   "avg": "approx. {m} min per episode, approx. {t} in total",
   "left": "{t} left",
   "game": "Video game",
-  "play": "approx. {t} of play (main story)"
+  "play": "approx. {t} of play (main story)",
+  "friends": "Your friends"
  },
  "cr": {
   "0": "Not needed",
@@ -443,7 +444,10 @@
   "nofun": "Skip just-for-fun",
   "tmust": "Essential for the story",
   "topt": "Optional",
-  "tfun": "Just for fun"
+  "tfun": "Just for fun",
+  "h": "Legal notice",
+  "p": "Information according to § 5 DDG:",
+  "mail": "Email"
  },
  "ov": {
   "left": "{h} left",
@@ -799,5 +803,71 @@
   "chat": "Suggestions",
   "admin": "Admin",
   "mod": "Moderation"
+ },
+ "search": {
+  "ph": "Search titles – across all universes",
+  "none": "Nothing found."
+ },
+ "sync": {
+  "ok": "Saved ✓",
+  "slow": "Saving …",
+  "off": "Offline – will be saved once you are back online",
+  "fail": "Saving failed – please try again in a moment"
+ },
+ "sv": {
+  "h": "Your streaming services",
+  "p": "Then every title shows whether it is in your subscription.",
+  "usually": "Usually on {s}",
+  "mine": "in your subscription ✓",
+  "notMineL": "not in your services",
+  "notMine": "Not in your subscription"
+ },
+ "inv": {
+  "btn": "Share invite link",
+  "p2": "Or send your friends a link – one tap and the request is done.",
+  "shareT": "Let’s compare on Chronolog who’s further along – here’s my invite ({n}):",
+  "copied": "Invite link copied.",
+  "h": "Your invite link",
+  "p": "Copy the link and send it to your friends.",
+  "inH": "Invitation",
+  "inP": "{n} invited you. Do you want to send {n} a friend request?",
+  "inLogin": "{n} invited you. Sign in or create a profile – then you can send the request with one tap.",
+  "send": "Send request to {n}",
+  "no": "No, thanks"
+ },
+ "act2": {
+  "h": "News from your friends",
+  "none": "None of your friends has checked anything off in the last 30 days.",
+  "line": "{n} watched {t}"
+ },
+ "ago": {
+  "today": "today",
+  "y": "yesterday",
+  "d": "{n} days ago"
+ },
+ "rank": {
+  "h": "Leaderboard",
+  "none": "Once you or your friends check something off, the leaderboard appears here.",
+  "note": "Counted with your scope so it’s fair. 🔥 = days in a row.",
+  "strk": "days in a row"
+ },
+ "frr": {
+  "seen": "Watched: {n}"
+ },
+ "note": {
+  "l": "Your note",
+  "ph": "e.g. watched with dad, extended edition … (only you see this)"
+ },
+ "end": {
+  "at": "At {pd} min per watch day you’ll be done around {date}."
+ },
+ "priv": {
+  "p1": "Responsible: {resp}",
+  "respNone": "the operator of this fan site (see GitHub profile “AzLukas”)",
+  "p2": "Without a profile your progress stays in your browser. With a profile your username, checkmarks, ratings, notes and settings are stored with Google Firebase (Google Ireland Ltd.) so they are available on all devices. Nobody sees your password.",
+  "p3": "An email address is only stored if you add it for “Forgot password” or sign in with Google. It is used only for that and never shown to others. A profile picture is visible to everyone using the site.",
+  "p4": "Your friends see your progress, recently watched titles, ratings and pinned badges – only after you have accepted a friend request. Nobody but you sees your notes.",
+  "p5": "The site is hosted on GitHub Pages; GitHub stores technically necessary data such as your IP address. Google reCAPTCHA (App Check) may be used to prevent abuse. There are no ads or trackers.",
+  "p6": "You can delete your profile with all data at any time in your profile. For questions about your data, contact the person responsible."
  }
 }

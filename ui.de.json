@@ -147,7 +147,8 @@
   "avg": "ca. {m} min pro Folge, zusammen ca. {t}",
   "left": "noch {t} offen",
   "game": "Videospiel",
-  "play": "ca. {t} Spielzeit (Hauptstory)"
+  "play": "ca. {t} Spielzeit (Hauptstory)",
+  "friends": "Deine Freunde"
  },
  "cr": {
   "0": "Nicht nötig",
@@ -443,7 +444,10 @@
   "nofun": "Ohne reinen Spaß",
   "tmust": "Wichtig für die Story",
   "topt": "Optional",
-  "tfun": "Reiner Spaß"
+  "tfun": "Reiner Spaß",
+  "h": "Impressum",
+  "p": "Angaben gemäß § 5 DDG:",
+  "mail": "E-Mail"
  },
  "ov": {
   "left": "noch {h}",
@@ -799,5 +803,71 @@
   "chat": "Vorschläge",
   "admin": "Admin",
   "mod": "Moderation"
+ },
+ "search": {
+  "ph": "Titel suchen – in allen Reihen",
+  "none": "Nichts gefunden."
+ },
+ "sync": {
+  "ok": "Gespeichert ✓",
+  "slow": "Wird gespeichert …",
+  "off": "Offline – wird gespeichert, sobald du wieder online bist",
+  "fail": "Speichern hat nicht geklappt – versuch es gleich nochmal"
+ },
+ "sv": {
+  "h": "Deine Streamingdienste",
+  "p": "Dann siehst du bei jedem Titel, ob er in deinem Abo ist.",
+  "usually": "Normalerweise bei {s}",
+  "mine": "in deinem Abo ✓",
+  "notMineL": "nicht in deinen Diensten",
+  "notMine": "Nicht in deinem Abo"
+ },
+ "inv": {
+  "btn": "Einladungslink teilen",
+  "p2": "Oder schick deinen Freunden einen Link – ein Tipp darauf, und die Anfrage ist fertig.",
+  "shareT": "Lass uns auf Chronolog vergleichen, wer bei den Reihen weiter ist – hier ist meine Einladung ({n}):",
+  "copied": "Einladungslink kopiert.",
+  "h": "Dein Einladungslink",
+  "p": "Kopier den Link und schick ihn deinen Freunden.",
+  "inH": "Einladung",
+  "inP": "{n} hat dich eingeladen. Willst du {n} eine Freundschaftsanfrage schicken?",
+  "inLogin": "{n} hat dich eingeladen. Melde dich an oder leg ein Profil an – danach kannst du die Anfrage mit einem Tipp schicken.",
+  "send": "Anfrage an {n} senden",
+  "no": "Nein, danke"
+ },
+ "act2": {
+  "h": "Neues von deinen Freunden",
+  "none": "In den letzten 30 Tagen hat noch keiner deiner Freunde etwas abgehakt.",
+  "line": "{n} hat {t} geschaut"
+ },
+ "ago": {
+  "today": "heute",
+  "y": "gestern",
+  "d": "vor {n} Tagen"
+ },
+ "rank": {
+  "h": "Rangliste",
+  "none": "Sobald du oder deine Freunde etwas abgehakt haben, erscheint hier die Rangliste.",
+  "note": "Gezählt wird mit deinem Umfang, damit es fair ist. 🔥 = Tage am Stück geschaut.",
+  "strk": "Tage am Stück"
+ },
+ "frr": {
+  "seen": "Gesehen: {n}"
+ },
+ "note": {
+  "l": "Deine Notiz",
+  "ph": "z. B. mit Papa geschaut, Extended Edition … (sieht nur du)"
+ },
+ "end": {
+  "at": "Bei {pd} Min. pro Schautag bist du ca. am {date} durch."
+ },
+ "priv": {
+  "p1": "Verantwortlich: {resp}",
+  "respNone": "der Betreiber dieser Fan-Seite (siehe GitHub-Profil „AzLukas“)",
+  "p2": "Ohne Profil bleibt dein Fortschritt nur in deinem Browser. Mit Profil werden dein Benutzername, deine Häkchen, Bewertungen, Notizen und Einstellungen bei Google Firebase (Google Ireland Ltd.) gespeichert, damit sie auf allen Geräten da sind. Dein Passwort sieht niemand.",
+  "p3": "Eine E-Mail-Adresse wird nur gespeichert, wenn du sie freiwillig für „Passwort vergessen“ hinterlegst oder dich mit Google anmeldest. Sie wird nur dafür genutzt und anderen nicht angezeigt. Ein Profilbild ist für alle sichtbar, die die Seite nutzen.",
+  "p4": "Deine Freunde sehen deinen Fortschritt, zuletzt Geschautes, Bewertungen und angeheftete Abzeichen – erst, wenn ihr eine Freundschaftsanfrage angenommen habt. Notizen sieht niemand außer dir.",
+  "p5": "Die Seite liegt bei GitHub Pages; GitHub speichert beim Aufruf technisch nötige Daten wie die IP-Adresse. Zum Schutz vor Missbrauch kann Google reCAPTCHA (App Check) eingesetzt werden. Werbung oder Tracker gibt es nicht.",
+  "p6": "Du kannst dein Profil mit allen Daten jederzeit im Profil löschen. Bei Fragen zu deinen Daten wende dich an den Verantwortlichen."
  }
 }
