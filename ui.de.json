@@ -840,7 +840,7 @@
   "streakH": "Für Schau-Serien",
   "streakP": "Schalte sie frei, indem du mehrere Tage am Stück etwas abhakst. Dein Rekord: {n} Tage.",
   "from": "ab {n} Tagen",
-  "lockedT": "🔒 {t}: {n} Tage am Stück schauen",
+  "lockedT": "🔒 {t}: Schau an {n} Tagen am Stück etwas, um es freizuschalten.",
   "st": {
    "flame": "Flamme",
    "lava": "Lava",
@@ -852,7 +852,13 @@
   "presetP": "Chronolog-Logo in vielen Farben und mehr",
   "ownP": "Ein Foto von deinem Gerät",
   "back": "Zurück",
-  "locked": "Gesperrt"
+  "locked": "Gesperrt",
+  "lockedF": "🔒 {t}: Schau „{f}“ komplett (in deinem Umfang), um es freizuschalten.",
+  "fr": {
+   "hero": "Held",
+   "galaxy": "Galaxis",
+   "ring": "Der Ring"
+  }
  },
  "ptab": {
   "series": "Reihen & Abzeichen",
