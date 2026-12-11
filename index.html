@@ -642,10 +642,15 @@ function badgeHtml(f,st,units){const B=badgeList(f,st,units),ok=B.filter(b=>b.ok
   return `<h3>${esc(t('badge.h'))} <small class="bcnt">${ok.length} / ${B.length}</small></h3>${ok.length?`<ul class="badges">${ok.map(one).join('')}</ul>`:`<p class="small" style="margin:0">${esc(t('badge.none'))}</p>`}${no.length?`<details class="more"><summary>${esc(t('badge.open',{n:no.length}))}</summary><ul class="badges">${no.map(one).join('')}</ul></details>`:''}`}
 // ---- Abzeichen fürs ganze Profil (alle Reihen zusammen); bis zu 3 lassen sich oben im Profil anzeigen ----
 const pinKey=()=>'chrono-pins'+(PROF?'@'+PROF.lower:'');
+// Längste Schau-Serie (Tage am Stück) über alle Reihen
+function bestStreak(){const set=new Set();for(const f of liveFr()){const st=FRS[f.id];if(st)(st.days||[]).forEach(d=>set.add(d))}
+  const ds=[...set].sort();let best=0,cur=0,prev=null;for(const x of ds){const dt=new Date(x+'T12:00:00');cur=prev&&Math.round((dt-prev)/864e5)===1?cur+1:1;best=Math.max(best,cur);prev=dt}return best}
+const STREAK_TIERS=[3,7,14,30,60,100];
 function allBadges(){const B=[];let tot=0,any=false;
   for(const f of liveFr()){const st=FRS[f.id];if(!st)continue;tot+=st.a;any=any||st.st.size>0}
   B.push({id:'first',ic:'✓',n:t('badge.first'),ok:any});
   for(const n of [10,25,50,100,250])B.push({id:'n'+n,ic:String(n),n:t('badge.n',{n}),ok:tot>=n});
+  {const bs=bestStreak();for(const n of STREAK_TIERS)B.push({id:'s'+n,ic:'🔥',n:t('badge.streak',{n}),ok:bs>=n,st:1})}
   for(const f of liveFr()){const st=FRS[f.id];if(!st)continue;const ex=(o,k)=>(o[k]||{}).t;
     for(const e of st.d.eras){const its=e.items.filter(it=>st.its.includes(it));if(cnt(its).b<5)continue;
       B.push({id:f.id+':e:'+e.id,ic:'◆',n:t('badge.era',{t:ex(st.lx.eras||{},e.id)||ex(st.lde.eras||{},e.id)||e.id}),ok:its.every(it=>it.keys.every(k=>st.st.has(k)))})}
@@ -1456,24 +1461,28 @@ function renderLegal(){const I=window.IMPRESSUM,ok=I&&I.name&&I.addr;const d=$('
 // ---- Profilbilder: Chronolog-Logo in Farben (Standard nach Name) und Specials ----
 const AV_COL=[['red','#e3262f'],['orange','#f26b1d'],['amber','#e8a317'],['green','#2e9e5b'],['teal','#14a3a3'],['blue','#2f6fd3'],['indigo','#4b47c9'],['purple','#8a3fd1'],['pink','#e0428f'],['graphite','#3b3b42']];
 const AV_SP=[['pride',['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787']],['trans',['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']],['bi',['#d60270','#d60270','#9b4f96','#0038a8','#0038a8']],['pan',['#ff218c','#ffd800','#21b1ff']],['lesbian',['#d52d00','#ff9a56','#ffffff','#d362a4','#a30262']],['nb',['#fcf434','#ffffff','#9c59d1','#2c2c2c']],['ace',['#000000','#a3a3a3','#ffffff','#800080']],['galaxy','g:#1b1464,#6a1b9a,#e3262f'],['gold','g:#7a5c12,#f6d365,#b8860b'],['night','g:#0f2027,#203a43,#2c5364']];
+// Profilbilder, die man erst mit einer Schau-Serie freischaltet: [id, Tage, Farbverlauf, Zeichen]
+const AV_ST=[['flame',7,'#ffb000,#ff4d00,#9e0000','🔥'],['lava',14,'#ff6a00,#c2185b,#4a0072','🌋'],['ice',30,'#9be7ff,#2196f3,#0d1b4c','❄️'],['diamond',60,'#e0f7ff,#8ec5ff,#6a5acd','💎'],['legend',100,'#ffd700,#ff2fa6,#3a2fff','👑']];
+const avUnlocked=id=>{const x=AV_ST.find(a=>a[0]===id);return !x||bestStreak()>=x[1]};
 const avHash=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))>>>0;return h};
 let AVN=0;
-function avSvg(id){const col=AV_COL.find(x=>x[0]===id),sp=AV_SP.find(x=>x[0]===id);let bg='',defs='';const u='g'+(++AVN);
+function avSvg(id){const col=AV_COL.find(x=>x[0]===id),stx=AV_ST.find(x=>x[0]===id),sp=stx?[id,'g:'+stx[2]]:AV_SP.find(x=>x[0]===id);let bg='',defs='';const u='g'+(++AVN);
   if(col)bg=`<rect width="64" height="64" fill="${col[1]}"/>`;
   else if(sp&&typeof sp[1]==='string'){const c=sp[1].slice(2).split(',');defs=`<defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1">${c.map((x,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${x}"/>`).join('')}</linearGradient></defs>`;bg=`<rect width="64" height="64" fill="url(#${u})"/>`}
   else if(sp){const h=64/sp[1].length;bg=sp[1].map((x,i)=>`<rect y="${(i*h).toFixed(2)}" width="64" height="${(h+.5).toFixed(2)}" fill="${x}"/>`).join('')}
   else bg=`<rect width="64" height="64" fill="#e3262f"/>`;
-  return `<svg class="avs" viewBox="0 0 64 64" aria-hidden="true">${defs}${bg}<g transform="translate(8 8) scale(1.5)"><rect x="2" y="7" width="28" height="18" rx="3" fill="rgba(0,0,0,.34)"/><rect x="5" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="12" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="19" y="10" width="5" height="12" rx="1" fill="#fff" opacity=".45"/><path d="M19.5 16.5l2.3 2.3 4.6-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+  return `<svg class="avs" viewBox="0 0 64 64" aria-hidden="true">${defs}${bg}<g transform="translate(8 8) scale(1.5)"><rect x="2" y="7" width="28" height="18" rx="3" fill="rgba(0,0,0,.34)"/><rect x="5" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="12" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="19" y="10" width="5" height="12" rx="1" fill="#fff" opacity=".45"/><path d="M19.5 16.5l2.3 2.3 4.6-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>${stx?`<text x="32" y="60" font-size="15" text-anchor="middle">${stx[3]}</text>`:''}</svg>`}
 const avDefault=name=>AV_COL[avHash(String(name||'').toLowerCase())%AV_COL.length][0];
 function avInner(name,av){if(av&&av.startsWith('data:'))return `<img src="${av}" alt="">`;if(av&&av.startsWith('preset:'))return avSvg(av.slice(7));return avSvg(avDefault(name))}
 function openAvDlg(){const d=$('avDlg'),cur=myAv();const b=(id,lab)=>`<button type="button" class="avopt${cur==='preset:'+id?' on':''}" data-avp="${id}" aria-label="${esc(lab)}" title="${esc(lab)}"><span class="av">${avSvg(id)}</span>${lab&&AV_SP.some(x=>x[0]===id)?`<small>${esc(lab)}</small>`:''}</button>`;
   d.innerHTML=`<div class="dhead"><h3>${esc(t('av.pickH'))}</h3><button type="button" class="dx" data-avx aria-label="${esc(t('dlg.close'))}">×</button></div>
     <p class="vlab">${esc(t('av.colors'))}</p><div class="avgrid">${AV_COL.map(([id])=>b(id,t('av.c.'+id))).join('')}</div>
     <p class="vlab">${esc(t('av.special'))}</p><div class="avgrid sp">${AV_SP.map(([id])=>b(id,t('av.s.'+id))).join('')}</div>
+    <p class="vlab">🔥 ${esc(t('av.streakH'))}</p><p class="small" style="margin:-4px 0 8px">${esc(t('av.streakP',{n:bestStreak()}))}</p><div class="avgrid sp">${AV_ST.map(([id,n])=>{const ok=avUnlocked(id),lab=t('av.st.'+id);return `<button type="button" class="avopt${cur==='preset:'+id?' on':''}${ok?'':' locked'}" data-avp="${id}" aria-label="${esc(lab+(ok?'':' – '+t('av.from',{n})))}" title="${esc(lab)}"><span class="av">${avSvg(id)}${ok?'':'<i class="lk" aria-hidden="true">🔒</i>'}</span><small>${esc(ok?lab:t('av.from',{n}))}</small></button>`}).join('')}</div>
     <div class="row" style="margin:14px 0 0"><button type="button" class="btn p" id="avPick">📷 ${esc(t('av.own'))}</button>${cur?`<button type="button" class="btn" id="avDel">${esc(t('av.std'))}</button>`:''}</div>`;
   try{d.showModal()}catch(e){d.setAttribute('open','')}}
 document.addEventListener('click',async e=>{if(e.target.closest('[data-avx]')){dlgClose($('avDlg'));return}
-  const p=e.target.closest('[data-avp]');if(p){dlgClose($('avDlg'));await avSave('preset:'+p.dataset.avp);return}
+  const p=e.target.closest('[data-avp]');if(p){if(!avUnlocked(p.dataset.avp)){const x=AV_ST.find(a=>a[0]===p.dataset.avp);toast2(t('av.lockedT',{n:x[1]}));return}dlgClose($('avDlg'));await avSave('preset:'+p.dataset.avp);return}
   if(e.target.closest('#avOpen'))openAvDlg();
   if(e.target.closest('#avDlg #avPick,#avDlg #avDel'))dlgClose($('avDlg'))},true);
 // ---- Countdown zum nächsten Start (Startseite) ----

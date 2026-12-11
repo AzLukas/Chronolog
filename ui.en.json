@@ -619,7 +619,8 @@
   "open": "Still to earn: {n}",
   "pickHint": "Tap up to 3 badges to show them at the top of your profile.",
   "max": "You can show up to 3 badges. Remove one first.",
-  "next": "Up next"
+  "next": "Up next",
+  "streak": "{n} days in a row"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -835,6 +836,17 @@
    "galaxy": "Galaxy",
    "gold": "Gold",
    "night": "Night"
+  },
+  "streakH": "For watch streaks",
+  "streakP": "Unlock them by checking something off several days in a row. Your record: {n} days.",
+  "from": "from {n} days",
+  "lockedT": "Still locked – watch {n} days in a row to unlock it.",
+  "st": {
+   "flame": "Flame",
+   "lava": "Lava",
+   "ice": "Ice",
+   "diamond": "Diamond",
+   "legend": "Legend"
   }
  },
  "ptab": {

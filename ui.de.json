@@ -619,7 +619,8 @@
   "open": "Noch offen: {n}",
   "pickHint": "Tippe auf bis zu 3 Abzeichen, um sie oben in deinem Profil zu zeigen.",
   "max": "Du kannst höchstens 3 Abzeichen anzeigen. Nimm erst eins weg.",
-  "next": "Als Nächstes"
+  "next": "Als Nächstes",
+  "streak": "{n} Tage am Stück"
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -835,6 +836,17 @@
    "galaxy": "Galaxie",
    "gold": "Gold",
    "night": "Nacht"
+  },
+  "streakH": "Für Schau-Serien",
+  "streakP": "Schalte sie frei, indem du mehrere Tage am Stück etwas abhakst. Dein Rekord: {n} Tage.",
+  "from": "ab {n} Tagen",
+  "lockedT": "Noch gesperrt – schau an {n} Tagen am Stück, um es freizuschalten.",
+  "st": {
+   "flame": "Flamme",
+   "lava": "Lava",
+   "ice": "Eis",
+   "diamond": "Diamant",
+   "legend": "Legende"
   }
  },
  "ptab": {

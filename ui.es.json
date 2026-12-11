@@ -619,7 +619,8 @@
   "open": "Por conseguir: {n}",
   "pickHint": "Toca hasta 3 insignias para mostrarlas arriba en tu perfil.",
   "max": "Puedes mostrar como máximo 3 insignias. Quita una primero.",
-  "next": "Lo próximo"
+  "next": "Lo próximo",
+  "streak": "{n} días seguidos"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -835,6 +836,17 @@
    "galaxy": "Galaxia",
    "gold": "Oro",
    "night": "Noche"
+  },
+  "streakH": "Por rachas",
+  "streakP": "Desbloquéalas marcando algo varios días seguidos. Tu récord: {n} días.",
+  "from": "desde {n} días",
+  "lockedT": "Todavía bloqueado: mira {n} días seguidos para desbloquearlo.",
+  "st": {
+   "flame": "Llama",
+   "lava": "Lava",
+   "ice": "Hielo",
+   "diamond": "Diamante",
+   "legend": "Leyenda"
   }
  },
  "ptab": {
