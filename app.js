@@ -5,8 +5,8 @@
 const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'},{id:'hp',live:1,c:'#5a3e8c'}];
 const ADMINS=['admin'];
 const IDEAS=[['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
-// Gepflegt werden nur de/en/es; fr/pt/it erscheinen im Menü als „bald verfügbar“ (Dateien bleiben liegen)
-const LANGS=['de','en','es'],LANGS_SOON=['fr','pt','it'];
+// Gepflegte Sprachen: de/en/es/zh/ru. LANGS_SOON = im Menü ausgegraut als „bald verfügbar“
+const LANGS=['de','en','es','zh','ru'],LANGS_SOON=[];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 /* Beim Öffnen eines Dialogs nicht den ×-Knopf fokussieren (sonst roter Ring), sondern den Dialog selbst */
@@ -18,7 +18,7 @@ const cache={};
 const load=p=>cache[p]||(cache[p]=fetch(p.replace(/^data\//,'')).then(r=>{if(!r.ok)throw new Error(p);return r.json()}));
 const loadOpt=p=>load(p).catch(()=>({items:{}}));
 
-// Sprache: zuerst die im Menü gewählte, sonst die Browsersprache (de/en/es), sonst Englisch
+// Sprache: zuerst die im Menü gewählte, sonst die Browsersprache (de/en/es/zh/ru), sonst Englisch
 const browserLang=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']))
   {const c=String(l||'').toLowerCase().split('-')[0];if(LANGS.includes(c))return c}return 'en'};
 let lang=LS.get('chrono-lang',null);if(!LANGS.includes(lang))lang=browserLang();
@@ -68,8 +68,9 @@ const t=(path,vars)=>{let v=pick(U,path);if(v==null)v=pick(UDE,path);if(typeof v
 const LV=()=>[DL,DEN,DDE];
 const fld=(it,f)=>{for(const L of LV()){const x=L.items[it.id];if(x&&x[f]!=null)return x[f];if(it.g){const g=L.items['_'+it.g];if(g&&g[f]!=null)return g[f]}}return ''};
 const dl=path=>{for(const L of LV()){const v=pick(L,path);if(v!=null)return v}return ''};
-const JW={de:'de/Suche',en:'us/search',es:'es/buscar',fr:'fr/recherche',pt:'br/busca',it:'it/cerca'};
-const jwUrl=it=>`https://www.justwatch.com/${JW[lang]||JW.en}?q=${encodeURIComponent(it.jw||title(it))}`;
+// JustWatch gibt es nicht für China/Russland: dort die US-Suche mit dem englischen Titel
+const JW={de:'de/Suche',en:'us/search',es:'es/buscar'};
+const jwUrl=it=>`https://www.justwatch.com/${JW[lang]||JW.en}?q=${encodeURIComponent(it.jw||(JW[lang]?title(it):(DEN.items[it.id]?.t||it.t.en||it.t.de)))}`;
 const jwLink=(it,cls)=>`<a class="${cls}" href="${esc(jwUrl(it))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📺</span> ${esc(t('plat.jw'))} ↗</a>`;
 const title=it=>DL.items[it.id]?.t||(lang==='de'?it.t.de:(it.t.en||DEN.items[it.id]?.t||it.t.de));
 // Serien in mehreren Teilen: Name der Serie + „Staffel 2 · Folge 16“ statt „Folge 2x16“
@@ -79,8 +80,8 @@ const segDesc=it=>{const g={};it.s.forEach(([s,a,b])=>(g[s]=g[s]||[]).push(a===b
   return Object.entries(g).map(([s,r])=>t('it.season',{n:s})+' · '+t(r.length===1&&!r[0].includes('–')?'it.epOne':'it.epMany',{e:r.join(', ')})).join(' · ')};
 const head=it=>it.g&&segNum(it)&&gTitle(it)?{t:gTitle(it),s:segDesc(it)}:{t:title(it),s:''};
 const hTitle=it=>{const h=head(it);return h.s?h.t+' · '+h.s:h.t};
-const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h} h${r?' '+r+' min':''}`:`${r} min`};
-const fmtH=m=>{const h=m/60;return h.toLocaleString(U.locale,{maximumFractionDigits:h<10?1:0})+' h'};
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60,H=(U&&U.hu)||'h',M=(U&&U.mu)||'min';return h?`${h} ${H}${r?' '+r+' '+M:''}`:`${r} ${M}`};
+const fmtH=m=>{const h=m/60;return h.toLocaleString(U.locale,{maximumFractionDigits:h<10?1:0})+' '+(U.hu||'h')};
 const kMin=(it,k)=>{if(!it.s)return it.rt||0;const ep=+k.split('|')[2];return it.ex?it.ex[ep-1]:it.em};
 const frac=it=>it.keys.filter(k=>S.has(k)).length/it.keys.length;
 const left=it=>it.keys.filter(k=>!S.has(k)).reduce((a,k)=>a+kMin(it,k),0);
@@ -146,7 +147,7 @@ const TH_ICON={system:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="1
 let theme=LS.get('chrono-theme','system');
 function applyTheme(){document.documentElement.style.colorScheme=theme==='system'?'':theme;const b=$('thBtn');b.innerHTML=TH_ICON[theme];const l=t('theme.label')+': '+t('theme.'+theme);b.setAttribute('aria-label',l);b.title=l}
 const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.8 4.2-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>';
-const NAMES={de:'Deutsch',en:'English',es:'Español',fr:'Français',pt:'Português',it:'Italiano'};
+const NAMES={de:'Deutsch',en:'English',es:'Español',zh:'中文',ru:'Русский'};
 
 function epsHtml(it){
   const g={};it.s.forEach(([s,a,b])=>{(g[s]=g[s]||[]).push([a,b])});
@@ -325,7 +326,7 @@ function renderHome(){
     const pill=soon?`<span class="pill adm">${esc(t('home.soon'))} · ${esc(t('home.admPrev'))}</span>`:st&&st.stale?`<span class="pill ${isAdmin()?'stale':'new'}">${esc(t(isAdmin()?'home.stale':'home.new',{t:st.staleT}))}</span>`:getActive()===f.id?`<span class="pill act">${esc(t('act.label'))}</span>`:'';
     return `<button class="frt${soon?' soon adm':''}" data-fr="${f.id}" style="--c:${f.c}"><span class="frt-top"><b>${esc(tt)}</b>${pill}</span><small>${esc(d)}</small>${prog}<span class="frt-go" aria-hidden="true">→</span></button>`};
   {const av=FRANCHISES.filter(f=>f.live===1),sn=FRANCHISES.filter(f=>f.live!==1),grp=(h,a)=>a.length?`<div class="frg"><h3 class="frgh">${esc(h)} <small>${a.length}</small></h3><div class="frts">${a.map(tile).join('')}</div></div>`:'';
-   $('frCards').innerHTML=grp(t('home.live'),av)+grp(t('home.soon'),sn)}
+   $('frCards').innerHTML=(av.length?`<div class="frg"><div class="frts">${av.map(tile).join('')}</div></div>`:'')+grp(t('home.soon'),sn)}
   const mine=LS.get('chrono-votes',[]);
   // Abstimmung als kompakte Liste: die beliebtesten zuerst, ab Platz 4 aufklappbar
   const idl=[...IDEAS].sort((a,b)=>((VOTES||{})[b[0]]||0)-((VOTES||{})[a[0]]||0));
@@ -459,7 +460,7 @@ function allBadges(){const B=[];let tot=0,any=false;
     B.push({id:f.id+':all',ic:'★',n:t('badge.all',{t:t('home.fr.'+f.id+'.t')}),ok:st.b>0&&st.a>=st.b})}
   return B}
 let BDG_OPEN=false;const BDG_N=6;
-function renderBadges(){const el=$('pBdg');if(!el)return;{const r=$('pStatRow');if(r)r.style.display=PROF?'':'none'}if(!PROF){el.innerHTML='';$('pPins').innerHTML='';return}const B=allBadges(),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>B.some(b=>b.ok&&b.id===id)).slice(0,3),ok=B.filter(b=>b.ok).sort((x,y)=>pins.includes(y.id)-pins.includes(x.id));
+function renderBadges(){const el=$('pBdg');if(!el)return;if(!PROF){el.innerHTML='';$('pPins').innerHTML='';return}const B=allBadges(),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>B.some(b=>b.ok&&b.id===id)).slice(0,3),ok=B.filter(b=>b.ok).sort((x,y)=>pins.includes(y.id)-pins.includes(x.id));
   const one=(b,pick)=>`<li class="${b.ok?'ok':''}${pins.includes(b.id)?' pin':''}">${pick?`<button type="button" data-pin="${esc(b.id)}" aria-pressed="${pins.includes(b.id)}">`:'<span>'}<i aria-hidden="true">${esc(b.ic)}</i><span>${esc(b.n)}</span>${pick?'</button>':'</span>'}</li>`;
   el.innerHTML=`<div class="box bdgbox"><h3 class="ph">${esc(t('badge.h'))} <small class="bcnt">${ok.length} / ${B.length}</small></h3>
     ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t(PROF?'badge.pickHint':'badge.h'))}</p><ul class="badges">${ok.slice(0,BDG_N).map(b=>one(b,!!PROF)).join('')}</ul>${ok.length>BDG_N?`<div class="bmore"${BDG_OPEN?'':' hidden'} id="bdgMore"><ul class="badges">${ok.slice(BDG_N).map(b=>one(b,!!PROF)).join('')}</ul></div><button type="button" class="lnk bmorebtn" data-bmore aria-expanded="${BDG_OPEN}" aria-controls="bdgMore">${esc(t(BDG_OPEN?'badge.less':'badge.more',{n:ok.length-BDG_N}))}</button>`:''}`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
@@ -492,15 +493,14 @@ function syncCtl(){
   const hasG=!!(ALL&&ALL.some(it=>it.k==='Spiel'));document.querySelectorAll('.gtog').forEach(l=>{l.hidden=!hasG;l.querySelector('input').checked=GAMES});
 }
 function render(){
-  for(const v of ['home','start','list','infos','profil','freunde','statistik','pub'])$('v-'+v).hidden=v!==({home:'home',start:'start',liste:'list',infos:'infos',profil:'profil',freunde:'freunde',statistik:'statistik',pub:'pub'})[page];
+  for(const v of ['home','start','list','infos','profil','freunde','pub'])$('v-'+v).hidden=v!==({home:'home',start:'start',liste:'list',infos:'infos',profil:'profil',freunde:'freunde',pub:'pub'})[page];
   $('frLink').toggleAttribute('aria-current',page==='freunde');
-  const OUT=['home','profil','freunde','statistik','pub'].includes(page);
+  const OUT=['home','profil','freunde','pub'].includes(page);
   document.title='Chronolog – '+(OUT?t('tagline'):dl('title'));
   document.body.classList.toggle('home',page==='home');document.body.classList.toggle('out',OUT);
   if(page==='home'){renderHome();frStats().then(renderHome);return}
   if(page==='profil'){tabs();renderProfile();frStats().then(renderProfile);return}
   if(page==='freunde'){tabs();renderFriends();return}
-  if(page==='statistik'){tabs();renderStats();return}
   if(page==='pub'){tabs();renderPub();return}
   if(page==='start')renderStart();else if(page==='infos')renderInfos();else renderList();
   tabs();
@@ -510,11 +510,11 @@ function show(){
   {const m=h.match(/^t-([a-z]+)-([A-Za-z0-9]+)$/);if(m){openLink(m[1],m[2]);return}}
   {const m=h.match(/^f-([a-z0-9_-]{3,20})$/);if(m){LS.set('chrono-invite',m[1]);history.replaceState(null,'','#freunde');h='freunde'}}
   {const m=h.match(/^u-([a-z0-9_-]{3,20})$/);if(m){PUBN=m[1];h='pub'}}
-  if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil'||h==='freunde'||h==='statistik'||h==='pub')np=h;
+  if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil'||h==='freunde'||h==='pub')np=h;
   if(np!==page)planShow=PN();
   if(np!==page||ns!==eraSel){F.q='';F.hide=false;F.k='all'}
   page=np;eraSel=ns;syncCtl();render();
-  if(page!=='home'&&page!=='profil'&&page!=='freunde'&&page!=='statistik'&&page!=='pub'&&D&&!TOUR.on&&!LS.get(KEY+'-scope',null)&&!LS.get(KEY+'-asked',false)&&!S.size)askScope();
+  if(page!=='home'&&page!=='profil'&&page!=='freunde'&&page!=='pub'&&D&&!TOUR.on&&!LS.get(KEY+'-scope',null)&&!LS.get(KEY+'-asked',false)&&!S.size)askScope();
 }
 function askScope(){
   const rec=D.recommended||'official';
@@ -1407,7 +1407,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.0',PATCH=4,VERSION_PRE=false;
+const VERSION='1.0',PATCH=5,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
@@ -1431,30 +1431,7 @@ const isoDay=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMo
 // ---- Gesamtfortschritt (Startseite) ----
 function allHtml(){const fs=liveFr().filter(f=>FRS[f.id]);if(!fs.some(f=>FRS[f.id].st.size))return '';
   const a=fs.reduce((s,f)=>s+FRS[f.id].a,0),b=fs.reduce((s,f)=>s+FRS[f.id].b,0);
-  return `<div class="allbox"><p class="allh"><b>${esc(t('all.h',{n:fs.length,a,b}))}</b></p><ul>${fs.map(f=>{const st=FRS[f.id];return `<li><button type="button" class="lnk" data-fr="${f.id}">${esc(frTitle(f.id))}</button><div class="meter" role="img" aria-label="${esc(t('all.aria',{p:st.p}))}"><i style="width:${st.p}%;background:${f.c||'var(--red)'}"></i></div><em>${st.p} %</em></li>`}).join('')}</ul>${PROF?`<a class="lnk" href="#statistik">📊 ${esc(t('stat.link'))}</a>`:''}</div>`}
-// ---- Statistik-Seite (#statistik) ----
-async function statData(){const ev=[],perFr={};let totalMin=0,titles=0;const days=new Set();
-  for(const f of liveFr()){let d;try{d=prep(await load(`data/${f.id}.json`))}catch(e){continue}const k=skey(d,f.id),st=new Set(LS.get(k,[])),meta=LS.get(k+'-meta',{})||{},runs=LS.get(k+'-runs',null)||{n:1,min:0};
-    (LS.get(k+'-days',[])||[]).forEach(x=>days.add(x));let fm=+(runs.min||0);
-    for(const it of d._all){const m=meta[it.id]||{},w=it.keys.filter(x=>st.has(x)),mins=w.reduce((s,x)=>s+kMin(it,x),0);if(!mins)continue;fm+=mins;if(w.length===it.keys.length)titles++;
-      const day=m.d||(m.ts?isoDay(m.ts):null);if(day)ev.push({day,mins,f:f.id})}
-    perFr[f.id]=fm;totalMin+=fm}
-  const now=new Date(),months=[];for(let i=11;i>=0;i--){const x=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),lab:x.toLocaleDateString(U.locale,{month:'short'}),y:x.getFullYear(),min:0})}
-  for(const e of ev){const m=months.find(x=>e.day.startsWith(x.k));if(m)m.min+=e.mins}
-  const w12=isoDay(Date.now()-84*864e5),last12=ev.filter(e=>e.day>=w12).reduce((s,e)=>s+e.mins,0);
-  const wd=[0,0,0,0,0,0,0];ev.forEach(e=>{wd[(new Date(e.day+'T12:00:00').getDay()+6)%7]+=e.mins});
-  const fav=Object.entries(perFr).sort((a,b)=>b[1]-a[1]).find(x=>x[1]>0);
-  return {months,totalMin,titles,days:days.size,perWeek:last12/12,fav:fav&&fav[0],perFr,wd,best:bestStreak()}}
-function barSvg(months){const max=Math.max(60,...months.map(m=>m.min)),W=560,H=200,bw=W/months.length;
-  return `<svg class="mchart" viewBox="0 0 ${W} ${H+34}" role="img" aria-label="${esc(t('stat.chartA'))}">${months.map((m,i)=>{const h=Math.round(m.min/max*H);return `<g><rect x="${(i*bw+6).toFixed(1)}" y="${H-h}" width="${(bw-12).toFixed(1)}" height="${Math.max(h,2)}" rx="5" class="${m.min?'bar':'bar0'}"><title>${esc(m.lab+' '+m.y)}: ${esc(fmtH(m.min))}</title></rect>${m.min?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${Math.max(14,H-h-6)}" class="bv">${Math.round(m.min/60)}</text>`:''}<text x="${(i*bw+bw/2).toFixed(1)}" y="${H+22}" class="bl">${esc(m.lab)}</text></g>`}).join('')}</svg>
-  <table class="sr-only"><caption>${esc(t('stat.chartA'))}</caption><tr><th>${esc(t('stat.month'))}</th><th>${esc(t('stat.hours'))}</th></tr>${months.map(m=>`<tr><td>${esc(m.lab+' '+m.y)}</td><td>${esc(fmtH(m.min))}</td></tr>`).join('')}</table>`}
-async function renderStats(){const el=$('statBody');if(!el)return;if(!PROF){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'stat.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}el.innerHTML=`<p class="small">${esc(t('soc.loading'))}</p>`;const s=await statData();
-  if(!s.totalMin){el.innerHTML=`<div class="box"><p style="margin:0">${esc(t('stat.none'))}</p></div>`;return}
-  const wdN=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(U.locale,{weekday:'short'})),wmax=Math.max(1,...s.wd);
-  el.innerHTML=`<div class="pstats big"><div><b>${esc(fmtH(s.totalMin))}</b><span>${esc(t('stat.total'))}</span></div><div><b>${s.titles}</b><span>${esc(t('stat.titles'))}</span></div><div><b>${esc(fmtH(s.perWeek))}</b><span>${esc(t('stat.week'))}</span></div><div><b>${s.days}</b><span>${esc(t('stat.days'))}</span></div><div><b>${s.best}</b><span>${esc(t('stat.streak'))}</span></div>${s.fav?`<div class="txt"><b>${esc(frTitle(s.fav))}</b><span>${esc(t('stat.fav'))}</span></div>`:''}</div>
-    <div class="box wide"><h3 class="ph">${esc(t('stat.chartH'))}</h3>${barSvg(s.months)}<p class="small" style="margin:6px 0 0">${esc(t('stat.chartP'))}</p></div>
-    <div class="box"><h3 class="ph">${esc(t('stat.frH'))}</h3><ul class="frbars">${Object.entries(s.perFr).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([f,m])=>`<li><span>${esc(frTitle(f))}</span><div class="meter"><i style="width:${Math.round(m/s.totalMin*100)}%"></i></div><em>${esc(fmtH(m))}</em></li>`).join('')}</ul></div>
-    <div class="box"><h3 class="ph">${esc(t('stat.wdH'))}</h3><ul class="frbars">${s.wd.map((m,i)=>`<li><span>${esc(wdN[i])}</span><div class="meter"><i style="width:${Math.round(m/wmax*100)}%"></i></div><em>${esc(fmtH(m))}</em></li>`).join('')}</ul></div>`}
+  return `<div class="allbox"><p class="allh"><b>${esc(t('all.h',{n:fs.length,a,b}))}</b></p><ul>${fs.map(f=>{const st=FRS[f.id];return `<li><button type="button" class="lnk" data-fr="${f.id}">${esc(frTitle(f.id))}</button><div class="meter" role="img" aria-label="${esc(t('all.aria',{p:st.p}))}"><i style="width:${st.p}%;background:${f.c||'var(--red)'}"></i></div><em>${st.p} %</em></li>`}).join('')}</ul></div>`}
 // ---- Durchgänge: beim neuen Durchgang den alten mit Zeitraum speichern ----
 function runEntry(){const ds=Object.values(META).map(m=>m&&(m.d||(m.ts?isoDay(m.ts):null))).filter(Boolean).sort(),sc=ALL.filter(inScope),a=sc.filter(it=>frac(it)===1).length;
   return {from:ds[0]||null,to:ds[ds.length-1]||today(),a,b:sc.length,full:sc.length>0&&a>=sc.length}}

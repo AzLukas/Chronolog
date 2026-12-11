@@ -2,6 +2,8 @@
  "lang": "Deutsch",
  "locale": "de-DE",
  "langLabel": "Sprache",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Übersicht",
   "list": "Checkliste",
@@ -205,7 +207,6 @@
  "home": {
   "h": "Was willst du schauen?",
   "p": "Wähle eine Reihe. Du bekommst alle Filme und Serien in der richtigen Reihenfolge zum Abhaken – mit Laufzeiten, Infos ohne Spoiler und einem Schauplan für jeden Tag.",
-  "live": "Verfügbar",
   "soon": "Kommt bald",
   "open": "Öffnen",
   "ideasH": "Welche Reihe soll als Nächstes kommen?",
@@ -1070,26 +1071,6 @@
  "all": {
   "h": "{n} Reihen · {a} von {b} Titeln geschaut",
   "aria": "{p} Prozent geschaut"
- },
- "stat": {
-  "h": "Deine Statistik",
-  "p": "Wie viel du wann geschaut hast – über alle Reihen.",
-  "link": "Deine Statistik",
-  "none": "Noch keine Daten – hake deinen ersten Titel ab, dann geht’s hier los.",
-  "total": "insgesamt geschaut",
-  "titles": "Titel komplett",
-  "week": "pro Woche (letzte 12 Wochen)",
-  "days": "Schautage",
-  "streak": "Tage am Stück (Rekord)",
-  "fav": "Lieblingsreihe",
-  "chartH": "Stunden pro Monat",
-  "chartA": "Geschaute Stunden pro Monat, letzte 12 Monate",
-  "chartP": "Gezählt nach dem Datum, an dem du einen Titel abgehakt hast.",
-  "month": "Monat",
-  "hours": "Stunden",
-  "frH": "Zeit pro Reihe",
-  "wdH": "An welchen Tagen du schaust",
-  "login": "Melde dich an, um deine Statistik zu sehen."
  },
  "pub": {
   "h": "Öffentliches Profil",

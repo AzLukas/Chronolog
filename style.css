@@ -886,3 +886,7 @@ dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
  .it>div:last-child{padding-right:44px}
  .it details.inf>summary{top:8px}
 }
+
+/* Sprachknopf: Namen wie „中文“ nicht umbrechen */
+.langbtn{white-space:nowrap}
+.rec{white-space:nowrap}
