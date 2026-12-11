@@ -52,7 +52,7 @@
    ],
    [
     "Ver la info",
-    "En «Info y créditos» cada título explica de qué trata, quién sale, para qué es importante, si merece la pena ver los créditos y si revelan algo posterior."
+    "Con la flecha a la derecha, cada título explica de qué trata, quién sale, para qué es importante, si merece la pena ver los créditos y si revelan algo posterior."
    ],
    [
     "Títulos opcionales",
@@ -80,7 +80,7 @@
   "where": "¿Dónde voy?",
   "swipe": "Consejo: desliza un título a la derecha para marcarlo",
   "stat0": "{b} títulos · duración aprox. {t}",
-  "legend": "⭐ clave para la historia · 🍿 en cines · ⚠️ deja la escena poscréditos para después · Más sobre cada título en «Info y créditos»"
+  "legend": "⭐ clave para la historia · 🍿 en cines · ⚠️ deja la escena poscréditos para después · Más sobre cada título (créditos, reparto, streaming) con la flecha a la derecha"
  },
  "f": {
   "all": "Todo",
@@ -89,7 +89,8 @@
   "hide": "Ocultar vistos",
   "search": "Buscar títulos …",
   "kind": "Tipo",
-  "menu": "Filtro y orden"
+  "menu": "Filtro y orden",
+  "short": "Filtros"
  },
  "k": {
   "Film": "Película",
@@ -509,7 +510,7 @@
    ],
    [
     "La lista",
-    "Aquí están todos los títulos en orden. Marca la casilla al verlos; en «Info y créditos» hay escenas poscréditos y episodios."
+    "Aquí están todos los títulos en orden. Marca la casilla al verlos; con la flecha a la derecha ves escenas poscréditos y episodios."
    ],
    [
     "¡Listo!",

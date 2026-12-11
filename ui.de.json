@@ -52,7 +52,7 @@
    ],
    [
     "Infos aufklappen",
-    "Unter „Infos & Abspann“ steht bei jedem Titel, worum es geht, wer mitspielt, wofür er wichtig ist, ob du den Abspann schauen solltest und ob er etwas Späteres verrät."
+    "Über den Pfeil rechts steht bei jedem Titel, worum es geht, wer mitspielt, wofür er wichtig ist, ob du den Abspann schauen solltest und ob er etwas Späteres verrät."
    ],
    [
     "Optionale Titel",
@@ -80,7 +80,7 @@
   "where": "Wo stehe ich?",
   "swipe": "Tipp: Titel nach rechts wischen zum Abhaken",
   "stat0": "{b} Titel · Laufzeit ca. {t}",
-  "legend": "⭐ wichtig für die Story · 🍿 im Kino · ⚠️ Abspann-Szene erst später schauen · Mehr zu jedem Titel unter „Infos & Abspann“"
+  "legend": "⭐ wichtig für die Story · 🍿 im Kino · ⚠️ Abspann-Szene erst später schauen · Mehr zu jedem Titel (Abspann, Figuren, Streaming) über den Pfeil rechts"
  },
  "f": {
   "all": "Alle",
@@ -89,7 +89,8 @@
   "hide": "Gesehene ausblenden",
   "search": "Titel suchen …",
   "kind": "Art",
-  "menu": "Filter & Reihenfolge"
+  "menu": "Filter & Reihenfolge",
+  "short": "Filter"
  },
  "k": {
   "Film": "Film",
@@ -509,7 +510,7 @@
    ],
    [
     "Die Checkliste",
-    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, unter „Infos & Abspann“ stehen Abspann-Hinweise und Folgen."
+    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
    ],
    [
     "Fertig!",
