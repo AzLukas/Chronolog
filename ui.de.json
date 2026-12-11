@@ -150,7 +150,9 @@
   "play": "ca. {t} Spielzeit (Hauptstory)",
   "friends": "Deine Freunde",
   "trailer": "Trailer",
-  "trailerL": "Trailer ansehen"
+  "trailerL": "Trailer ansehen",
+  "comm": "Alle Nutzer",
+  "before": "Was bisher geschah"
  },
  "cr": {
   "0": "Nicht nötig",
@@ -480,20 +482,7 @@
  "later": {
   "h": "Kommt noch",
   "p": "Daran wird gearbeitet. Es kommt irgendwann, ein Datum gibt es noch nicht.",
-  "items": [
-   [
-    "Schauplan in den Kalender",
-    "Deinen Tagesplan mit einem Tipp in Google, Outlook oder Apple Kalender übernehmen."
-   ],
-   [
-    "Suche nach Figuren",
-    "Finde alle Titel mit Loki, Nick Fury und Co."
-   ],
-   [
-    "Kurz-Zusammenfassungen",
-    "Ein spoilerfreier Satz vor jedem Film: Was solltest du noch wissen?"
-   ]
-  ]
+  "items": []
  },
  "tour": {
   "askH": "Kurze Tour?",
@@ -620,7 +609,9 @@
   "pickHint": "Tippe auf bis zu 3 Abzeichen, um sie oben in deinem Profil zu zeigen.",
   "max": "Du kannst höchstens 3 Abzeichen anzeigen. Nimm erst eins weg.",
   "next": "Als Nächstes",
-  "streak": "{n} Tage am Stück"
+  "streak": "{n} Tage am Stück",
+  "fr1": "Erster Freund",
+  "frN": "{n} Freunde"
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -968,5 +959,39 @@
   "btn": "Namen ändern",
   "done": "Du heißt jetzt {n}.",
   "noAdmin": "Das Admin-Konto kann seinen Namen nicht ändern."
+ },
+ "err": {
+  "h": "Fehler-Protokoll",
+  "p": "Abstürze bei Nutzern (höchstens 5 pro Besuch) – mit Gerät, Seite und Zeit.",
+  "none": "Keine Fehler – alles gut.",
+  "clear": "Alle löschen",
+  "line": "Zeile {n}"
+ },
+ "rep": {
+  "btn": "Fehler melden",
+  "login": "Melde dich an, um einen Fehler zu melden.",
+  "pre": "Fehler bei „{t}“ ({f}): "
+ },
+ "comm": {
+  "one": "1 Bewertung",
+  "n": "{n} Bewertungen"
+ },
+ "ast": {
+  "h": "Nutzung",
+  "wk": "aktiv (7 Tage)",
+  "mo": "aktiv (30 Tage)",
+  "watched": "Am meisten geschaut",
+  "rated": "Am besten bewertet (ab 2 Bewertungen)"
+ },
+ "pcal": {
+  "h": "Plan in den Kalender",
+  "p": "Jeder Schautag wird ein Termin mit den Titeln des Tages.",
+  "time": "Uhrzeit",
+  "days": "Wie viele Schautage?",
+  "nDays": "nächste {n} Schautage",
+  "btn": "Kalenderdatei laden",
+  "more": "+ {n} weitere",
+  "done": "{n} Termine erstellt – öffne die Datei, um sie in deinen Kalender zu übernehmen.",
+  "note": "Öffne die Datei danach – dann übernimmt dein Kalender (Google, Apple, Outlook) alle Termine auf einmal."
  }
 }

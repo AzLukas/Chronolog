@@ -247,7 +247,8 @@
    "m": "Anakin Skywalker, Obi-Wan Kenobi, Padmé Amidala, Palpatine, Yoda",
    "c": "No scene after the credits.",
    "d": "The Clone Wars end, Anakin becomes Darth Vader and the Republic turns into the Empire.",
-   "w": "The turning point of the whole saga."
+   "w": "The turning point of the whole saga.",
+   "b": "The Clone Wars have raged for three years. Anakin Skywalker is a Jedi Knight and secretly married to Padmé, while Chancellor Palpatine keeps gathering more power."
   },
   "tbb": {
    "t": "The Bad Batch",
@@ -334,7 +335,8 @@
    "m": "Luke Skywalker, Leia Organa, Han Solo, Obi-Wan Kenobi, Darth Vader",
    "c": "No scene after the credits.",
    "d": "Farm boy Luke Skywalker is drawn into the fight against the Empire and the Death Star.",
-   "w": "The film that started it all in 1977."
+   "w": "The film that started it all in 1977.",
+   "b": "The Empire rules the galaxy and the Jedi are nearly extinct. Rebels have stolen the Death Star plans, and Princess Leia is being hunted by Darth Vader with them."
   },
   "esb": {
    "t": "Star Wars: Episode V – The Empire Strikes Back",
@@ -342,7 +344,8 @@
    "m": "Luke Skywalker, Leia Organa, Han Solo, Yoda, Darth Vader, Lando Calrissian",
    "c": "No scene after the credits.",
    "d": "The Empire hunts the rebels, Luke seeks out Master Yoda – and learns something that changes everything.",
-   "w": "Widely seen as the best Star Wars film."
+   "w": "Widely seen as the best Star Wars film.",
+   "b": "The rebels have destroyed the Death Star. Luke Skywalker began his training with Obi-Wan, who was killed by Darth Vader – and the Empire now hunts the rebels across the galaxy."
   },
   "out": {
    "t": "Star Wars Outlaws (video game)",
@@ -440,7 +443,8 @@
    "m": "Rey, Finn, Poe Dameron, Kylo Ren, Han Solo, Leia Organa",
    "c": "No scene after the credits.",
    "d": "Thirty years after Episode VI, scavenger Rey and stormtrooper deserter Finn are drawn into the fight against the First Order.",
-   "w": "The start of the sequel trilogy."
+   "w": "The start of the sequel trilogy.",
+   "b": "About 30 years after the Empire's defeat, Luke Skywalker has vanished without a trace. The First Order has risen from the Empire's remains, and Leia fights it with the Resistance."
   },
   "tlj": {
    "t": "Star Wars: The Last Jedi",

@@ -81,6 +81,7 @@
         <p class="vlab" data-i="wd.h" style="margin:14px 0 6px"></p>
         <div class="wdays" id="wdays" role="group"></div>
         <div class="row" id="planQuick"></div>
+        <div class="row" style="margin:8px 0 0"><button type="button" class="btn" data-pcal>📅 <span data-i="pcal.h"></span></button></div>
         <h3 data-i="plan.h"></h3>
         <p id="planSum"></p>
         <p class="small" id="planP"></p>
@@ -194,6 +195,7 @@
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
 <dialog id="avDlg" class="onb avdlg"></dialog>
+<dialog id="pcDlg" class="onb pwdlg"></dialog>
 <dialog id="stDlg" class="onb fpdlg stdlg"></dialog>
 <input type="file" id="avFile" accept="image/*" hidden>
 <dialog id="calDlg" class="onb cald"><h3 data-i="cal.h"></h3><p class="small" id="calP" style="margin:0 0 12px"></p><div class="calopts" id="calOpts"></div><p class="small" data-i="cal.note" style="margin:12px 0 0"></p><div class="row" style="margin:12px 0 0"><button class="btn" id="calClose" data-i="dlg.close"></button></div></dialog>
@@ -210,9 +212,9 @@
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
 // live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, Admins, Moderatoren und Tester können sie öffnen (Testphase)
-const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'}];
+const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'},{id:'hp',live:'admin',c:'#5a3e8c'}];
 const ADMINS=['admin'];
-const IDEAS=[['hp','#5a3e8c'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
+const IDEAS=[['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
 // Gepflegt werden nur de/en/es; fr/pt/it erscheinen im Menü als „bald verfügbar“ (Dateien bleiben liegen)
 const LANGS=['de','en','es'],LANGS_SOON=['fr','pt','it'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -239,7 +241,7 @@ const fmtDay=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,
 let writeFail=false,DB=null,dbState='pending',PROF=LS.get('mcu-prof',null),flash='';const pushT={};
 const isAdmin=()=>!!(PROF&&ADMINS.includes(PROF.lower));
 // Firebase-Modus (GitHub Pages): aktiv, wenn firebase-config.js und die Firebase-Skripte geladen sind und kein claude.ai-Speicher da ist
-const FBM=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&window.firebase&&!(window.claude&&window.claude.use));
+const FBM=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&window.firebase);
 let FA=null;
 const fbMail=l=>l+'@users.chronolog.app';
 // E-Mail des Passwort-Zugangs: Ersatz-Adresse oder (nach Bestätigung) die echte E-Mail
@@ -367,7 +369,7 @@ function infoHtml(it){
   // Reihenfolge: Abspann → Wichtig für → Figuren/Jahre → (bei Serien) Umfang → Wo streamen; Laufzeit von Filmen steht schon auf der Karte
   const showSp=it.sp&&order!=='release'||it.cr==='?';
   const cred=it.cr==='-'?[]:[['i.credits',`<strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}${showSp?`<br><strong>${esc(t('i.spoil'))} ${esc(sp[1])}.</strong> ${esc(sp[2])}`:''}`]];
-  const rows=[...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.friends',friendsRow(it)]];
+  const rows=[['i.before',esc(fld(it,'b'))],...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.comm',commRow(it)],['i.friends',friendsRow(it)]];
   return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${svRow(it)}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}<dt>${esc(t('i.trailer'))}</dt><dd><a class="jwl" href="https://www.youtube.com/results?search_query=${encodeURIComponent((it.jw||title(it))+' trailer'+({de:' deutsch',es:' español'}[lang]||''))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> ${esc(t('i.trailerL'))} ↗</a></dd></dl>`;
 }
 function itemHtml(it){
@@ -385,7 +387,7 @@ function itemHtml(it){
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
     <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}${svTag(it)}${(META[it.id]||{}).n?`<span class="tag nt" title="${esc(t('note.l'))}">📝</span>`:''}${wlOn(it.id)&&f<1?`<span class="tag wlt" title="${esc(t('wl.h'))}">🔖</span>`:''}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button></details>
+    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
     ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -394,7 +396,7 @@ const eraT=e=>dl('eras.'+e.id+'.t'),eraP=e=>dl('eras.'+e.id+'.p');
 const selEras=()=>eraSel==='all'?ERAS:ERAS.filter(e=>e.id===eraSel);
 
 function renderList(){
-  setNums();renderRecent();renderLegend();
+  setNums();renderRecent();renderLegend();if(!COMM&&DB)loadComm();
   if(order==='release'){$('eT').textContent=t('order.relH');$('eP').textContent=t('order.relP');$('eraChips').innerHTML='';$('eraChips').hidden=true;
     let yr='',html='';ORD().filter(visible).forEach(it=>{const y=(it.rd||'').slice(0,4);if(y!==yr){yr=y;html+=`<h2 class="eh">${esc(y)}</h2>`}html+=itemHtml(it)});
     $('list').innerHTML=html||`<p class="empty">${esc(t('list.empty'))}</p>`;$('pager').innerHTML='';listStat();return}
@@ -651,6 +653,7 @@ function allBadges(){const B=[];let tot=0,any=false;
   B.push({id:'first',ic:'✓',n:t('badge.first'),ok:any});
   for(const n of [10,25,50,100,250])B.push({id:'n'+n,ic:String(n),n:t('badge.n',{n}),ok:tot>=n});
   {const bs=bestStreak();for(const n of STREAK_TIERS)B.push({id:'s'+n,ic:'🔥',n:t('badge.streak',{n}),ok:bs>=n,st:1})}
+  {const fc=SOC.list.length;for(const n of [1,5,10])B.push({id:'f'+n,ic:'👥',n:t(n===1?'badge.fr1':'badge.frN',{n}),ok:fc>=n})}
   for(const f of liveFr()){const st=FRS[f.id];if(!st)continue;const ex=(o,k)=>(o[k]||{}).t;
     for(const e of st.d.eras){const its=e.items.filter(it=>st.its.includes(it));if(cnt(its).b<5)continue;
       B.push({id:f.id+':e:'+e.id,ic:'◆',n:t('badge.era',{t:ex(st.lx.eras||{},e.id)||ex(st.lde.eras||{},e.id)||e.id}),ok:its.every(it=>it.keys.every(k=>st.st.has(k)))})}
@@ -674,7 +677,7 @@ function renderInfos(){
   const core=ALL.filter(it=>!it.o),sum=a=>a.reduce((x,it)=>x+it.min,0),fl=ALL.filter(it=>it.k==='Film'&&!it.approx).sort((a,b)=>b.min-a.min),eps=ALL.filter(it=>it.s);
   const off=ALL.some(it=>it.o&&it.k!=='Spiel');
   const facts=[[core.filter(it=>it.k==='Film').length,t('inf.fFilms')],[new Set(core.filter(it=>it.k==='Serie').map(it=>it.g||it.id)).size,t(off?'inf.fSeries':'inf.fSeriesN')],[eps.filter(it=>!it.o).reduce((a,it)=>a+it.keys.length,0),t(off?'inf.fEps':'inf.fEpsN')],...(eps.some(it=>it.o)?[[eps.reduce((a,it)=>a+it.keys.length,0),t('inf.fEpsAll')]]:[]),[fmt(fl[0].min),t('inf.fLong',{t:title(fl[0])})],[fmt(fl[fl.length-1].min),t('inf.fShort',{t:title(fl[fl.length-1])})],[t('inf.fDays',{n:Math.round(sum(ALL)/1440)}),t('inf.fDaysD')]];
-  $('later').innerHTML=(t('later.items')||[]).map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
+  $('later').innerHTML=(t('later.items')||[]).map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');{const b=$('later').closest('.band');if(b)b.hidden=!(t('later.items')||[]).length}
   $('facts').innerHTML=facts.map(([a,b])=>`<div class="fact"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 }
 const ICONS={start:'<svg class="ti" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
@@ -753,9 +756,7 @@ function celebrate(txt){const c=$('cele');$('celeT').textContent=txt;c.querySele
 function setOrder(v){order=v==='release'?'release':'chrono';LS.set(KEY+'-order',order);LS.set(KEY+'-ts',Date.now());push(frId);planShow=PN();syncCtl();render()}
 function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.now());push(frId);planShow=PN()}
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
-async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
-const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);syncSt('wait');pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),sv:mySv(),recap:rc||LS.get(recapKey(),{})||{}});syncSt('ok');if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){syncSt(navigator.onLine?'fail':'off');if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);syncSt('wait');pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),sv:mySv(),recap:rc||LS.get(recapKey(),{})||{}});syncSt('ok');pushRatings();if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){syncSt(navigator.onLine?'fail':'off');if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -772,33 +773,22 @@ async function pullProfile(takeGuest){
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
   if(FBM){if(PROF.vid!==PROF.pid){PROF.vid=PROF.pid;LS.set('mcu-prof',PROF)}if(rv!==PROF.pid)pushNeeded=true}
-  else if(typeof rv==='string'&&/^[0-9a-f]{32}$/.test(rv)){if(PROF.vid!==rv){PROF.vid=rv;LS.set('mcu-prof',PROF)}}else{if(!PROF.vid){PROF.vid=rnd();LS.set('mcu-prof',PROF)}pushNeeded=true}
   if(pushNeeded)push();
 }
 function switchNS(){if(D){KEY=skey(D,frId);loadLocal()}}
 let DLNS=null;
 async function initCloud(){
-  if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{});
   if(FBM){try{if(!firebase.apps.length){firebase.initializeApp(window.FIREBASE_CONFIG);if(window.APPCHECK_KEY&&firebase.appCheck){try{firebase.appCheck().activate(window.APPCHECK_KEY,true)}catch(x){}}}FA=firebase.auth();DB=firebase.firestore()}catch(e){DB=null}
     dbState=DB?'on':'off';
     if(DB&&PROF){const user=await new Promise(r=>{const un=FA.onAuthStateChanged(u=>{un();r(u)})});if(!user||user.uid!==PROF.pid){logout();refreshProfileBits()}}}
-  else{
-  if(!(window.claude&&window.claude.use)){dbState='off';refreshProfileBits();return}
-  try{DB=await window.claude.use('db')}catch(e){DB=null}
-  dbState=DB?'on':'off';}
+  else{dbState='off';refreshProfileBits();return}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
   if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadFriends().then(()=>{refreshProfileBits();if(page==='liste'&&SOC.list.length)renderList()});avLoad()}}
-  if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
+  if(DB&&PROF&&PROF.vid)syncVotes([]);
   refreshProfileBits();
 }
-const IT=310000;
-async function pbk(pw,salt,it=150000){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:it},k,256);return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const rnd=()=>{const r=new Uint8Array(16);crypto.getRandomValues(r);return [...r].map(v=>v.toString(16).padStart(2,'0')).join('')};
-async function verify(u,lower,pw){
-  if(u.v===2){const it=u.it||150000;if(u.check!==await pbk(pw,u.salt+'|chk',it))return null;return {pid:await pbk(pw,'pid|'+lower,it),legacy:false}}
-  const kn=normKey(pw).replace(/-/g,'');if(u.check!==await sha('chk|'+lower+'|'+kn))return null;return {pid:await sha('pid|'+lower+'|'+kn),legacy:true}
-}
 async function createProfile(name,pw,pw2){
   const nm=name.trim(),lower=nm.toLowerCase();
   if(!/^[A-Za-z0-9_\-]{3,20}$/.test(nm))throw t('prof.errName');
@@ -809,12 +799,7 @@ async function createProfile(name,pw,pw2){
     const uid=cred.user.uid;try{await ref.set({name:nm,uid,vid:uid,created:Date.now()})}catch(e){try{await cred.user.delete()}catch(_){}throw t('prof.errTaken')}
     PROF={name:nm,lower,pid:uid,vid:uid};LS.set('mcu-prof',PROF);avRandom();
     await pullProfile(true);switchNS();if(LS.get('chrono-votes',[]).length)syncVotes([]);await loadFb();return}
-  const ref=DB.collection('users').doc(lower),ex=await ref.get();
-  if(ex.exists||ex.metadata?.fromCache)throw ex.exists?t('prof.errTaken'):t('prof.errNet');
-  const salt=rnd();
-  try{await ref.set({name:nm,v:2,it:IT,salt,check:await pbk(pw,salt+'|chk',IT),created:Date.now()})}catch(e){throw t('prof.noWrite')}
-  PROF={name:nm,lower,pid:await pbk(pw,'pid|'+lower,IT)};LS.set('mcu-prof',PROF);
-  await pullProfile(true);linkVid();switchNS();syncVotes([LS.get('chrono-vid',null)]);await loadFb();
+  throw t('prof.noDb');
 }
 // ---- Google: anmelden, beim ersten Mal Benutzernamen wählen; bestehendes Konto verbinden ----
 async function gLogin(){if(!FBM||!DB)return;let cred;try{cred=await FA.signInWithPopup(gProv())}catch(e){if(!/popup-closed|cancelled-popup/.test((e&&e.code)||''))toast2(t('g.fail'));return}
@@ -847,25 +832,12 @@ async function login(name,pw){
     const lw=ex.id;PROF={name:String(ex.data().name||lw),lower:lw,pid:uid,vid:uid};LS.set('mcu-prof',PROF);
     if(byMail){try{localStorage.removeItem('chrono-mailpend@'+lw)}catch(e){}if(!ex.data().mail)DB.collection('users').doc(lw).update({mail:true}).catch(()=>{})}
     await pullProfile(true);switchNS();syncVotes([]);await loadFb();return}
-  const ex=await DB.collection('users').doc(lower).get();
-  if(!ex.exists)throw ex.metadata?.fromCache?t('prof.errNet'):t('prof.errLogin');
-  const u=ex.data(),r=await verify(u,lower,pw);if(!r)throw t('prof.errLogin');
-  PROF={name:String(u.name||name.trim()),lower,pid:r.pid,legacy:r.legacy||undefined};LS.set('mcu-prof',PROF);
-  await pullProfile(true);linkVid(u.vid);switchNS();syncVotes([LS.get('chrono-vid',null),'p_'+r.pid.slice(0,32)]);await loadFb();
+  throw t('prof.noDb');
 }
-// vid im Konto vermerken (für vollständiges Löschen durch den Admin)
-function linkVid(have){if(DB&&PROF&&PROF.vid&&have!==PROF.vid)DB.collection('users').doc(PROF.lower).update({vid:PROF.vid}).catch(()=>{})}
 async function changePw(cur,nw,nw2){
   if(nw.length<8)throw t('prof.errPw');if(nw!==nw2)throw t('prof.errPw2');
   if(FBM){const u=FA&&FA.currentUser;if(!u)throw t('prof.errNet');try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),cur))}catch(e){throw fbErr(e)}try{await u.updatePassword(nw)}catch(e){throw fbErr(e)}return}
-  const ref=DB.collection('users').doc(PROF.lower),ex=await ref.get();if(!ex.exists)throw t('prof.errNet');
-  const r=await verify(ex.data(),PROF.lower,cur);if(!r||r.pid!==PROF.pid)throw t('prof.errLogin');
-  const newPid=await pbk(nw,'pid|'+PROF.lower,IT),old=await DB.collection('progress').doc(PROF.pid).get();
-  if(old.exists)await DB.collection('progress').doc(newPid).set(old.data());
-  const salt=rnd();try{await ref.set({...ex.data(),v:2,it:IT,salt,check:await pbk(nw,salt+'|chk',IT)})}catch(e){throw t('prof.noWrite')}
-  if(old.exists&&newPid!==PROF.pid){try{await DB.collection('progress').doc(PROF.pid).delete()}catch(e){}}
-  const oldP='p_'+PROF.pid.slice(0,32);PROF={name:PROF.name,lower:PROF.lower,pid:newPid,vid:PROF.vid};LS.set('mcu-prof',PROF);
-  if(PROF.vid)syncVotes([oldP]);
+  throw t('prof.noDb');
 }
 function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
 function setDots(){$('profLink').classList.toggle('dot',!!(PROF&&fbUnread()));$('frLink').classList.toggle('dot',!!(PROF&&SOC.inc.length))}
@@ -904,7 +876,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='bLogout'){logout()}
   else if(b.dataset.pact){profAct(b.dataset.pfr,b.dataset.pact)}
   else if(b.dataset.ics){openCal(b.dataset.ics)}
-  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}await frCleanup();try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
+  else if(b.id==='bDelProf'&&PROF){open(t('prof.delT'),t('prof.delP'),[[t('prof.delYes'),async()=>{let fbu=null;if(FBM){fbu=FA&&FA.currentUser;if(!fbu){msg.textContent=t('prof.errNet');return}try{if(gHasPw())await fbu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(pwMail(),$('dPw').value));else await fbu.reauthenticateWithPopup(gProv())}catch(e){msg.textContent=fbErr(e);return}try{await DB.collection('uids').doc(fbu.uid).delete()}catch(e){}}try{await DB.collection('shared').doc(PROF.lower).delete()}catch(e){}await frCleanup();try{await DB.collection('progress').doc(PROF.pid).delete();await DB.collection('ratings').doc(PROF.pid).delete().catch(()=>{});await DB.collection('users').doc(PROF.lower).delete()}catch(e){msg.textContent=t('prof.errNet');return}for(const v of [PROF.vid?'v_'+PROF.vid:null,'p_'+PROF.pid.slice(0,32)].filter(Boolean)){try{await DB.collection('votes').doc(v).delete()}catch(e){}}if(PROF.vid){try{await DB.collection('feedback').doc('f_'+PROF.vid).delete()}catch(e){}}if(fbu){try{await fbu.delete()}catch(e){}}try{for(const k of Object.keys(localStorage))if(k.endsWith('@'+PROF.lower)||k.includes('@'+PROF.lower+'-'))localStorage.removeItem(k)}catch(e){}close();logout();setTimeout(()=>open(t('prof.delDoneT'),t('prof.delDoneP'),[[t('dlg.ok'),close]],null),50)},1],[t('dlg.cancel'),close]],null);if(FBM&&gHasPw()){const p=$('dPw');p.placeholder=t('prof.pw');p.setAttribute('aria-label',t('prof.pw'));p.hidden=false}}
   else if(b.id==='bChPw'&&PROF){openPw()}
   else if(b.id==='bGLink'&&PROF){gLink()}
 });
@@ -1006,7 +978,7 @@ async function saveIcs(id){const s=(D.soon||[]).find(x=>x.id===id);if(!s)return;
   const nm=dl('soon.'+id+'.t'),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chronolog//'+lang.toUpperCase(),'CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:chronolog-'+id+'-'+ds,'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+nx,'SUMMARY:'+icsEsc(t(s.kind==='stream'?'ics.sumS':'ics.sum',{t:nm})+' · Chronolog'),'DESCRIPTION:'+icsEsc(soonText(s)+'\n\n'+t('ics.from')+'\n'+SITE_URL),'URL:'+SITE_URL,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(t(s.kind==='stream'?'ics.alarmS':'ics.alarm',{t:nm})),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n';
   if(DLNS){try{await DLNS.save({filename:'chronolog-'+id+'.ics',data:ics});toast2(t('ics.saved'));return}catch(e){if(e&&e.code==='declined')return}}
-  open(t('ics.copyT'),t('ics.copyP'),[[t('dlg.close'),close]],ics)}
+  if(!(await saveFile('chronolog-'+id+'.ics',ics,'text/calendar')))return;toast2(t('ics.saved'))}
 // ---- Neuer Durchgang: Häkchen weg, Bewertungen und Statistik bleiben ----
 function newRun(){open(t('run.T')+' ('+dl('name')+')',t('run.P'),[[t('run.yes'),()=>{
   const r=LS.get(KEY+'-runs',null)||{n:1,min:0},wm=ALL.reduce((a,it)=>a+it.keys.filter(k=>S.has(k)).reduce((m,k)=>m+kMin(it,k),0),0);
@@ -1068,7 +1040,7 @@ $('mnMark').addEventListener('click',()=>{const u=MINSEL;dlgClose($('minsDlg'));
 // ---- Checkliste: zum nächsten offenen Titel springen; am Handy nach rechts wischen zum Abhaken ----
 $('legendX').addEventListener('click',()=>{LS.set('chrono-legend',true);$('legend').hidden=true});
 // ---- Link zu einem Titel: #t-<reihe>-<id> öffnet die Reihe und springt zum Titel ----
-const baseUrl=()=>window.claude?SITE_URL:location.href.split('#')[0];
+const baseUrl=()=>location.href.split('#')[0];
 async function copyLink(id){const url=baseUrl()+'#t-'+frId+'-'+id;try{await navigator.clipboard.writeText(url);toast2(t('link.copied'))}catch(e){open(t('link.h'),t('link.p'),[[t('dlg.close'),close]],url)}}
 async function openLink(fr,id){if(fr!==frId&&liveFr().some(f=>f.id===fr))await useFr(fr);const it=ALL&&ALL.find(x=>x.id===id);if(!it){location.hash='start';return}if(!inScope(it)){if(it.k==='Spiel')setGames(true);else setScope(D.variants[D.variants.length-1].id,true)}pending=id;LS.set(KEY+'-asked',true);if(location.hash.slice(1)===it.era){show();reveal(id);pending=null}else location.hash=it.era}
 $('whereBtn').addEventListener('click',()=>{const nu=nextUnit();if(nu)go(nu.it.id);else toast2(t('cont.done'))});
@@ -1138,10 +1110,12 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
   let html=`<div class="box adm"><h3 class="ph">${esc(t(isAdmin()?'adm.h':'adm.hMod'))}${th.filter(unread).length?` <span class="new">${th.filter(unread).length}</span>`:''}</h3><h4>${esc(t('adm.inbox'))} <span class="cnt">${th.filter(unread).length}</span></h4>${inbox}`;
   if(isAdmin()){
     let users=[],votes={},prog=0;try{users=(await DB.collection('users').get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
-    try{prog=(await DB.collection('progress').get()).docs.length}catch(e){}
+    let progDocs=[];try{progDocs=(await DB.collection('progress').get()).docs.map(d=>d.data()||{});prog=progDocs.length}catch(e){}
     try{(await DB.collection('votes').get()).docs.forEach(d=>(d.data().ideas||[]).forEach(i=>votes[i]=(votes[i]||0)+1))}catch(e){}
     const vt=Object.entries(votes).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`<li>${esc(t('home.fr.'+i+'.t'))}<em>${n}</em></li>`).join('')||`<li>${esc(t('adm.none'))}</li>`;
     html+=`<h4>${esc(t('adm.stats'))}</h4><div class="pstats"><div><b>${users.length}</b><span>${esc(t('adm.sUsers'))}</span></div><div><b>${prog}</b><span>${esc(t('adm.sProg'))}</span></div><div><b>${th.length}</b><span>${esc(t('adm.sThreads'))}</span></div><div><b>${th.filter(x=>!['done','rejected'].includes(stOf(x))).length}</b><span>${esc(t('adm.sOpen'))}</span></div></div>
+      ${await adminStats(progDocs)}
+      ${await errHtml()}
       <h4>${esc(t('adm.votes'))}</h4><ul class="vlist">${vt}</ul>
       <h4>${esc(t('adm.banner'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.bannerP'))}</p><form class="fbform bnform" id="bnForm"><textarea id="bnText" maxlength="300" rows="2" aria-label="${esc(t('adm.banner'))}">${esc(BANNER&&BANNER.on?BANNER.text:'')}</textarea>
         <label><span>${esc(t('adm.bannerLink'))}</span><input id="bnLink" type="url" placeholder="https://…" value="${esc(BANNER&&BANNER.on&&BANNER.link||'')}"></label>
@@ -1169,8 +1143,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
   else if(a==='delthr'){open(t('adm.delT'),t('adm.delThrP'),[[t('adm.del'),async()=>{await DB.collection('feedback').doc(id).delete();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}
   else if(a==='bannerOff'){BANNER={...(BANNER||{}),on:false};await DB.collection('config').doc('banner').set(BANNER);showBanner();renderAdmin()}
   else if(a==='modDel'){ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
+  else if(a==='errClear'&&isAdmin()){try{for(const d of (await DB.collection('errors').get()).docs)await d.ref.delete()}catch(x){}renderAdmin()}
   else if(a==='testDel'&&isAdmin()){ROLES.testers=(ROLES.testers||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
-  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete()}}catch(x){}await DB.collection('shared').doc(id).delete().catch(()=>{});await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
+  else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete();await DB.collection('ratings').doc(vid).delete().catch(()=>{})}}catch(x){}await DB.collection('shared').doc(id).delete().catch(()=>{});await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
   catch(x){toast2(t('fb.fail'))}});
 // =====================================================================
 // ---- Freunde vergleichen, Jahresrückblick, Benachrichtigungen ----
@@ -1205,7 +1180,7 @@ async function loadFriends(){if(!DB||!PROF||!myVid())return;const me=myVid();
   // aktueller Name über die uid (falls jemand seinen Benutzernamen geändert hat)
   await Promise.all(lst.map(async f=>{try{const q2=await DB.collection('users').where('uid','==',f.vid).limit(1).get();const d=q2.docs&&q2.docs[0];if(d){f.lower=d.id;f.name=String(d.data().name||d.id)}}catch(e){}}));
   SOC.list=lst.sort((a,b)=>a.name.localeCompare(b.name));
-  SOC.inc=inc;SOC.out=out;SOC.loaded=true;loadFriends.at=Date.now();notifFreq();
+  SOC.inc=inc;SOC.out=out;SOC.loaded=true;loadFriends.at=Date.now();notifFreq();if(page==='profil')renderBadges();
   await Promise.all([...SOC.list.map(async f=>{try{const d=await DB.collection('shared').doc(f.lower).get();SOC.data[f.lower]=d.exists?d.data():null}catch(e){SOC.data[f.lower]=undefined}}),
     ...[...SOC.list.map(f=>f.lower),...inc.map(r=>r.from)].map(async n=>{try{const u=await DB.collection('users').doc(n).get();SOC.av[n]=u.exists?okAv(u.data().av):''}catch(e){}})]);
   pushShared();setDots()}
@@ -1319,7 +1294,7 @@ async function recapAdminHtml(){const y=String(new Date().getFullYear());const m
     <details class="more"><summary>${esc(t('recap.all',{n:list.length}))}</summary><ul class="ulist">${list.map(x=>`<li><b>${esc(x.n)}</b><em>${esc(t('recap.line',{n:x.r.titles||0,h:fmtH(x.r.min||0),d:x.r.days||0}))}</em></li>`).join('')||`<li>${esc(t('adm.none'))}</li>`}</ul></details>`}
 
 // ---- Benachrichtigungen (nur in der installierten Seite außerhalb von claude.ai): Kinostarts und Serienstarts ----
-const NOTIF_OK=()=>!window.claude&&'Notification' in window&&'serviceWorker' in navigator&&location.protocol==='https:';
+const NOTIF_OK=()=>'Notification' in window&&'serviceWorker' in navigator&&location.protocol==='https:';
 async function notifEvents(){const ev=[];for(const f of liveFr()){try{const d=prep(await load(`data/${f.id}.json`)),L=await loadOpt(`data/${f.id}.${lang}.json`),de=await load(`data/${f.id}.de.json`);
   for(const s of (d.soon||[])){const ds=(s.dates||{})[lang==='de'?'de':'us']||s.date,nm=((L.soon||{})[s.id]||{}).t||((de.soon||{})[s.id]||{}).t||s.id,st=s.kind==='stream';
     ev.push({id:f.id+'-'+s.id+'-'+ds,date:ds,today:t(st?'notif.todayS':'notif.today',{t:nm}),tomorrow:t(st?'notif.tomorrowS':'notif.tomorrow',{t:nm}),body:t('notif.body',{t:frTitle(f.id)})})}}catch(e){}}return ev}
@@ -1561,6 +1536,64 @@ async function renameMe(nm){nm=String(nm||'').trim();const nl=nm.toLowerCase(),o
 document.addEventListener('submit',async e=>{if(e.target.id!=='fRen')return;e.preventDefault();const f=e.target;busy(f,true);
   try{await renameMe($('renName').value);f.querySelector('.err').textContent='';document.activeElement&&document.activeElement.blur();refreshProfileBits();renderProfile();toast2(t('ren.done',{n:PROF.name}))}
   catch(x){f.querySelector('.err').textContent=typeof x==='string'?x:t('prof.errNet')}f.querySelector('button[type=submit]').disabled=false});
+// ======== 11.12.2026 (3): Fehler-Protokoll, Fehler melden, Community-Bewertung, Kalender-Plan ========
+// Datei speichern: auf dem Handy über das Teilen-Menü, sonst als Download
+async function saveFile(name,data,type){const b=data instanceof Blob?data:new Blob([data],{type});
+  try{const f=new File([b],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:'Chronolog'});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}
+// ---- Fehler-Protokoll: Abstürze landen bei den Admins (höchstens 5 pro Besuch) ----
+const ERRQ={n:0,seen:{}};
+function logErr(msg,src,line){try{if(!FBM||!DB||ERRQ.n>=5)return;const m=String(msg||'').slice(0,300);if(!m||/ResizeObserver|^Script error/.test(m))return;const k=m+'|'+line;if(ERRQ.seen[k])return;ERRQ.seen[k]=1;ERRQ.n++;
+  DB.collection('errors').add({m,src:String(src||'').replace(location.origin,'').slice(0,120),line:+line||0,page:location.hash.slice(0,40),ua:navigator.userAgent.slice(0,160),u:PROF?PROF.lower:'',ts:Date.now()}).catch(()=>{})}catch(e){}}
+addEventListener('error',e=>logErr(e.message,e.filename,e.lineno));
+addEventListener('unhandledrejection',e=>{const r=e.reason;logErr('Promise: '+((r&&(r.message||r.code))||r),'',0)});
+async function errHtml(){let list=[];try{list=(await DB.collection('errors').get()).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0))}catch(e){}
+  const dev=ua=>/iPhone|iPad/.test(ua)?'iPhone/iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'?';
+  const br=ua=>/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'';
+  return `<h4>${esc(t('err.h'))} <span class="cnt">${list.length}</span></h4><p class="small" style="margin:0 0 6px">${esc(t('err.p'))}</p>${list.length?`<ul class="errl">${list.slice(0,30).map(x=>`<li><b>${esc(x.m)}</b><small>${esc(fbTime(x.ts||0))} · ${esc(dev(x.ua||''))} ${esc(br(x.ua||''))}${x.page?' · '+esc(x.page):''}${x.u?' · '+esc(x.u):''}${x.line?' · '+esc(t('err.line',{n:x.line})):''}</small></li>`).join('')}</ul><div class="row" style="margin:6px 0 0"><button class="btn r" data-adm="errClear">${esc(t('err.clear'))}</button></div>`:`<p class="small">${esc(t('err.none'))}</p>`}`}
+// ---- „Fehler melden“ bei einem Titel: öffnet den Vorschläge-Chat mit vorbereitetem Text ----
+document.addEventListener('click',e=>{const b=e.target.closest('[data-report]');if(!b)return;const it=ALL&&ALL.find(x=>x.id===b.dataset.report);if(!it)return;
+  if(!PROF){toast2(t('rep.login'));location.hash='profil';return}
+  const txt=t('rep.pre',{t:head(it).t,f:frTitle(frId)});PTAB='chat';location.hash='profil';let n=0;
+  const fill=()=>{const a=$('fbText');if(a){if(!a.value)a.value=txt;a.focus();a.setSelectionRange(a.value.length,a.value.length);a.scrollIntoView({block:'center'})}else if(n++<30)setTimeout(fill,100)};setTimeout(fill,150)});
+// ---- Community-Bewertung: alle Bewertungen anonym in ratings/<uid> ----
+let COMM=null;
+async function myRatings(){const out={};for(const f of liveFr()){let d;try{d=prep(await load(`data/${f.id}.json`))}catch(e){continue}const k=skey(d,f.id);const m=LS.get(k+'-meta',{})||{},r={};for(const [id,v] of Object.entries(m))if(v&&v.r>0)r[id]=v.r;if(Object.keys(r).length)out[f.id]=r}return out}
+async function pushRatings(){if(!DB||!PROF)return;const fr=await myRatings();DB.collection('ratings').doc(PROF.pid).set({fr,ts:Date.now()}).catch(()=>{})}
+async function loadComm(){if(!DB||COMM||loadComm.busy)return;loadComm.busy=1;const c={};
+  try{(await DB.collection('ratings').get()).docs.forEach(d=>{const fr=(d.data()||{}).fr||{};for(const [f,m] of Object.entries(fr))for(const [id,r] of Object.entries(m||{})){const v=+r;if(!(v>=1&&v<=5))continue;const x=((c[f]=c[f]||{})[id]=c[f][id]||{s:0,n:0});x.s+=v;x.n++}})}catch(e){}
+  COMM=c;loadComm.busy=0;if(page==='liste'&&!document.querySelector('#list details[open]'))renderList()}
+function commRow(it){const x=COMM&&COMM[frId]&&COMM[frId][it.id];if(!x||!x.n)return '';const avg=(x.s/x.n).toLocaleString(U.locale,{maximumFractionDigits:1});
+  return `<b>★ ${esc(avg)}</b> · ${esc(x.n===1?t('comm.one'):t('comm.n',{n:x.n}))}`}
+// ---- Admin-Statistik ----
+async function adminStats(progDocs){const now=Date.now(),wk=progDocs.filter(d=>(d.ts||0)>now-7*864e5).length,mo=progDocs.filter(d=>(d.ts||0)>now-30*864e5).length;
+  const frU={},watched={};
+  for(const f of liveFr()){let d;try{d=prep(await load(`data/${f.id}.json`))}catch(e){continue}
+    for(const p of progDocs){const ks=new Set(((p.fr||{})[f.id]||{}).keys||[]);if(!ks.size)continue;frU[f.id]=(frU[f.id]||0)+1;
+      const seenG=new Set();for(const it of d._all){if(!it.keys.every(k=>ks.has(k)))continue;const key=f.id+':'+(it.g||it.id);if(seenG.has(key))continue;seenG.add(key);watched[key]=watched[key]||{n:0,f:f.id,it,d};watched[key].n++}}}
+  const nm=async x=>x.it.g&&x.it.s?((await groupName(x.f,x.it.g))||itName(x.d,x.it,x.f)):itName(x.d,x.it,x.f);
+  const topW=Object.values(watched).sort((a,b)=>b.n-a.n).slice(0,5);
+  await loadComm();const rated=[];for(const [f,m] of Object.entries(COMM||{}))for(const [id,x] of Object.entries(m))if(x.n>=2)rated.push({f,id,avg:x.s/x.n,n:x.n});rated.sort((a,b)=>b.avg-a.avg||b.n-a.n);
+  const rTop=await Promise.all(rated.slice(0,5).map(async r=>`<li>${esc(await nameOf(r.f,r.id))} <small>${esc(frTitle(r.f))}</small><em>★ ${r.avg.toLocaleString(U.locale,{maximumFractionDigits:1})} (${r.n})</em></li>`));
+  const wTop=await Promise.all(topW.map(async x=>`<li>${esc(await nm(x))} <small>${esc(frTitle(x.f))}</small><em>${x.n}</em></li>`));
+  return `<h4>${esc(t('ast.h'))}</h4><div class="pstats"><div><b>${wk}</b><span>${esc(t('ast.wk'))}</span></div><div><b>${mo}</b><span>${esc(t('ast.mo'))}</span></div>${liveFr().map(f=>`<div><b>${frU[f.id]||0}</b><span>${esc(frTitle(f.id))}</span></div>`).join('')}</div>
+    <h4>${esc(t('ast.watched'))}</h4><ul class="vlist">${wTop.join('')||`<li>${esc(t('adm.none'))}</li>`}</ul>
+    <h4>${esc(t('ast.rated'))}</h4><ul class="vlist">${rTop.join('')||`<li>${esc(t('adm.none'))}</li>`}</ul>`}
+// ---- Schauplan in den Kalender (.ics) ----
+function openPlanCal(){const d=$('pcDlg');d.innerHTML=`<div class="dhead"><h3>${esc(t('pcal.h'))}</h3><button type="button" class="dx" data-pcx aria-label="${esc(t('dlg.close'))}">×</button></div><p class="small" style="margin:0 0 12px">${esc(t('pcal.p'))}</p>
+  <form class="auth" id="fPc"><label><span>${esc(t('pcal.time'))}</span><input type="time" id="pcTime" value="${esc(LS.get('chrono-pctime','20:00'))}" required></label>
+  <label><span>${esc(t('pcal.days'))}</span><select id="pcDays">${[7,14,30].map(n=>`<option value="${n}"${n===14?' selected':''}>${esc(t('pcal.nDays',{n}))}</option>`).join('')}</select></label>
+  <button class="btn p" type="submit">📅 ${esc(t('pcal.btn'))}</button><p class="small">${esc(t('pcal.note'))}</p></form>`;try{d.showModal()}catch(e){d.setAttribute('open','')}}
+async function savePlanIcs(time,nDays){if(!PLAN||!PLAN.days.length){toast2(t('plan.empty'));return}const days=PLAN.days.slice(0,nDays),dates=planDates(days.length),[hh,mm]=time.split(':').map(Number);
+  const p2=n=>String(n).padStart(2,'0'),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chronolog//'+lang.toUpperCase(),'CALSCALE:GREGORIAN'];
+  days.forEach((d,i)=>{const dt=dates[i],st=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),hh,mm),en=new Date(st.getTime()+Math.max(30,d.m)*60000);
+    const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+    const rows=[];for(const u of d.u){const nm=u.it.s&&u.it.g&&segNum(u.it)&&gTitle(u.it)?gTitle(u.it):title(u.it);const lab=u.s!==null?nm+' – '+(isNaN(u.s)?u.s:t('it.season',{n:u.s}))+' · '+t('plan.ep',{a:u.e}):nm;if(rows[rows.length-1]!==lab)rows.push(lab)}
+    const sum=rows.length>1?rows[0]+' '+t('pcal.more',{n:rows.length-1}):rows[0];
+    L.push('BEGIN:VEVENT','UID:chronolog-plan-'+frId+'-'+f(st)+'@chronolog','DTSTAMP:'+stamp,'DTSTART:'+f(st),'DTEND:'+f(en),icsFold('SUMMARY:'+icsEsc('🎬 '+sum)),icsFold('DESCRIPTION:'+icsEsc(rows.join('\n')+'\n\n'+SITE_URL)),'END:VEVENT')});
+  L.push('END:VCALENDAR');await saveFile('chronolog-plan-'+frId+'.ics',L.join('\r\n'),'text/calendar');toast2(t('pcal.done',{n:days.length}))}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pcal]'))openPlanCal();if(e.target.closest('[data-pcx]'))dlgClose($('pcDlg'))});
+document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.preventDefault();const tm=$('pcTime').value||'20:00';LS.set('chrono-pctime',tm);dlgClose($('pcDlg'));await savePlanIcs(tm,+$('pcDays').value||14)});
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
   $('boot').hidden=true;applyStatic();show();
@@ -1570,7 +1603,7 @@ async function start(){
 start();
 }
 // Als App installierbar: Service Worker nur auf der eigenen https-Seite (nicht auf claude.ai)
-if('serviceWorker' in navigator&&!window.claude&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

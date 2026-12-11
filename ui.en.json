@@ -150,7 +150,9 @@
   "play": "approx. {t} of play (main story)",
   "friends": "Your friends",
   "trailer": "Trailer",
-  "trailerL": "Watch trailer"
+  "trailerL": "Watch trailer",
+  "comm": "All users",
+  "before": "Previously"
  },
  "cr": {
   "0": "Not needed",
@@ -480,20 +482,7 @@
  "later": {
   "h": "Coming later",
   "p": "We're working on these. They'll arrive at some point – no date yet.",
-  "items": [
-   [
-    "Viewing plan in your calendar",
-    "Add your daily plan to Google, Outlook or Apple Calendar with one tap."
-   ],
-   [
-    "Search by character",
-    "Find every title with Loki, Nick Fury and more."
-   ],
-   [
-    "Short recaps",
-    "One spoiler-free line before each film: what should you remember?"
-   ]
-  ]
+  "items": []
  },
  "tour": {
   "askH": "Quick tour?",
@@ -620,7 +609,9 @@
   "pickHint": "Tap up to 3 badges to show them at the top of your profile.",
   "max": "You can show up to 3 badges. Remove one first.",
   "next": "Up next",
-  "streak": "{n} days in a row"
+  "streak": "{n} days in a row",
+  "fr1": "First friend",
+  "frN": "{n} friends"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -968,5 +959,39 @@
   "btn": "Change name",
   "done": "You are now {n}.",
   "noAdmin": "The admin account cannot change its name."
+ },
+ "err": {
+  "h": "Error log",
+  "p": "Crashes on users' devices (max. 5 per visit) – with device, page and time.",
+  "none": "No errors – all good.",
+  "clear": "Delete all",
+  "line": "line {n}"
+ },
+ "rep": {
+  "btn": "Report a mistake",
+  "login": "Sign in to report a mistake.",
+  "pre": "Mistake in “{t}” ({f}): "
+ },
+ "comm": {
+  "one": "1 rating",
+  "n": "{n} ratings"
+ },
+ "ast": {
+  "h": "Usage",
+  "wk": "active (7 days)",
+  "mo": "active (30 days)",
+  "watched": "Most watched",
+  "rated": "Best rated (2+ ratings)"
+ },
+ "pcal": {
+  "h": "Plan to calendar",
+  "p": "Every watch day becomes an event with that day's titles.",
+  "time": "Time",
+  "days": "How many watch days?",
+  "nDays": "next {n} watch days",
+  "btn": "Download calendar file",
+  "more": "+ {n} more",
+  "done": "{n} events created – open the file to add them to your calendar.",
+  "note": "Then open the file – your calendar (Google, Apple, Outlook) adds all events at once."
  }
 }
