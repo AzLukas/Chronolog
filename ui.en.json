@@ -333,7 +333,8 @@
   "noSeriesL": "Choose a series →",
   "errMany": "Too many attempts. Wait a moment and try again.",
   "details": "Stats and history",
-  "statBtn": "Stats"
+  "statBtn": "Stats",
+  "tester": "Tester"
  },
  "tagline": "Watch film franchises in the right order and tick them off",
  "navS": {
@@ -601,7 +602,9 @@
   "bannerMore": "Learn more",
   "bannerTill": "Shown up to and including {d}.",
   "bannerOver": "Expired on {d} – no longer shown.",
-  "bannerBad": "The link must start with https://."
+  "bannerBad": "The link must start with https://.",
+  "testers": "Testers",
+  "testersP": "Testers only see early-access universes (e.g. Middle-earth) – nothing else."
  },
  "badge": {
   "h": "Badges",

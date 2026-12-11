@@ -333,7 +333,8 @@
   "noSeriesL": "Reihe auswählen →",
   "errMany": "Zu viele Versuche. Warte kurz und versuch es dann noch einmal.",
   "details": "Statistik und Verlauf",
-  "statBtn": "Statistik"
+  "statBtn": "Statistik",
+  "tester": "Tester"
  },
  "tagline": "Filmreihen in der richtigen Reihenfolge schauen und abhaken",
  "navS": {
@@ -601,7 +602,9 @@
   "bannerMore": "Mehr erfahren",
   "bannerTill": "Wird bis einschließlich {d} angezeigt.",
   "bannerOver": "Abgelaufen am {d} – wird nicht mehr angezeigt.",
-  "bannerBad": "Der Link muss mit https:// beginnen."
+  "bannerBad": "Der Link muss mit https:// beginnen.",
+  "testers": "Tester",
+  "testersP": "Tester sehen nur die Early-Access-Reihen (z. B. Mittelerde) – sonst nichts Zusätzliches."
  },
  "badge": {
   "h": "Abzeichen",
