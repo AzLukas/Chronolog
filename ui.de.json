@@ -840,14 +840,19 @@
   "streakH": "Für Schau-Serien",
   "streakP": "Schalte sie frei, indem du mehrere Tage am Stück etwas abhakst. Dein Rekord: {n} Tage.",
   "from": "ab {n} Tagen",
-  "lockedT": "Noch gesperrt – schau an {n} Tagen am Stück, um es freizuschalten.",
+  "lockedT": "🔒 {t}: {n} Tage am Stück schauen",
   "st": {
    "flame": "Flamme",
    "lava": "Lava",
    "ice": "Eis",
    "diamond": "Diamant",
    "legend": "Legende"
-  }
+  },
+  "preset": "Vorgegebenes Bild",
+  "presetP": "Chronolog-Logo in vielen Farben und mehr",
+  "ownP": "Ein Foto von deinem Gerät",
+  "back": "Zurück",
+  "locked": "Gesperrt"
  },
  "ptab": {
   "series": "Reihen & Abzeichen",

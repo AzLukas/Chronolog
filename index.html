@@ -1474,15 +1474,18 @@ function avSvg(id){const col=AV_COL.find(x=>x[0]===id),stx=AV_ST.find(x=>x[0]===
   return `<svg class="avs" viewBox="0 0 64 64" aria-hidden="true">${defs}${bg}<g transform="translate(4.8 4.8) scale(1.7)"><rect x="2" y="7" width="28" height="18" rx="3" fill="rgba(0,0,0,.34)"/><rect x="5" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="12" y="10" width="5" height="12" rx="1" fill="#fff"/><rect x="19" y="10" width="5" height="12" rx="1" fill="#fff" opacity=".45"/><path d="M19.5 16.5l2.3 2.3 4.6-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>${stx?`<text x="32" y="60" font-size="15" text-anchor="middle">${stx[3]}</text>`:''}</svg>`}
 const avDefault=name=>AV_COL[avHash(String(name||'').toLowerCase())%AV_COL.length][0];
 function avInner(name,av){if(av&&av.startsWith('data:'))return `<img src="${av}" alt="">`;if(av&&av.startsWith('preset:'))return avSvg(av.slice(7));return avSvg(avDefault(name))}
-function openAvDlg(){const d=$('avDlg'),cur=myAv();const b=(id,lab)=>`<button type="button" class="avopt${cur==='preset:'+id?' on':''}" data-avp="${id}" aria-label="${esc(lab)}" title="${esc(lab)}"><span class="av">${avSvg(id)}</span>${lab&&AV_SP.some(x=>x[0]===id)?`<small>${esc(lab)}</small>`:''}</button>`;
-  d.innerHTML=`<div class="dhead"><h3>${esc(t('av.pickH'))}</h3><button type="button" class="dx" data-avx aria-label="${esc(t('dlg.close'))}">×</button></div>
-    <p class="vlab">${esc(t('av.colors'))}</p><div class="avgrid">${AV_COL.map(([id])=>b(id,t('av.c.'+id))).join('')}</div>
-    <p class="vlab">${esc(t('av.special'))}</p><div class="avgrid sp">${AV_SP.map(([id])=>b(id,t('av.s.'+id))).join('')}</div>
-    <p class="vlab">🔥 ${esc(t('av.streakH'))}</p><p class="small" style="margin:-4px 0 8px">${esc(t('av.streakP',{n:bestStreak()}))}</p><div class="avgrid sp">${AV_ST.map(([id,n])=>{const ok=avUnlocked(id),lab=t('av.st.'+id);return `<button type="button" class="avopt${cur==='preset:'+id?' on':''}${ok?'':' locked'}" data-avp="${id}" aria-label="${esc(lab+(ok?'':' – '+t('av.from',{n})))}" title="${esc(lab)}"><span class="av">${avSvg(id)}${ok?'':'<i class="lk" aria-hidden="true">🔒</i>'}</span><small>${esc(ok?lab:t('av.from',{n}))}</small></button>`}).join('')}</div>
-    <div class="row" style="margin:14px 0 0"><button type="button" class="btn p" id="avPick">📷 ${esc(t('av.own'))}</button>${cur?`<button type="button" class="btn" id="avDel">${esc(t('av.std'))}</button>`:''}</div>`;
-  try{d.showModal()}catch(e){d.setAttribute('open','')}}
+function openAvDlg(step){const d=$('avDlg'),cur=myAv();
+  const head=h=>`<div class="dhead"><h3>${esc(h)}</h3><button type="button" class="dx" data-avx aria-label="${esc(t('dlg.close'))}">×</button></div>`;
+  if(step!=='presets'){
+    d.innerHTML=`${head(t('av.pickH'))}<div class="avchoice"><button type="button" class="avch" id="avPick"><span aria-hidden="true">📷</span><b>${esc(t('av.own'))}</b><small>${esc(t('av.ownP'))}</small></button><button type="button" class="avch" data-avstep="presets"><span class="av">${avSvg('red')}</span><b>${esc(t('av.preset'))}</b><small>${esc(t('av.presetP'))}</small></button></div>${cur?`<div class="row" style="margin:12px 0 0"><button type="button" class="btn" id="avDel">${esc(t('av.std'))}</button></div>`:''}`}
+  else{const all=[...AV_COL.map(x=>x[0]),...AV_SP.map(x=>x[0]),...AV_ST.map(x=>x[0])];
+    const lab=id=>AV_ST.some(x=>x[0]===id)?t('av.st.'+id):AV_SP.some(x=>x[0]===id)?t('av.s.'+id):t('av.c.'+id);
+    d.innerHTML=`${head(t('av.preset'))}<div class="avgrid">${all.map(id=>{const ok=avUnlocked(id);return `<button type="button" class="avopt${cur==='preset:'+id?' on':''}${ok?'':' locked'}" data-avp="${id}" aria-label="${esc(ok?lab(id):t('av.locked'))}" title="${esc(ok?lab(id):t('av.locked'))}"><span class="av">${avSvg(id)}${ok?'':'<i class="lk" aria-hidden="true">🔒</i>'}</span></button>`}).join('')}</div>
+      <div class="row" style="margin:14px 0 0"><button type="button" class="btn" data-avstep="start">← ${esc(t('av.back'))}</button></div>`}
+  if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-avstep]');if(b)openAvDlg(b.dataset.avstep)});
 document.addEventListener('click',async e=>{if(e.target.closest('[data-avx]')){dlgClose($('avDlg'));return}
-  const p=e.target.closest('[data-avp]');if(p){if(!avUnlocked(p.dataset.avp)){const x=AV_ST.find(a=>a[0]===p.dataset.avp);toast2(t('av.lockedT',{n:x[1]}));return}dlgClose($('avDlg'));await avSave('preset:'+p.dataset.avp);return}
+  const p=e.target.closest('[data-avp]');if(p){if(!avUnlocked(p.dataset.avp)){const x=AV_ST.find(a=>a[0]===p.dataset.avp);toast2(t('av.lockedT',{n:x[1],t:t('av.st.'+x[0])}));return}dlgClose($('avDlg'));await avSave('preset:'+p.dataset.avp);return}
   if(e.target.closest('#avOpen'))openAvDlg();
   if(e.target.closest('#avDlg #avPick,#avDlg #avDel'))dlgClose($('avDlg'))},true);
 // ---- Countdown zum nächsten Start (Startseite) ----
