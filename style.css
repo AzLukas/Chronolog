@@ -846,3 +846,8 @@ dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
 .allbox li{grid-template-columns:minmax(120px,44%) 1fr 44px}.allbox li .lnk{text-decoration:none;font-size:15px;line-height:1.25}
 .pstats.big b{font-size:30px}.pstats.big .txt b{font-size:20px;line-height:1.2}.pstats.big span{margin-top:2px}
 .pstats.big>div{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;height:auto}.pstats.big{align-items:start;row-gap:18px}
+
+/* 1.0.3: Abzeichen einklappen */
+.bmorebtn{display:block;margin:10px auto 0;font-weight:600}
+.bmore[hidden]{display:none}
+.bmore .badges{margin-top:8px}
