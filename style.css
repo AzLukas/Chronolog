@@ -806,3 +806,11 @@ h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
 .lnkrow .cplink{display:inline-flex;width:auto}
 
 dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
+/* ===== Version 1.0 ===== */
+.vert{color:var(--mut);font-size:13px;margin-left:10px}
+.newl,.intro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.newl li,.intro li{display:flex;gap:12px;align-items:flex-start}.newl li>span,.intro li>span{font-size:24px;line-height:1.2}
+.newl b,.intro b{display:block}.newl small,.intro small{color:var(--mut);font-size:14px;line-height:1.4}
+.intro{position:relative;max-width:560px;margin:16px 0 0;padding:16px 44px 16px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--hdi)}
+.intro small{color:rgba(255,255,255,.7)}.intro .dx{position:absolute;top:8px;right:8px}
+.intro .dx{background:rgba(255,255,255,.12);color:var(--hdi)}

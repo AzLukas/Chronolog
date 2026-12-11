@@ -993,5 +993,71 @@
   "more": "+ {n} more",
   "done": "{n} events created – open the file to add them to your calendar.",
   "note": "Then open the file – your calendar (Google, Apple, Outlook) adds all events at once."
+ },
+ "ver": {
+  "v": "Version {v}",
+  "pre": "Version {v} (preview)"
+ },
+ "new": {
+  "h": "New in Chronolog {v}",
+  "p": "Thanks for being here! This is what changed since your last visit:",
+  "ok": "Let’s go",
+  "items": [
+   [
+    "🧙",
+    "Two new universes",
+    "Middle-earth and Wizarding World – in story order."
+   ],
+   [
+    "👥",
+    "Friends",
+    "Requests, invite link, leaderboard and what your friends watched recently."
+   ],
+   [
+    "🔎",
+    "Search everywhere",
+    "Titles and characters in all universes – “Bucky” finds every film with him."
+   ],
+   [
+    "🔖",
+    "Watchlist, notes and trailers",
+    "In every title’s info – plus “Previously” before key films."
+   ],
+   [
+    "📅",
+    "Plan to calendar",
+    "Your watch plan as events for Google, Apple or Outlook."
+   ],
+   [
+    "🎨",
+    "Profile pictures and ranks",
+    "The Chronolog logo in many colours, Pride and Trans – or your own photo."
+   ]
+  ]
+ },
+ "intro": {
+  "items": [
+   [
+    "✅",
+    "Tick off in the right order",
+    "Films, series and single episodes – in story or release order."
+   ],
+   [
+    "🍿",
+    "Credit-scene hints",
+    "You always know whether to stay after the film."
+   ],
+   [
+    "📅",
+    "Your watch plan",
+    "Tell us how much time you have – Chronolog plans what to watch when."
+   ]
+  ]
+ },
+ "bak": {
+  "h": "Backup",
+  "p": "Downloads accounts, progress, votes, suggestions, ratings, settings and the error log as a file. Do it now and then – Firebase does not back up automatically on the free plan.",
+  "btn": "Back up database",
+  "done": "Backup saved ({n} entries)."
  }
 }

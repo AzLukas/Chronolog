@@ -34,6 +34,10 @@ for (const m of html.matchAll(/\{id:'([a-z]+)',live:/g)) {
   const id = m[1];
   for (const f of [`${id}.json`, `${id}.de.json`]) if (!json[f]) bad(f, `fehlt (Reihe ${id})`);
 }
+// 5) Versionsangabe vorhanden und lesbar
+{ const m = html.match(/const VERSION='(\d+\.\d+)',PATCH=(\d+),VERSION_PRE=(true|false);/);
+  if (!m) bad('index.html', "Zeile const VERSION='x.y',PATCH=n,VERSION_PRE=… fehlt oder hat ein anderes Format");
+  else ok(`Version ${m[1]}${+m[2] ? '.' + m[2] : ''}${m[3] === 'true' ? ' (Vorschau)' : ''}`); }
 // 5) firebase-config.js setzt eine Konfiguration
 try { const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, 'firebase-config.js'), 'utf8'), ctx); if (!ctx.window.FIREBASE_CONFIG || !ctx.window.FIREBASE_CONFIG.projectId) bad('firebase-config.js', 'FIREBASE_CONFIG ohne projectId'); else ok('firebase-config.js (' + ctx.window.FIREBASE_CONFIG.projectId + ')'); } catch (e) { bad('firebase-config.js', e.message); }
 

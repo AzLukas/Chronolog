@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronolog</title>
-<meta name="claude:search" content="Chronolog is a checklist site for watching film franchises in order, such as the Marvel Cinematic Universe and Star Wars. People tick off films, series and single episodes in chronological or release order, see runtimes and credit-scene spoiler hints, and get a daily watch plan for the weekdays they choose. With a profile they can compare progress with friends. German, English and Spanish.">
-<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Filmreihen in der richtigen Reihenfolge schauen und abhaken – Marvel, Star Wars, Mittelerde und Wizarding World. Mit Abspann-Hinweisen, Schauplan und Freunden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chronolog">
+<meta property="og:title" content="Chronolog – Filmreihen in der richtigen Reihenfolge">
+<meta property="og:description" content="Marvel, Star Wars, Mittelerde und Wizarding World chronologisch abhaken – mit Abspann-Hinweisen, Schauplan und Freunden.">
+<meta property="og:url" content="https://azlukas.github.io/Chronolog/">
+<meta property="og:image" content="https://azlukas.github.io/Chronolog/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Als App installierbar (nur GitHub-Version) -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141416">
@@ -46,6 +54,7 @@
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
     <div id="contBox"></div>
+    <div id="introBox"></div>
     <div id="cdBox"></div>
     <div class="hsearch"><input id="hSearch" type="search" autocomplete="off" data-i-ph="search.ph" aria-label="Suche"><ul id="hRes" class="hres" hidden></ul></div>
     <h2 class="h3s frsh2" data-i="home.allH"></h2>
@@ -171,7 +180,7 @@
   </div></div>
 </section>
 <footer class="sitefoot"><div class="wrap">
-  <div class="fl"><b>Chronolog</b><span id="asOf"></span></div>
+  <div class="fl"><b>Chronolog</b><span id="asOf"></span><span id="verT" class="vert"></span></div>
   <p data-i="foot.fan"></p>
   <details><summary data-i="foot.privH"></summary><div id="privB"><p data-i="foot.priv"></p></div></details>
   <details id="impD" hidden><summary data-i="imp.h"></summary><div id="impB"></div></details>
@@ -196,6 +205,7 @@
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
 <dialog id="avDlg" class="onb avdlg"></dialog>
 <dialog id="pcDlg" class="onb pwdlg"></dialog>
+<dialog id="newDlg" class="onb newdlg"></dialog>
 <dialog id="stDlg" class="onb fpdlg stdlg"></dialog>
 <input type="file" id="avFile" accept="image/*" hidden>
 <dialog id="calDlg" class="onb cald"><h3 data-i="cal.h"></h3><p class="small" id="calP" style="margin:0 0 12px"></p><div class="calopts" id="calOpts"></div><p class="small" data-i="cal.note" style="margin:12px 0 0"></p><div class="row" style="margin:12px 0 0"><button class="btn" id="calClose" data-i="dlg.close"></button></div></dialog>
@@ -212,7 +222,7 @@
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
 // live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, Admins, Moderatoren und Tester können sie öffnen (Testphase)
-const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'},{id:'hp',live:'admin',c:'#5a3e8c'}];
+const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'},{id:'hp',live:1,c:'#5a3e8c'}];
 const ADMINS=['admin'];
 const IDEAS=[['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
 // Gepflegt werden nur de/en/es; fr/pt/it erscheinen im Menü als „bald verfügbar“ (Dateien bleiben liegen)
@@ -331,6 +341,7 @@ async function loadAll(){
 function applyStatic(){
   document.documentElement.lang=lang;
   document.title='Chronolog – '+(page==='home'||page==='profil'||page==='freunde'?t('tagline'):dl('title'));
+  {const v=$('verT');if(v)v.textContent=t(VERSION_PRE?'ver.pre':'ver.v',{v:verText()})}
   $('asOf').textContent=D.updated?t('foot.asOf',{date:new Date(D.updated+'T12:00:00').toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})}):'';
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $('q').placeholder=t('f.search');$('q').setAttribute('aria-label',t('f.search'));
@@ -539,7 +550,7 @@ function renderHome(){
   const irow=([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<li class="idea1" style="--c:${c}"><span class="it1"><b>${esc(t('home.fr.'+id+'.t'))}</b><small>${esc(t('home.fr.'+id+'.d'))}</small></span>${VOTES&&n?`<em>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</em>`:''}<button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}" aria-label="${esc(t(on?'vote.voted':'vote.btn')+': '+t('home.fr.'+id+'.t'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>${esc(t(on?'vote.voted':'vote.btn'))}</span></button></li>`};
   const wasOpen=!!document.querySelector('#ideas details[open]');
   $('ideas').innerHTML=`<ul class="ideal">${idl.slice(0,3).map(irow).join('')}</ul><details class="more"${wasOpen?' open':''}><summary>${esc(t('vote.all',{n:idl.length-3}))}</summary><ul class="ideal">${idl.slice(3).map(irow).join('')}</ul></details>`;
-  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
+  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();renderIntro();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
   {const act=getActive();let want=null;
    if(act){if(act!==frId)want=act}
    else if(!S.size){const other=liveFr().find(f=>f.id!==frId&&LS.get(f.id+'-check-v1'+(PROF?'@'+PROF.lower:''),[]).length);if(other)want=other.id}
@@ -1123,6 +1134,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
         <label><span>${esc(t('adm.bannerLink'))}</span><input id="bnLink" type="url" placeholder="https://…" value="${esc(BANNER&&BANNER.on&&BANNER.link||'')}"></label>
         <label><span>${esc(t('adm.bannerUntil'))}</span><input id="bnUntil" type="date" min="${today()}" value="${esc(BANNER&&BANNER.on&&BANNER.until||'')}"></label>
         <button class="btn p" type="submit">${esc(t('adm.bannerOn'))}</button></form>${BANNER&&BANNER.on&&BANNER.until?`<p class="small" style="margin:4px 0 0">${esc(t(today()>BANNER.until?'adm.bannerOver':'adm.bannerTill',{d:fmtDay(BANNER.until)}))}</p>`:''}${BANNER&&BANNER.on?`<div class="row" style="margin:6px 0 0"><button class="btn" data-adm="bannerOff">${esc(t('adm.bannerOff'))}</button></div>`:''}
+      <h4>${esc(t('bak.h'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('bak.p'))}</p><div class="row" style="margin:0 0 6px"><button class="btn" data-adm="backup">💾 ${esc(t('bak.btn'))}</button></div>
       ${await recapAdminHtml()}
       <h4>${esc(t('adm.mods'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.modsP'))}</p><div class="chipl">${(ROLES.mods||[]).map(m=>`<span class="modc">${esc(m)} <button data-adm="modDel" data-id="${esc(m)}" aria-label="${esc(t('adm.del'))}">×</button></span>`).join('')||`<span class="small">${esc(t('adm.none'))}</span>`}</div>
       <form class="fbform row1" id="modForm"><input id="modName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
@@ -1145,6 +1157,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]
   else if(a==='delthr'){open(t('adm.delT'),t('adm.delThrP'),[[t('adm.del'),async()=>{await DB.collection('feedback').doc(id).delete();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}
   else if(a==='bannerOff'){BANNER={...(BANNER||{}),on:false};await DB.collection('config').doc('banner').set(BANNER);showBanner();renderAdmin()}
   else if(a==='modDel'){ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
+  else if(a==='backup'&&isAdmin()){b.disabled=true;await dbExport();b.disabled=false}
   else if(a==='errClear'&&isAdmin()){try{for(const d of (await DB.collection('errors').get()).docs)await d.ref.delete()}catch(x){}renderAdmin()}
   else if(a==='testDel'&&isAdmin()){ROLES.testers=(ROLES.testers||[]).filter(m=>m!==id);await saveRoles();renderAdmin()}
   else if(a==='userDel'){open(t('adm.delT'),t('adm.delUserP',{n:id}),[[t('adm.del'),async()=>{try{const u=await DB.collection('users').doc(id).get(),vid=u.exists?u.data().vid:null;const fb=(await DB.collection('feedback').get()).docs.filter(d=>d.data().lower===id||(vid&&d.id==='f_'+vid));for(const d of fb)await DB.collection('feedback').doc(d.id).delete();if(vid){await DB.collection('votes').doc('v_'+vid).delete().catch(()=>{});for(const d of (await DB.collection('progress').get()).docs)if(d.data().vid===vid)await DB.collection('progress').doc(d.id).delete();await DB.collection('ratings').doc(vid).delete().catch(()=>{})}}catch(x){}await DB.collection('shared').doc(id).delete().catch(()=>{});await DB.collection('users').doc(id).delete();ROLES.mods=(ROLES.mods||[]).filter(m=>m!==id);await saveRoles();close();renderAdmin()},1],[t('dlg.cancel'),close]],null)}}
@@ -1596,9 +1609,33 @@ async function savePlanIcs(time,nDays){if(!PLAN||!PLAN.days.length){toast2(t('pl
   L.push('END:VCALENDAR');await saveFile('chronolog-plan-'+frId+'.ics',L.join('\r\n'),'text/calendar');toast2(t('pcal.done',{n:days.length}))}
 document.addEventListener('click',e=>{if(e.target.closest('[data-pcal]'))openPlanCal();if(e.target.closest('[data-pcx]'))dlgClose($('pcDlg'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.preventDefault();const tm=$('pcTime').value||'20:00';LS.set('chrono-pctime',tm);dlgClose($('pcDlg'));await savePlanIcs(tm,+$('pcDays').value||14)});
+// ======== Version 1.0 ========
+// Versionen (siehe README → „Versionen“):
+// VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
+// VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
+const VERSION='1.0',PATCH=0,VERSION_PRE=false;
+const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
+function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
+  // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
+  const old=LS.get('chrono-tour',null)!==null||liveFr().some(f=>{try{return Object.keys(localStorage).some(k=>k.startsWith(f.id+'-check')&&(LS.get(k,[])||[]).length)}catch(e){return false}});
+  LS.set('chrono-ver',VERSION);if(!old)return;
+  const d=$('newDlg'),items=t('new.items')||[];
+  d.innerHTML=`<div class="dhead"><h3>${esc(t('new.h',{v:VERSION}))}</h3><button type="button" class="dx" data-newx aria-label="${esc(t('dlg.close'))}">×</button></div><p class="small" style="margin:0 0 12px">${esc(t('new.p'))}</p><ul class="newl">${items.map(([ic,h,p])=>`<li><span aria-hidden="true">${esc(ic)}</span><div><b>${esc(h)}</b><small>${esc(p)}</small></div></li>`).join('')}</ul><div class="row" style="margin:14px 0 0"><button type="button" class="btn p" data-newx>${esc(t('new.ok'))}</button></div>`;
+  try{d.showModal()}catch(e){d.setAttribute('open','')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-newx]'))dlgClose($('newDlg'))});
+// ---- Startseite: kurze Erklärung für neue Besucher (ohne Profil und ohne Häkchen) ----
+function renderIntro(){const el=$('introBox');if(!el)return;const fresh=!PROF&&!liveFr().some(f=>FRS[f.id]&&FRS[f.id].st.size)&&!LS.get('chrono-intro-x',false);
+  if(!fresh){el.innerHTML='';return}
+  el.innerHTML=`<div class="intro"><button type="button" class="dx sm" data-introx aria-label="${esc(t('dlg.close'))}">×</button><ul>${(t('intro.items')||[]).map(([ic,h,p])=>`<li><span aria-hidden="true">${esc(ic)}</span><div><b>${esc(h)}</b><small>${esc(p)}</small></div></li>`).join('')}</ul></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-introx]')){LS.set('chrono-intro-x',true);renderIntro()}});
+// ---- Admin: Sicherung der Datenbank als JSON-Datei ----
+async function dbExport(){const out={app:'Chronolog',version:VERSION,date:new Date().toISOString(),collections:{}};let n=0;
+  for(const c of ['users','progress','votes','feedback','ratings','config','errors']){try{const docs=(await DB.collection(c).get()).docs;out.collections[c]=Object.fromEntries(docs.map(d=>[d.id,d.data()]));n+=docs.length}catch(e){out.collections[c]={_error:String(e&&e.code||e)}}}
+  await saveFile('chronolog-sicherung-'+today()+'.json',JSON.stringify(out,null,1),'application/json');toast2(t('bak.done',{n}))}
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
   $('boot').hidden=true;applyStatic();show();
+  whatsNew();
   if(!LS.get('chrono-tour',null)&&!start.asked){start.asked=1;setTimeout(()=>{try{$('tourAsk').showModal()}catch(e){$('tourAsk').setAttribute('open','')}},500)}
   if(!start.cloud){start.cloud=1;initCloud();setTimeout(notifSync,1500)}
 }
