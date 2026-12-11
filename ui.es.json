@@ -6,7 +6,8 @@
   "start": "Resumen",
   "list": "Lista",
   "infos": "Datos útiles",
-  "profile": "Perfil"
+  "profile": "Perfil",
+  "friends": "Amigos"
  },
  "st": {
   "titles": "títulos completos",
@@ -182,7 +183,7 @@
  },
  "foot": {
   "reset": "Restablecer todo",
-  "fan": "Proyecto de fans no oficial, sin relación con Marvel, Disney ni Lucasfilm. Todos los títulos y marcas pertenecen a sus respectivos propietarios.",
+  "fan": "Proyecto de fans no oficial, sin relación con Marvel, Disney, Lucasfilm, Warner Bros. ni Amazon. Todos los títulos y marcas pertenecen a sus respectivos propietarios.",
   "privH": "Privacidad",
   "priv": "Sin perfil, tu progreso solo se guarda en tu navegador. Con perfil, se guardan en esta página tu usuario, un valor de comprobación de tu contraseña (no la contraseña) y tus marcas. Esta página no muestra anuncios ni usa rastreadores; claude.ai, la plataforma donde está, tiene sus propias normas de privacidad. No uses una contraseña que uses en otro sitio. Puedes borrar tu perfil cuando quieras.",
   "asOf": "Datos a fecha de {date}"
@@ -201,7 +202,7 @@
   "live": "Disponible",
   "soon": "Próximamente",
   "open": "Abrir",
-  "ideasH": "Lo que viene",
+  "ideasH": "¿Qué saga debería venir después?",
   "ideasP": "Estas sagas se irán añadiendo poco a poco.",
   "back": "Todas las sagas",
   "fr": {
@@ -219,7 +220,7 @@
    },
    "lotr": {
     "t": "Tierra Media",
-    "d": "El Señor de los Anillos, El Hobbit y Los Anillos de Poder."
+    "d": "Los Anillos de Poder, El hobbit y El Señor de los Anillos, en orden cronológico."
    },
    "dc": {
     "t": "Universo DC",
@@ -255,7 +256,8 @@
   "test": "Prueba · solo admin",
   "new": "Nuevo: {t}",
   "allH": "Todas las sagas",
-  "size": "{n} títulos · aprox. {h}"
+  "size": "{n} títulos · aprox. {h}",
+  "admPrev": "Vista previa admin"
  },
  "plan": {
   "h": "Tu plan",
@@ -329,7 +331,8 @@
   "noSeries": "Tus sagas aparecerán aquí en cuanto marques tu primer título.",
   "noSeriesL": "Elegir una saga →",
   "errMany": "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
-  "details": "Estadísticas e historial"
+  "details": "Estadísticas e historial",
+  "statBtn": "Estadísticas"
  },
  "tagline": "Ve sagas de películas en el orden correcto y márcalas",
  "navS": {
@@ -606,7 +609,8 @@
   "none": "Aún ninguna. ¡Marca tu primer título!",
   "open": "Por conseguir: {n}",
   "pickHint": "Toca hasta 3 insignias para mostrarlas arriba en tu perfil.",
-  "max": "Puedes mostrar como máximo 3 insignias. Quita una primero."
+  "max": "Puedes mostrar como máximo 3 insignias. Quita una primero.",
+  "next": "Lo próximo"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -720,7 +724,9 @@
   "rmT": "¿Dejar de ser amigo de {n}?",
   "rmP": "Ya no os veréis mutuamente. Podéis enviaros una nueva solicitud cuando queráis.",
   "noUser": "No existe ninguna cuenta «{n}». Revisa el nombre de usuario.",
-  "reLogin": "Cierra sesión, vuelve a entrar y prueba otra vez."
+  "reLogin": "Cierra sesión, vuelve a entrar y prueba otra vez.",
+  "addH": "Añadir amigo",
+  "toLogin": "Iniciar sesión"
  },
  "recap": {
   "h": "Tu {y}",
@@ -786,5 +792,12 @@
   "removed": "Foto de perfil quitada.",
   "fail": "No se pudo guardar la imagen.",
   "type": "Elige una imagen."
+ },
+ "ptab": {
+  "series": "Sagas e insignias",
+  "acc": "Cuenta",
+  "chat": "Sugerencias",
+  "admin": "Admin",
+  "mod": "Moderación"
  }
 }

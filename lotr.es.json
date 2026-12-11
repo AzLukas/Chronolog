@@ -1,0 +1,154 @@
+{
+ "name": "Tierra Media",
+ "title": "Cronología de la Tierra Media para marcar",
+ "intro": "Todas las películas y series de la Tierra Media en orden cronológico: desde la Segunda Edad con Los Anillos de Poder, pasando por Rohan y El hobbit, hasta la Guerra del Anillo. Con episodios sueltos para marcar (diciembre de 2026).",
+ "variants": {
+  "films": {
+   "t": "Solo las películas",
+   "d": "{n} películas: El hobbit, El Señor de los Anillos y La guerra de los Rohirrim"
+  },
+  "official": {
+   "t": "Películas + Los Anillos de Poder",
+   "d": "Los {n} títulos, con la serie ambientada en la Segunda Edad"
+  },
+  "all": {
+   "t": "Todo, con los clásicos animados",
+   "d": "Además las películas animadas de 1977, 1978 y 1980: {n} títulos"
+  }
+ },
+ "soon": {
+  "gollum": {
+   "t": "El Señor de los Anillos: La caza de Gollum"
+  }
+ },
+ "sp": {},
+ "faq": [
+  [
+   "¿Qué significan S. E. y T. E.?",
+   "S. E. es la Segunda Edad y T. E. la Tercera Edad. Tolkien empieza a contar los años de nuevo en cada edad. Los Anillos de Poder transcurre miles de años antes de El hobbit."
+  ],
+  [
+   "¿Orden cronológico o de estreno?",
+   "Si es tu primera vez en la Tierra Media, empieza por La Comunidad del Anillo (orden de estreno). El orden cronológico funciona mejor si ya conoces las películas de El Señor de los Anillos."
+  ],
+  [
+   "¿Versión de cine o extendida?",
+   "Las duraciones son de las versiones de cine. Las versiones extendidas duran bastante más: casi 4 horas cada una de El Señor de los Anillos y entre 15 y 25 minutos más cada película de El hobbit."
+  ],
+  [
+   "¿Y La caza de Gollum?",
+   "La película transcurre poco antes y durante La Comunidad del Anillo. Se estrena en diciembre de 2027 y entonces se añadirá a la lista. Otra película, Shadow of the Past, está anunciada pero aún no tiene fecha."
+  ],
+  [
+   "¿Hay escenas después de los créditos?",
+   "No. Ni las películas ni Los Anillos de Poder tienen escenas después de los créditos."
+  ]
+ ],
+ "eras": {
+  "zweites": {
+   "t": "La Segunda Edad",
+   "p": "Sauron regresa, se forjan los Anillos de Poder y Númenor está en la cima de su poder.",
+   "y": "S. E."
+  },
+  "vorkrieg": {
+   "t": "Antes de la Guerra del Anillo",
+   "p": "Rohan lucha por sobrevivir y Bilbo parte hacia la Montaña Solitaria… donde encuentra un anillo.",
+   "y": "T. E. 2758–2941"
+  },
+  "ringkrieg": {
+   "t": "La Guerra del Anillo",
+   "p": "Frodo y la Comunidad parten para destruir el Anillo Único en el Monte del Destino.",
+   "y": "T. E. 3001–3021"
+  }
+ },
+ "items": {
+  "rop": {
+   "t": "Los Anillos de Poder (Temporadas 1–3)",
+   "d": "Miles de años antes de El hobbit: Galadriel persigue al desaparecido Sauron mientras elfos, enanos y hombres forjan los Anillos de Poder.",
+   "m": "Galadriel, Elrond, Sauron/Annatar, Celebrimbor, Durin IV, Isildur, el Extraño",
+   "w": "Muestra cómo se crearon los anillos y quién es Sauron. No hace falta para las películas, pero es la única historia de la Segunda Edad.",
+   "c": "No hay escenas después de los créditos.",
+   "y": "S. E."
+  },
+  "rohirrim": {
+   "t": "El Señor de los Anillos: La guerra de los Rohirrim",
+   "d": "Película de anime sobre Helm Mano de Hierro, el legendario rey de Rohan, y su hija Héra en la guerra contra los dunlendinos.",
+   "m": "Helm Mano de Hierro, Héra, Wulf, Fréaláf",
+   "w": "Explica de dónde viene el nombre del Abismo de Helm. Es independiente y no hace falta para las demás películas.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 2758–2759"
+  },
+  "hob1": {
+   "t": "El hobbit: Un viaje inesperado",
+   "d": "Gandalf convence al hobbit Bilbo Bolsón de unirse a trece enanos para recuperar la Montaña Solitaria del dragón Smaug.",
+   "m": "Bilbo Bolsón, Gandalf, Thorin Escudo de Roble, Gollum",
+   "w": "Aquí encuentra Bilbo el Anillo Único.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 2941"
+  },
+  "hob2": {
+   "t": "El hobbit: La desolación de Smaug",
+   "d": "El viaje pasa por el Bosque Negro y la Ciudad del Lago hasta la Montaña Solitaria, donde Smaug duerme sobre su tesoro.",
+   "m": "Bilbo Bolsón, Thorin Escudo de Roble, Legolas, Tauriel, Bardo, Smaug",
+   "w": "Gandalf descubre una antigua amenaza.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 2941"
+  },
+  "hob3": {
+   "t": "El hobbit: La batalla de los cinco ejércitos",
+   "d": "Smaug ataca la Ciudad del Lago y estalla una guerra entre enanos, elfos, hombres y orcos por el tesoro de la montaña.",
+   "m": "Bilbo Bolsón, Thorin Escudo de Roble, Bardo, Thranduil, Azog",
+   "w": "Cierra la historia de Bilbo y lleva directamente a La Comunidad del Anillo.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 2941"
+  },
+  "hob77": {
+   "t": "El hobbit (película animada, 1977)",
+   "d": "Toda la historia de El hobbit en una breve película animada para televisión.",
+   "m": "Bilbo Bolsón, Gandalf, Thorin, Gollum, Smaug",
+   "w": "Adaptación propia, no forma parte de las películas de Peter Jackson. Solo para fans y coleccionistas.",
+   "c": "No hay escena después de los créditos.",
+   "y": ""
+  },
+  "fotr": {
+   "t": "El Señor de los Anillos: La Comunidad del Anillo",
+   "d": "Frodo hereda el anillo de Bilbo. Gandalf descubre que es el Anillo Único y nueve compañeros parten hacia Mordor.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
+   "w": "Empieza la Guerra del Anillo. La película más importante de la saga.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 3001–3019"
+  },
+  "ttt": {
+   "t": "El Señor de los Anillos: Las dos torres",
+   "d": "La Comunidad se ha separado: Frodo y Sam siguen a Gollum hacia Mordor mientras los demás luchan por Rohan.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
+   "w": "La batalla del Abismo de Helm.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 3019"
+  },
+  "lotr78": {
+   "t": "El Señor de los Anillos (película animada, 1978)",
+   "d": "La versión animada de Ralph Bakshi cuenta La Comunidad del Anillo y la primera mitad de Las dos torres.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum, Saruman",
+   "w": "Adaptación propia que termina a mitad de la historia. Solo para fans y coleccionistas.",
+   "c": "No hay escena después de los créditos.",
+   "y": ""
+  },
+  "rotk": {
+   "t": "El Señor de los Anillos: El retorno del Rey",
+   "d": "Gondor debe resistir al ejército de Sauron mientras Frodo y Sam llegan al Monte del Destino.",
+   "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
+   "w": "El gran final. Ganó 11 Óscar, entre ellos el de Mejor película.",
+   "c": "No hay escena después de los créditos.",
+   "y": "T. E. 3019–3021"
+  },
+  "rotk80": {
+   "t": "El retorno del Rey (película animada, 1980)",
+   "d": "Película animada para televisión que termina la historia después de la película de 1978.",
+   "m": "Frodo, Sam, Gandalf, Aragorn, Gollum",
+   "w": "Adaptación propia, no forma parte de las películas de Peter Jackson. Solo para fans y coleccionistas.",
+   "c": "No hay escena después de los créditos.",
+   "y": ""
+  }
+ }
+}

@@ -32,6 +32,7 @@
     <button class="langbtn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9z"/></svg><span id="langCur"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <ul class="langmenu" id="langMenu" role="listbox" tabindex="-1" hidden></ul>
   </div>
+  <a class="frl" href="#freunde" id="frLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.9-3.3 3.4-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16.5 14.6c2.6.1 4.3 1.6 5 4.4"/></svg><span data-i="nav.friends"></span></a>
   <a class="profl" href="#profil" id="profLink"><span class="av anon" id="avSmall"></span><span data-i="nav.profile"></span></a></div>
 </div></div>
 <div class="banner" id="banner" hidden><div class="wrap"><span><span id="bannerT"></span> <a id="bannerL" target="_blank" rel="noopener noreferrer" hidden></a></span><button type="button" id="bannerX" aria-label="close">×</button></div></div>
@@ -43,8 +44,8 @@
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
     <div id="contBox"></div>
-    <h2 class="h3s frsh" data-i="home.allH"></h2>
-    <div class="frs" id="frCards"></div>
+    <h2 class="h3s frsh2" data-i="home.allH"></h2>
+    <div class="frov" id="frCards"></div>
   </div></div>
   <div class="band sec"><div class="wrap">
     <h2 class="h3s" data-i="home.ideasH"></h2>
@@ -125,12 +126,16 @@
   <div class="band sec" style="padding-top:0"><div class="wrap"><div class="box later"><h3 data-i="later.h"></h3><p class="small" data-i="later.p" style="margin:0 0 10px"></p><ul id="later"></ul></div></div></div>
 </section>
 
+<section id="v-freunde" hidden>
+  <header class="band ehead"><div class="wrap"><h1 data-i="soc.h"></h1><p data-i="soc.p"></p></div></header>
+  <div class="band sec"><div class="wrap"><div id="pSoc"></div></div></div>
+</section>
+
 <section id="v-profil" hidden>
   <header class="band ehead"><div class="wrap">
     <div class="phead"><span class="av anon" id="avBig"></span><div><h1 id="pName"></h1><div class="row avbtns" id="avBtns"></div></div></div>
     <div class="pins" id="pPins"></div>
     <p class="sync" id="pSync"><i></i><span></span></p>
-    <div class="row" id="pActs" style="margin-top:14px"></div>
   </div></header>
   <div class="band sec" id="pAuth"><div class="wrap"><div class="box authbox">
     <div class="seg authseg" role="tablist"><button type="button" role="tab" data-auth="login" data-i="prof.tabLogin"></button><button type="button" role="tab" data-auth="create" data-i="prof.tabCreate"></button></div>
@@ -151,14 +156,11 @@
       <p class="small swap"><span data-i="prof.hasAcc"></span> <button type="button" class="lnk" data-auth="login" data-i="prof.tabLogin"></button></p></form>
   </div></div></div>
   <div class="band sec"><div class="wrap">
-    <div id="pBdg"></div>
-    <h2 data-i="prof.series"></h2>
-    <div id="pFrs" style="display:grid;gap:16px"></div>
-    <div id="pMail"></div>
-    <div id="pSoc"></div>
-    <div id="pNotif"></div>
-    <div id="pFb"></div>
-    <div id="pAdmin"></div>
+    <div class="ptabs" id="pTabs" role="tablist" hidden></div>
+    <div class="ppan" data-pp="series"><div id="pBdg"></div><h2 data-i="prof.series"></h2><div id="pFrs" style="display:grid;gap:16px"></div></div>
+    <div class="ppan" data-pp="acc" hidden><div class="box socbox"><h3 class="ph" data-i="ptab.acc"></h3><div class="row" id="pActs" style="margin:12px 0 0"></div></div><div id="pMail"></div><div id="pNotif"></div></div>
+    <div class="ppan" data-pp="chat" hidden><div id="pFb"></div></div>
+    <div class="ppan" data-pp="admin" hidden><div id="pAdmin"></div></div>
 
   </div></div>
 </section>
@@ -183,6 +185,7 @@
   <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
+<dialog id="stDlg" class="onb fpdlg stdlg"></dialog>
 <input type="file" id="avFile" accept="image/*" hidden>
 <dialog id="calDlg" class="onb cald"><h3 data-i="cal.h"></h3><p class="small" id="calP" style="margin:0 0 12px"></p><div class="calopts" id="calOpts"></div><p class="small" data-i="cal.note" style="margin:12px 0 0"></p><div class="row" style="margin:12px 0 0"><button class="btn" id="calClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="tourAsk" class="onb tourask"><h3 data-i="tour.askH"></h3><p data-i="tour.askP" style="margin:0 0 16px"></p><div class="row" style="margin:0"><button class="btn p" id="tourYes" data-i="tour.yes"></button><button class="btn" id="tourNo" data-i="tour.no"></button></div></dialog>
@@ -197,10 +200,10 @@
 <script>
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
-// live:1 = für alle sichtbar, live:'admin' = nur für Admin-Konten (Testphase)
-const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'}];
+// live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, nur Admin-Konten können sie öffnen (Testphase)
+const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:'admin',c:'#4a6a2a'}];
 const ADMINS=['admin'];
-const IDEAS=[['hp','#5a3e8c'],['lotr','#5b6b2f'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
+const IDEAS=[['hp','#5a3e8c'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
 // Gepflegt werden nur de/en/es; fr/pt/it erscheinen im Menü als „bald verfügbar“ (Dateien bleiben liegen)
 const LANGS=['de','en','es'],LANGS_SOON=['fr','pt','it'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -307,7 +310,7 @@ async function loadAll(){
 }
 function applyStatic(){
   document.documentElement.lang=lang;
-  document.title='Chronolog – '+(page==='home'||page==='profil'?t('tagline'):dl('title'));
+  document.title='Chronolog – '+(page==='home'||page==='profil'||page==='freunde'?t('tagline'):dl('title'));
   $('asOf').textContent=D.updated?t('foot.asOf',{date:new Date(D.updated+'T12:00:00').toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})}):'';
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $('q').placeholder=t('f.search');$('q').setAttribute('aria-label',t('f.search'));
@@ -499,11 +502,14 @@ async function frStats(){
   }catch(e){}}
 }
 function renderHome(){
-  $('frCards').innerHTML=FRANCHISES.map(f=>{const tt=t('home.fr.'+f.id+'.t'),d=t('home.fr.'+f.id+'.d');
-    if(!isLive(f))return `<div class="frc soon" style="--c:${f.c}"><div class="art"></div><span class="badge">${esc(t('home.soon'))}</span><div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p><div class="ft"><b>${esc(t('home.soon'))}</b></div></div></div>`;
-    const st=FRS[f.id];
-    const info=st&&st.st.size?`<div class="pg"><i style="width:${st.p}%"></i></div><p>${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</p>`:st?`<p class="frn">${esc(t('home.size',{n:st.b,h:fmtH(st.lm)}))}</p>`:'';
-    return `<button class="frc" data-fr="${f.id}" style="--c:${f.c}"><div class="art"></div>${f.live==='admin'||(st&&st.stale)?`<span class="badge${f.live==='admin'?' test':isAdmin()?' stale':' new'}">${esc(t(f.live==='admin'?'home.test':isAdmin()?'home.stale':'home.new',{t:st&&st.staleT}))}</span>`:''}<div class="bd"><h2>${esc(tt)}</h2><p>${esc(d)}</p>${info}<div class="ft"><span>${getActive()===f.id?`<em class="actl">${esc(t('act.label'))}</em>`:''}</span><b>${esc(t('home.open'))} →</b></div></div></button>`}).join('');
+  // Übersicht: verfügbare Reihen und „Kommt bald“ getrennt; „Kommt bald“ lässt sich nur als Admin öffnen
+  const tile=f=>{const tt=t('home.fr.'+f.id+'.t'),d=t('home.fr.'+f.id+'.d'),st=FRS[f.id],soon=f.live!==1;
+    if(!isLive(f))return `<div class="frt soon" style="--c:${f.c}"><span class="frt-top"><b>${esc(tt)}</b><span class="pill">${esc(t('home.soon'))}</span></span><small>${esc(d)}</small></div>`;
+    const prog=st&&st.st.size?`<span class="frt-pg"><i style="width:${st.p}%"></i></span><span class="frt-m">${esc(st.a>=st.b?t('home.done'):t('home.todo',{a:st.a,b:st.b}))}</span>`:st?`<span class="frt-m">${esc(t('home.size',{n:st.b,h:fmtH(st.lm)}))}</span>`:'';
+    const pill=soon?`<span class="pill adm">${esc(t('home.soon'))} · ${esc(t('home.admPrev'))}</span>`:st&&st.stale?`<span class="pill ${isAdmin()?'stale':'new'}">${esc(t(isAdmin()?'home.stale':'home.new',{t:st.staleT}))}</span>`:getActive()===f.id?`<span class="pill act">${esc(t('act.label'))}</span>`:'';
+    return `<button class="frt${soon?' soon adm':''}" data-fr="${f.id}" style="--c:${f.c}"><span class="frt-top"><b>${esc(tt)}</b>${pill}</span><small>${esc(d)}</small>${prog}<span class="frt-go" aria-hidden="true">→</span></button>`};
+  {const av=FRANCHISES.filter(f=>f.live===1),sn=FRANCHISES.filter(f=>f.live!==1),grp=(h,a)=>a.length?`<div class="frg"><h3 class="frgh">${esc(h)} <small>${a.length}</small></h3><div class="frts">${a.map(tile).join('')}</div></div>`:'';
+   $('frCards').innerHTML=grp(t('home.live'),av)+grp(t('home.soon'),sn)}
   const mine=LS.get('chrono-votes',[]);
   // Abstimmung als kompakte Liste: die beliebtesten zuerst, ab Platz 4 aufklappbar
   const idl=[...IDEAS].sort((a,b)=>((VOTES||{})[b[0]]||0)-((VOTES||{})[a[0]]||0));
@@ -550,7 +556,14 @@ async function vote(id){
   try{await DB.collection('votes').doc(voterId()).set({ideas:nx,ts:Date.now()});LS.set('chrono-votes',nx);if(VOTES)VOTES[id]=Math.max(0,(VOTES[id]||0)+(on?1:-1));renderHome()}catch(e){toast2(t('vote.fail'))}
 }
 function toast2(m){const el=$('toast');el.innerHTML=`<span>${esc(m)}</span>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,3500)}
+let PTAB='series';const PSTAT={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');if(!b)return;PTAB=b.dataset.ptab;renderProfile();if(PTAB==='chat')renderFb()});
+function profTabs(){const T=PROF?[['series',t('ptab.series')],['acc',t('ptab.acc')],...(DB?[['chat',t('ptab.chat'),fbUnread()]]:[]),...(DB&&isMod()?[['admin',t(isAdmin()?'ptab.admin':'ptab.mod')]]:[])]:[];
+  if(!T.some(x=>x[0]===PTAB))PTAB='series';const el=$('pTabs');el.hidden=!T.length;
+  el.innerHTML=T.map(([id,l,dot])=>`<button type="button" role="tab" data-ptab="${id}" aria-selected="${id===PTAB}">${esc(l)}${dot?'<i class="tdot" aria-hidden="true"></i>':''}</button>`).join('');
+  document.querySelectorAll('#v-profil .ppan').forEach(p=>p.hidden=p.dataset.pp!==PTAB)}
 function renderProfile(){
+  profTabs();
   setTimeout(()=>{renderFb();loadFb().then(renderFb);renderAdmin();renderMail();renderSoc();renderNotif();if(PROF&&DB&&!renderProfile.soc){renderProfile.soc=1;refreshSoc().then(()=>setTimeout(()=>{renderProfile.soc=0},20000))}},0);
   $('pName').textContent=PROF?t('prof.hi',{name:PROF.name})+(isAdmin()?' · '+t('prof.admin'):''):t('prof.h');
   $('pSync').className='sync'+(PROF?' on':'');
@@ -575,17 +588,19 @@ function renderProfile(){
     return `<div class="pfr"><header><h2>${esc(t('home.fr.'+f.id+'.t'))}</h2><span>${esc(t('prof.scope',{v:st.scName}))}${st.runs.n>1?' · '+esc(t('run.n',{n:st.runs.n})):''}</span></header>
       <div class="meter"><i style="width:${st.p}%"></i></div>
       <p class="pline2">${esc(t('start.pline',{p:st.p,a:st.a,b:st.b,h:fmtH(st.lm)}))}</p>
-      <details class="pdet"><summary>${esc(t('prof.details'))}</summary>
+      ${(PSTAT[f.id]=`
       <div class="pstats"><div><b>${st.p} %</b><span>${esc(t('home.todo',{a:st.a,b:st.b}))}</span></div><div><b>${st.films[0]} / ${st.films[1]}</b><span>${esc(t('prof.films'))}</span></div><div><b>${st.eps[0]} / ${st.eps[1]}</b><span>${esc(t('prof.eps'))}</span></div><div><b>${fmtH(st.wm+(st.runs.min||0))}</b><span>${esc(t('prof.hours'))}</span></div><div><b>${fmtH(st.lm)}</b><span>${esc(t('prof.left'))}</span></div><div><b>${streak(st.days||[])}</b><span>${esc(t('stats.streakL'))}</span></div><div><b>${avg}${rated.length?' ★':''}</b><span>${esc(t('stats.avgL'))}</span></div></div>
       <h3>${esc(t('stats.recentH'))}</h3>${recent?`<ul class="recent">${recent}</ul>`:`<p class="small" style="margin:0">${esc(t('prof.none'))}</p>`}
       ${rateStats(st,ttl,cur)}
       <h3>${esc(t('prof.watchedH'))}</h3>${chips(full,false)}
       <h3>${esc(t('prof.startedH'))}</h3>${chips(started,true)}
-      </details>
-      <div class="row" style="margin:0"><button class="btn p" data-fr="${f.id}">${esc(t('prof.open'))} →</button><button class="btn${getActive()===f.id?' on':''}" data-pact="active" data-pfr="${f.id}" aria-pressed="${getActive()===f.id}">${esc(t(getActive()===f.id?'act.on':'act.set'))}</button><button class="btn" data-pact="share" data-pfr="${f.id}">${esc(t('share.btn'))}</button></div>
-      <details class="more pmore"><summary>${esc(t('act.more'))}</summary><p class="small">${esc(t('act.moreP'))}</p><div class="row" style="margin:0"><button class="btn" data-pact="run" data-pfr="${f.id}">${esc(t('run.btn'))}</button><button class="btn r" data-pact="reset" data-pfr="${f.id}">${esc(t('foot.reset'))}</button></div></details></div>`}).join('');
+      <h3>${esc(t('act.more'))}</h3><p class="small">${esc(t('act.moreP'))}</p><div class="row" style="margin:0"><button class="btn" data-pact="run" data-pfr="${f.id}">${esc(t('run.btn'))}</button><button class="btn r" data-pact="reset" data-pfr="${f.id}">${esc(t('foot.reset'))}</button></div>`,'')}
+      <div class="row" style="margin:0"><button class="btn p" data-fr="${f.id}">${esc(t('prof.open'))} →</button><button class="btn${getActive()===f.id?' on':''}" data-pact="active" data-pfr="${f.id}" aria-pressed="${getActive()===f.id}">${esc(t(getActive()===f.id?'act.on':'act.set'))}</button><button class="btn" data-pstat="${f.id}">${esc(t('prof.statBtn'))}</button><button class="btn" data-pact="share" data-pfr="${f.id}">${esc(t('share.btn'))}</button></div></div>`}).join('');
   renderBadges();
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pstat]');if(b){const id=b.dataset.pstat,d=$('stDlg');if(!PSTAT[id])return;
+    d.innerHTML=`<div class="dhead"><h3>${esc(frTitle(id))}</h3><button type="button" class="dx" data-stx aria-label="${esc(t('dlg.close'))}">×</button></div><div class="pdet">${PSTAT[id]}</div>`;try{d.showModal()}catch(x){d.setAttribute('open','')}return}
+  if(e.target.closest('[data-stx]')||e.target.closest('#stDlg [data-pact],#stDlg [data-go]'))dlgClose($('stDlg'))},true);
 // ---- Bewertungen auswerten: deine Top 5 und der Schnitt pro Epoche ----
 function rateStats(st,ttl,cur){const meta=st.meta||{},its=st.d._all,rated=its.filter(it=>meta[it.id]&&meta[it.id].r>0);if(!rated.length)return '';
   const top=[...rated].sort((a,b)=>meta[b.id].r-meta[a.id].r||String(meta[b.id].d||'').localeCompare(String(meta[a.id].d||''))).slice(0,5);
@@ -622,10 +637,9 @@ function allBadges(){const B=[];let tot=0,any=false;
   return B}
 function renderBadges(){const el=$('pBdg');if(!el)return;const B=allBadges(),ok=B.filter(b=>b.ok),no=B.filter(b=>!b.ok),pins=(LS.get(pinKey(),[])||[]).filter(id=>ok.some(b=>b.id===id)).slice(0,3);
   const one=(b,pick)=>`<li class="${b.ok?'ok':''}${pins.includes(b.id)?' pin':''}">${pick?`<button type="button" data-pin="${esc(b.id)}" aria-pressed="${pins.includes(b.id)}">`:'<span>'}<i aria-hidden="true">${esc(b.ic)}</i><span>${esc(b.n)}</span>${pick?'</button>':'</span>'}</li>`;
-  el.innerHTML=`<details class="box bdgbox"${renderBadges.open?' open':''}><summary><span class="ph">${esc(t('badge.h'))}</span><small class="bcnt">${ok.length} / ${B.length}</small></summary>
-    ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t('badge.pickHint'))}</p><ul class="badges">${ok.map(b=>one(b,!!PROF)).join('')}</ul>`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
-    ${no.length?`<details class="more"><summary>${esc(t('badge.open',{n:no.length}))}</summary><ul class="badges">${no.map(b=>one(b,false)).join('')}</ul></details>`:''}</details>`;
-  el.querySelector('details.bdgbox').addEventListener('toggle',e=>{renderBadges.open=e.target.open});
+  el.innerHTML=`<div class="box bdgbox"><h3 class="ph">${esc(t('badge.h'))} <small class="bcnt">${ok.length} / ${B.length}</small></h3>
+    ${ok.length?`<p class="small" style="margin:6px 0 8px">${esc(t(PROF?'badge.pickHint':'badge.h'))}</p><ul class="badges">${ok.map(b=>one(b,!!PROF)).join('')}</ul>`:`<p class="small" style="margin:6px 0 0">${esc(t('badge.none'))}</p>`}
+    ${no.length?`<p class="vlab bnext">${esc(t('badge.next'))}</p><ul class="badges">${no.slice(0,3).map(b=>one(b,false)).join('')}</ul>`:''}</div>`;
   $('pPins').innerHTML=pins.map(id=>{const b=ok.find(x=>x.id===id);return `<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`}).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;let pins=LS.get(pinKey(),[])||[];
   if(pins.includes(id))pins=pins.filter(x=>x!==id);else{if(pins.length>=3){toast2(t('badge.max'));return}pins=[...pins,id]}
@@ -654,22 +668,24 @@ function syncCtl(){
   const hasG=!!(ALL&&ALL.some(it=>it.k==='Spiel'));document.querySelectorAll('.gtog').forEach(l=>{l.hidden=!hasG;l.querySelector('input').checked=GAMES});
 }
 function render(){
-  for(const v of ['home','start','list','infos','profil'])$('v-'+v).hidden=v!==({home:'home',start:'start',liste:'list',infos:'infos',profil:'profil'})[page];
-  document.title='Chronolog – '+(page==='home'||page==='profil'?t('tagline'):dl('title'));
-  document.body.classList.toggle('home',page==='home');document.body.classList.toggle('out',page==='home'||page==='profil');
+  for(const v of ['home','start','list','infos','profil','freunde'])$('v-'+v).hidden=v!==({home:'home',start:'start',liste:'list',infos:'infos',profil:'profil',freunde:'freunde'})[page];
+  $('frLink').toggleAttribute('aria-current',page==='freunde');
+  document.title='Chronolog – '+(page==='home'||page==='profil'||page==='freunde'?t('tagline'):dl('title'));
+  document.body.classList.toggle('home',page==='home');document.body.classList.toggle('out',page==='home'||page==='profil'||page==='freunde');
   if(page==='home'){renderHome();frStats().then(renderHome);return}
   if(page==='profil'){tabs();renderProfile();frStats().then(renderProfile);return}
+  if(page==='freunde'){tabs();renderFriends();return}
   if(page==='start')renderStart();else if(page==='infos')renderInfos();else renderList();
   tabs();
 }
 function show(){
   let h=location.hash.slice(1);if(h==='abspann')h='liste';let np='home',ns='all';
   {const m=h.match(/^t-([a-z]+)-([A-Za-z0-9]+)$/);if(m){openLink(m[1],m[2]);return}}
-  if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil')np=h;
+  if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil'||h==='freunde')np=h;
   if(np!==page)planShow=PN();
   if(np!==page||ns!==eraSel){F.q='';F.hide=false;F.k='all'}
   page=np;eraSel=ns;syncCtl();render();
-  if(page!=='home'&&page!=='profil'&&D&&!TOUR.on&&!LS.get(KEY+'-scope',null)&&!LS.get(KEY+'-asked',false)&&!S.size)askScope();
+  if(page!=='home'&&page!=='profil'&&page!=='freunde'&&D&&!TOUR.on&&!LS.get(KEY+'-scope',null)&&!LS.get(KEY+'-asked',false)&&!S.size)askScope();
 }
 function askScope(){
   const rec=D.recommended||'official';
@@ -825,13 +841,14 @@ async function changePw(cur,nw,nw2){
   if(PROF.vid)syncVotes([oldP]);
 }
 function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
+function setDots(){$('profLink').classList.toggle('dot',!!(PROF&&fbUnread()));$('frLink').classList.toggle('dot',!!(PROF&&SOC.inc.length))}
 function refreshProfileBits(){
   document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
   const av=myAv();for(const id of ['avSmall','avBig']){const el=$(id);if(av)el.innerHTML=`<img src="${av}" alt="">`;else if(ini)el.textContent=ini;else el.innerHTML=PERSON;el.classList.toggle('anon',!ini);el.classList.toggle('img',!!av)}
   {const ab=$('avBtns');if(ab)ab.innerHTML=PROF&&DB?`<button type="button" class="btn sm avb" id="avPick">${esc(t(av?'av.change':'av.add'))}</button>${av?`<button type="button" class="btn sm avb" id="avDel">${esc(t('av.remove'))}</button>`:''}`:''}
-  $('profLink').classList.toggle('dot',!!(PROF&&(fbUnread()||SOC.inc.length)));
-  if(page==='profil')renderProfile();else if(page==='home')renderHome();
+  setDots();
+  if(page==='profil')renderProfile();else if(page==='home')renderHome();else if(page==='freunde')renderSoc();
 }
 
 document.addEventListener('click',ev=>{
@@ -1072,12 +1089,11 @@ const fbTime=ts=>new Date(ts).toLocaleString(U.locale,{day:'numeric',month:'shor
 const bubbles=(msgs,me)=>(msgs||[]).map(m=>`<div class="msg ${m.by===me?'me':'them'}"><b>${esc(m.by==='a'?(m.n||t('fb.team')):(m.n||''))}</b><p>${esc(m.t)}</p><small>${esc(fbTime(m.ts))}</small></div>`).join('');
 function renderFb(){const el=$('pFb');if(!el)return;if(!PROF||!DB){el.innerHTML='';return}
   if(renderFb.open===undefined)renderFb.open=fbUnread();
-  el.innerHTML=`<details class="box fbbox"${renderFb.open||fbUnread()?' open':''}><summary><span class="ph">${esc(t('fb.h'))}</span>${FB&&FB.msgs&&FB.msgs.length?' '+stChip(FB):''}${fbUnread()?` <span class="new">${esc(t('adm.new'))}</span>`:''}</summary>${FB&&FB.msgs&&FB.msgs.length?`<p class="small" style="margin:0 0 6px">${esc(t('fbst.'+stOf(FB)+'P'))}</p>`:''}<p class="small" style="margin:0 0 10px">${esc(t('fb.p'))}</p>
+  el.innerHTML=`<div class="box fbbox"><h3 class="ph">${esc(t('fb.h'))}${FB&&FB.msgs&&FB.msgs.length?' '+stChip(FB):''}${fbUnread()?` <span class="new">${esc(t('adm.new'))}</span>`:''}</h3>${FB&&FB.msgs&&FB.msgs.length?`<p class="small" style="margin:0 0 6px">${esc(t('fbst.'+stOf(FB)+'P'))}</p>`:''}<p class="small" style="margin:0 0 10px">${esc(t('fb.p'))}</p>
    <div class="chat" id="fbChat">${FB&&FB.msgs&&FB.msgs.length?bubbles(FB.msgs,'u'):`<p class="small">${esc(t('fb.empty'))}</p>`}</div>
-   <form id="fbForm" class="fbform"><textarea id="fbText" maxlength="1000" rows="3" placeholder="${esc(t('fb.ph'))}" aria-label="${esc(t('fb.h'))}"></textarea><button class="btn p" type="submit">${esc(t('fb.send'))}</button></form><p class="small err" id="fbErr"></p></details>`;
-  el.querySelector('details.fbbox').addEventListener('toggle',e=>{renderFb.open=e.target.open});
+   <form id="fbForm" class="fbform"><textarea id="fbText" maxlength="1000" rows="3" placeholder="${esc(t('fb.ph'))}" aria-label="${esc(t('fb.h'))}"></textarea><button class="btn p" type="submit">${esc(t('fb.send'))}</button></form><p class="small err" id="fbErr"></p></div>`;
   const c=$('fbChat');c.scrollTop=c.scrollHeight;
-  if(fbUnread()){FB.seenU=Date.now();DB.collection('feedback').doc(fbId()).update({seenU:FB.seenU}).catch(()=>{});refreshProfileBits()}}
+  if(fbUnread()&&PTAB==='chat'&&page==='profil'){FB.seenU=Date.now();DB.collection('feedback').doc(fbId()).update({seenU:FB.seenU}).catch(()=>{});refreshProfileBits()}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='fbForm')return;e.preventDefault();const tx=$('fbText').value.trim().slice(0,1000);if(!tx)return;
   const btn=e.target.querySelector('button');btn.disabled=true;
   try{await loadFb();const now=Date.now(),d={...(FB||{}),msgs:[...((FB&&FB.msgs)||[])]};d.msgs=[...d.msgs,{by:'u',n:PROF.name,t:tx,ts:now}].slice(-200);delete d.id;
@@ -1092,7 +1108,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
   const inbox=th.length?th.map(x=>{const last=(x.msgs||[])[x.msgs.length-1]||{};return `<details class="thr${['done','rejected'].includes(stOf(x))?' closed':''}" data-thr="${esc(x.id)}"${ADM.open[x.id]?' open':''}><summary><b>${esc(x.name||'?')}</b>${unread(x)?`<span class="new">${esc(t('adm.new'))}</span>`:''}${stChip(x)}<small>${esc(String(last.t||'').slice(0,80))}</small><em>${x.ts?esc(fbTime(x.ts)):''}</em></summary>
     <div class="chat">${bubbles(x.msgs,'a')}</div><form class="fbform" data-reply="${esc(x.id)}"><textarea maxlength="1000" rows="2" placeholder="${esc(t('adm.replyPh'))}" aria-label="${esc(t('adm.reply'))}"></textarea><button class="btn p" type="submit">${esc(t('adm.reply'))}</button></form>
     <div class="row" style="margin:6px 0 0"><label class="stsel"><span>${esc(t('fbst.label'))}</span><select data-st="${esc(x.id)}">${STS.map(k=>`<option value="${k}"${stOf(x)===k?' selected':''}>${esc(t('fbst.'+k))}</option>`).join('')}</select></label>${isAdmin()?`<button class="btn r" data-adm="delthr" data-id="${esc(x.id)}">${esc(t('adm.del'))}</button>`:''}</div></details>`}).join(''):`<p class="small">${esc(t('adm.none'))}</p>`;
-  let html=`<details class="box adm"${ADM.box?' open':''}><summary><span class="ph">${esc(t(isAdmin()?'adm.h':'adm.hMod'))}</span>${th.filter(unread).length?` <span class="new">${th.filter(unread).length}</span>`:''}</summary><h4>${esc(t('adm.inbox'))} <span class="cnt">${th.filter(unread).length}</span></h4>${inbox}`;
+  let html=`<div class="box adm"><h3 class="ph">${esc(t(isAdmin()?'adm.h':'adm.hMod'))}${th.filter(unread).length?` <span class="new">${th.filter(unread).length}</span>`:''}</h3><h4>${esc(t('adm.inbox'))} <span class="cnt">${th.filter(unread).length}</span></h4>${inbox}`;
   if(isAdmin()){
     let users=[],votes={},prog=0;try{users=(await DB.collection('users').get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
     try{prog=(await DB.collection('progress').get()).docs.length}catch(e){}
@@ -1108,7 +1124,7 @@ async function renderAdmin(){const el=$('pAdmin');if(!el)return;if(!PROF||!DB||!
       <h4>${esc(t('adm.mods'))}</h4><p class="small" style="margin:0 0 6px">${esc(t('adm.modsP'))}</p><div class="chipl">${(ROLES.mods||[]).map(m=>`<span class="modc">${esc(m)} <button data-adm="modDel" data-id="${esc(m)}" aria-label="${esc(t('adm.del'))}">×</button></span>`).join('')||`<span class="small">${esc(t('adm.none'))}</span>`}</div>
       <form class="fbform row1" id="modForm"><input id="modName" maxlength="20" placeholder="${esc(t('prof.user'))}" aria-label="${esc(t('prof.user'))}"><button class="btn" type="submit">${esc(t('adm.modAdd'))}</button></form>
       <h4>${esc(t('adm.users'))}</h4><ul class="ulist">${users.sort((a,b)=>(b.created||0)-(a.created||0)).map(u=>`<li><b>${esc(u.name||u.id)}</b>${ADMINS.includes(u.id)?' <span class="okd">Admin</span>':(ROLES.mods||[]).includes(u.id)?' <span class="okd">Mod</span>':''}<em>${u.created?esc(fmtDay(new Date(u.created).toISOString().slice(0,10))):''}</em>${ADMINS.includes(u.id)?'':`<button class="btn r sm" data-adm="userDel" data-id="${esc(u.id)}">${esc(t('adm.del'))}</button>`}</li>`).join('')}</ul>`}
-  el.innerHTML=html+'</details>';el.querySelector('details.adm').addEventListener('toggle',e=>{ADM.box=e.target.open});
+  el.innerHTML=html+'</div>';
   el.querySelectorAll('details.thr').forEach(d=>d.addEventListener('toggle',async()=>{ADM.open[d.dataset.thr]=d.open;if(d.open){const x=th.find(y=>y.id===d.dataset.thr);if(x&&unread(x)){x.seenA=Date.now();try{await DB.collection('feedback').doc(x.id).update({seenA:x.seenA})}catch(e){}const n=d.querySelector('.new');if(n)n.remove()}const c=d.querySelector('.chat');c.scrollTop=c.scrollHeight}}));
 }
 document.addEventListener('submit',async e=>{const f=e.target;if(!isMod())return;
@@ -1156,7 +1172,7 @@ async function loadFriends(){if(!DB||!PROF||!myVid())return;const me=myVid();
   SOC.inc=inc;SOC.out=out;SOC.loaded=true;
   await Promise.all([...SOC.list.map(async f=>{try{const d=await DB.collection('shared').doc(f.lower).get();SOC.data[f.lower]=d.exists?d.data():null}catch(e){SOC.data[f.lower]=undefined}}),
     ...[...SOC.list.map(f=>f.lower),...inc.map(r=>r.from)].map(async n=>{try{const u=await DB.collection('users').doc(n).get();SOC.av[n]=u.exists?okAv(u.data().av):''}catch(e){}})]);
-  pushShared();$('profLink').classList.toggle('dot',!!(PROF&&(fbUnread()||SOC.inc.length)))}
+  pushShared();setDots()}
 // Vergleich für eine Reihe: beide mit DEINEM Umfang gezählt, damit es fair ist
 async function cmpFr(fid,mine,their){const d=prep(await load(`data/${fid}.json`));const sc=mine.scope&&d.variants.some(v=>v.id===mine.scope)?mine.scope:defScope(d);
   const its=d._all.filter(it=>it.k==='Spiel'?mine.games:inV(d,it,sc)),A=new Set(mine.keys||[]),B=new Set((their&&their.keys)||[]);
@@ -1184,19 +1200,21 @@ const frRow=(f)=>{const x=SOC.data[f.lower];let sum='';
   else sum=x===undefined?t('soc.loading'):t('soc.nothingYet');
   return `<div class="frd frrow"><button type="button" class="frbtn" data-fprof="${esc(f.lower)}">${avHtml(f.name,SOC.av[f.lower],'sm')}<span><b>${esc(f.name)}</b><small>${esc(sum)}</small></span><span class="go" aria-hidden="true">›</span></button></div>`};
 async function renderSoc(){const el=$('pSoc');if(!el)return;
-  if(!PROF||!DB){el.innerHTML=PROF||dbState==='off'?'':`<div class="box socbox"><h3 class="ph">${esc(t('soc.h'))}</h3><p class="small" style="margin:6px 0 0">${esc(t('soc.login'))}</p></div>`;return}
+  if(!PROF){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'soc.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}
+  if(!DB){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0">${esc(t(dbState==='off'?'prof.noDb':'soc.loading'))}</p></div>`;return}
+  if(el.contains(document.activeElement)&&document.activeElement.id==='frName'&&$('frName').value)return;
   const inc=SOC.inc.map(r=>`<div class="frd frq">${avHtml(r.fromName||r.from,SOC.av[r.from],'sm')}<p><b>${esc(r.fromName||r.from)}</b> ${esc(t('soc.reqIn'))}</p><div class="row"><button class="btn p sm" data-facc="${esc(r.id)}">${esc(t('soc.accept'))}</button><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.decline'))}</button></div></div>`).join('');
   const out=SOC.out.map(r=>`<div class="frd frq out"><p>${esc(t('soc.pending',{n:r.toName||r.to}))}</p><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.cancel'))}</button></div>`).join('');
-  const cnt=SOC.list.length+(SOC.inc.length?0:0);
-  el.innerHTML=`<details class="box fbbox socbox"${SOC.open||SOC.inc.length?' open':''}><summary><span class="ph">${esc(t('soc.h'))}</span>${SOC.inc.length?` <span class="new">${SOC.inc.length}</span>`:cnt?` <small class="bcnt">${cnt}</small>`:''}</summary>
-    <p class="small">${esc(t('soc.p'))}</p>
-    <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
-    ${inc?`<h4 class="frh">${esc(t('soc.reqH'))}</h4>${inc}`:''}
-    ${SOC.list.length?`<h4 class="frh">${esc(t('soc.listH'))}</h4>${SOC.list.map(frRow).join('')}`:(SOC.loaded?`<p class="small">${esc(t('soc.none'))}</p>`:`<p class="small">${esc(t('soc.loading'))}</p>`)}
-    ${out}
-    </details>`;
-  el.querySelectorAll('details.socbox').forEach(d=>d.addEventListener('toggle',()=>{SOC.open=d.open}))}
-async function refreshSoc(){await loadFriends();if(page==='profil')renderSoc()}
+  el.innerHTML=`<div class="frpage">
+    ${inc?`<div class="box socbox"><h3 class="ph">${esc(t('soc.reqH'))} <span class="new">${SOC.inc.length}</span></h3>${inc}</div>`:''}
+    <div class="box socbox"><h3 class="ph">${esc(t('soc.listH'))}${SOC.list.length?` <small class="bcnt">${SOC.list.length}</small>`:''}</h3>
+      ${SOC.list.length?SOC.list.map(frRow).join(''):`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`}</div>
+    <div class="box socbox"><h3 class="ph">${esc(t('soc.addH'))}</h3>
+      <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
+      ${out}</div>
+  </div>`}
+async function refreshSoc(){await loadFriends();if(page==='freunde')renderSoc()}
+function renderFriends(){renderSoc();if(PROF&&DB&&!renderFriends.busy){renderFriends.busy=1;refreshSoc().then(()=>setTimeout(()=>{renderFriends.busy=0},15000))}}
 // Anfrage schicken
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='frForm')return;e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF||!DB)return;
   if(n===PROF.lower){toast2(t('soc.self'));return}if(SOC.list.some(x=>x.lower===n)){toast2(t('soc.already'));return}if(SOC.out.some(r=>r.to===n)){toast2(t('soc.pending',{n}));return}
@@ -1290,8 +1308,7 @@ function drawMail(){const el=$('pMail');const u=FBM&&PROF&&FA&&FA.currentUser;if
   if(pend&&pend!==m)body=`<p class="small mlst">${esc(t('mail.pending',{mail:pend}))}</p>${MAIL_EDIT?form:`<button type="button" class="btn sm" data-mailedit>${esc(t('mail.again'))}</button>`}`;
   else if(has)body=`<p class="small mlst ok">${esc(t('mail.has',{mail:maskMail(m)}))}</p>${MAIL_EDIT?form:`<button type="button" class="btn sm" data-mailedit>${esc(t('mail.change'))}</button>`}`;
   else body=`<p class="small" style="margin:6px 18px 10px">${esc(t('mail.p'))}</p>${form}`;
-  el.innerHTML=`<details class="box fbbox socbox"${MAIL_OPEN||MAIL_EDIT||(pend&&pend!==m)?' open':''}><summary><span class="ph">${esc(t('mail.h'))}</span>${has?`<small class="mlok">✓</small>`:''}</summary>${body}</details>`;
-  el.querySelector('details').addEventListener('toggle',e=>{MAIL_OPEN=e.target.open})}
+  el.innerHTML=`<div class="box fbbox socbox"><h3 class="ph">${esc(t('mail.h'))}${has?`<small class="mlok">✓</small>`:''}</h3>${body}</div>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mailedit]')){MAIL_EDIT=true;drawMail();const a=$('mlAddr');if(a)a.focus()}});
 async function setMail(mail,pw){mail=mail.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)||!realMail(mail))throw t('mail.errAddr');

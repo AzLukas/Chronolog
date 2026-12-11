@@ -679,3 +679,55 @@ details.socbox>:last-child{margin-bottom:16px}
 .socbox #frForm{flex-wrap:wrap}.socbox #frForm input{flex:1 1 200px}.socbox #frForm .btn{flex:0 0 auto}
 @media(max-width:600px){.socbox #frForm .btn{flex:1 1 100%}}
 .fpdlg .dx:focus:not(:focus-visible){outline:none}
+
+/* 11.12.2026: Startseite – Übersicht aller Reihen (verfügbar / kommt bald) */
+.frsh2{display:block;margin:clamp(26px,4vw,40px) 0 4px;color:var(--hdi)}
+.wel.started .frsh2{margin-top:26px}
+.frg{margin-top:14px}
+.frgh{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--hdi) 62%,transparent);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.frgh small{font-size:12px;letter-spacing:0;background:color-mix(in srgb,var(--hdi) 14%,transparent);color:var(--hdi);border-radius:99px;padding:1px 8px}
+.frts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.frt{position:relative;display:grid;gap:6px;align-content:start;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#000));border:1px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:14px;padding:16px 46px 16px 18px;min-height:112px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.frt:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.frt-top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.frt b{font-family:Oswald,sans-serif;font-size:22px;font-weight:600;line-height:1.15;margin-right:2px}
+.frt small{font-size:14px;line-height:1.35;opacity:.86}
+.frt-m{font-size:14px;font-weight:600}
+.frt-pg{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:4px}.frt-pg i{display:block;height:100%;background:#fff}
+.frt-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.85}
+.pill{font-size:12px;font-weight:700;line-height:1.5;border-radius:99px;padding:1px 9px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+.pill.act,.pill.new{background:#fff;color:#141416}.pill.stale{background:#e0a73a;color:#1a1200}.pill.adm{background:#ffd23f;color:#1a1200}
+.frt.soon{background:color-mix(in srgb,var(--c) 26%,transparent);border:1px dashed color-mix(in srgb,var(--hdi) 32%,transparent);cursor:default;color:var(--hdi);padding-right:18px}
+.frt.soon.adm{cursor:pointer;padding-right:46px}
+.frt.soon:not(.adm):hover{transform:none;box-shadow:none}
+@media(max-width:600px){.frt{min-height:0;padding:14px 40px 14px 16px}.frt b{font-size:20px}.frt-go{right:12px}}
+
+/* Freunde: eigener Knopf neben dem Profil und eigene Seite */
+.frl{position:relative;display:flex;align-items:center;gap:8px;color:var(--hdi);text-decoration:none;font-weight:600;min-height:40px}
+.frl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frl:hover span{text-decoration:underline}
+.frl[aria-current]{color:#ff5a61}
+.frl.dot::after{content:"";position:absolute;top:4px;left:18px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--hd)}
+@media(max-width:600px){.frl span{display:none}}
+.frpage{display:grid;gap:16px;max-width:760px}
+.frpage .socbox{margin:0}
+.frpage .frout{margin-top:6px}
+
+/* Profil: Reiter statt Aufklappleisten */
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.ptabs button{position:relative;font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:42px;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ptabs .tdot{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.ppan{display:grid;gap:16px}.ppan>h2{margin:8px 0 -4px}
+.ppan .fbbox,.ppan .adm,.ppan .socbox{margin:0}
+#v-profil div.box.bdgbox{padding:16px 18px}
+.bnext{margin:14px 0 4px}
+#pAcc,#v-profil .ppan[data-pp=acc]{max-width:760px}
+.ppan[data-pp=chat],.ppan[data-pp=admin]{max-width:900px}
+.stdlg .pdet h3{margin:18px 0 6px;font-size:17px}
+.stdlg .pdet .pstats{margin-top:4px}
+.stdlg{width:min(640px,94vw);max-width:94vw}
+.socbox a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:600px){.ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:0 4px 10px}.ptabs::-webkit-scrollbar{display:none}.ptabs button{flex:none;padding:8px 14px}}
+@media(max-width:380px){.utr{gap:6px}.frl svg{width:24px;height:24px}}
+@media(max-width:380px){.langbtn .globe{display:none}}
