@@ -1,7 +1,7 @@
 // Chronolog – Service Worker (nur GitHub-Version): macht die Seite als App installierbar,
 // zeigt die zuletzt geladene Fassung auch ohne Internet und erinnert an Kinostarts/Serienstarts.
 // Immer zuerst das Netz, der Speicher ist nur Ersatz.
-const CACHE='chronolog-v6',META='chronolog-meta';
+const CACHE='chronolog-v7',META='chronolog-meta';
 const CORE=['./','index.html','style.css','firebase-config.js','impressum.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
   'ui.de.json','ui.en.json','ui.es.json','mcu.json','mcu.de.json','mcu.en.json','mcu.es.json','sw.json','sw.de.json','sw.en.json','sw.es.json','lotr.json','lotr.de.json','lotr.en.json','lotr.es.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
@@ -24,4 +24,4 @@ async function checkEvents(){const ev=(await getJ('chrono-events'))||[],sent=(aw
   await putJ('chrono-sent',sent.slice(-60))}
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type==='chrono-events'&&Array.isArray(d.events))e.waitUntil(putJ('chrono-events',d.events).then(()=>d.check?checkEvents():null))});
 self.addEventListener('periodicsync',e=>{if(e.tag==='chrono-soon')e.waitUntil(checkEvents())});
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c)return c.focus()}return self.clients.openWindow('./#start')}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./#start';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){if(url!=='./#start'&&'navigate' in c)c.navigate(url).catch(()=>{});return c.focus()}}return self.clients.openWindow(url)}))});

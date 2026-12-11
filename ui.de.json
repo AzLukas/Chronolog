@@ -148,7 +148,9 @@
   "left": "noch {t} offen",
   "game": "Videospiel",
   "play": "ca. {t} Spielzeit (Hauptstory)",
-  "friends": "Deine Freunde"
+  "friends": "Deine Freunde",
+  "trailer": "Trailer",
+  "trailerL": "Trailer ansehen"
  },
  "cr": {
   "0": "Nicht nötig",
@@ -747,7 +749,10 @@
   "admH": "Jahresrückblick (Vorschau)",
   "admP": "Wird für alle Konten berechnet und gespeichert, ist aber noch nicht freigegeben – nur Admins sehen ihn.",
   "all": "Alle Konten ({n})",
-  "line": "{n} Titel · {h} · {d} Schautage"
+  "line": "{n} Titel · {h} · {d} Schautage",
+  "share": "Als Bild teilen",
+  "streakS": "Tage am Stück",
+  "shareH": "Dein Jahr als Bild"
  },
  "notif": {
   "h": "Benachrichtigungen",
@@ -762,7 +767,10 @@
   "tomorrow": "Morgen im Kino: {t}",
   "todayS": "Ab heute zu streamen: {t}",
   "tomorrowS": "Ab morgen zu streamen: {t}",
-  "body": "{t} · Chronolog"
+  "body": "{t} · Chronolog",
+  "freq": "{n} möchte mit dir befreundet sein",
+  "freqB": "Tippe, um die Anfrage anzusehen.",
+  "freqNote": "Neue Freundschaftsanfragen werden gemeldet, solange die App offen ist oder im Hintergrund läuft."
  },
  "mail": {
   "forgot": "Passwort vergessen?",
@@ -798,7 +806,36 @@
   "saved": "Profilbild gespeichert.",
   "removed": "Profilbild entfernt.",
   "fail": "Das Bild konnte nicht gespeichert werden.",
-  "type": "Bitte wähle ein Bild aus."
+  "type": "Bitte wähle ein Bild aus.",
+  "pickH": "Profilbild wählen",
+  "colors": "Chronolog in deiner Farbe",
+  "special": "Specials",
+  "own": "Eigenes Foto",
+  "std": "Standard",
+  "c": {
+   "red": "Rot",
+   "orange": "Orange",
+   "amber": "Gelb",
+   "green": "Grün",
+   "teal": "Türkis",
+   "blue": "Blau",
+   "indigo": "Indigo",
+   "purple": "Lila",
+   "pink": "Pink",
+   "graphite": "Graphit"
+  },
+  "s": {
+   "pride": "Pride",
+   "trans": "Trans",
+   "bi": "Bi",
+   "pan": "Pan",
+   "lesbian": "Lesbisch",
+   "nb": "Nichtbinär",
+   "ace": "Ace",
+   "galaxy": "Galaxie",
+   "gold": "Gold",
+   "night": "Nacht"
+  }
  },
  "ptab": {
   "series": "Reihen & Abzeichen",
@@ -809,7 +846,9 @@
  },
  "search": {
   "ph": "Titel suchen – in allen Reihen",
-  "none": "Nichts gefunden."
+  "none": "Nichts gefunden.",
+  "cast": "Figuren",
+  "with": "mit {n}"
  },
  "sync": {
   "ok": "Gespeichert ✓",
@@ -880,5 +919,31 @@
   "adminP": "Betreibt die Seite",
   "modP": "Moderator: beantwortet Vorschläge, sieht Early Access",
   "testerP": "Tester: sieht Early Access"
+ },
+ "cd": {
+  "in": "in {n} Tagen",
+  "today": "heute!",
+  "tomorrow": "morgen",
+  "cin": "Kinostart",
+  "stream": "Serienstart"
+ },
+ "wl": {
+  "h": "Merkliste",
+  "add": "Merken",
+  "on": "Gemerkt",
+  "addedT": "Auf die Merkliste gesetzt.",
+  "rmT": "Von der Merkliste genommen.",
+  "done": "Abhaken",
+  "rm": "Von der Merkliste nehmen",
+  "out": "nicht in deinem Umfang",
+  "outT": "Der Titel ist nicht in deinem Umfang – du kannst ihn trotzdem hier abhaken oder den Umfang in den Einstellungen ändern."
+ },
+ "ren": {
+  "h": "Benutzernamen ändern",
+  "p": "3–20 Zeichen (Buchstaben, Zahlen, _ und -). Dein Fortschritt und deine Freunde bleiben erhalten. Danach meldest du dich mit dem neuen Namen an – dein Passwort bleibt gleich. Deinen alten Namen kann danach niemand anderes nehmen. Ein Rang (Mod/Tester) muss neu vergeben werden.",
+  "new": "Neuer Benutzername",
+  "btn": "Namen ändern",
+  "done": "Du heißt jetzt {n}.",
+  "noAdmin": "Das Admin-Konto kann seinen Namen nicht ändern."
  }
 }
