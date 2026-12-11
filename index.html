@@ -21,7 +21,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="impressum.js"></script>
 </head>
 <body>
 
@@ -44,6 +46,7 @@
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
     <div id="contBox"></div>
+    <div class="hsearch"><input id="hSearch" type="search" autocomplete="off" data-i-ph="search.ph" aria-label="Suche"><ul id="hRes" class="hres" hidden></ul></div>
     <h2 class="h3s frsh2" data-i="home.allH"></h2>
     <div class="frov" id="frCards"></div>
   </div></div>
@@ -58,7 +61,7 @@
   <header class="band hero"><div class="wrap">
     <h1 id="hTitle"></h1>
     <p id="hIntro"></p>
-    <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p><p class="pstreak" id="pstreak" hidden></p></div>
+    <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p><p class="pend" id="pend" hidden></p><p class="pstreak" id="pstreak" hidden></p></div>
     <div id="next"></div>
     <div id="catchBox"></div>
     <div class="acts" id="acts"></div>
@@ -157,7 +160,7 @@
   </div></div></div>
   <div class="band sec"><div class="wrap">
     <div class="ptabs" id="pTabs" role="tablist" hidden></div>
-    <div class="ppan" data-pp="series"><div id="pBdg"></div><h2 data-i="prof.series"></h2><div id="pFrs" style="display:grid;gap:16px"></div></div>
+    <div class="ppan" data-pp="series"><div id="pRecap"></div><div id="pBdg"></div><h2 data-i="prof.series"></h2><div id="pFrs" style="display:grid;gap:16px"></div></div>
     <div class="ppan" data-pp="acc" hidden><div class="box socbox"><h3 class="ph" data-i="ptab.acc"></h3><div class="row" id="pActs" style="margin:12px 0 0"></div></div><div id="pMail"></div><div id="pNotif"></div></div>
     <div class="ppan" data-pp="chat" hidden><div id="pFb"></div></div>
     <div class="ppan" data-pp="admin" hidden><div id="pAdmin"></div></div>
@@ -167,9 +170,11 @@
 <footer class="sitefoot"><div class="wrap">
   <div class="fl"><b>Chronolog</b><span id="asOf"></span></div>
   <p data-i="foot.fan"></p>
-  <details><summary data-i="foot.privH"></summary><p data-i="foot.priv"></p></details>
+  <details><summary data-i="foot.privH"></summary><div id="privB"><p data-i="foot.priv"></p></div></details>
+  <details id="impD" hidden><summary data-i="imp.h"></summary><div id="impB"></div></details>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="syncst" id="syncSt" role="status" aria-live="polite" hidden></div>
 <dialog id="minsDlg" class="onb today"><h3 data-i="today.h"></h3><p class="small" data-i="mins.p" style="margin:0 0 10px"></p><p class="wdfree" id="mnWd" hidden></p><div class="mnrow"><div class="chipl" id="mnChips"></div><label class="mnin"><input id="mnIn" type="number" min="5" max="1440" step="5" inputmode="numeric"> <span data-i="mins.unit"></span></label></div><p class="mnres" id="mnRes"></p><ul id="mnList"></ul><div class="row" style="margin:12px 0 0"><button class="btn p" id="mnMark" data-i="mins.mark"></button><button class="btn" id="mnClose" data-i="dlg.close"></button></div></dialog>
 <dialog id="pwDlg" class="onb pwdlg"><form class="auth" id="fPw"><div class="dhead"><h3 data-i="prof.changePw"></h3><button type="button" class="dx" id="pwX" aria-label="Close">×</button></div><p class="small" id="pwLegacy" style="margin:0" hidden></p>
       <label><span data-i="prof.pwCur"></span><input id="pCur" type="password" autocomplete="current-password" required></label>
@@ -183,6 +188,7 @@
   <p class="vlab" data-i="calc.variant"></p>
   <div class="vopts" id="vopts" role="radiogroup"></div>
   <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
+  <p class="vlab" data-i="sv.h" style="margin-top:14px"></p><p class="small" data-i="sv.p" style="margin:-4px 0 8px"></p><div class="chipl" id="svChips"></div>
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
 <dialog id="stDlg" class="onb fpdlg stdlg"></dialog>
@@ -200,7 +206,7 @@
 <script>
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
-// live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, nur Admin-Konten können sie öffnen (Testphase)
+// live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, Admins und Moderatoren können sie öffnen (Testphase)
 const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:'admin',c:'#4a6a2a'}];
 const ADMINS=['admin'];
 const IDEAS=[['hp','#5a3e8c'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
@@ -243,10 +249,11 @@ const gProv=()=>new firebase.auth.GoogleAuthProvider();
 const gProvs=()=>((FA&&FA.currentUser&&FA.currentUser.providerData)||[]).map(x=>x.providerId);
 const gLinked=()=>gProvs().includes('google.com'),gHasPw=()=>!FA||!FA.currentUser||gProvs().includes('password');
 const fbErr=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return t('prof.errTaken');if(/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c))return t('prof.errLogin');if(c==='auth/weak-password')return t('prof.errPw');if(c==='auth/too-many-requests')return t('prof.errMany');return t('prof.errNet')};
-let ROLES={mods:[]},BANNER=null,FB=null;
+let ROLES=LS.get('chrono-roles',null)||{mods:[]},BANNER=null,FB=null;
 const saveRoles=()=>{const m=ROLES.modMap||{};ROLES.modMap=Object.fromEntries((ROLES.mods||[]).filter(n=>m[n]).map(n=>[n,m[n]]));ROLES.modUids=Object.values(ROLES.modMap);return DB.collection('config').doc('roles').set(ROLES)};
 const isMod=()=>isAdmin()||!!(PROF&&(ROLES.mods||[]).includes(PROF.lower));
-const isLive=f=>f.live===1||(f.live==='admin'&&isAdmin());
+// Early Access (live:'admin'): Admins und Moderatoren können es schon öffnen
+const isLive=f=>f.live===1||(f.live==='admin'&&isMod());
 const liveFr=()=>FRANCHISES.filter(isLive);
 const actKey=()=>'chrono-active'+(PROF?'@'+PROF.lower:'');
 const getActive=()=>{const a=LS.get(actKey(),null);return a&&liveFr().some(f=>f.id===a)?a:null};
@@ -323,6 +330,7 @@ function applyStatic(){
   $('howto').innerHTML=(t('start.howto')||[]).map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
   $('faq').innerHTML=(dl('faq')||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   if(FBM){$('lName').maxLength=120;$('lName').setAttribute('autocomplete','username email');$('lName').previousElementSibling.textContent=t('mail.userOrMail');document.querySelectorAll('[data-i="prof.loginP"]').forEach(el=>el.textContent=t('mail.loginP'));document.querySelectorAll('[data-i="prof.pwNote"]').forEach(el=>el.textContent=t('mail.pwNote'));document.querySelectorAll('[data-i="foot.priv"]').forEach(el=>el.textContent=t('mail.priv'));document.querySelectorAll('.fgwrap').forEach(x=>x.hidden=false)}
+  document.querySelectorAll('[data-i-ph]').forEach(el=>{el.placeholder=t(el.dataset.iPh);el.setAttribute('aria-label',t(el.dataset.iPh))});renderLegal();
 }
 const CLOCK_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 8 4.5 8 8.5s-8 4.5-8 8.5M16 3.5c0 4-8 4.5-8 8.5s8 4.5 8 8.5"/></svg>';
 const GEAR_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
@@ -350,8 +358,8 @@ function infoHtml(it){
   // Reihenfolge: Abspann → Wichtig für → Figuren/Jahre → (bei Serien) Umfang → Wo streamen; Laufzeit von Filmen steht schon auf der Karte
   const showSp=it.sp&&order!=='release'||it.cr==='?';
   const cred=it.cr==='-'?[]:[['i.credits',`<strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}${showSp?`<br><strong>${esc(t('i.spoil'))} ${esc(sp[1])}.</strong> ${esc(sp[2])}`:''}`]];
-  const rows=[...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[])];
-  return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}</dl>`;
+  const rows=[...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.friends',friendsRow(it)]];
+  return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${svRow(it)}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}</dl>`;
 }
 function itemHtml(it){
   const sn=(D.soon||[]).find(x=>x.id===it.id),f=frac(it),cls=f===1?' done':f>0?' part':'',y=fld(it,'y'),nt=fld(it,'n')||(sn?soonText(sn):''),tt=hTitle(it);
@@ -367,8 +375,8 @@ function itemHtml(it){
   return `<article class="it${it.o?' op':''}${cls}" id="i-${it.id}">
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
-    <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button></details>
+    <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}${svTag(it)}${(META[it.id]||{}).n?`<span class="tag nt" title="${esc(t('note.l'))}">📝</span>`:''}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
+    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button></details>
     ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -429,7 +437,7 @@ function renderStart(){
   renderWd();
   $('vopts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id)),n=cnt(its).b;
     return `<label class="vopt"><input type="radio" name="variant" value="${v.id}"${v.id===scope?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',n))}</small></label>`}).join('');
-  calc();
+  calc();renderSv();
   const today=new Date();today.setHours(0,0,0,0);
   $('soon').innerHTML=(D.soon||[]).map(s=>{const [y,m,d]=s.date.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-today)/864e5);s.dText=soonText(s);
     const w=n>1?t('soon.in',{n}):n===1?t('soon.tomorrow'):n===0?t('soon.today'):t('soon.out');
@@ -474,12 +482,14 @@ function calcIn(){
   const vt=dl('variants.'+scope+'.t'),wd=getWd();
   const wdTxt=wd.length===7?'':' '+t('wd.only',{w:[1,2,3,4,5,6,0].filter(d=>wd.includes(d)).map(d=>wdName(d).replace('.','')).join(', ')});
   $('planP').textContent=t('plan.p',{pd,v:vt})+wdTxt;
+  {const pe=$('pend');if(pe)pe.hidden=true}
   if(!days.length){$('planSumS').textContent=t('calc.done');$('planSum').textContent=t('calc.done');$('plan').innerHTML=`<p class="small">${esc(t('plan.empty'))}</p>`;$('planMore').hidden=true;return}
   const dates=planDates(days.length);
   const endS=dates[dates.length-1].toLocaleDateString(U.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const endShort=dates[dates.length-1].toLocaleDateString(U.locale,{day:'numeric',month:'short',year:'numeric'});
   const nd=wd.length<7?t('wd.days',{n:days.length}):days.length===1?t('calc.day'):t('calc.days',{n:days.length});
   $('planSumS').textContent=t('plan.sumS',{d:nd,date:endShort});
+  {const pe=$('pend');if(pe&&S.size){pe.hidden=false;pe.textContent=t('end.at',{date:endShort,pd})}}
   $('planSum').innerHTML=`<b>${esc(wd.length<7?t('wd.sum',{d:nd,date:endS}):t('plan.sum',{n:days.length,date:endS}))}</b>`;
   $('plan').innerHTML=days.slice(0,planShow).map((d,i)=>{const over=d.m>pd+30;
     return `<div class="pday${over?' over':''}"><header><h3>${esc(t('plan.day',{n:i+1}))}</h3><span>${esc(dates[i].toLocaleDateString(U.locale,{weekday:'short',day:'numeric',month:'short'}))} · ${fmt(d.m)}</span></header>${over?`<span class="tag">${esc(t('plan.over'))}</span>`:''}<ul>${dayRows(d)}</ul><button data-day="${i}">${esc(t('plan.mark'))}</button></div>`}).join('');
@@ -596,7 +606,7 @@ function renderProfile(){
       <h3>${esc(t('prof.startedH'))}</h3>${chips(started,true)}
       <h3>${esc(t('act.more'))}</h3><p class="small">${esc(t('act.moreP'))}</p><div class="row" style="margin:0"><button class="btn" data-pact="run" data-pfr="${f.id}">${esc(t('run.btn'))}</button><button class="btn r" data-pact="reset" data-pfr="${f.id}">${esc(t('foot.reset'))}</button></div>`,'')}
       <div class="row" style="margin:0"><button class="btn p" data-fr="${f.id}">${esc(t('prof.open'))} →</button><button class="btn${getActive()===f.id?' on':''}" data-pact="active" data-pfr="${f.id}" aria-pressed="${getActive()===f.id}">${esc(t(getActive()===f.id?'act.on':'act.set'))}</button><button class="btn" data-pstat="${f.id}">${esc(t('prof.statBtn'))}</button><button class="btn" data-pact="share" data-pfr="${f.id}">${esc(t('share.btn'))}</button></div></div>`}).join('');
-  renderBadges();
+  renderBadges();renderRecapPub();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pstat]');if(b){const id=b.dataset.pstat,d=$('stDlg');if(!PSTAT[id])return;
     d.innerHTML=`<div class="dhead"><h3>${esc(frTitle(id))}</h3><button type="button" class="dx" data-stx aria-label="${esc(t('dlg.close'))}">×</button></div><div class="pdet">${PSTAT[id]}</div>`;try{d.showModal()}catch(x){d.setAttribute('open','')}return}
@@ -681,6 +691,7 @@ function render(){
 function show(){
   let h=location.hash.slice(1);if(h==='abspann')h='liste';let np='home',ns='all';
   {const m=h.match(/^t-([a-z]+)-([A-Za-z0-9]+)$/);if(m){openLink(m[1],m[2]);return}}
+  {const m=h.match(/^f-([a-z0-9_-]{3,20})$/);if(m){LS.set('chrono-invite',m[1]);history.replaceState(null,'','#freunde');h='freunde'}}
   if(h==='liste'||ERAS.some(e=>e.id===h)){np='liste';ns=h==='liste'?'all':h}else if(PAGES.includes(h)||h==='profil'||h==='freunde')np=h;
   if(np!==page)planShow=PN();
   if(np!==page||ns!==eraSel){F.q='';F.hide=false;F.k='all'}
@@ -730,7 +741,7 @@ function setGames(v){GAMES=!!v;LS.set(KEY+'-games',GAMES);LS.set(KEY+'-ts',Date.
 function setScope(v,quiet){scope=v;LS.set(KEY+'-scope',v);LS.set(KEY+'-ts',Date.now());push(frId);if(!quiet)planShow=PN()}
 async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 const normKey=k=>String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
-function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),recap:rc||LS.get(recapKey(),{})||{}});if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
+function push(){if(!DB||!PROF)return;clearTimeout(pushT.p);syncSt('wait');pushT.p=setTimeout(async()=>{try{const fr={};for(const f of liveFr()){const d=prep(await load(`data/${f.id}.json`)),k=skey(d,f.id);fr[f.id]={keys:LS.get(k,[]),scope:LS.get(k+'-scope',null),ts:LS.get(k+'-ts',0),order:LS.get(k+'-order','chrono'),meta:LS.get(k+'-meta',{}),days:LS.get(k+'-days',[]),runs:LS.get(k+'-runs',null),games:!!LS.get(k+'-games',false)}}const rc=await recapSave().catch(()=>null);await DB.collection('progress').doc(PROF.pid).set({fr,ts:Date.now(),vid:PROF.vid||null,name:PROF.name,active:LS.get(actKey(),null),pins:LS.get(pinKey(),[]),sv:mySv(),recap:rc||LS.get(recapKey(),{})||{}});syncSt('ok');if(getShare())pushShared();if(writeFail){writeFail=false;refreshProfileBits()}}catch(e){syncSt(navigator.onLine?'fail':'off');if(!writeFail){writeFail=true;refreshProfileBits()}}},1000)}
 async function pullProfile(takeGuest){
   if(!DB||!PROF)return;
   const snap=await Promise.race([DB.collection('progress').doc(PROF.pid).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
@@ -742,6 +753,7 @@ async function pullProfile(takeGuest){
     else if(lts>(r?.ts||0)&&LS.get(k,[]).length)pushNeeded=true;
   }
   if(snap.exists){const x=snap.data();    if(x.recap&&typeof x.recap==='object'){const r=LS.get(recapKey(),{})||{};for(const [y,v] of Object.entries(x.recap))if(!r[y])r[y]=v;LS.set(recapKey(),r)}}
+  {const rs=snap.exists?snap.data().sv:undefined;if(Array.isArray(rs)&&!LS.get(uKey('chrono-sv'),null))LS.set(uKey('chrono-sv'),rs.map(String))}
   {const rp=snap.exists?snap.data().pins:undefined;if(Array.isArray(rp)&&!(LS.get(pinKey(),[])||[]).length)LS.set(pinKey(),rp.map(String).slice(0,3))}
   const ra=snap.exists?snap.data().active:undefined;if(typeof ra==='string'||ra===null){if(ra!==undefined&&!LS.get(actKey(),null))LS.set(actKey(),ra)}
   const rv=snap.exists?snap.data().vid:null;
@@ -753,7 +765,7 @@ function switchNS(){if(D){KEY=skey(D,frId);loadLocal()}}
 let DLNS=null;
 async function initCloud(){
   if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{});
-  if(FBM){try{if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);FA=firebase.auth();DB=firebase.firestore()}catch(e){DB=null}
+  if(FBM){try{if(!firebase.apps.length){firebase.initializeApp(window.FIREBASE_CONFIG);if(window.APPCHECK_KEY&&firebase.appCheck){try{firebase.appCheck().activate(window.APPCHECK_KEY,true)}catch(x){}}}FA=firebase.auth();DB=firebase.firestore()}catch(e){DB=null}
     dbState=DB?'on':'off';
     if(DB&&PROF){const user=await new Promise(r=>{const un=FA.onAuthStateChanged(u=>{un();r(u)})});if(!user||user.uid!==PROF.pid){logout();refreshProfileBits()}}}
   else{
@@ -762,7 +774,7 @@ async function initCloud(){
   dbState=DB?'on':'off';}
   if(DB&&PROF){try{const u=await DB.collection('users').doc(PROF.lower).get();if(!u.exists&&u.metadata?.fromCache!==true){logout();return}}catch(e){}
     try{await pullProfile(false);switchNS();render()}catch(e){}}
-  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadFriends().then(()=>refreshProfileBits());avLoad()}}
+  if(DB){loadConfig();if(PROF){loadFb().then(()=>refreshProfileBits());loadFriends().then(()=>{refreshProfileBits();if(page==='liste'&&SOC.list.length)renderList()});avLoad()}}
   if(DB&&(PROF?PROF.vid:(!FBM&&LS.get('chrono-vid',null))))syncVotes(PROF&&!FBM?['p_'+PROF.pid.slice(0,32)]:[]);
   refreshProfileBits();
 }
@@ -955,7 +967,7 @@ function toast(m){const el=$('toast');el.innerHTML=`<span>${esc(m)}</span><butto
 $('toast').addEventListener('click',e=>{if(e.target.id!=='bUndo'||!UNDO)return;S=UNDO.S;META=UNDO.M;DAYS=UNDO.D;UNDO=null;save();render();const el=$('toast');el.innerHTML=`<span>${esc(t('toast.undone'))}</span>`;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,1800)});
 
 // ---- Kalender-Datei für Kinostarts ----
-const SITE_URL='https://claude.ai/artifact/TqtJR5Koa1xAQgW2eb8zxb';
+const SITE_URL='https://azlukas.github.io/Chronolog/';
 const CAL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 // lange Zeilen nach RFC 5545 umbrechen (höchstens 75 Bytes pro Zeile)
 const icsFold=l=>{const enc=new TextEncoder(),out=[];let cur='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>(out.length?74:75)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')};
@@ -1070,8 +1082,8 @@ function toastNext(){const nu=nextUnit(),el=$('toast');if(!nu||el.hidden)return;
 const topH=()=>{const u=$('util').offsetHeight,tn=$('tabsNav');return u+(innerWidth>600&&getComputedStyle(tn).display!=='none'?tn.offsetHeight:0)};
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--uh',$('util').offsetHeight+'px')).observe($('util'));
 // ---- Einstellungen vom Server: Moderatoren, Ankündigung ----
-async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String),modMap:r.data().modMap||{}}:{mods:[]}}catch(e){}
-  try{const b=await DB.collection('config').doc('banner').get();BANNER=b.exists?b.data():null}catch(e){}showBanner();if(page==='profil')renderProfile()}
+async function loadConfig(){if(!DB)return;try{const r=await DB.collection('config').doc('roles').get();ROLES=r.exists?{mods:(r.data().mods||[]).map(String),modMap:r.data().modMap||{}}:{mods:[]};LS.set('chrono-roles',{mods:ROLES.mods})}catch(e){}
+  try{const b=await DB.collection('config').doc('banner').get();BANNER=b.exists?b.data():null}catch(e){}showBanner();if(page==='profil')renderProfile();if(page==='home')frStats().then(renderHome)}
 // Status eines Vorschlags: new | review | done | rejected (alte Einträge: open:false = done)
 const STS=['new','review','done','rejected'],stOf=x=>STS.includes(x&&x.st)?x.st:(x&&x.open===false?'done':'new');
 const stChip=x=>{const k=stOf(x);return `<span class="stc st-${k}">${esc(t('fbst.'+k))}</span>`};
@@ -1163,8 +1175,10 @@ async function pushShared(){if(!DB||!PROF)return;const ref=DB.collection('shared
     for(const [id,x] of Object.entries(m)){const me=Object.entries(x.meta||{}).filter(([,v])=>v&&typeof v==='object');
       const recent=me.filter(([,v])=>v.d).sort((a,b)=>(b[1].ts||Date.parse(b[1].d)||0)-(a[1].ts||Date.parse(a[1].d)||0)).slice(0,5).map(([k])=>k);
       const top=me.filter(([,v])=>v.r>=4).sort((a,b)=>b[1].r-a[1].r).slice(0,5).map(([k,v])=>[k,v.r]);
-      fr[id]={keys:x.keys,scope:x.scope,games:x.games,recent,top}}
-    await ref.set({name:PROF.name,lower:PROF.lower,uid:myVid(),fr,pins:(LS.get(pinKey(),[])||[]).slice(0,3),ts:Date.now()})}catch(e){}}
+      const act=me.filter(([,v])=>v.ts||v.d).map(([k,v])=>[k,v.ts||Date.parse(v.d+'T12:00:00')||0,v.r||0]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+      const rt={};me.filter(([,v])=>v.r>0).slice(0,300).forEach(([k,v])=>{rt[k]=v.r});
+      fr[id]={keys:x.keys,scope:x.scope,games:x.games,recent,top,act,rt}}
+    await ref.set({name:PROF.name,lower:PROF.lower,uid:myVid(),fr,strk:streak(allDaysOf(m)),pins:(LS.get(pinKey(),[])||[]).slice(0,3),ts:Date.now()})}catch(e){}}
 async function loadFriends(){if(!DB||!PROF||!myVid())return;const me=myVid();
   const q=async(c,f)=>{try{return (await DB.collection(c).where(f,'==',me).get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){return []}};
   const [fa,fb,inc,out]=await Promise.all([q('friend','a'),q('friend','b'),q('freq','toVid'),q('freq','fromVid')]);
@@ -1200,29 +1214,35 @@ const frRow=(f)=>{const x=SOC.data[f.lower];let sum='';
   else sum=x===undefined?t('soc.loading'):t('soc.nothingYet');
   return `<div class="frd frrow"><button type="button" class="frbtn" data-fprof="${esc(f.lower)}">${avHtml(f.name,SOC.av[f.lower],'sm')}<span><b>${esc(f.name)}</b><small>${esc(sum)}</small></span><span class="go" aria-hidden="true">›</span></button></div>`};
 async function renderSoc(){const el=$('pSoc');if(!el)return;
-  if(!PROF){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'soc.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}
+  if(!PROF){el.innerHTML=inviteHtml()+`<div class="box socbox"><p class="small" style="margin:0 0 12px">${esc(t(dbState==='off'?'prof.noDb':'soc.login'))}</p>${dbState==='off'?'':`<a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a>`}</div>`;return}
   if(!DB){el.innerHTML=`<div class="box socbox"><p class="small" style="margin:0">${esc(t(dbState==='off'?'prof.noDb':'soc.loading'))}</p></div>`;return}
   if(el.contains(document.activeElement)&&document.activeElement.id==='frName'&&$('frName').value)return;
   const inc=SOC.inc.map(r=>`<div class="frd frq">${avHtml(r.fromName||r.from,SOC.av[r.from],'sm')}<p><b>${esc(r.fromName||r.from)}</b> ${esc(t('soc.reqIn'))}</p><div class="row"><button class="btn p sm" data-facc="${esc(r.id)}">${esc(t('soc.accept'))}</button><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.decline'))}</button></div></div>`).join('');
   const out=SOC.out.map(r=>`<div class="frd frq out"><p>${esc(t('soc.pending',{n:r.toName||r.to}))}</p><button class="btn sm" data-fdec="${esc(r.id)}">${esc(t('soc.cancel'))}</button></div>`).join('');
+  const [act,rank]=SOC.list.length?await Promise.all([actHtml(),rankHtml()]):['',''];
+  if(el.contains(document.activeElement)&&document.activeElement.id==='frName'&&$('frName').value)return;
   el.innerHTML=`<div class="frpage">
+    ${inviteHtml()}
     ${inc?`<div class="box socbox"><h3 class="ph">${esc(t('soc.reqH'))} <span class="new">${SOC.inc.length}</span></h3>${inc}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.listH'))}${SOC.list.length?` <small class="bcnt">${SOC.list.length}</small>`:''}</h3>
       ${SOC.list.length?SOC.list.map(frRow).join(''):`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`}</div>
+    ${SOC.list.length?`<div class="box socbox"><h3 class="ph">${esc(t('act2.h'))}</h3>${act}</div><div class="box socbox"><h3 class="ph">${esc(t('rank.h'))}</h3>${rank}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.addH'))}</h3>
       <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
+      <p class="small" style="margin:12px 0 8px">${esc(t('inv.p2'))}</p><button type="button" class="btn" data-inv>🔗 ${esc(t('inv.btn'))}</button>
       ${out}</div>
   </div>`}
 async function refreshSoc(){await loadFriends();if(page==='freunde')renderSoc()}
 function renderFriends(){renderSoc();if(PROF&&DB&&!renderFriends.busy){renderFriends.busy=1;refreshSoc().then(()=>setTimeout(()=>{renderFriends.busy=0},15000))}}
 // Anfrage schicken
-document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='frForm')return;e.preventDefault();const n=$('frName').value.trim().toLowerCase();if(!n||!PROF||!DB)return;
+async function sendReq(raw){const n=String(raw||'').trim().toLowerCase();if(!n||!PROF||!DB)return false;
   if(n===PROF.lower){toast2(t('soc.self'));return}if(SOC.list.some(x=>x.lower===n)){toast2(t('soc.already'));return}if(SOC.out.some(r=>r.to===n)){toast2(t('soc.pending',{n}));return}
   let u;try{u=await DB.collection('users').doc(n).get();if(!u.exists){toast2(t('soc.noUser',{n}));return}}catch(x){toast2(t('fb.fail')+errCode(x));return}
   const ud=u.data(),vid=ud.uid||ud.vid||null,me=myVid();if(!me){toast2(t('soc.reLogin'));return}if(!vid){toast2(t('soc.noVid',{n:ud.name||n}));return}
-  const back=SOC.inc.find(r=>r.fromVid===vid);if(back){await frAccept(back.id);return}
+  const back=SOC.inc.find(r=>r.fromVid===vid);if(back){await frAccept(back.id);return true}
   try{await DB.collection('freq').doc(vid+'_'+me).set({from:PROF.lower,fromName:PROF.name,fromVid:me,to:n,toName:String(ud.name||n),toVid:vid,ts:Date.now()})}catch(x){toast2(t('fb.fail')+errCode(x));return}
-  $('frName').value='';toast2(t('soc.sent',{n:ud.name||n}));SOC.open=true;await refreshSoc()});
+  toast2(t('soc.sent',{n:ud.name||n}));SOC.open=true;await refreshSoc();return true}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='frForm')return;e.preventDefault();if(await sendReq($('frName').value)){const i=$('frName');if(i)i.value=''}});
 async function frAccept(id){const r=SOC.inc.find(x=>x.id===id),me=myVid();if(!r||!me)return;const a=me<r.fromVid?me:r.fromVid,b=me<r.fromVid?r.fromVid:me,iA=a===me;
   try{await DB.collection('friend').doc(a+'_'+b).set({a,b,la:iA?PROF.lower:r.from,lb:iA?r.from:PROF.lower,na:iA?PROF.name:(r.fromName||r.from),nb:iA?(r.fromName||r.from):PROF.name,ts:Date.now()});
     await DB.collection('freq').doc(id).delete().catch(()=>{});await DB.collection('freq').doc(r.fromVid+'_'+me).delete().catch(()=>{})}catch(x){toast2(t('fb.fail')+errCode(x));return}
@@ -1327,6 +1347,91 @@ $('fFg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   busy(f,true);FA.languageCode=lang;
   try{await FA.sendPasswordResetEmail(m,mailBack())}catch(x){const c=(x&&x.code)||'';if(c!=='auth/user-not-found'){$('fgErr').textContent=c==='auth/invalid-email'?t('mail.errAddr'):c==='auth/too-many-requests'?t('prof.errMany'):t('prof.errNet');b.disabled=false;return}}
   $('fgErr').textContent='';$('fgOk').textContent=t('mail.fgOk',{mail:m});$('fgOk').hidden=false;b.disabled=false});
+// ======== 11.12.2026: Neuerungen ========
+// ---- Speichern-Anzeige: kurz „Gespeichert ✓“, sonst Offline-/Fehler-Hinweis ----
+function syncSt(s){const el=$('syncSt');if(!el)return;clearTimeout(syncSt.t);if(!PROF||!DB){el.hidden=true;return}
+  if(s==='wait'){syncSt.t=setTimeout(()=>syncSt(navigator.onLine?'slow':'off'),2500);return}
+  el.className='syncst '+s;el.textContent=t('sync.'+s);el.hidden=false;if(s==='ok')syncSt.t=setTimeout(()=>{el.hidden=true},1800)}
+addEventListener('offline',()=>{if(PROF&&DB)syncSt('off')});
+// ---- Suche über alle Reihen (Startseite) ----
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+let SIDX=null;
+async function searchIdx(){if(SIDX&&SIDX.lang===lang)return SIDX.list;const list=[];
+  for(const f of liveFr()){try{const d=prep(await load(`data/${f.id}.json`)),L=await loadOpt(`data/${f.id}.${lang}.json`),de=await load(`data/${f.id}.de.json`);const seen=new Set();
+    for(const it of d._all){const g=it.g;if(g&&seen.has(g))continue;if(g)seen.add(g);
+      const gn=g?(((L.items||{})['_'+g]||{}).t||((de.items||{})['_'+g]||{}).t||''):'';
+      const nm=gn||it.t[lang]||it.t.en||it.t.de||it.id,all=[nm,...Object.values(it.t||{}),it.jw||''].map(norm).join(' | ');
+      list.push({fr:f.id,id:it.id,nm,k:it.k,all})}}catch(e){}}
+  SIDX={lang,list};return list}
+async function doSearch(){const q=norm($('hSearch').value),el=$('hRes');if(q.length<2){el.hidden=true;el.innerHTML='';return}
+  const list=await searchIdx();if(norm($('hSearch').value)!==q)return;
+  const hits=list.filter(x=>x.all.includes(q)).sort((a,b)=>(norm(a.nm).startsWith(q)?0:1)-(norm(b.nm).startsWith(q)?0:1)).slice(0,8);
+  el.innerHTML=hits.length?hits.map(x=>`<li><a href="#t-${x.fr}-${esc(x.id)}" data-sres><b>${esc(x.nm)}</b><small>${esc(frTitle(x.fr))} · ${esc(t('k.'+x.k))}</small></a></li>`).join(''):`<li class="none">${esc(t('search.none'))}</li>`;el.hidden=false}
+document.addEventListener('input',e=>{if(e.target.id==='hSearch'){clearTimeout(doSearch.t);doSearch.t=setTimeout(doSearch,150)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-sres]')){setTimeout(()=>{const i=$('hSearch');if(i){i.value='';$('hRes').hidden=true}},50)}});
+// ---- Streamingdienste: welcher Dienst einen Titel normalerweise hat (Stand siehe data/<reihe>.json → pv) ----
+const SV=[['dplus','Disney+'],['prime','Prime Video'],['netflix','Netflix'],['apple','Apple TV'],['wow','WOW'],['paramount','Paramount+']];
+const svName=id=>(SV.find(x=>x[0]===id)||[,id])[1];
+const mySv=()=>{const v=LS.get(uKey('chrono-sv'),null);return Array.isArray(v)?v.filter(x=>SV.some(s=>s[0]===x)):[]};
+function pvOf(it,d){d=d||D;const p=d&&d.pv;if(!p||it.k==='Spiel'||it.pl==='cin')return null;if(p.m&&p.m[it.id])return p.m[it.id];if((p.x||[]).includes(it.id))return null;return p.d||null}
+function svTag(it){const p=pvOf(it),my=mySv();if(!p||!my.length)return '';const ok=my.includes(p);return `<span class="tag sv ${ok?'ok':'no'}">${ok?'✓ '+esc(svName(p)):esc(t('sv.notMine'))}</span>`}
+function svRow(it){const p=pvOf(it);if(!p)return '';const my=mySv(),ok=my.includes(p);
+  return `<b>${esc(t('sv.usually',{s:svName(p)}))}</b>${my.length?` · <span class="svm ${ok?'ok':'no'}">${esc(t(ok?'sv.mine':'sv.notMineL'))}</span>`:''}<br>`}
+function renderSv(){const el=$('svChips');if(!el)return;const my=mySv();el.innerHTML=SV.map(([id,n])=>`<button type="button" class="chipb" data-sv="${id}" aria-pressed="${my.includes(id)}">${esc(n)}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const my=mySv(),id=b.dataset.sv;const nx=my.includes(id)?my.filter(x=>x!==id):[...my,id];LS.set(uKey('chrono-sv'),nx);renderSv();push();if(page==='liste')renderList()});
+// ---- Freunde: Einladungslink #f-<name> ----
+const invUrl=()=>PROF?baseUrl()+'#f-'+PROF.lower:'';
+async function shareInvite(){const url=invUrl();if(!url)return;const txt=t('inv.shareT',{n:PROF.name});
+  if(navigator.share){try{await navigator.share({title:'Chronolog',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast2(t('inv.copied'))}catch(e){open(t('inv.h'),t('inv.p'),[[t('dlg.close'),close]],url)}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-inv],[data-invsend],[data-invno]');if(!b)return;
+  if(b.dataset.inv!==undefined)shareInvite();
+  else if(b.dataset.invno!==undefined){try{localStorage.removeItem('chrono-invite')}catch(x){}renderSoc()}
+  else if(b.dataset.invsend){const ok=await sendReq(b.dataset.invsend);if(ok){try{localStorage.removeItem('chrono-invite')}catch(x){}}renderSoc()}});
+function inviteHtml(){const n=LS.get('chrono-invite',null);if(!n)return '';
+  if(PROF&&(n===PROF.lower||SOC.list.some(x=>x.lower===n)||SOC.out.some(r=>r.to===n))){try{localStorage.removeItem('chrono-invite')}catch(e){}return ''}
+  if(!PROF)return `<div class="box socbox invc"><h3 class="ph">${esc(t('inv.inH'))}</h3><p class="small" style="margin:6px 0 12px">${esc(t('inv.inLogin',{n}))}</p><a class="btn p" href="#profil">${esc(t('soc.toLogin'))}</a></div>`;
+  return `<div class="box socbox invc"><h3 class="ph">${esc(t('inv.inH'))}</h3><p class="small" style="margin:6px 0 12px">${esc(t('inv.inP',{n}))}</p><div class="row" style="margin:0"><button class="btn p" data-invsend="${esc(n)}">${esc(t('inv.send',{n}))}</button><button class="btn" data-invno>${esc(t('inv.no'))}</button></div></div>`}
+// ---- Freunde-Aktivität und Rangliste (aus shared/<name> der Freunde) ----
+async function nameOf(fid,id){try{const d=prep(await load(`data/${fid}.json`)),it=d._all.find(z=>z.id===id);if(!it)return '';return it.g&&it.s?((await groupName(fid,it.g))||itName(d,it,fid)):itName(d,it,fid)}catch(e){return ''}}
+const ago=ts=>{const d=Math.floor((Date.now()-ts)/864e5);return d<=0?t('ago.today'):d===1?t('ago.y'):d<7?t('ago.d',{n:d}):new Date(ts).toLocaleDateString(U.locale,{day:'numeric',month:'short'})};
+async function actHtml(){const ev=[];for(const f of SOC.list){const x=SOC.data[f.lower];if(!x||!x.fr)continue;
+    for(const fr of liveFr()){const th=x.fr[fr.id];for(const a of ((th&&th.act)||[]))if(Array.isArray(a)&&a[1])ev.push({f,fid:fr.id,id:String(a[0]),ts:+a[1],r:+a[2]||0})}}
+  const cut=Date.now()-30*864e5,top=ev.filter(e=>e.ts>cut).sort((a,b)=>b.ts-a.ts).slice(0,12);if(!top.length)return `<p class="small" style="margin:6px 0 0">${esc(t('act2.none'))}</p>`;
+  const rows=await Promise.all(top.map(async e=>{const nm=await nameOf(e.fid,e.id);if(!nm)return '';return `<li>${avHtml(e.f.name,SOC.av[e.f.lower],'xs')}<span class="actt">${esc(t('act2.line',{n:'\u0001',t:'\u0002'})).replace('\u0001',`<b>${esc(e.f.name)}</b>`).replace('\u0002',`<a href="#t-${e.fid}-${esc(e.id)}">${esc(nm)}</a>`)}${e.r?` <span class="stars" aria-label="${e.r}/5">${'★'.repeat(e.r)}</span>`:''}<small>${esc(frTitle(e.fid))} · ${esc(ago(e.ts))}</small></span></li>`}));
+  return `<ul class="frnews">${rows.join('')}</ul>`}
+let RANK_FR=null;
+const allDaysOf=fr=>{const s=new Set();Object.values(fr||{}).forEach(x=>(x.days||[]).forEach(d=>s.add(d)));return [...s]};
+async function rankHtml(){const mine=await myFr(),frs=liveFr().filter(f=>(mine[f.id]&&mine[f.id].keys.length)||SOC.list.some(p=>{const x=SOC.data[p.lower];return x&&x.fr&&x.fr[f.id]&&(x.fr[f.id].keys||[]).length}));
+  if(!frs.length)return `<p class="small" style="margin:6px 0 0">${esc(t('rank.none'))}</p>`;if(!frs.some(f=>f.id===RANK_FR))RANK_FR=frs.some(f=>f.id===getActive())?getActive():frs[0].id;
+  const rows=[{name:t('soc.you'),me:true,av:myAv(),p:0,strk:streak(allDaysOf(mine))}];
+  for(const p of SOC.list){const x=SOC.data[p.lower];rows.push({name:p.name,av:SOC.av[p.lower],p:0,strk:x&&+x.strk||0,th:x&&x.fr&&x.fr[RANK_FR]})}
+  for(const r of rows){const c=await cmpFr(RANK_FR,mine[RANK_FR]||{keys:[]},r.me?mine[RANK_FR]:(r.th||{keys:[]}));r.p=r.me?c.pa:c.pb;r.n=r.me?c.a:c.b;r.of=c.n}
+  rows.sort((a,b)=>b.p-a.p||b.strk-a.strk);const med=['🥇','🥈','🥉'];
+  return `${frs.length>1?`<div class="seg rkseg" role="group">${frs.map(f=>`<button type="button" data-rank="${f.id}" aria-pressed="${f.id===RANK_FR}">${esc(frTitle(f.id))}</button>`).join('')}</div>`:''}
+    <ol class="rankl">${rows.map((r,i)=>`<li class="${r.me?'me':''}"><span class="rk">${med[i]||(i+1)+'.'}</span>${avHtml(r.name,r.av,'xs')}<b>${esc(r.name)}</b><div class="meter"><i style="width:${r.p}%"></i></div><em>${r.p} %</em>${r.strk>=2?`<small title="${esc(t('rank.strk'))}">🔥${r.strk}</small>`:''}</li>`).join('')}</ol>
+    <p class="small" style="margin:8px 0 0">${esc(t('rank.note'))}</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rank]');if(!b)return;RANK_FR=b.dataset.rank;renderSoc()});
+// ---- Was deine Freunde zu einem Titel sagen (Infos) ----
+function friendsRow(it){if(!SOC.list.length||!frId)return '';const rs=[],seen=[];
+  for(const p of SOC.list){const th=((SOC.data[p.lower]||{}).fr||{})[frId];if(!th)continue;const r=+((th.rt||{})[it.id]||0),ks=new Set(th.keys||[]);
+    if(r>0)rs.push([p.name,r]);if(it.keys.every(k=>ks.has(k)))seen.push(p.name)}
+  if(!rs.length&&!seen.length)return '';const avg=rs.length?(rs.reduce((a,x)=>a+x[1],0)/rs.length).toLocaleString(U.locale,{maximumFractionDigits:1}):'';
+  const lst=a=>a.slice(0,4).join(', ')+(a.length>4?' '+t('soc.more',{n:a.length-4}):'');
+  return [avg?`<b>★ ${esc(avg)}</b> (${esc(rs.slice(0,4).map(([n,r])=>n+' '+r).join(', '))})`:'',seen.length?esc(t('frr.seen',{n:lst(seen)})):''].filter(Boolean).join('<br>')}
+// ---- Eigene Notiz pro Titel (nur für dich, wird im Profil gespeichert) ----
+function noteHtml(it){const m=META[it.id]||{};return `<label class="note"><span>📝 ${esc(t('note.l'))}</span><textarea data-note="${it.id}" maxlength="300" rows="2" placeholder="${esc(t('note.ph'))}">${esc(m.n||'')}</textarea></label>`}
+document.addEventListener('input',e=>{const a=e.target.closest('[data-note]');if(!a)return;clearTimeout(a._t);a._t=setTimeout(()=>{const id=a.dataset.note,v=a.value.trim().slice(0,300),m={...(META[id]||{})};if(v)m.n=v;else delete m.n;META[id]=m;save();
+  const card=$('i-'+id),tg=card&&card.querySelector('.meta .nt');if(card){if(v&&!tg){const s=document.createElement('span');s.className='tag nt';s.title=t('note.l');s.textContent='📝';card.querySelector('.meta').append(s)}else if(!v&&tg)tg.remove()}},600)});
+// ---- Jahresrückblick: vom 20.12. bis Ende Januar für alle sichtbar ----
+const recapYear=()=>{const n=new Date(),m=n.getMonth(),d=n.getDate();return m===11&&d>=20?n.getFullYear():m===0?n.getFullYear()-1:null};
+async function renderRecapPub(){const el=$('pRecap');if(!el)return;const y=recapYear();if(!PROF||!y){el.innerHTML='';return}
+  let all=LS.get(recapKey(),{})||{};if(y===new Date().getFullYear())all=(await recapSave())||all;const r=all[String(y)];
+  el.innerHTML=r&&r.titles?`<div class="box recapbox">${recapCard(r)}</div>`:''}
+// ---- Impressum und Datenschutz (Angaben in impressum.js) ----
+function renderLegal(){const I=window.IMPRESSUM,ok=I&&I.name&&I.addr;const d=$('impD');if(d){d.hidden=!ok;if(ok)$('impB').innerHTML=`<p>${esc(t('imp.p'))}</p><p><b>${esc(I.name)}</b><br>${esc(I.addr).replace(/\n/g,'<br>')}${I.mail?`<br>${esc(t('imp.mail'))}: <a href="mailto:${esc(I.mail)}">${esc(I.mail)}</a>`:''}</p>`}
+  const pb=$('privB');if(!pb||!FBM)return;const resp=ok?`${I.name}, ${String(I.addr).replace(/\n/g,', ')}${I.mail?', '+I.mail:''}`:t('priv.respNone');
+  pb.innerHTML=['p1','p2','p3','p4','p5','p6'].map(k=>`<p>${esc(t('priv.'+k,{resp}))}</p>`).join('')}
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
   $('boot').hidden=true;applyStatic();show();

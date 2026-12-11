@@ -147,7 +147,8 @@
   "avg": "aprox. {m} min por episodio, aprox. {t} en total",
   "left": "quedan {t}",
   "game": "Videojuego",
-  "play": "aprox. {t} de juego (historia principal)"
+  "play": "aprox. {t} de juego (historia principal)",
+  "friends": "Tus amigos"
  },
  "cr": {
   "0": "No hace falta",
@@ -257,7 +258,7 @@
   "new": "Nuevo: {t}",
   "allH": "Todas las sagas",
   "size": "{n} títulos · aprox. {h}",
-  "admPrev": "Vista previa admin"
+  "admPrev": "Acceso anticipado para el equipo"
  },
  "plan": {
   "h": "Tu plan",
@@ -443,7 +444,10 @@
   "nofun": "Sin las de puro entretenimiento",
   "tmust": "Importante para la historia",
   "topt": "Opcional",
-  "tfun": "Puro entretenimiento"
+  "tfun": "Puro entretenimiento",
+  "h": "Aviso legal",
+  "p": "Datos según el § 5 DDG:",
+  "mail": "Correo"
  },
  "ov": {
   "left": "quedan {h}",
@@ -799,5 +803,71 @@
   "chat": "Sugerencias",
   "admin": "Admin",
   "mod": "Moderación"
+ },
+ "search": {
+  "ph": "Buscar títulos – en todos los universos",
+  "none": "No se encontró nada."
+ },
+ "sync": {
+  "ok": "Guardado ✓",
+  "slow": "Guardando …",
+  "off": "Sin conexión – se guardará cuando vuelvas a estar en línea",
+  "fail": "No se pudo guardar – inténtalo de nuevo en un momento"
+ },
+ "sv": {
+  "h": "Tus servicios de streaming",
+  "p": "Así verás en cada título si está en tu suscripción.",
+  "usually": "Normalmente en {s}",
+  "mine": "en tu suscripción ✓",
+  "notMineL": "no está en tus servicios",
+  "notMine": "No está en tu suscripción"
+ },
+ "inv": {
+  "btn": "Compartir enlace de invitación",
+  "p2": "O envía un enlace a tus amigos: con un toque la solicitud está lista.",
+  "shareT": "Comparemos en Chronolog quién va más adelantado – aquí tienes mi invitación ({n}):",
+  "copied": "Enlace de invitación copiado.",
+  "h": "Tu enlace de invitación",
+  "p": "Copia el enlace y envíaselo a tus amigos.",
+  "inH": "Invitación",
+  "inP": "{n} te ha invitado. ¿Quieres enviar a {n} una solicitud de amistad?",
+  "inLogin": "{n} te ha invitado. Inicia sesión o crea un perfil; después podrás enviar la solicitud con un toque.",
+  "send": "Enviar solicitud a {n}",
+  "no": "No, gracias"
+ },
+ "act2": {
+  "h": "Novedades de tus amigos",
+  "none": "Ninguno de tus amigos ha marcado nada en los últimos 30 días.",
+  "line": "{n} ha visto {t}"
+ },
+ "ago": {
+  "today": "hoy",
+  "y": "ayer",
+  "d": "hace {n} días"
+ },
+ "rank": {
+  "h": "Clasificación",
+  "none": "Cuando tú o tus amigos marquéis algo, aquí aparecerá la clasificación.",
+  "note": "Se cuenta con tu selección para que sea justo. 🔥 = días seguidos.",
+  "strk": "días seguidos"
+ },
+ "frr": {
+  "seen": "Visto por: {n}"
+ },
+ "note": {
+  "l": "Tu nota",
+  "ph": "p. ej. visto con papá, versión extendida … (solo la ves tú)"
+ },
+ "end": {
+  "at": "Con {pd} min por día de visionado terminarás hacia el {date}."
+ },
+ "priv": {
+  "p1": "Responsable: {resp}",
+  "respNone": "el responsable de esta web de fans (ver perfil de GitHub «AzLukas»)",
+  "p2": "Sin perfil, tu progreso se queda en tu navegador. Con perfil, tu usuario, marcas, valoraciones, notas y ajustes se guardan en Google Firebase (Google Ireland Ltd.) para tenerlos en todos tus dispositivos. Nadie ve tu contraseña.",
+  "p3": "Solo se guarda un correo si lo añades para «Olvidé la contraseña» o entras con Google. Solo se usa para eso y no se muestra a otros. La foto de perfil es visible para todos los que usan la web.",
+  "p4": "Tus amigos ven tu progreso, lo último que has visto, valoraciones e insignias fijadas, solo después de aceptar una solicitud de amistad. Tus notas solo las ves tú.",
+  "p5": "La web está en GitHub Pages; GitHub guarda datos técnicamente necesarios como la dirección IP. Para evitar abusos se puede usar Google reCAPTCHA (App Check). No hay anuncios ni rastreadores.",
+  "p6": "Puedes borrar tu perfil con todos los datos en cualquier momento desde el perfil. Para preguntas sobre tus datos, contacta con el responsable."
  }
 }

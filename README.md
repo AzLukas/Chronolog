@@ -26,3 +26,21 @@ Benachrichtigungen: Im Profil unter „Benachrichtigungen“ einschalten. Erinne
 
 Konten nutzen intern die Ersatz-Adresse `<name>@users.chronolog.app` (es werden keine E-Mails verschickt).
 Löscht der Admin ein Konto, bleibt das Login unter Authentication → Users bestehen und muss dort von Hand gelöscht werden.
+
+
+## App Check (Schutz vor Missbrauch)
+
+Ohne App Check kann jeder, der die (öffentliche) Firebase-Konfiguration kennt, mit eigenen Skripten Konten oder Anfragen anlegen. App Check lässt nur Anfragen von dieser Seite durch.
+
+1. https://www.google.com/recaptcha/admin → neue Website, Typ **reCAPTCHA v3**, Domain `azlukas.github.io` → **Websiteschlüssel** und **geheimen Schlüssel** kopieren.
+2. Firebase-Konsole → **App Check** → Apps → Web-App → **reCAPTCHA v3** → geheimen Schlüssel einfügen → Speichern.
+3. Den **Websiteschlüssel** in `firebase-config.js` bei `window.APPCHECK_KEY` eintragen.
+4. Ein paar Tage in App Check → **APIs** beobachten, ob die Anfragen als „verifiziert“ zählen. Erst dann bei **Cloud Firestore** und **Authentication** auf **Erzwingen** klicken.
+
+## Impressum
+
+Sobald die Seite öffentlich verbreitet wird, in `impressum.js` Name, Anschrift und E-Mail eintragen – dann erscheint unten das Impressum, und der Datenschutz-Text nennt dich als Verantwortlichen.
+
+## Streamingdienste
+
+In `mcu.json`, `sw.json`, `lotr.json` steht unter `pv`, wo ein Titel normalerweise läuft (`d` = Standard, `x` = ohne Angabe, `m` = Ausnahmen, z. B. `{"rop":"prime"}`). Das ändert sich ab und zu – bei Bedarf anpassen.
