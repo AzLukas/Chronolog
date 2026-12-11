@@ -210,7 +210,7 @@
 {
 // Reihen: für eine neue Reihe (z. B. Star Wars) data/<id>.json + data/<id>.<sprache>.json anlegen und hier eintragen.
 // live:1 = für alle sichtbar, live:'admin' = für alle „Kommt bald“, Admins, Moderatoren und Tester können sie öffnen (Testphase)
-const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:'admin',c:'#4a6a2a'}];
+const FRANCHISES=[{id:'mcu',live:1,c:'#b3121e'},{id:'sw',live:1,c:'#1b2340'},{id:'lotr',live:1,c:'#4a6a2a'}];
 const ADMINS=['admin'];
 const IDEAS=[['hp','#5a3e8c'],['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b2b2b'],['mv','#2f6b4f'],['ff','#c4501a']];
 // Gepflegt werden nur de/en/es; fr/pt/it erscheinen im Menü als „bald verfügbar“ (Dateien bleiben liegen)
@@ -1462,9 +1462,9 @@ function renderLegal(){const I=window.IMPRESSUM,ok=I&&I.name&&I.addr;const d=$('
 const AV_COL=[['red','#e3262f'],['orange','#f26b1d'],['amber','#e8a317'],['green','#2e9e5b'],['teal','#14a3a3'],['blue','#2f6fd3'],['indigo','#4b47c9'],['purple','#8a3fd1'],['pink','#e0428f'],['graphite','#3b3b42']];
 const AV_SP=[['pride',['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787']],['trans',['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']]];
 // Profilbilder, die man erst mit einer Schau-Serie freischaltet: [id, Tage, Farbverlauf, Zeichen]
-const AV_ST=[['flame',7,'#ffb000,#ff4d00,#9e0000','🔥'],['lava',14,'#ff6a00,#c2185b,#4a0072','🌋'],['ice',30,'#9be7ff,#2196f3,#0d1b4c','❄️'],['diamond',60,'#e0f7ff,#8ec5ff,#6a5acd','💎'],['legend',100,'#ffd700,#ff2fa6,#3a2fff','👑']];
+const AV_ST=[];
 // Profilbilder für komplett geschaute Reihen: [id, Reihe, Farbverlauf, Zeichen]
-const AV_FR=[['hero','mcu','#7a0b12,#d4202b,#f1b31c','⚡'],['galaxy','sw','#05051a,#2b1b6b,#c94b7b','🌌'],['ring','lotr','#16301a,#6b5a1a,#f6d365','💍']];
+const AV_FR=[];
 const frDone=f=>{const st=FRS[f];return !!(st&&st.b>0&&st.a>=st.b)};
 const avUnlocked=id=>{const x=AV_ST.find(a=>a[0]===id);if(x)return bestStreak()>=x[1];const y=AV_FR.find(a=>a[0]===id);if(y)return frDone(y[1]);return true};
 const avLockText=id=>{const x=AV_ST.find(a=>a[0]===id);if(x)return t('av.lockedT',{n:x[1],t:t('av.st.'+id)});const y=AV_FR.find(a=>a[0]===id);return y?t('av.lockedF',{t:t('av.fr.'+id),f:frTitle(y[1])}):''};

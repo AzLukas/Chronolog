@@ -606,7 +606,7 @@
   "bannerOver": "Expired on {d} – no longer shown.",
   "bannerBad": "The link must start with https://.",
   "testers": "Testers",
-  "testersP": "Testers only see early-access universes (e.g. Middle-earth) – nothing else."
+  "testersP": "Testers see early-access universes before everyone else – nothing else."
  },
  "badge": {
   "h": "Badges",

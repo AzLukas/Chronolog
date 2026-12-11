@@ -606,7 +606,7 @@
   "bannerOver": "Abgelaufen am {d} – wird nicht mehr angezeigt.",
   "bannerBad": "Der Link muss mit https:// beginnen.",
   "testers": "Tester",
-  "testersP": "Tester sehen nur die Early-Access-Reihen (z. B. Mittelerde) – sonst nichts Zusätzliches."
+  "testersP": "Tester sehen die Early-Access-Reihen schon vor allen anderen – sonst nichts Zusätzliches."
  },
  "badge": {
   "h": "Abzeichen",
