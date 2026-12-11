@@ -1,7 +1,7 @@
 // Chronolog – Service Worker (nur GitHub-Version): macht die Seite als App installierbar,
 // zeigt die zuletzt geladene Fassung auch ohne Internet und erinnert an Kinostarts/Serienstarts.
 // Immer zuerst das Netz, der Speicher ist nur Ersatz.
-const CACHE='chronolog-v9',META='chronolog-meta';
+const CACHE='chronolog-v10',META='chronolog-meta';
 const CORE=['./','index.html','style.css','firebase-config.js','impressum.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
   'ui.de.json','ui.en.json','ui.es.json','mcu.json','mcu.de.json','mcu.en.json','mcu.es.json','sw.json','sw.de.json','sw.en.json','sw.es.json','lotr.json','lotr.de.json','lotr.en.json','lotr.es.json','hp.json','hp.de.json','hp.en.json','hp.es.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});

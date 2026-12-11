@@ -804,3 +804,5 @@ h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
 .vlist small{color:var(--mut);font-size:12px;margin-left:4px}
 #pcDlg select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit}
 .lnkrow .cplink{display:inline-flex;width:auto}
+
+dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}

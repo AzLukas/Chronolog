@@ -219,6 +219,8 @@ const IDEAS=[['dc','#1f4fa8'],['xmen','#c9a000'],['trek','#0f6e7a'],['bond','#2b
 const LANGS=['de','en','es'],LANGS_SOON=['fr','pt','it'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
+/* Beim Öffnen eines Dialogs nicht den ×-Knopf fokussieren (sonst roter Ring), sondern den Dialog selbst */
+(()=>{const P=window.HTMLDialogElement&&HTMLDialogElement.prototype,o=P&&P.showModal;if(!o)return;P.showModal=function(){o.call(this);const a=document.activeElement;if(a&&a.classList&&a.classList.contains('dx')&&this.contains(a)){if(!this.hasAttribute('tabindex'))this.tabIndex=-1;this.focus({preventScroll:true})}}})();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
 const cache={};
