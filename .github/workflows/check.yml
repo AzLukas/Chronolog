@@ -2,7 +2,7 @@ name: Seite prüfen
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'version-*']
 jobs:
   check:
     runs-on: ubuntu-latest

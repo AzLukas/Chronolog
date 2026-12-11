@@ -341,7 +341,7 @@ async function loadAll(){
 function applyStatic(){
   document.documentElement.lang=lang;
   document.title='Chronolog – '+(page==='home'||page==='profil'||page==='freunde'?t('tagline'):dl('title'));
-  {const v=$('verT');if(v)v.textContent=t(VERSION_PRE?'ver.pre':'ver.v',{v:VERSION})}
+  {const v=$('verT');if(v)v.textContent=t(VERSION_PRE?'ver.pre':'ver.v',{v:verText()})}
   $('asOf').textContent=D.updated?t('foot.asOf',{date:new Date(D.updated+'T12:00:00').toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})}):'';
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $('q').placeholder=t('f.search');$('q').setAttribute('aria-label',t('f.search'));
@@ -1610,8 +1610,11 @@ async function savePlanIcs(time,nDays){if(!PLAN||!PLAN.days.length){toast2(t('pl
 document.addEventListener('click',e=>{if(e.target.closest('[data-pcal]'))openPlanCal();if(e.target.closest('[data-pcx]'))dlgClose($('pcDlg'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.preventDefault();const tm=$('pcTime').value||'20:00';LS.set('chrono-pctime',tm);dlgClose($('pcDlg'));await savePlanIcs(tm,+$('pcDays').value||14)});
 // ======== Version 1.0 ========
-// VERSION_PRE=true: „Version 1.0 (Vorschau)“ bis zum Doomsday-Update; danach auf false setzen – dann sehen bisherige Nutzer einmal „Neu in 1.0“
-const VERSION='1.0',VERSION_PRE=true;
+// Versionen (siehe README → „Versionen“):
+// VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
+// VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
+const VERSION='1.0',PATCH=0,VERSION_PRE=false;
+const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
   const old=LS.get('chrono-tour',null)!==null||liveFr().some(f=>{try{return Object.keys(localStorage).some(k=>k.startsWith(f.id+'-check')&&(LS.get(k,[])||[]).length)}catch(e){return false}});
