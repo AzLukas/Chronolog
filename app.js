@@ -124,7 +124,7 @@ function applyStatic(){
   {const v=$('verT');if(v)v.textContent=t(VERSION_PRE?'ver.pre':'ver.v',{v:verText()})}
   $('asOf').textContent=D.updated?t('foot.asOf',{date:new Date(D.updated+'T12:00:00').toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})}):'';
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
-  $('q').placeholder=t('f.search');$('q').setAttribute('aria-label',t('f.search'));
+  {const w=$('whereBtn');if(w)w.setAttribute('aria-label',t('list.where'))}$('q').placeholder=t('f.search');$('q').setAttribute('aria-label',t('f.search'));
   $('segKind').setAttribute('aria-label',t('f.kind'));$('eraChips').setAttribute('aria-label',t('list.chooseEra'));
   $('strip').setAttribute('aria-label',t('st.strip'));$('dCode').setAttribute('aria-label',t('dlg.bT'));
   applyTheme();
@@ -182,8 +182,8 @@ function itemHtml(it){
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
     <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}${svTag(it)}${(META[it.id]||{}).n?`<span class="tag nt" title="${esc(t('note.l'))}">📝</span>`:''}${wlOn(it.id)&&f<1?`<span class="tag wlt" title="${esc(t('wl.h'))}">🔖</span>`:''}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details><summary>${esc(t('it.info'))}</summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
-    ${it.s&&it.keys.length>1?`<details><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
+    <details class="inf"><summary title="${esc(t('it.info'))}"><span class="sr-only">${esc(t('it.info'))}: ${esc(tt)}</span></summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
+    ${it.s&&it.keys.length>1?`<details class="epd"><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
   return `<div class="rate"${f===1?'':' hidden'}><label class="seen"><span>${esc(t('rate.seenL'))}</span><input type="date" data-seen="${it.id}" value="${esc(m.d||'')}" max="${today()}" aria-label="${esc(t('rate.seenL'))}"></label><span class="stars" role="group" aria-label="${esc(t('rate.label'))}">${[1,2,3,4,5].map(n=>`<button class="st${r>=n?' on':''}" data-rate="${it.id}|${n}" aria-pressed="${r===n}" aria-label="${esc(t('rate.star',{n}))}">★</button>`).join('')}</span></div>`}
@@ -1407,7 +1407,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.0',PATCH=3,VERSION_PRE=false;
+const VERSION='1.0',PATCH=4,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt

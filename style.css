@@ -851,3 +851,38 @@ dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
 .bmorebtn{display:block;margin:10px auto 0;font-weight:600}
 .bmore[hidden]{display:none}
 .bmore .badges{margin-top:8px}
+
+/* 1.0.4: Reihe übersichtlicher */
+.it{position:relative}
+.it>div:last-child{padding-right:46px}
+.it details.inf{margin:0;border:0}
+.it details.inf>summary{position:absolute;top:12px;right:0;width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mut)}
+.it details.inf>summary::before{margin-top:-4px}
+.it details.inf[open]>summary{color:var(--red);border-color:var(--red)}
+.it details.inf[open]>summary::before{margin-top:-2px}
+.it details.inf[open]{padding-top:4px;border-top:1px dashed var(--line);margin-top:6px}
+.it details.epd{border-top:0;margin-top:2px}
+.it details.epd>summary{min-height:36px;font-size:15px}
+.it .meta{margin:4px 0 2px}
+.it .n{font-size:14px;margin-top:4px}
+.fshort{display:none}
+.wbtn{display:inline-flex;align-items:center;gap:6px}
+.legend .swhint{margin:0 0 4px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px 8px 12px}
+.legend[hidden]{display:none}
+@media(max-width:600px){
+ .ehead{padding-top:18px;padding-bottom:14px}
+ .ehead h1{font-size:28px}
+ .ehead p{display:none}
+ .ehead .meter{margin-top:10px}
+ .ehead b{font-size:14px;margin-top:6px}
+ .bar .chips{width:100%}
+ .bar .q{order:1;flex:1 1 0;min-width:0;min-height:40px}
+ .bar .fmenu{order:2}.bar .wbtn{order:3}
+ .flong,.wtx{display:none}.fshort{display:inline}
+ .fmenu>summary{padding:8px 10px}
+ .wbtn{padding:8px 12px;font-size:18px}
+ .it{padding:10px 0}
+ .it>div:last-child{padding-right:44px}
+ .it details.inf>summary{top:8px}
+}

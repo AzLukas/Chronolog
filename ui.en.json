@@ -52,7 +52,7 @@
    ],
    [
     "Open the info",
-    "Under “Info & credits” every title tells you what it's about, who's in it, what it matters for, whether to watch the credits and whether they spoil anything later."
+    "Via the arrow on the right, every title tells you what it's about, who's in it, what it matters for, whether to watch the credits and whether they spoil anything later."
    ],
    [
     "Optional titles",
@@ -80,7 +80,7 @@
   "where": "Where am I?",
   "swipe": "Tip: swipe a title to the right to tick it off",
   "stat0": "{b} titles · runtime approx. {t}",
-  "legend": "⭐ key to the story · 🍿 in cinemas · ⚠️ save the credits scene for later · More on every title under “Info & credits”"
+  "legend": "⭐ key to the story · 🍿 in cinemas · ⚠️ save the credits scene for later · More on every title (credits, cast, streaming) via the arrow on the right"
  },
  "f": {
   "all": "All",
@@ -89,7 +89,8 @@
   "hide": "Hide watched",
   "search": "Search titles …",
   "kind": "Type",
-  "menu": "Filter & order"
+  "menu": "Filter & order",
+  "short": "Filter"
  },
  "k": {
   "Film": "Film",
@@ -509,7 +510,7 @@
    ],
    [
     "The checklist",
-    "Every title in order. Use the box to tick it off; “Info & credits” has post-credits hints and episodes."
+    "Every title in order. Use the box to tick it off; the arrow on the right shows post-credits hints and episodes."
    ],
    [
     "All set!",
