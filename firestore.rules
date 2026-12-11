@@ -19,20 +19,29 @@ service cloud.firestore {
         && me() in get(/databases/$(db)/documents/config/roles).data.get('modUids', []));
     }
 
-    // Konten: users/<name klein> = {name, uid, vid, created}
+    // Konten: users/<name klein> = {name, uid, vid, created, …}; am = Anmelde-Name nach einer Umbenennung
     match /users/{name} {
       allow read: if true;
       // Passwort-Konto: Ersatz-Adresse passt zum Namen
       // Google-Konto: gleichzeitig uids/<uid> anlegen, damit eine Person nur einen Namen bekommt
       allow create: if signedIn()
         && request.resource.data.uid == me()
-        && request.resource.data.keys().hasOnly(['name', 'uid', 'vid', 'created'])
         && request.resource.data.name.lower() == name
         && name.matches('^[a-z0-9_-]{3,20}$')
-        && (request.auth.token.email == name + '@users.chronolog.app'
-            || (request.auth.token.firebase.sign_in_provider == 'google.com'
-                && !exists(/databases/$(db)/documents/uids/$(me()))
-                && getAfter(/databases/$(db)/documents/uids/$(me())).data.name == name));
+        && ((request.resource.data.keys().hasOnly(['name', 'uid', 'vid', 'created'])
+             && (request.auth.token.email == name + '@users.chronolog.app'
+                 || (request.auth.token.firebase.sign_in_provider == 'google.com'
+                     && !exists(/databases/$(db)/documents/uids/$(me()))
+                     && getAfter(/databases/$(db)/documents/uids/$(me())).data.name == name)))
+            // Benutzernamen ändern: neuer Name entsteht nur, wenn der alte (eigene) Name im selben Schritt gelöscht wird
+            || (request.resource.data.keys().hasOnly(['name', 'uid', 'vid', 'created', 'prev', 'am', 'mail', 'av'])
+                && request.resource.data.prev is string
+                && request.resource.data.prev != name
+                && exists(/databases/$(db)/documents/users/$(request.resource.data.prev))
+                && get(/databases/$(db)/documents/users/$(request.resource.data.prev)).data.uid == me()
+                && !existsAfter(/databases/$(db)/documents/users/$(request.resource.data.prev))
+                && request.resource.data.get('av', '').size() < 40000
+                && (!('am' in request.resource.data) || request.auth.token.email == request.resource.data.am + '@users.chronolog.app')));
       // Profilbild (av) als kleiner Bild-Text, höchstens ca. 40 KB
       allow update: if signedIn() && resource.data.uid == me() && request.resource.data.uid == me()
         && request.resource.data.get('av', '').size() < 40000;

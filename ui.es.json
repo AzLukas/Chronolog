@@ -148,7 +148,9 @@
   "left": "quedan {t}",
   "game": "Videojuego",
   "play": "aprox. {t} de juego (historia principal)",
-  "friends": "Tus amigos"
+  "friends": "Tus amigos",
+  "trailer": "Tráiler",
+  "trailerL": "Ver tráiler"
  },
  "cr": {
   "0": "No hace falta",
@@ -617,7 +619,8 @@
   "open": "Por conseguir: {n}",
   "pickHint": "Toca hasta 3 insignias para mostrarlas arriba en tu perfil.",
   "max": "Puedes mostrar como máximo 3 insignias. Quita una primero.",
-  "next": "Lo próximo"
+  "next": "Lo próximo",
+  "streak": "{n} días seguidos"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -747,7 +750,10 @@
   "admH": "Resumen del año (vista previa)",
   "admP": "Se calcula y guarda para todas las cuentas, pero aún no se ha publicado: solo lo ven los administradores.",
   "all": "Todas las cuentas ({n})",
-  "line": "{n} títulos · {h} · {d} días"
+  "line": "{n} títulos · {h} · {d} días",
+  "share": "Compartir como imagen",
+  "streakS": "días seguidos",
+  "shareH": "Tu año como imagen"
  },
  "notif": {
   "h": "Notificaciones",
@@ -762,7 +768,10 @@
   "tomorrow": "Mañana en cines: {t}",
   "todayS": "Desde hoy en streaming: {t}",
   "tomorrowS": "Desde mañana en streaming: {t}",
-  "body": "{t} · Chronolog"
+  "body": "{t} · Chronolog",
+  "freq": "{n} quiere ser tu amigo",
+  "freqB": "Toca para ver la solicitud.",
+  "freqNote": "Las nuevas solicitudes de amistad se avisan mientras la app está abierta o en segundo plano."
  },
  "mail": {
   "forgot": "¿Olvidaste la contraseña?",
@@ -798,7 +807,47 @@
   "saved": "Foto de perfil guardada.",
   "removed": "Foto de perfil quitada.",
   "fail": "No se pudo guardar la imagen.",
-  "type": "Elige una imagen."
+  "type": "Elige una imagen.",
+  "pickH": "Elegir foto de perfil",
+  "colors": "Chronolog en tu color",
+  "special": "Especiales",
+  "own": "Foto propia",
+  "std": "Predeterminado",
+  "c": {
+   "red": "Rojo",
+   "orange": "Naranja",
+   "amber": "Amarillo",
+   "green": "Verde",
+   "teal": "Turquesa",
+   "blue": "Azul",
+   "indigo": "Índigo",
+   "purple": "Morado",
+   "pink": "Rosa",
+   "graphite": "Grafito"
+  },
+  "s": {
+   "pride": "Orgullo",
+   "trans": "Trans",
+   "bi": "Bi",
+   "pan": "Pan",
+   "lesbian": "Lesbiana",
+   "nb": "No binario",
+   "ace": "Ace",
+   "galaxy": "Galaxia",
+   "gold": "Oro",
+   "night": "Noche"
+  },
+  "streakH": "Por rachas",
+  "streakP": "Desbloquéalas marcando algo varios días seguidos. Tu récord: {n} días.",
+  "from": "desde {n} días",
+  "lockedT": "Todavía bloqueado: mira {n} días seguidos para desbloquearlo.",
+  "st": {
+   "flame": "Llama",
+   "lava": "Lava",
+   "ice": "Hielo",
+   "diamond": "Diamante",
+   "legend": "Leyenda"
+  }
  },
  "ptab": {
   "series": "Sagas e insignias",
@@ -809,7 +858,9 @@
  },
  "search": {
   "ph": "Buscar títulos – en todos los universos",
-  "none": "No se encontró nada."
+  "none": "No se encontró nada.",
+  "cast": "Personajes",
+  "with": "con {n}"
  },
  "sync": {
   "ok": "Guardado ✓",
@@ -880,5 +931,31 @@
   "adminP": "Gestiona la web",
   "modP": "Moderador: responde sugerencias, ve el acceso anticipado",
   "testerP": "Tester: ve el acceso anticipado"
+ },
+ "cd": {
+  "in": "en {n} días",
+  "today": "¡hoy!",
+  "tomorrow": "mañana",
+  "cin": "Estreno en cines",
+  "stream": "Estreno de serie"
+ },
+ "wl": {
+  "h": "Lista para ver",
+  "add": "Guardar",
+  "on": "Guardado",
+  "addedT": "Añadido a tu lista.",
+  "rmT": "Quitado de tu lista.",
+  "done": "Marcar",
+  "rm": "Quitar de la lista",
+  "out": "fuera de tu selección",
+  "outT": "Este título no está en tu selección: puedes marcarlo aquí o cambiar la selección en los ajustes."
+ },
+ "ren": {
+  "h": "Cambiar nombre de usuario",
+  "p": "3–20 caracteres (letras, números, _ y -). Tu progreso y tus amigos se mantienen. Después entras con el nuevo nombre; la contraseña sigue igual. Nadie más podrá usar tu nombre anterior. Un rango (Mod/Tester) tendrá que asignarse de nuevo.",
+  "new": "Nuevo nombre de usuario",
+  "btn": "Cambiar nombre",
+  "done": "Ahora te llamas {n}.",
+  "noAdmin": "La cuenta admin no puede cambiar su nombre."
  }
 }

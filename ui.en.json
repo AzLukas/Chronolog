@@ -148,7 +148,9 @@
   "left": "{t} left",
   "game": "Video game",
   "play": "approx. {t} of play (main story)",
-  "friends": "Your friends"
+  "friends": "Your friends",
+  "trailer": "Trailer",
+  "trailerL": "Watch trailer"
  },
  "cr": {
   "0": "Not needed",
@@ -617,7 +619,8 @@
   "open": "Still to earn: {n}",
   "pickHint": "Tap up to 3 badges to show them at the top of your profile.",
   "max": "You can show up to 3 badges. Remove one first.",
-  "next": "Up next"
+  "next": "Up next",
+  "streak": "{n} days in a row"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -747,7 +750,10 @@
   "admH": "Year in review (preview)",
   "admP": "Calculated and saved for every account, but not released yet – only admins can see it.",
   "all": "All accounts ({n})",
-  "line": "{n} titles · {h} · {d} viewing days"
+  "line": "{n} titles · {h} · {d} viewing days",
+  "share": "Share as image",
+  "streakS": "days in a row",
+  "shareH": "Your year as an image"
  },
  "notif": {
   "h": "Notifications",
@@ -762,7 +768,10 @@
   "tomorrow": "In cinemas tomorrow: {t}",
   "todayS": "Streaming from today: {t}",
   "tomorrowS": "Streaming from tomorrow: {t}",
-  "body": "{t} · Chronolog"
+  "body": "{t} · Chronolog",
+  "freq": "{n} wants to be your friend",
+  "freqB": "Tap to see the request.",
+  "freqNote": "New friend requests are shown while the app is open or running in the background."
  },
  "mail": {
   "forgot": "Forgot password?",
@@ -798,7 +807,47 @@
   "saved": "Profile picture saved.",
   "removed": "Profile picture removed.",
   "fail": "The picture could not be saved.",
-  "type": "Please choose an image."
+  "type": "Please choose an image.",
+  "pickH": "Choose profile picture",
+  "colors": "Chronolog in your colour",
+  "special": "Specials",
+  "own": "Own photo",
+  "std": "Default",
+  "c": {
+   "red": "Red",
+   "orange": "Orange",
+   "amber": "Yellow",
+   "green": "Green",
+   "teal": "Teal",
+   "blue": "Blue",
+   "indigo": "Indigo",
+   "purple": "Purple",
+   "pink": "Pink",
+   "graphite": "Graphite"
+  },
+  "s": {
+   "pride": "Pride",
+   "trans": "Trans",
+   "bi": "Bi",
+   "pan": "Pan",
+   "lesbian": "Lesbian",
+   "nb": "Non-binary",
+   "ace": "Ace",
+   "galaxy": "Galaxy",
+   "gold": "Gold",
+   "night": "Night"
+  },
+  "streakH": "For watch streaks",
+  "streakP": "Unlock them by checking something off several days in a row. Your record: {n} days.",
+  "from": "from {n} days",
+  "lockedT": "Still locked – watch {n} days in a row to unlock it.",
+  "st": {
+   "flame": "Flame",
+   "lava": "Lava",
+   "ice": "Ice",
+   "diamond": "Diamond",
+   "legend": "Legend"
+  }
  },
  "ptab": {
   "series": "Franchises & badges",
@@ -809,7 +858,9 @@
  },
  "search": {
   "ph": "Search titles – across all universes",
-  "none": "Nothing found."
+  "none": "Nothing found.",
+  "cast": "Characters",
+  "with": "with {n}"
  },
  "sync": {
   "ok": "Saved ✓",
@@ -880,5 +931,31 @@
   "adminP": "Runs the site",
   "modP": "Moderator: answers suggestions, sees early access",
   "testerP": "Tester: sees early access"
+ },
+ "cd": {
+  "in": "in {n} days",
+  "today": "today!",
+  "tomorrow": "tomorrow",
+  "cin": "In cinemas",
+  "stream": "Series premiere"
+ },
+ "wl": {
+  "h": "Watchlist",
+  "add": "Save for later",
+  "on": "Saved",
+  "addedT": "Added to your watchlist.",
+  "rmT": "Removed from your watchlist.",
+  "done": "Check off",
+  "rm": "Remove from watchlist",
+  "out": "not in your scope",
+  "outT": "This title is not in your scope – you can still check it off here or change the scope in the settings."
+ },
+ "ren": {
+  "h": "Change username",
+  "p": "3–20 characters (letters, numbers, _ and -). Your progress and friends stay. Afterwards you sign in with the new name – your password stays the same. Nobody else can take your old name. A rank (Mod/Tester) has to be given again.",
+  "new": "New username",
+  "btn": "Change name",
+  "done": "You are now {n}.",
+  "noAdmin": "The admin account cannot change its name."
  }
 }
