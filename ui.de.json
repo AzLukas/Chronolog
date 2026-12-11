@@ -477,7 +477,10 @@
   "P": "Alle Häkchen dieser Reihe werden entfernt. Bewertungen, Datumsangaben und deine Statistik bleiben erhalten.",
   "yes": "Ja, neu starten",
   "n": "Durchgang {n}",
-  "done": "Durchgang {n} gestartet – viel Spaß!"
+  "done": "Durchgang {n} gestartet – viel Spaß!",
+  "histH": "Frühere Durchgänge",
+  "fullN": "{n}× komplett geschaut",
+  "full": "komplett"
  },
  "later": {
   "h": "Kommt noch",
@@ -621,7 +624,8 @@
   "res": "Heute dran · zusammen {t}",
   "none": "Der nächste Teil „{t}“ dauert {m}, das passt nicht hinein.",
   "mark": "Alles als geschaut abhaken",
-  "resOver": "Heute dran · {t}, etwas länger als deine Zeit"
+  "resOver": "Heute dran · {t}, etwas länger als deine Zeit",
+  "max": "Maximal 1440 Minuten (24 Stunden) pro Tag."
  },
  "langSoon": "Kommt bald",
  "fbst": {
@@ -1059,5 +1063,45 @@
   "p": "Lädt Konten, Fortschritt, Stimmen, Vorschläge, Bewertungen, Einstellungen und Fehler-Protokoll als Datei herunter. Am besten ab und zu machen – Firebase sichert im kostenlosen Tarif nicht automatisch.",
   "btn": "Datenbank sichern",
   "done": "Sicherung gespeichert ({n} Einträge)."
+ },
+ "all": {
+  "h": "{n} Reihen · {a} von {b} Titeln geschaut",
+  "aria": "{p} Prozent geschaut"
+ },
+ "stat": {
+  "h": "Deine Statistik",
+  "p": "Wie viel du wann geschaut hast – über alle Reihen.",
+  "link": "Deine Statistik",
+  "none": "Noch keine Daten – hake deinen ersten Titel ab, dann geht’s hier los.",
+  "total": "insgesamt geschaut",
+  "titles": "Titel komplett",
+  "week": "pro Woche (letzte 12 Wochen)",
+  "days": "Schautage",
+  "streak": "Tage am Stück (Rekord)",
+  "fav": "Lieblingsreihe",
+  "chartH": "Stunden pro Monat",
+  "chartA": "Geschaute Stunden pro Monat, letzte 12 Monate",
+  "chartP": "Gezählt nach dem Datum, an dem du einen Titel abgehakt hast.",
+  "month": "Monat",
+  "hours": "Stunden",
+  "frH": "Zeit pro Reihe",
+  "wdH": "An welchen Tagen du schaust"
+ },
+ "pub": {
+  "h": "Öffentliches Profil",
+  "p": "Freiwillig: Mit einem Link kann jeder deinen Fortschritt sehen – auch ohne Konto. Notizen, E-Mail und Freunde bleiben privat.",
+  "tog": "Profil öffentlich teilen",
+  "share": "Link teilen",
+  "view": "Ansehen",
+  "shareT": "Mein Fortschritt auf Chronolog ({n}):",
+  "sub": "Öffentliches Profil auf Chronolog",
+  "noneH": "Profil nicht gefunden",
+  "none": "Dieses Profil ist nicht öffentlich oder existiert nicht.",
+  "sum": "{n} Titel geschaut",
+  "strk": "Rekord {n} Tage am Stück",
+  "fr": "{a} von {b} Titeln · {p} %",
+  "recent": "Zuletzt",
+  "foot": "Lust, selbst mitzumachen?",
+  "try": "Chronolog ausprobieren →"
  }
 }

@@ -477,7 +477,10 @@
   "P": "Se quitan todas las marcas de esta saga. Las valoraciones, las fechas y tus estadísticas se mantienen.",
   "yes": "Sí, empezar de nuevo",
   "n": "Vuelta {n}",
-  "done": "Vuelta {n} empezada – ¡que la disfrutes!"
+  "done": "Vuelta {n} empezada – ¡que la disfrutes!",
+  "histH": "Recorridos anteriores",
+  "fullN": "visto completo {n}×",
+  "full": "completo"
  },
  "later": {
   "h": "Próximamente",
@@ -621,7 +624,8 @@
   "res": "Hoy · {t} en total",
   "none": "La siguiente parte, «{t}», dura {m}; no cabe.",
   "mark": "Marcar todo como visto",
-  "resOver": "Hoy · {t}, un poco más que tu tiempo"
+  "resOver": "Hoy · {t}, un poco más que tu tiempo",
+  "max": "Como máximo 1440 minutos (24 horas) al día."
  },
  "langSoon": "Próximamente",
  "fbst": {
@@ -1059,5 +1063,45 @@
   "p": "Descarga cuentas, progreso, votos, sugerencias, valoraciones, ajustes y el registro de errores como archivo. Hazlo de vez en cuando: Firebase no hace copias automáticas en el plan gratuito.",
   "btn": "Copia de la base de datos",
   "done": "Copia guardada ({n} entradas)."
+ },
+ "all": {
+  "h": "{n} universos · {a} de {b} títulos vistos",
+  "aria": "{p} por ciento visto"
+ },
+ "stat": {
+  "h": "Tus estadísticas",
+  "p": "Cuánto has visto y cuándo, en todos los universos.",
+  "link": "Tus estadísticas",
+  "none": "Aún no hay datos: marca tu primer título para empezar.",
+  "total": "visto en total",
+  "titles": "títulos completos",
+  "week": "por semana (últimas 12 semanas)",
+  "days": "días de visionado",
+  "streak": "días seguidos (récord)",
+  "fav": "universo favorito",
+  "chartH": "Horas por mes",
+  "chartA": "Horas vistas por mes, últimos 12 meses",
+  "chartP": "Contado según la fecha en que marcaste cada título.",
+  "month": "Mes",
+  "hours": "Horas",
+  "frH": "Tiempo por universo",
+  "wdH": "Qué días ves"
+ },
+ "pub": {
+  "h": "Perfil público",
+  "p": "Opcional: cualquiera con el enlace puede ver tu progreso, incluso sin cuenta. Notas, correo y amigos siguen siendo privados.",
+  "tog": "Compartir perfil públicamente",
+  "share": "Compartir enlace",
+  "view": "Ver",
+  "shareT": "Mi progreso en Chronolog ({n}):",
+  "sub": "Perfil público en Chronolog",
+  "noneH": "Perfil no encontrado",
+  "none": "Este perfil no es público o no existe.",
+  "sum": "{n} títulos vistos",
+  "strk": "récord de {n} días seguidos",
+  "fr": "{a} de {b} títulos · {p} %",
+  "recent": "Últimamente",
+  "foot": "¿Te apuntas?",
+  "try": "Probar Chronolog →"
  }
 }

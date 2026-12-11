@@ -8,6 +8,7 @@ const ok = (f) => console.log(`✓ ${f}`);
 
 // 1) JavaScript: index.html (Inline-Skripte) und die .js-Dateien
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const code = html + '\n' + (fs.existsSync(path.join(root, 'app.js')) ? fs.readFileSync(path.join(root, 'app.js'), 'utf8') : '');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 scripts.forEach((src, i) => { try { new vm.Script(src, { filename: `index.html#script${i + 1}` }); ok(`index.html Skript ${i + 1}`); } catch (e) { bad('index.html', e.message); } });
 for (const f of fs.readdirSync(root).filter(f => f.endsWith('.js'))) {
@@ -30,12 +31,12 @@ if (json['ui.de.json']) {
   }
 }
 // 4) Jede Reihe in FRANCHISES hat ihre Dateien
-for (const m of html.matchAll(/\{id:'([a-z]+)',live:/g)) {
+for (const m of code.matchAll(/\{id:'([a-z]+)',live:/g)) {
   const id = m[1];
   for (const f of [`${id}.json`, `${id}.de.json`]) if (!json[f]) bad(f, `fehlt (Reihe ${id})`);
 }
 // 5) Versionsangabe vorhanden und lesbar
-{ const m = html.match(/const VERSION='(\d+\.\d+)',PATCH=(\d+),VERSION_PRE=(true|false);/);
+{ const m = code.match(/const VERSION='(\d+\.\d+)',PATCH=(\d+),VERSION_PRE=(true|false);/);
   if (!m) bad('index.html', "Zeile const VERSION='x.y',PATCH=n,VERSION_PRE=… fehlt oder hat ein anderes Format");
   else ok(`Version ${m[1]}${+m[2] ? '.' + m[2] : ''}${m[3] === 'true' ? ' (Vorschau)' : ''}`); }
 // 5) firebase-config.js setzt eine Konfiguration

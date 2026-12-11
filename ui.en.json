@@ -477,7 +477,10 @@
   "P": "All ticks in this franchise are removed. Ratings, dates and your stats are kept.",
   "yes": "Yes, start over",
   "n": "Run {n}",
-  "done": "Run {n} started – enjoy!"
+  "done": "Run {n} started – enjoy!",
+  "histH": "Earlier runs",
+  "fullN": "watched completely {n}×",
+  "full": "complete"
  },
  "later": {
   "h": "Coming later",
@@ -621,7 +624,8 @@
   "res": "Today · {t} in total",
   "none": "The next part, \"{t}\", runs {m}, which does not fit.",
   "mark": "Mark all as watched",
-  "resOver": "Today · {t}, a bit longer than your time"
+  "resOver": "Today · {t}, a bit longer than your time",
+  "max": "At most 1440 minutes (24 hours) per day."
  },
  "langSoon": "Coming soon",
  "fbst": {
@@ -1059,5 +1063,45 @@
   "p": "Downloads accounts, progress, votes, suggestions, ratings, settings and the error log as a file. Do it now and then – Firebase does not back up automatically on the free plan.",
   "btn": "Back up database",
   "done": "Backup saved ({n} entries)."
+ },
+ "all": {
+  "h": "{n} universes · {a} of {b} titles watched",
+  "aria": "{p} percent watched"
+ },
+ "stat": {
+  "h": "Your stats",
+  "p": "How much you watched and when – across all universes.",
+  "link": "Your stats",
+  "none": "No data yet – check off your first title to get started.",
+  "total": "watched in total",
+  "titles": "titles completed",
+  "week": "per week (last 12 weeks)",
+  "days": "watch days",
+  "streak": "days in a row (record)",
+  "fav": "favourite universe",
+  "chartH": "Hours per month",
+  "chartA": "Hours watched per month, last 12 months",
+  "chartP": "Counted by the date you checked a title off.",
+  "month": "Month",
+  "hours": "Hours",
+  "frH": "Time per universe",
+  "wdH": "Which days you watch"
+ },
+ "pub": {
+  "h": "Public profile",
+  "p": "Optional: anyone with the link can see your progress – even without an account. Notes, email and friends stay private.",
+  "tog": "Share profile publicly",
+  "share": "Share link",
+  "view": "View",
+  "shareT": "My progress on Chronolog ({n}):",
+  "sub": "Public profile on Chronolog",
+  "noneH": "Profile not found",
+  "none": "This profile is not public or does not exist.",
+  "sum": "{n} titles watched",
+  "strk": "record {n} days in a row",
+  "fr": "{a} of {b} titles · {p} %",
+  "recent": "Recently",
+  "foot": "Want to join in?",
+  "try": "Try Chronolog →"
  }
 }
