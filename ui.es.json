@@ -150,7 +150,9 @@
   "play": "aprox. {t} de juego (historia principal)",
   "friends": "Tus amigos",
   "trailer": "Tráiler",
-  "trailerL": "Ver tráiler"
+  "trailerL": "Ver tráiler",
+  "comm": "Todos los usuarios",
+  "before": "Hasta ahora"
  },
  "cr": {
   "0": "No hace falta",
@@ -480,20 +482,7 @@
  "later": {
   "h": "Próximamente",
   "p": "Estamos trabajando en ello. Llegará en algún momento, aún sin fecha.",
-  "items": [
-   [
-    "Plan en tu calendario",
-    "Añade tu plan diario a Google, Outlook o Apple Calendar con un toque."
-   ],
-   [
-    "Buscar por personaje",
-    "Encuentra todos los títulos con Loki, Nick Fury y más."
-   ],
-   [
-    "Resúmenes breves",
-    "Una frase sin spoilers antes de cada película: ¿qué deberías recordar?"
-   ]
-  ]
+  "items": []
  },
  "tour": {
   "askH": "¿Un tour rápido?",
@@ -620,7 +609,9 @@
   "pickHint": "Toca hasta 3 insignias para mostrarlas arriba en tu perfil.",
   "max": "Puedes mostrar como máximo 3 insignias. Quita una primero.",
   "next": "Lo próximo",
-  "streak": "{n} días seguidos"
+  "streak": "{n} días seguidos",
+  "fr1": "Primer amigo",
+  "frN": "{n} amigos"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -968,5 +959,39 @@
   "btn": "Cambiar nombre",
   "done": "Ahora te llamas {n}.",
   "noAdmin": "La cuenta admin no puede cambiar su nombre."
+ },
+ "err": {
+  "h": "Registro de errores",
+  "p": "Fallos de los usuarios (máx. 5 por visita), con dispositivo, página y hora.",
+  "none": "Sin errores, todo bien.",
+  "clear": "Borrar todo",
+  "line": "línea {n}"
+ },
+ "rep": {
+  "btn": "Informar de un error",
+  "login": "Inicia sesión para informar de un error.",
+  "pre": "Error en «{t}» ({f}): "
+ },
+ "comm": {
+  "one": "1 valoración",
+  "n": "{n} valoraciones"
+ },
+ "ast": {
+  "h": "Uso",
+  "wk": "activos (7 días)",
+  "mo": "activos (30 días)",
+  "watched": "Más vistos",
+  "rated": "Mejor valorados (desde 2 valoraciones)"
+ },
+ "pcal": {
+  "h": "Plan al calendario",
+  "p": "Cada día de visionado será un evento con los títulos del día.",
+  "time": "Hora",
+  "days": "¿Cuántos días?",
+  "nDays": "próximos {n} días",
+  "btn": "Descargar archivo de calendario",
+  "more": "+ {n} más",
+  "done": "{n} eventos creados: abre el archivo para añadirlos a tu calendario.",
+  "note": "Después abre el archivo: tu calendario (Google, Apple, Outlook) añadirá todos los eventos de una vez."
  }
 }

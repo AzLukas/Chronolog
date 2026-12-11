@@ -1,0 +1,142 @@
+{
+ "name": "Wizarding World",
+ "title": "Cronología de Wizarding World para marcar",
+ "intro": "Todas las películas de Harry Potter y Animales fantásticos en el orden de la historia: del viaje de Newt Scamander a Nueva York en 1926 a la batalla de Hogwarts en 1998 (a diciembre de 2026).",
+ "variants": {
+  "hp": {
+   "t": "Solo Harry Potter",
+   "d": "Las {n} películas de Harry Potter, la historia principal"
+  },
+  "all": {
+   "t": "Todas las películas",
+   "d": "Más las tres películas de Animales fantásticos de los años 20 y 30: {n} películas"
+  }
+ },
+ "soon": {},
+ "sp": {},
+ "faq": [
+  [
+   "¿Orden cronológico o de estreno?",
+   "Si las ves por primera vez, empieza por Harry Potter. Animales fantásticos revela cosas del pasado de Dumbledore que Harry Potter descubre poco a poco."
+  ],
+  [
+   "¿Hay escenas después de los créditos?",
+   "Solo «La cámara secreta» tiene una escena corta y divertida con Gilderoy Lockhart tras los créditos. Las demás no."
+  ],
+  [
+   "¿Y la nueva serie de HBO?",
+   "HBO adapta de nuevo los libros como serie, una temporada por libro. Se espera para principios de 2027 y se añadirá aquí entonces."
+  ],
+  [
+   "¿Por qué Animales fantásticos termina tras tres películas?",
+   "Se planearon cinco. Tras la tercera la saga quedó en pausa, así que la historia de Dumbledore y Grindelwald queda abierta."
+  ]
+ ],
+ "eras": {
+  "fb": {
+   "t": "Animales fantásticos",
+   "p": "Newt Scamander, Dumbledore y el ascenso del mago oscuro Grindelwald.",
+   "y": "1926–1932"
+  },
+  "hog": {
+   "t": "Los primeros cursos de Harry",
+   "p": "Harry descubre que es mago y vive sus primeros cuatro años en Hogwarts.",
+   "y": "1991–1995"
+  },
+  "war": {
+   "t": "El regreso de Voldemort",
+   "p": "Voldemort ha vuelto y el mundo mágico se desmorona, hasta la batalla de Hogwarts.",
+   "y": "1995–1998"
+  }
+ },
+ "items": {
+  "fb1": {
+   "t": "Animales fantásticos y dónde encontrarlos",
+   "d": "El magizoólogo Newt Scamander llega a Nueva York con una maleta llena de criaturas mágicas, y algunas se escapan.",
+   "m": "Newt Scamander, Tina Goldstein, Jacob Kowalski, Queenie Goldstein, Credence",
+   "w": "Presenta a Newt y a Grindelwald.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1926"
+  },
+  "fb2": {
+   "t": "Animales fantásticos: Los crímenes de Grindelwald",
+   "d": "Grindelwald ha escapado y reúne seguidores. Dumbledore envía a Newt a París para detenerlo.",
+   "m": "Newt Scamander, Albus Dumbledore, Gellert Grindelwald, Credence, Leta Lestrange",
+   "w": "Muestra al joven Dumbledore y su vínculo con Grindelwald.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1927"
+  },
+  "fb3": {
+   "t": "Animales fantásticos: Los secretos de Dumbledore",
+   "d": "Grindelwald quiere ganar las elecciones a Jefe Supremo. Dumbledore y Newt forman un equipo para detenerlo.",
+   "m": "Albus Dumbledore, Newt Scamander, Gellert Grindelwald, Jacob Kowalski, Credence",
+   "w": "Cierra por ahora la historia de Dumbledore y Grindelwald.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1932"
+  },
+  "hp1": {
+   "t": "Harry Potter y la piedra filosofal",
+   "d": "En su undécimo cumpleaños Harry descubre que es mago y empieza su formación en Hogwarts.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Albus Dumbledore, Hagrid, Severus Snape",
+   "w": "El inicio de la historia principal.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1991–1992"
+  },
+  "hp2": {
+   "t": "Harry Potter y la cámara secreta",
+   "d": "En Hogwarts aparecen alumnos petrificados: alguien ha abierto la legendaria Cámara de los Secretos.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Gilderoy Lockhart, Ginny Weasley, Dobby",
+   "w": "Presenta el diario de Tom Riddle, muy importante después.",
+   "c": "1 escena corta y divertida al final con Gilderoy Lockhart.",
+   "y": "1992–1993"
+  },
+  "hp3": {
+   "t": "Harry Potter y el prisionero de Azkaban",
+   "d": "El asesino Sirius Black ha escapado de Azkaban y parece ir tras Harry.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Sirius Black, Remus Lupin",
+   "w": "Presenta a Sirius Black y a Lupin.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1993–1994"
+  },
+  "hp4": {
+   "t": "Harry Potter y el cáliz de fuego",
+   "d": "Harry es elegido misteriosamente para el peligroso Torneo de los Tres Magos.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Cedric Diggory, Lord Voldemort",
+   "w": "Voldemort regresa: el punto de inflexión de la saga.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1994–1995"
+  },
+  "hp5": {
+   "t": "Harry Potter y la Orden del Fénix",
+   "d": "El Ministerio niega el regreso de Voldemort. Harry y sus amigos fundan en secreto el «Ejército de Dumbledore».",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Dolores Umbridge, Sirius Black, Luna Lovegood",
+   "w": "La Orden del Fénix y la profecía.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1995–1996"
+  },
+  "hp6": {
+   "t": "Harry Potter y el misterio del príncipe",
+   "d": "Dumbledore le muestra a Harry recuerdos del pasado de Voldemort para descubrir su secreto.",
+   "m": "Harry Potter, Albus Dumbledore, Draco Malfoy, Severus Snape, Horace Slughorn",
+   "w": "Explica los Horrocruxes, clave para el final.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1996–1997"
+  },
+  "hp7": {
+   "t": "Harry Potter y las Reliquias de la Muerte – Parte 1",
+   "d": "Harry, Ron y Hermione dejan Hogwarts para encontrar y destruir los Horrocruxes de Voldemort.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Lord Voldemort, Dobby",
+   "w": "Primera parte del final.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1997–1998"
+  },
+  "hp8": {
+   "t": "Harry Potter y las Reliquias de la Muerte – Parte 2",
+   "d": "La búsqueda de los últimos Horrocruxes lleva de vuelta a Hogwarts, y a la gran batalla.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Lord Voldemort, Severus Snape, Neville Longbottom",
+   "w": "El gran final.",
+   "c": "Sin escena tras los créditos.",
+   "y": "1998 (epílogo 2017)"
+  }
+ }
+}

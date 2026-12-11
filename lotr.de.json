@@ -116,7 +116,8 @@
    "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
    "w": "Start des Ringkriegs. Der wichtigste Film der Reihe.",
    "c": "Keine Szene nach dem Abspann.",
-   "y": "D. Z. 3001–3019"
+   "y": "D. Z. 3001–3019",
+   "b": "Auf seiner Reise in „Der Hobbit“ hat Bilbo Gollum einen Zauberring abgenommen – den Einen Ring, den Sauron einst schmiedete, um alle Völker zu beherrschen. Sechzig Jahre später feiert Bilbo im Auenland seinen 111. Geburtstag."
   },
   "ttt": {
    "t": "Der Herr der Ringe: Die zwei Türme",
@@ -124,7 +125,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
    "w": "Die Schlacht um Helms Klamm.",
    "c": "Keine Szene nach dem Abspann.",
-   "y": "D. Z. 3019"
+   "y": "D. Z. 3019",
+   "b": "Die Gemeinschaft ist zerbrochen: Gandalf stürzte in Moria mit dem Balrog in die Tiefe, Boromir fiel. Frodo und Sam ziehen allein nach Mordor, Aragorn, Legolas und Gimli verfolgen die Uruk-hai, die Merry und Pippin verschleppt haben."
   },
   "lotr78": {
    "t": "Der Herr der Ringe (Zeichentrickfilm, 1978)",
@@ -140,7 +142,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
    "w": "Das große Finale. Gewann 11 Oscars, darunter Bester Film.",
    "c": "Keine Szene nach dem Abspann.",
-   "y": "D. Z. 3019–3021"
+   "y": "D. Z. 3019–3021",
+   "b": "Saruman ist geschlagen, und Gandalf ist als Gandalf der Weiße zurück. Gollum führt Frodo und Sam auf einem geheimen Weg nach Mordor, während Sauron seinen Großangriff auf Gondor vorbereitet."
   },
   "rotk80": {
    "t": "Die Rückkehr des Königs (Zeichentrickfilm, 1980)",

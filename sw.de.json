@@ -247,7 +247,8 @@
    "w": "Wendepunkt der ganzen Saga.",
    "c": "Keine Szene nach dem Abspann.",
    "t": "Star Wars: Episode III – Die Rache der Sith",
-   "y": "19 VSY"
+   "y": "19 VSY",
+   "b": "Die Klonkriege dauern seit drei Jahren an. Anakin Skywalker ist Jedi-Ritter und heimlich mit Padmé verheiratet, während Kanzler Palpatine immer mehr Macht an sich zieht."
   },
   "tbb": {
    "d": "Eine Truppe besonderer Klone verweigert nach dem Krieg die Befehle des Imperiums und nimmt ein geheimnisvolles Mädchen mit.",
@@ -334,7 +335,8 @@
    "w": "Der Film, mit dem 1977 alles angefangen hat.",
    "c": "Keine Szene nach dem Abspann.",
    "t": "Star Wars: Episode IV – Eine neue Hoffnung",
-   "y": "0 VSY"
+   "y": "0 VSY",
+   "b": "Das Imperium herrscht über die Galaxis, die Jedi sind fast ausgelöscht. Rebellen haben die Pläne des Todessterns gestohlen, und Prinzessin Leia wird mit ihnen von Darth Vader gejagt."
   },
   "esb": {
    "d": "Das Imperium jagt die Rebellen, Luke sucht Meister Yoda auf – und erfährt etwas, das alles verändert.",
@@ -342,7 +344,8 @@
    "w": "Gilt als bester Star-Wars-Film.",
    "c": "Keine Szene nach dem Abspann.",
    "t": "Star Wars: Episode V – Das Imperium schlägt zurück",
-   "y": "3 NSY"
+   "y": "3 NSY",
+   "b": "Die Rebellen haben den Todesstern zerstört. Luke Skywalker hat seine Ausbildung bei Obi-Wan begonnen, der von Darth Vader getötet wurde – und das Imperium jagt die Rebellen nun durch die ganze Galaxis."
   },
   "out": {
    "d": "Die Diebin Kay Vess und ihr Begleiter Nix wagen einen riesigen Coup quer durch die Unterwelt der Galaxis.",
@@ -440,7 +443,8 @@
    "w": "Start der Sequel-Trilogie.",
    "c": "Keine Szene nach dem Abspann.",
    "t": "Star Wars: Das Erwachen der Macht",
-   "y": "34 NSY"
+   "y": "34 NSY",
+   "b": "Rund 30 Jahre nach dem Sieg über das Imperium ist Luke Skywalker spurlos verschwunden. Aus den Resten des Imperiums ist die Erste Ordnung entstanden, gegen die Leia mit dem Widerstand kämpft."
   },
   "tlj": {
    "d": "Rey sucht Luke Skywalker auf, während der Widerstand vor der Ersten Ordnung flieht.",

@@ -130,7 +130,8 @@
   },
   "av1": {
    "d": "El equipo se reúne por primera vez para detener a Loki y a los Chitauri en Nueva York.",
-   "c": "2 escenas: a mitad de créditos (vistazo importante al gran villano) y al final (chiste del shawarma)."
+   "c": "2 escenas: a mitad de créditos (vistazo importante al gran villano) y al final (chiste del shawarma).",
+   "b": "Al final de «Thor», Loki cayó al vacío; ahora regresa a través del Teseracto, que S.H.I.E.L.D. estudia bajo el mando de Nick Fury. Steve Rogers fue encontrado tras casi 70 años en el hielo."
   },
   "aos1": {
    "t": "Agents of S.H.I.E.L.D. – Parte 1",
@@ -174,7 +175,8 @@
   },
   "aou": {
    "d": "Ultron, la IA de Tony, se descontrola. Aparecen Wanda y Visión.",
-   "c": "1 escena a mitad de créditos (Thanos). Después no hay nada más."
+   "c": "1 escena a mitad de créditos (Thanos). Después no hay nada más.",
+   "b": "Tras la batalla de Nueva York, S.H.I.E.L.D. se ha desmoronado porque HYDRA lo había infiltrado. Los Vengadores persiguen a los restos de HYDRA y el cetro de Loki; Tony Stark teme una amenaza del espacio."
   },
   "aos4": {
    "t": "Agents of S.H.I.E.L.D. – Parte 4",
@@ -190,7 +192,8 @@
   },
   "cw": {
    "d": "Los Acuerdos de Sokovia dividen a los Vengadores. Spider-Man y Black Panther aparecen por primera vez.",
-   "c": "2 escenas: a mitad de créditos (Bucky) y al final (Spider-Man)."
+   "c": "2 escenas: a mitad de créditos (Bucky) y al final (Spider-Man).",
+   "b": "Ultrón ha sido derrotado, pero Sokovia quedó destruida. Steve y Natasha lideran a los nuevos Vengadores, Tony se siente culpable por Ultrón y Bucky Barnes, el Soldado de Invierno, está escondido."
   },
   "aos5": {
    "t": "Agents of S.H.I.E.L.D. – Parte 5",
@@ -238,7 +241,8 @@
   "iw": {
    "d": "Thanos persigue las Gemas del Infinito. Casi todos los héroes se le enfrentan.",
    "m": "Casi todos los héroes, Thanos",
-   "c": "1 escena al final: adelanto de Captain Marvel y Endgame."
+   "c": "1 escena al final: adelanto de Captain Marvel y Endgame.",
+   "b": "Desde «Civil War», los Vengadores están divididos y el equipo de Steve vive huyendo. Thanos busca las seis Gemas del Infinito: Loki se llevó el Teseracto de la destruida Asgard, Doctor Strange custodia la Gema del Tiempo y Visión lleva la Gema de la Mente."
   },
   "aos7": {
    "t": "Agents of S.H.I.E.L.D. – Parte 7",
@@ -254,7 +258,8 @@
    "d": "Los Vengadores que quedan intentan un robo a través del tiempo para deshacer el chasquido de Thanos.",
    "m": "Todos los Vengadores, Thanos",
    "w": "Cierre de la Saga del Infinito. Casi todo lo posterior se basa en ella.",
-   "c": "No hay escena. Al final solo se oye un sonido."
+   "c": "No hay escena. Al final solo se oye un sonido.",
+   "b": "Thanos reunió las seis Gemas y eliminó a la mitad de toda la vida con un chasquido, entre ellos Spider-Man, Black Panther, Doctor Strange y la mayoría de los Guardianes. Tony está a la deriva en el espacio con Nebula, y Nick Fury llamó a Capitana Marvel antes de desaparecer."
   },
   "loki": {
    "d": "La TVA atrapa al Loki de 2012, que descubre el secreto de la línea temporal.",

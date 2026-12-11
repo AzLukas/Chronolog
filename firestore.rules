@@ -105,6 +105,21 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
 
+    // Bewertungen für die Community-Wertung: ratings/<uid> = {fr:{reihe:{titel:sterne}}, ts}; lesen alle, schreiben nur man selbst
+    match /ratings/{uid} {
+      allow read: if true;
+      allow create, update: if signedIn() && uid == me() && request.resource.data.keys().hasOnly(['fr', 'ts']) && request.resource.data.fr is map;
+      allow delete: if signedIn() && (uid == me() || isAdmin());
+    }
+
+    // Fehler-Protokoll: jeder darf einen kurzen Eintrag anlegen, lesen und löschen nur der Admin
+    match /errors/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['m', 'src', 'line', 'page', 'ua', 'u', 'ts'])
+        && request.resource.data.m is string && request.resource.data.m.size() <= 300
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 160;
+      allow read, delete: if isAdmin();
+    }
+
     // Ankündigung und Moderatoren: lesen alle, ändern nur der Admin
     match /config/{doc} {
       allow read: if true;

@@ -1,0 +1,142 @@
+{
+ "name": "Wizarding World",
+ "title": "Wizarding World timeline to tick off",
+ "intro": "All Harry Potter and Fantastic Beasts films in story order – from Newt Scamander's trip to New York in 1926 to the Battle of Hogwarts in 1998 (as of December 2026).",
+ "variants": {
+  "hp": {
+   "t": "Harry Potter only",
+   "d": "The {n} Harry Potter films – the main story"
+  },
+  "all": {
+   "t": "All films",
+   "d": "Plus the three Fantastic Beasts films set in the 1920s and 30s – {n} films"
+  }
+ },
+ "soon": {},
+ "sp": {},
+ "faq": [
+  [
+   "Story order or release order?",
+   "If you are watching for the first time, start with Harry Potter. Fantastic Beasts reveals things about Dumbledore's past that Harry Potter only uncovers bit by bit."
+  ],
+  [
+   "Are there scenes after the credits?",
+   "Only “Chamber of Secrets” has a short, funny scene with Gilderoy Lockhart after the credits. None of the other films do."
+  ],
+  [
+   "What about the new HBO series?",
+   "HBO is adapting the books again as a series, one season per book. It is expected to start in early 2027 and will be added here then."
+  ],
+  [
+   "Why does Fantastic Beasts end after three films?",
+   "Five films were planned. After the third the series was put on hold, so the Dumbledore–Grindelwald story stays open."
+  ]
+ ],
+ "eras": {
+  "fb": {
+   "t": "Fantastic Beasts",
+   "p": "Newt Scamander, Dumbledore and the rise of the dark wizard Grindelwald.",
+   "y": "1926–1932"
+  },
+  "hog": {
+   "t": "Harry's first school years",
+   "p": "Harry learns he is a wizard and spends his first four years at Hogwarts.",
+   "y": "1991–1995"
+  },
+  "war": {
+   "t": "Voldemort's return",
+   "p": "Voldemort is back and the wizarding world falls apart – until the Battle of Hogwarts.",
+   "y": "1995–1998"
+  }
+ },
+ "items": {
+  "fb1": {
+   "t": "Fantastic Beasts and Where to Find Them",
+   "d": "Magizoologist Newt Scamander arrives in New York with a suitcase full of magical creatures – and some of them escape.",
+   "m": "Newt Scamander, Tina Goldstein, Jacob Kowalski, Queenie Goldstein, Credence",
+   "w": "Introduces Newt and Grindelwald.",
+   "c": "No scene after the credits.",
+   "y": "1926"
+  },
+  "fb2": {
+   "t": "Fantastic Beasts: The Crimes of Grindelwald",
+   "d": "Grindelwald has escaped and gathers followers. Dumbledore sends Newt to Paris to stop him.",
+   "m": "Newt Scamander, Albus Dumbledore, Gellert Grindelwald, Credence, Leta Lestrange",
+   "w": "Shows young Dumbledore and his bond with Grindelwald.",
+   "c": "No scene after the credits.",
+   "y": "1927"
+  },
+  "fb3": {
+   "t": "Fantastic Beasts: The Secrets of Dumbledore",
+   "d": "Grindelwald wants to win the election for Supreme Mugwump. Dumbledore and Newt assemble a team to stop him.",
+   "m": "Albus Dumbledore, Newt Scamander, Gellert Grindelwald, Jacob Kowalski, Credence",
+   "w": "Closes the Dumbledore–Grindelwald story for now.",
+   "c": "No scene after the credits.",
+   "y": "1932"
+  },
+  "hp1": {
+   "t": "Harry Potter and the Philosopher's Stone",
+   "d": "On his eleventh birthday Harry learns that he is a wizard and starts his training at Hogwarts.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Albus Dumbledore, Hagrid, Severus Snape",
+   "w": "The start of the main story.",
+   "c": "No scene after the credits.",
+   "y": "1991–1992"
+  },
+  "hp2": {
+   "t": "Harry Potter and the Chamber of Secrets",
+   "d": "Students at Hogwarts are being petrified – someone has opened the legendary Chamber of Secrets.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Gilderoy Lockhart, Ginny Weasley, Dobby",
+   "w": "Introduces Tom Riddle's diary – very important later.",
+   "c": "1 short, funny scene at the very end with Gilderoy Lockhart.",
+   "y": "1992–1993"
+  },
+  "hp3": {
+   "t": "Harry Potter and the Prisoner of Azkaban",
+   "d": "The murderer Sirius Black has escaped from Azkaban and seems to be after Harry.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Sirius Black, Remus Lupin",
+   "w": "Introduces Sirius Black and Lupin.",
+   "c": "No scene after the credits.",
+   "y": "1993–1994"
+  },
+  "hp4": {
+   "t": "Harry Potter and the Goblet of Fire",
+   "d": "Harry is mysteriously chosen for the dangerous Triwizard Tournament.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Cedric Diggory, Lord Voldemort",
+   "w": "Voldemort returns – the turning point of the series.",
+   "c": "No scene after the credits.",
+   "y": "1994–1995"
+  },
+  "hp5": {
+   "t": "Harry Potter and the Order of the Phoenix",
+   "d": "The Ministry denies Voldemort's return. Harry and his friends secretly found “Dumbledore's Army”.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Dolores Umbridge, Sirius Black, Luna Lovegood",
+   "w": "The Order of the Phoenix and the prophecy.",
+   "c": "No scene after the credits.",
+   "y": "1995–1996"
+  },
+  "hp6": {
+   "t": "Harry Potter and the Half-Blood Prince",
+   "d": "Dumbledore shows Harry memories of Voldemort's past to uncover his secret.",
+   "m": "Harry Potter, Albus Dumbledore, Draco Malfoy, Severus Snape, Horace Slughorn",
+   "w": "Explains the Horcruxes – key for the finale.",
+   "c": "No scene after the credits.",
+   "y": "1996–1997"
+  },
+  "hp7": {
+   "t": "Harry Potter and the Deathly Hallows – Part 1",
+   "d": "Harry, Ron and Hermione leave Hogwarts to find and destroy Voldemort's Horcruxes.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Lord Voldemort, Dobby",
+   "w": "First part of the finale.",
+   "c": "No scene after the credits.",
+   "y": "1997–1998"
+  },
+  "hp8": {
+   "t": "Harry Potter and the Deathly Hallows – Part 2",
+   "d": "The hunt for the last Horcruxes leads back to Hogwarts – and to the great battle.",
+   "m": "Harry Potter, Ron Weasley, Hermione Granger, Lord Voldemort, Severus Snape, Neville Longbottom",
+   "w": "The grand finale.",
+   "c": "No scene after the credits.",
+   "y": "1998 (epilogue 2017)"
+  }
+ }
+}

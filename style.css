@@ -798,5 +798,11 @@ h1 .rank{font-size:13px;padding:4px 10px 4px 8px;transform:translateY(-4px)}
 .avopt.locked .av svg{filter:grayscale(1) brightness(.7);opacity:.55}
 .avdlg .dhead{display:flex;align-items:flex-start;gap:12px}.avdlg .dhead h3{flex:1;min-width:0;font-size:clamp(22px,6vw,30px);margin:4px 0 12px}.avdlg .dhead .dx{flex:none;position:static}
 .avinfo{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--redsoft);font-size:14px;line-height:1.4}
+/* ===== 11.12.2026 (3) ===== */
+.lnkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0}.lnkrow .cplink{margin:0}
+.errl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.errl li{display:grid;gap:2px;padding:8px 10px;border-radius:8px;background:var(--bg);overflow-wrap:anywhere}.errl small{color:var(--mut);font-size:13px}
+.vlist small{color:var(--mut);font-size:12px;margin-left:4px}
+#pcDlg select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit}
+.lnkrow .cplink{display:inline-flex;width:auto}
 
 dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}

@@ -247,7 +247,8 @@
    "m": "Anakin Skywalker, Obi-Wan Kenobi, Padmé Amidala, Palpatine, Yoda",
    "c": "No hay escena tras los créditos.",
    "d": "Las Guerras Clon terminan, Anakin se convierte en Darth Vader y la República se transforma en el Imperio.",
-   "w": "El punto de inflexión de toda la saga."
+   "w": "El punto de inflexión de toda la saga.",
+   "b": "Las Guerras Clon duran ya tres años. Anakin Skywalker es Caballero Jedi y está casado en secreto con Padmé, mientras el canciller Palpatine acumula cada vez más poder."
   },
   "tbb": {
    "t": "The Bad Batch",
@@ -334,7 +335,8 @@
    "m": "Luke Skywalker, Leia Organa, Han Solo, Obi-Wan Kenobi, Darth Vader",
    "c": "No hay escena tras los créditos.",
    "d": "El granjero Luke Skywalker se ve arrastrado a la lucha contra el Imperio y la Estrella de la Muerte.",
-   "w": "La película con la que empezó todo en 1977."
+   "w": "La película con la que empezó todo en 1977.",
+   "b": "El Imperio gobierna la galaxia y los Jedi casi han desaparecido. Los rebeldes han robado los planos de la Estrella de la Muerte, y Darth Vader persigue a la princesa Leia, que los tiene."
   },
   "esb": {
    "t": "Star Wars: Episodio V – El Imperio contraataca",
@@ -342,7 +344,8 @@
    "m": "Luke Skywalker, Leia Organa, Han Solo, Yoda, Darth Vader, Lando Calrissian",
    "c": "No hay escena tras los créditos.",
    "d": "El Imperio persigue a los rebeldes, Luke busca al Maestro Yoda y descubre algo que lo cambia todo.",
-   "w": "Considerada por muchos la mejor película de Star Wars."
+   "w": "Considerada por muchos la mejor película de Star Wars.",
+   "b": "Los rebeldes han destruido la Estrella de la Muerte. Luke Skywalker empezó su formación con Obi-Wan, al que mató Darth Vader, y el Imperio persigue ahora a los rebeldes por toda la galaxia."
   },
   "out": {
    "t": "Star Wars Outlaws (videojuego)",
@@ -440,7 +443,8 @@
    "m": "Rey, Finn, Poe Dameron, Kylo Ren, Han Solo, Leia Organa",
    "c": "No hay escena tras los créditos.",
    "d": "Treinta años después del Episodio VI, la chatarrera Rey y el soldado desertor Finn se ven arrastrados a la lucha contra la Primera Orden.",
-   "w": "El comienzo de la trilogía de secuelas."
+   "w": "El comienzo de la trilogía de secuelas.",
+   "b": "Unos 30 años después de la derrota del Imperio, Luke Skywalker ha desaparecido sin dejar rastro. De los restos del Imperio ha surgido la Primera Orden, contra la que Leia lucha con la Resistencia."
   },
   "tlj": {
    "t": "Star Wars: Los últimos Jedi",

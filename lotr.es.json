@@ -116,7 +116,8 @@
    "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
    "w": "Empieza la Guerra del Anillo. La película más importante de la saga.",
    "c": "No hay escena después de los créditos.",
-   "y": "T. E. 3001–3019"
+   "y": "T. E. 3001–3019",
+   "b": "En su viaje de «El Hobbit», Bilbo le quitó a Gollum un anillo mágico: el Anillo Único, que Sauron forjó hace mucho para dominar a todos los pueblos. Sesenta años después, Bilbo celebra su 111.º cumpleaños en la Comarca."
   },
   "ttt": {
    "t": "El Señor de los Anillos: Las dos torres",
@@ -124,7 +125,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
    "w": "La batalla del Abismo de Helm.",
    "c": "No hay escena después de los créditos.",
-   "y": "T. E. 3019"
+   "y": "T. E. 3019",
+   "b": "La Comunidad se ha roto: Gandalf cayó con el Balrog en Moria y Boromir murió. Frodo y Sam van solos hacia Mordor, mientras Aragorn, Legolas y Gimli persiguen a los uruk-hai que se llevaron a Merry y Pippin."
   },
   "lotr78": {
    "t": "El Señor de los Anillos (película animada, 1978)",
@@ -140,7 +142,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
    "w": "El gran final. Ganó 11 Óscar, entre ellos el de Mejor película.",
    "c": "No hay escena después de los créditos.",
-   "y": "T. E. 3019–3021"
+   "y": "T. E. 3019–3021",
+   "b": "Saruman ha sido derrotado y Gandalf ha vuelto como Gandalf el Blanco. Gollum guía a Frodo y Sam por un camino secreto hacia Mordor, mientras Sauron prepara su gran ataque contra Gondor."
   },
   "rotk80": {
    "t": "El retorno del Rey (película animada, 1980)",

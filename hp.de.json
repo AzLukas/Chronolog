@@ -1,0 +1,131 @@
+{
+ "name": "Wizarding World",
+ "title": "Wizarding-World-Zeitachse zum Abhaken",
+ "intro": "Alle Harry-Potter- und Phantastische-Tierwesen-Filme in der Reihenfolge der Handlung – von Newt Scamanders Reise nach New York 1926 bis zur Schlacht um Hogwarts 1998 (Stand Dezember 2026).",
+ "variants": {
+  "hp": {
+   "t": "Nur Harry Potter",
+   "d": "Die {n} Harry-Potter-Filme – die Hauptgeschichte"
+  },
+  "all": {
+   "t": "Alle Filme",
+   "d": "Dazu die drei Phantastische-Tierwesen-Filme aus den 1920ern und 30ern – {n} Filme"
+  }
+ },
+ "soon": {},
+ "sp": {},
+ "faq": [
+  [
+   "Chronologisch oder nach Erscheinen schauen?",
+   "Wer die Filme zum ersten Mal sieht, fängt am besten mit Harry Potter an. Phantastische Tierwesen verrät einiges über Dumbledores Vergangenheit, das in Harry Potter erst nach und nach herauskommt."
+  ],
+  [
+   "Gibt es Szenen nach dem Abspann?",
+   "Nur bei „Die Kammer des Schreckens“ gibt es nach dem Abspann eine kurze, lustige Szene mit Gilderoy Lockhart. Alle anderen Filme haben keine."
+  ],
+  [
+   "Was ist mit der neuen HBO-Serie?",
+   "HBO verfilmt die Bücher neu als Serie, eine Staffel pro Buch. Sie startet voraussichtlich Anfang 2027 und wird dann hier ergänzt."
+  ],
+  [
+   "Warum endet Phantastische Tierwesen nach drei Filmen?",
+   "Geplant waren fünf Filme. Nach dem dritten wurde die Reihe auf Eis gelegt – die Geschichte um Dumbledore und Grindelwald bleibt deshalb offen."
+  ]
+ ],
+ "eras": {
+  "fb": {
+   "t": "Phantastische Tierwesen",
+   "p": "Newt Scamander, Dumbledore und der Aufstieg des dunklen Zauberers Grindelwald.",
+   "y": "1926–1932"
+  },
+  "hog": {
+   "t": "Harrys erste Schuljahre",
+   "p": "Harry erfährt, dass er ein Zauberer ist, und erlebt seine ersten vier Jahre in Hogwarts.",
+   "y": "1991–1995"
+  },
+  "war": {
+   "t": "Voldemorts Rückkehr",
+   "p": "Voldemort ist zurück, die Zaubererwelt zerfällt – bis zur Schlacht um Hogwarts.",
+   "y": "1995–1998"
+  }
+ },
+ "items": {
+  "fb1": {
+   "d": "Der Magizoologe Newt Scamander kommt mit einem Koffer voller magischer Tierwesen nach New York – und einige davon entkommen.",
+   "m": "Newt Scamander, Tina Goldstein, Jacob Kowalski, Queenie Goldstein, Credence",
+   "w": "Führt Newt und Grindelwald ein.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1926"
+  },
+  "fb2": {
+   "d": "Grindelwald ist entkommen und sammelt Anhänger. Dumbledore schickt Newt nach Paris, um ihn aufzuhalten.",
+   "m": "Newt Scamander, Albus Dumbledore, Gellert Grindelwald, Credence, Leta Lestrange",
+   "w": "Zeigt den jungen Dumbledore und seine Verbindung zu Grindelwald.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1927"
+  },
+  "fb3": {
+   "d": "Grindelwald will die Wahl zum Obersten Zauberer gewinnen. Dumbledore stellt mit Newt ein Team zusammen, um ihn zu stoppen.",
+   "m": "Albus Dumbledore, Newt Scamander, Gellert Grindelwald, Jacob Kowalski, Credence",
+   "w": "Schließt die Geschichte von Dumbledore und Grindelwald vorerst ab.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1932"
+  },
+  "hp1": {
+   "d": "An seinem elften Geburtstag erfährt Harry, dass er ein Zauberer ist, und beginnt seine Ausbildung in Hogwarts.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Albus Dumbledore, Hagrid, Severus Snape",
+   "w": "Der Start der Hauptgeschichte.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1991–1992"
+  },
+  "hp2": {
+   "d": "In Hogwarts werden Schüler versteinert – jemand hat die sagenumwobene Kammer des Schreckens geöffnet.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Gilderoy Lockhart, Ginny Weasley, Dobby",
+   "w": "Führt Tom Riddles Tagebuch ein – später sehr wichtig.",
+   "c": "1 kurze, lustige Szene ganz am Ende mit Gilderoy Lockhart.",
+   "y": "1992–1993"
+  },
+  "hp3": {
+   "d": "Der Mörder Sirius Black ist aus Askaban geflohen und scheint es auf Harry abgesehen zu haben.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Sirius Black, Remus Lupin",
+   "w": "Führt Sirius Black und Lupin ein.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1993–1994"
+  },
+  "hp4": {
+   "d": "Harry wird auf rätselhafte Weise für das gefährliche Trimagische Turnier ausgewählt.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Cedric Diggory, Lord Voldemort",
+   "w": "Voldemort kehrt zurück – Wendepunkt der Reihe.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1994–1995"
+  },
+  "hp5": {
+   "d": "Das Ministerium leugnet Voldemorts Rückkehr. Harry gründet mit seinen Freunden heimlich „Dumbledores Armee“.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Dolores Umbridge, Sirius Black, Luna Lovegood",
+   "w": "Der Orden des Phönix und die Prophezeiung.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1995–1996"
+  },
+  "hp6": {
+   "d": "Dumbledore zeigt Harry Erinnerungen an Voldemorts Vergangenheit, um sein Geheimnis zu lüften.",
+   "m": "Harry Potter, Albus Dumbledore, Draco Malfoy, Severus Snape, Horace Slughorn",
+   "w": "Erklärt die Horkruxe – wichtig für das Finale.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1996–1997"
+  },
+  "hp7": {
+   "d": "Harry, Ron und Hermine verlassen Hogwarts, um Voldemorts Horkruxe zu finden und zu zerstören.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Lord Voldemort, Dobby",
+   "w": "Erster Teil des Finales.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1997–1998"
+  },
+  "hp8": {
+   "d": "Die Suche nach den letzten Horkruxen führt zurück nach Hogwarts – und zur großen Schlacht.",
+   "m": "Harry Potter, Ron Weasley, Hermine Granger, Lord Voldemort, Severus Snape, Neville Longbottom",
+   "w": "Das große Finale.",
+   "c": "Keine Szene nach dem Abspann.",
+   "y": "1998 (Epilog 2017)"
+  }
+ }
+}

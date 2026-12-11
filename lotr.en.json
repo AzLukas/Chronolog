@@ -116,7 +116,8 @@
    "m": "Frodo, Sam, Gandalf, Aragorn, Legolas, Gimli, Boromir, Merry, Pippin",
    "w": "The War of the Ring begins. The most important film of the series.",
    "c": "No scene after the credits.",
-   "y": "T.A. 3001–3019"
+   "y": "T.A. 3001–3019",
+   "b": "On his journey in “The Hobbit”, Bilbo took a magic ring from Gollum – the One Ring, forged by Sauron long ago to rule all peoples. Sixty years later, Bilbo celebrates his 111th birthday in the Shire."
   },
   "ttt": {
    "t": "The Lord of the Rings: The Two Towers",
@@ -124,7 +125,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Théoden, Éowyn, Saruman",
    "w": "The Battle of Helm's Deep.",
    "c": "No scene after the credits.",
-   "y": "T.A. 3019"
+   "y": "T.A. 3019",
+   "b": "The Fellowship is broken: Gandalf fell with the Balrog in Moria and Boromir died. Frodo and Sam head to Mordor alone, while Aragorn, Legolas and Gimli chase the Uruk-hai who carried off Merry and Pippin."
   },
   "lotr78": {
    "t": "The Lord of the Rings (animated, 1978)",
@@ -140,7 +142,8 @@
    "m": "Frodo, Sam, Gollum, Aragorn, Gandalf, Éowyn, Denethor, Faramir",
    "w": "The grand finale. Won 11 Oscars, including Best Picture.",
    "c": "No scene after the credits.",
-   "y": "T.A. 3019–3021"
+   "y": "T.A. 3019–3021",
+   "b": "Saruman is defeated and Gandalf has returned as Gandalf the White. Gollum leads Frodo and Sam along a secret path into Mordor, while Sauron prepares his great attack on Gondor."
   },
   "rotk80": {
    "t": "The Return of the King (animated, 1980)",
