@@ -993,5 +993,71 @@
   "more": "+ {n} weitere",
   "done": "{n} Termine erstellt – öffne die Datei, um sie in deinen Kalender zu übernehmen.",
   "note": "Öffne die Datei danach – dann übernimmt dein Kalender (Google, Apple, Outlook) alle Termine auf einmal."
+ },
+ "ver": {
+  "v": "Version {v}",
+  "pre": "Version {v} (Vorschau)"
+ },
+ "new": {
+  "h": "Neu in Chronolog {v}",
+  "p": "Danke, dass du dabei bist! Das hat sich seit deinem letzten Besuch getan:",
+  "ok": "Los geht’s",
+  "items": [
+   [
+    "🧙",
+    "Zwei neue Reihen",
+    "Mittelerde und Wizarding World – in der Reihenfolge der Handlung."
+   ],
+   [
+    "👥",
+    "Freunde",
+    "Anfragen, Einladungslink, Rangliste und was deine Freunde zuletzt geschaut haben."
+   ],
+   [
+    "🔎",
+    "Suche überall",
+    "Titel und Figuren in allen Reihen – „Bucky“ findet alle Filme mit ihm."
+   ],
+   [
+    "🔖",
+    "Merkliste, Notizen und Trailer",
+    "In den Infos zu jedem Titel – dazu „Was bisher geschah“ vor wichtigen Filmen."
+   ],
+   [
+    "📅",
+    "Plan in den Kalender",
+    "Dein Schauplan als Termine für Google, Apple oder Outlook."
+   ],
+   [
+    "🎨",
+    "Profilbilder und Ränge",
+    "Chronolog-Logo in vielen Farben, Pride und Trans – oder dein eigenes Foto."
+   ]
+  ]
+ },
+ "intro": {
+  "items": [
+   [
+    "✅",
+    "Abhaken in der richtigen Reihenfolge",
+    "Filme, Serien und einzelne Folgen – chronologisch oder nach Erscheinen."
+   ],
+   [
+    "🍿",
+    "Abspann-Hinweise",
+    "Du weißt immer, ob du nach dem Film sitzen bleiben solltest."
+   ],
+   [
+    "📅",
+    "Dein Schauplan",
+    "Sag, wie viel Zeit du hast – Chronolog plant, was du wann schaust."
+   ]
+  ]
+ },
+ "bak": {
+  "h": "Sicherung",
+  "p": "Lädt Konten, Fortschritt, Stimmen, Vorschläge, Bewertungen, Einstellungen und Fehler-Protokoll als Datei herunter. Am besten ab und zu machen – Firebase sichert im kostenlosen Tarif nicht automatisch.",
+  "btn": "Datenbank sichern",
+  "done": "Sicherung gespeichert ({n} Einträge)."
  }
 }

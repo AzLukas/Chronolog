@@ -993,5 +993,71 @@
   "more": "+ {n} más",
   "done": "{n} eventos creados: abre el archivo para añadirlos a tu calendario.",
   "note": "Después abre el archivo: tu calendario (Google, Apple, Outlook) añadirá todos los eventos de una vez."
+ },
+ "ver": {
+  "v": "Versión {v}",
+  "pre": "Versión {v} (vista previa)"
+ },
+ "new": {
+  "h": "Novedades en Chronolog {v}",
+  "p": "¡Gracias por estar aquí! Esto ha cambiado desde tu última visita:",
+  "ok": "Vamos",
+  "items": [
+   [
+    "🧙",
+    "Dos universos nuevos",
+    "Tierra Media y Wizarding World, en el orden de la historia."
+   ],
+   [
+    "👥",
+    "Amigos",
+    "Solicitudes, enlace de invitación, clasificación y lo último que han visto tus amigos."
+   ],
+   [
+    "🔎",
+    "Búsqueda en todo",
+    "Títulos y personajes en todos los universos: «Bucky» encuentra todas sus películas."
+   ],
+   [
+    "🔖",
+    "Lista, notas y tráileres",
+    "En la información de cada título, y «Hasta ahora» antes de las películas clave."
+   ],
+   [
+    "📅",
+    "Plan al calendario",
+    "Tu plan como eventos para Google, Apple u Outlook."
+   ],
+   [
+    "🎨",
+    "Fotos de perfil y rangos",
+    "El logo de Chronolog en muchos colores, Orgullo y Trans, o tu propia foto."
+   ]
+  ]
+ },
+ "intro": {
+  "items": [
+   [
+    "✅",
+    "Marca en el orden correcto",
+    "Películas, series y episodios, en orden cronológico o de estreno."
+   ],
+   [
+    "🍿",
+    "Avisos de escenas poscréditos",
+    "Siempre sabrás si quedarte después de la película."
+   ],
+   [
+    "📅",
+    "Tu plan",
+    "Dinos cuánto tiempo tienes y Chronolog planifica qué ver y cuándo."
+   ]
+  ]
+ },
+ "bak": {
+  "h": "Copia de seguridad",
+  "p": "Descarga cuentas, progreso, votos, sugerencias, valoraciones, ajustes y el registro de errores como archivo. Hazlo de vez en cuando: Firebase no hace copias automáticas en el plan gratuito.",
+  "btn": "Copia de la base de datos",
+  "done": "Copia guardada ({n} entradas)."
  }
 }
