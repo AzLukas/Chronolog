@@ -65,6 +65,7 @@ if(!liveFr().some(f=>f.id===frId))frId='mcu';
 
 const pick=(o,path)=>path.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const t=(path,vars)=>{let v=pick(U,path);if(v==null)v=pick(UDE,path);if(typeof v==='string'&&vars)v=v.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'');return v??''};
+if(window.FX)FX.t=(k,v)=>t(k,v); // Texte für fx.js (z. B. „Gedrückt halten“)
 const LV=()=>[DL,DEN,DDE];
 const fld=(it,f)=>{for(const L of LV()){const x=L.items[it.id];if(x&&x[f]!=null)return x[f];if(it.g){const g=L.items['_'+it.g];if(g&&g[f]!=null)return g[f]}}return ''};
 const dl=path=>{for(const L of LV()){const v=pick(L,path);if(v!=null)return v}return ''};
@@ -850,11 +851,13 @@ const baseUrl=()=>location.href.split('#')[0];
 async function copyLink(id){const url=baseUrl()+'#t-'+frId+'-'+id;try{await navigator.clipboard.writeText(url);toast2(t('link.copied'))}catch(e){open(t('link.h'),t('link.p'),[[t('dlg.close'),close]],url)}}
 async function openLink(fr,id){if(fr!==frId&&liveFr().some(f=>f.id===fr))await useFr(fr);const it=ALL&&ALL.find(x=>x.id===id);if(!it){location.hash='start';return}if(!inScope(it)){if(it.k==='Spiel')setGames(true);else setScope(D.variants[D.variants.length-1].id,true)}pending=id;LS.set(KEY+'-asked',true);if(location.hash.slice(1)===it.era){show();reveal(id);pending=null}else location.hash=it.era}
 $('whereBtn').addEventListener('click',()=>{const nu=nextUnit();if(nu)go(nu.it.id);else toast2(t('cont.done'))});
-(()=>{let sx=0,sy=0,cur=null;const L=$('list');if(LS.get('chrono-swiped',false))$('swHint').hidden=true;
-  L.addEventListener('touchstart',e=>{const a=e.target.closest('.it');if(!a||e.target.closest('details,button,a,input,.rate'))return;cur=a;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+(()=>{let sx=0,sy=0,cur=null,lx=0,lt=0,rot=0;const L=$('list');const calm=matchMedia('(prefers-reduced-motion: reduce)');if(LS.get('chrono-swiped',false))$('swHint').hidden=true;
+  L.addEventListener('touchstart',e=>{const a=e.target.closest('.it');if(!a||e.target.closest('details,button,a,input,.rate'))return;cur=a;sx=lx=e.touches[0].clientX;sy=e.touches[0].clientY;lt=e.timeStamp;rot=0},{passive:true});
   L.addEventListener('touchmove',e=>{if(!cur)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
     if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>10){cur.style.transform='';cur.classList.remove('swok');cur=null;return}
-    if(dx>0){cur.style.transform=`translateX(${Math.min(dx,110)}px)`;cur.classList.toggle('swok',dx>80)}},{passive:true});
+    // Velocity tilt: Karte kippt je nach Wisch-Tempo (geglättet, höchstens 4°)
+    const x=e.touches[0].clientX,dt=Math.max(1,e.timeStamp-lt),v=(x-lx)/dt;lx=x;lt=e.timeStamp;rot+=(Math.max(-4,Math.min(4,v*3))-rot)*.35;
+    if(dx>0){cur.style.transform=`translateX(${Math.min(dx,110)}px)`+(calm.matches?'':` rotate(${rot.toFixed(2)}deg)`);cur.classList.toggle('swok',dx>80)}},{passive:true});
   const end=()=>{if(!cur)return;const a=cur;cur=null;const ok=a.classList.contains('swok');a.style.transform='';a.classList.remove('swok');
     if(ok&&!a.classList.contains('done')){a.querySelector('.ck').click();if(!LS.get('chrono-swiped',false)){LS.set('chrono-swiped',true);$('swHint').hidden=true}}};
   L.addEventListener('touchend',end);L.addEventListener('touchcancel',end)})();
@@ -1030,7 +1033,7 @@ async function renderSoc(){const el=$('pSoc');if(!el)return;
     ${inviteHtml()}
     ${inc?`<div class="box socbox"><h3 class="ph">${esc(t('soc.reqH'))} <span class="new">${SOC.inc.length}</span></h3>${inc}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.listH'))}${SOC.list.length?` <small class="bcnt">${SOC.list.length}</small>`:''}</h3>
-      ${SOC.list.length?SOC.list.map(frRow).join(''):`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`}</div>
+      ${SOC.list.length?SOC.list.map(frRow).join(''):SOC.loaded||!window.FX?`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`:FX.sk(3)}</div>
     ${SOC.list.length?`<div class="box socbox"><h3 class="ph">${esc(t('act2.h'))}</h3>${act}</div><div class="box socbox"><h3 class="ph">${esc(t('rank.h'))}</h3>${rank}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.addH'))}</h3>
       <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
@@ -1453,7 +1456,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-pubshare
   if(navigator.share){try{await navigator.share({title:'Chronolog',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast2(t('inv.copied'))}catch(x){}});
 let PUBN=null;
-async function renderPub(){const el=$('pubBody');if(!el)return;el.innerHTML=`<p class="small">${esc(t('soc.loading'))}</p>`;let x=null;
+async function renderPub(){const el=$('pubBody');if(!el)return;el.innerHTML=window.FX?FX.sk(1)+FX.sk(4,'line'):`<p class="small">${esc(t('soc.loading'))}</p>`;let x=null;
   try{const s=await DB.collection('public').doc(PUBN).get();x=s.exists?s.data():null}catch(e){}
   if(!x){$('pubH').textContent=t('pub.noneH');el.innerHTML=`<div class="box"><p style="margin:0">${esc(t('pub.none'))}</p></div>`;return}
   $('pubH').innerHTML=esc(x.name)+roleBadge(PUBN);const B=allBadges(),pins=(x.pins||[]).map(id=>B.find(b=>b.id===id)).filter(Boolean);

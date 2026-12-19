@@ -49,7 +49,7 @@
 </div></div>
 <div class="banner" id="banner" hidden><div class="wrap"><span><span id="bannerT"></span> <a id="bannerL" target="_blank" rel="noopener noreferrer" hidden></a></span><button type="button" id="bannerX" aria-label="close">×</button></div></div>
 <nav class="tabs" id="tabsNav"><div class="wrap" id="tabs"></div></nav>
-<p id="boot">Lädt …</p>
+<div id="boot" aria-busy="true"><span class="vh">Lädt … / Loading …</span><span class="sk sk-h"></span><span class="sk sk-tile"></span><span class="sk sk-tile"></span><span class="sk sk-tile"></span></div>
 
 <section id="v-home" hidden>
   <div class="band wel"><div class="wrap">
@@ -226,6 +226,7 @@
 <dialog id="gnDlg" class="onb pwdlg"><form class="auth" id="fGn"><h3 data-i="g.nameH"></h3><p class="small" data-i="g.nameP" style="margin:0"></p><label><span data-i="prof.user"></span><input id="gnName" autocomplete="username" autocapitalize="none" maxlength="20" required></label><button class="btn p" type="submit" data-i="g.nameBtn"></button><button class="btn" type="button" id="gnCancel" data-i="dlg.cancel"></button><p class="err" id="gnErr"></p></form></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
+<script src="fx.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

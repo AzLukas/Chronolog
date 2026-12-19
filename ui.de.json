@@ -1088,5 +1088,8 @@
   "recent": "Zuletzt",
   "foot": "Lust, selbst mitzumachen?",
   "try": "Chronolog ausprobieren →"
+ },
+ "hold": {
+  "hint": "Zum Bestätigen gedrückt halten"
  }
 }

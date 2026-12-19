@@ -1088,5 +1088,8 @@
   "recent": "最近",
   "foot": "想加入吗？",
   "try": "试试 Chronolog →"
+ },
+ "hold": {
+  "hint": "按住以确认"
  }
 }

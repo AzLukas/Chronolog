@@ -1088,5 +1088,8 @@
   "recent": "Recently",
   "foot": "Want to join in?",
   "try": "Try Chronolog →"
+ },
+ "hold": {
+  "hint": "Press and hold to confirm"
  }
 }
