@@ -1094,5 +1094,47 @@
  },
  "top": {
   "btn": "Back to top"
+ },
+ "spz": {
+  "l": "Spoiler shield",
+  "p": "Blur description, characters and “Important for” on titles you haven’t watched yet – tap to reveal.",
+  "show": "Show spoiler"
+ },
+ "skip": {
+  "one": "1 title skipped:",
+  "n": "{n} titles skipped:",
+  "more": "+{n} more",
+  "go": "Show",
+  "x": "Dismiss"
+ },
+ "goal": {
+  "l": "🎯 Finish by",
+  "need": "You need about {pd} minutes on each of your {n} watch days.",
+  "take": "Use {pd} min",
+  "ok": "Your {pd} minutes a day are enough.",
+  "no": "Not possible – not even with 24 hours on {n} watch days.",
+  "past": "That date is in the past.",
+  "noDay": "There is no watch day left before then."
+ },
+ "wrap": {
+  "home": "Your {y} in Chronolog is here",
+  "sub": "Your year in review – tap through",
+  "tap": "Tap right for next, left for back",
+  "k1": "You watched",
+  "k2": "In front of the screen",
+  "days": "on {n} watch days",
+  "k3": "Your favorite universe",
+  "fav": "{n} titles · {h}",
+  "k4": "Your biggest month",
+  "streak": "{n} days in a row",
+  "k5": "That’s a wrap",
+  "end": "See you in {y}!"
+ },
+ "inst": {
+  "h": "Chronolog as an app",
+  "p": "Opens faster, no browser bar, works offline.",
+  "btn": "Install",
+  "iosT": "Install on iPhone",
+  "iosP": "In Safari, tap “Share” (square with arrow) at the bottom, then “Add to Home Screen”."
  }
 }

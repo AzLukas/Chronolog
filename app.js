@@ -158,6 +158,9 @@ function epsHtml(it){
     return `<div class="ss"><b>${esc(lab)} · ${esc(t('it.ep'))} ${rs.map(([a,b])=>a+'–'+b).join(', ')} <button class="ssall" data-season="${esc(it.id+'|'+s)}">${esc(t('it.toggle'))}</button></b>${chips}</div>`;
   }).join('');
 }
+// Spoiler-Schutz (1.1): bei ungesehenen Titeln Beschreibung, „Wichtig für“ und Figuren verwischen, Antippen zeigt sie
+const spzOn=()=>!!LS.get('chrono-spz',false);
+const spz=(html,it)=>html&&spzOn()&&frac(it)<1?`<span class="spz" role="button" tabindex="0" aria-label="${esc(t('spz.show'))}" title="${esc(t('spz.show'))}"><span class="spzc">${html}</span></span>`:html;
 function infoHtml(it){
   const umf=it.s?t('i.nEps',{n:it.keys.length})+(it.s.length>1?t('i.parts',{n:it.s.length}):''):it.k==='Special'?t('i.special'):it.k==='Spiel'?t('i.game'):t('i.film');
   const lz=it.k==='Spiel'?t('i.play',{t:fmtH(it.min)}):!it.s?(it.est?t('it.approx')+' ':'')+t('i.min',{m:it.min})+` (${fmt(it.min)})`:it.ex?t('i.range',{a:Math.min(...it.ex),b:Math.max(...it.ex),t:fmt(it.min)}):t('i.avg',{m:it.em,t:fmt(it.min)});
@@ -166,7 +169,7 @@ function infoHtml(it){
   // Reihenfolge: Abspann → Wichtig für → Figuren/Jahre → (bei Serien) Umfang → Wo streamen; Laufzeit von Filmen steht schon auf der Karte
   const showSp=it.sp&&order!=='release'||it.cr==='?';
   const cred=it.cr==='-'?[]:[['i.credits',`<strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}${showSp?`<br><strong>${esc(t('i.spoil'))} ${esc(sp[1])}.</strong> ${esc(sp[2])}`:''}`]];
-  const rows=[['i.before',esc(fld(it,'b'))],...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.comm',commRow(it)],['i.friends',friendsRow(it)]];
+  const rows=[['i.before',esc(fld(it,'b'))],...cred,['i.imp',spz(esc(fld(it,'w')),it)],['i.cast',spz(esc(fld(it,'m')),it)],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.comm',commRow(it)],['i.friends',friendsRow(it)]];
   return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${svRow(it)}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}<dt>${esc(t('i.trailer'))}</dt><dd><a class="jwl" href="https://www.youtube.com/results?search_query=${encodeURIComponent((it.jw||title(it))+' trailer'+({de:' deutsch',es:' español'}[lang]||''))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> ${esc(t('i.trailerL'))} ↗</a></dd></dl>`;
 }
 function itemHtml(it){
@@ -184,7 +187,7 @@ function itemHtml(it){
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
     <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}${svTag(it)}${(META[it.id]||{}).n?`<span class="tag nt" title="${esc(t('note.l'))}">📝</span>`:''}${wlOn(it.id)&&f<1?`<span class="tag wlt" title="${esc(t('wl.h'))}">🔖</span>`:''}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details class="inf"><summary title="${esc(t('it.info'))}"><span class="sr-only">${esc(t('it.info'))}: ${esc(tt)}</span></summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
+    <details class="inf"><summary title="${esc(t('it.info'))}"><span class="sr-only">${esc(t('it.info'))}: ${esc(tt)}</span></summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${spz(esc(fld(it,'d')),it)}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
     ${it.s&&it.keys.length>1?`<details class="epd"><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -192,8 +195,16 @@ function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
 const eraT=e=>dl('eras.'+e.id+'.t'),eraP=e=>dl('eras.'+e.id+'.p');
 const selEras=()=>eraSel==='all'?ERAS:ERAS.filter(e=>e.id===eraSel);
 
+// Übersprungene Titel (1.1): vor dem letzten abgehakten Titel liegen noch offene Titel im eigenen Umfang
+const skipKey=()=>'chrono-skipx@'+frId;
+function skipped(){if(order==='release')return [];const p=pool();let last=-1;p.forEach((it,i)=>{if(frac(it)===1)last=i});return last<1?[]:p.slice(0,last).filter(it=>frac(it)<1)}
+function renderSkip(){const el=$('skipBox');if(!el)return;const sk=F.q?[]:skipped(),dis=new Set(LS.get(skipKey(),[])||[]);
+  if(!sk.length||sk.every(it=>dis.has(it.id))){el.innerHTML='';return}
+  const names=sk.slice(0,3).map(it=>esc(title(it))).join(', ')+(sk.length>3?' '+esc(t('skip.more',{n:sk.length-3})):'');
+  el.innerHTML=`<div class="skipc" role="status"><p><b>⏭ ${esc(t(sk.length===1?'skip.one':'skip.n',{n:sk.length}))}</b> ${names}</p><div class="row"><button type="button" class="btn sm" data-go="${sk[0].id}">${esc(t('skip.go'))}</button><button type="button" class="btn sm ghost" data-skipx>${esc(t('skip.x'))}</button></div></div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-skipx]'))return;LS.set(skipKey(),skipped().map(it=>it.id));renderSkip()});
 function renderList(){
-  setNums();renderRecent();renderLegend();if(!COMM&&DB)loadComm();
+  setNums();renderRecent();renderSkip();renderLegend();if(!COMM&&DB)loadComm();
   if(order==='release'){$('eT').textContent=t('order.relH');$('eP').textContent=t('order.relP');$('eraChips').innerHTML='';$('eraChips').hidden=true;
     let yr='',html='';ORD().filter(visible).forEach(it=>{const y=(it.rd||'').slice(0,4);if(y!==yr){yr=y;html+=`<h2 class="eh">${esc(y)}</h2>`}html+=itemHtml(it)});
     $('list').innerHTML=html||`<p class="empty">${esc(t('list.empty'))}</p>`;$('pager').innerHTML='';listStat();return}
@@ -226,7 +237,8 @@ function updItem(id){
   el.querySelectorAll('.ep').forEach(b=>{const on=S.has(b.dataset.k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const c=el.querySelector('[data-c]');if(c)c.textContent=t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length});
   const rt=el.querySelector('.rate');if(rt)rt.outerHTML=rateHtml(it,f);
-  listStat();tabs();
+  el.querySelectorAll('.spz').forEach(z=>{if(f===1){z.classList.add('show');z.removeAttribute('role');z.removeAttribute('tabindex');z.removeAttribute('aria-label')}});
+  listStat();tabs();renderSkip();
 }
 function renderStart(){
   const p=pool(),films=p.filter(it=>it.k==='Film'),epK=p.filter(it=>it.s).flatMap(it=>it.keys),allK=p.flatMap(it=>it.keys);
@@ -245,6 +257,7 @@ function renderStart(){
   renderWd();
   $('vopts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id)),n=cnt(its).b;
     return `<label class="vopt"><input type="radio" name="variant" value="${v.id}"${v.id===scope?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',n))}</small></label>`}).join('');
+  {const gi=$('goalIn');if(gi&&gi.dataset.fr!==frId){gi.dataset.fr=frId;gi.min=today();gi.value=LS.get(goalKey(),'')||''}}
   calc();renderSv();
   const today=new Date();today.setHours(0,0,0,0);
   $('soon').innerHTML=(D.soon||[]).map(s=>{const [y,m,d]=s.date.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-today)/864e5);s.dText=soonText(s);
@@ -259,8 +272,8 @@ function renderEraPanel(){const el=$('eraPanel');if(!el)return;const e=ERA_OPEN&
 function catchups(){if(order==='release')return [];const out=[];for(const it of pool()){if(frac(it)<1)continue;for(const id of ((D.catch||{})[it.id]||[])){const x=ALL.find(y=>y.id===id);if(x&&frac(x)===1&&!(META[x.id]||{}).cu&&!out.some(o=>o.x===x))out.push({x,after:it})}}return out}
 function renderCatch(){const el=$('catchBox');if(!el)return;const c=catchups();
   el.innerHTML=c.map(({x,after})=>`<div class="catchc"><b>🎬 ${esc(t('cu.h'))}</b><p>${esc(t('cu.p',{t:title(x),a:title(after)}))} ${esc(fld(x,'c'))}</p><button type="button" class="btn sm" data-cu="${x.id}">${esc(t('cu.done'))}</button></div>`).join('')}
-function buildPlan(){
-  const pd=Math.min(1440,Math.max(10,+$('perDay').value||0)),units=[];
+function buildPlan(pdIn){
+  const pd=pdIn||Math.min(1440,Math.max(10,+$('perDay').value||0)),units=[];
   pool().forEach(it=>it.keys.forEach(k=>{if(!S.has(k)){const pr=k.split('|');units.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m:kMin(it,k)})}}));
   const days=[];let cur=[],tot=0;
   for(const u of units){if(cur.length&&tot+u.m>pd*1.15){days.push({u:cur,m:tot});cur=[];tot=0}cur.push(u);tot+=u.m}
@@ -274,7 +287,21 @@ function dayRows(d){
     return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(r.s!==null&&r.it.g&&segNum(r.it)&&gTitle(r.it)?gTitle(r.it):title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
 }
 let PLAN=null;
-function calc(){calcIn()}
+function calc(){calcIn();renderGoal()}
+// Ziel-Datum (1.1): „bis … fertig“ → nötige Minuten pro Schautag (kleinster Wert in 5er-Schritten, der reicht)
+const goalKey=()=>'chrono-goal@'+frId;
+function watchDaysUntil(ds){const end=new Date(ds+'T12:00:00'),wd=getWd(),x=new Date();x.setHours(12,0,0,0);let n=0,g=0;while(x<=end&&g<4000){if(wd.includes(x.getDay()))n++;x.setDate(x.getDate()+1);g++}return n}
+function goalNeed(ds){const n=watchDaysUntil(ds);if(!n)return {n,pd:null};if(buildPlan(1440).days.length>n)return {n,pd:null};
+  let lo=2,hi=288;while(lo<hi){const m=(lo+hi)>>1;if(buildPlan(m*5).days.length<=n)hi=m;else lo=m+1}return {n,pd:lo*5}}
+function renderGoal(){const inp=$('goalIn'),res=$('goalRes'),ok=$('goalOk');if(!inp||!res)return;
+  const ds=inp.value||'';LS.set(goalKey(),ds);ok.hidden=true;if(!ds){res.textContent='';return}
+  if(ds<today()){res.textContent=t('goal.past');return}
+  if(!buildPlan().days.length){res.textContent=t('calc.done');return}
+  const {n,pd}=goalNeed(ds),cur=+$('perDay').value||0;
+  if(!n){res.textContent=t('goal.noDay');return}
+  if(pd===null){res.textContent=t('goal.no',{n});return}
+  if(pd<=cur){res.innerHTML=`✓ ${esc(t('goal.ok',{pd:cur}))}`;return}
+  res.innerHTML=`🎯 ${esc(t('goal.need',{pd,n}))}`;ok.hidden=false;ok.textContent=t('goal.take',{pd});ok.dataset.pd=pd}
 // Schautage: Wochentage (0 = Sonntag … 6 = Samstag), an denen geschaut wird; Standard: jeden Tag
 const WD_ALL=[0,1,2,3,4,5,6];
 const getWd=()=>{const w=LS.get('chrono-wd',null);return Array.isArray(w)&&w.length?WD_ALL.filter(d=>w.includes(d)):WD_ALL};
@@ -334,7 +361,7 @@ function renderHome(){
   const irow=([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<li class="idea1" style="--c:${c}"><span class="it1"><b>${esc(t('home.fr.'+id+'.t'))}</b><small>${esc(t('home.fr.'+id+'.d'))}</small></span>${VOTES&&n?`<em>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</em>`:''}<button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}" aria-label="${esc(t(on?'vote.voted':'vote.btn')+': '+t('home.fr.'+id+'.t'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>${esc(t(on?'vote.voted':'vote.btn'))}</span></button></li>`};
   const wasOpen=!!document.querySelector('#ideas details[open]');
   $('ideas').innerHTML=`<ul class="ideal">${idl.slice(0,3).map(irow).join('')}</ul><details class="more"${wasOpen?' open':''}><summary>${esc(t('vote.all',{n:idl.length-3}))}</summary><ul class="ideal">${idl.slice(3).map(irow).join('')}</ul></details>`;
-  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();renderIntro();$('allBox').innerHTML=allHtml();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
+  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();renderIntro();$('allBox').innerHTML=allHtml();renderWrapBox();renderInstall();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
   {const act=getActive();let want=null;
    if(act){if(act!==frId)want=act}
    else if(!S.size){const other=liveFr().find(f=>f.id!==frId&&LS.get(f.id+'-check-v1'+(PROF?'@'+PROF.lower:''),[]).length);if(other)want=other.id}
@@ -667,7 +694,7 @@ document.addEventListener('click',ev=>{
   else if(b.dataset.order){if(b.dataset.order!==order)setOrder(b.dataset.order)}
   else if(b.dataset.share!==undefined){shareImg()}
   else if(b.dataset.mins!==undefined){openMins()}
-  else if(b.dataset.set!==undefined){try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
+  else if(b.dataset.set!==undefined){{const z=document.querySelector('[data-spz]');if(z)z.checked=spzOn()}try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
   else if(b.dataset.season){const i=b.dataset.season.lastIndexOf('|'),id=b.dataset.season.slice(0,i).split('|')[0],pre=b.dataset.season+'|',ks=ALL.find(x=>x.id===id).keys.filter(k=>k.startsWith(pre)),on=ks.some(k=>!S.has(k));const msg=(t(on?'toast.marked':'toast.unmarked',{t:title(ALL.find(x=>x.id===id))+' · '+(isNaN(pre.split('|')[1])?pre.split('|')[1]:t('it.season',{n:pre.split('|')[1]}))}));change(()=>{ks.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([id])},msg);updItem(id)}
   else if(b.dataset.f){F.k=b.dataset.f;syncCtl();renderList()}
   else if(b.dataset.pd){$('perDay').value=b.dataset.pd;planShow=PN();calc()}
@@ -703,6 +730,8 @@ $('fPw').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 document.addEventListener('change',ev=>{const l=ev.target.closest('.showpw');if(l)l.closest('form').querySelectorAll('input[autocomplete$=password]').forEach(i=>i.type=ev.target.checked?'text':'password')});
 $('perDay').value=Math.min(1440,+LS.get('mcu-pd2',120)||120);
 $('perDay').addEventListener('input',calc);
+$('goalIn').addEventListener('change',renderGoal);$('goalIn').addEventListener('input',renderGoal);
+$('goalOk').addEventListener('click',()=>{const v=+$('goalOk').dataset.pd;if(v){$('perDay').value=v;planShow=PN();calc()}});
 // Höchstens 1440 Minuten (= 24 Stunden) pro Tag: Eingaben darüber werden auf 1440 gesetzt
 function capMins(el,min){const v=+el.value;if(v>1440){el.value=1440;toast2(t('mins.max'))}else if(el.value!==''&&v<min)el.value=min}
 $('perDay').addEventListener('change',()=>{capMins($('perDay'),10);calc()});
@@ -863,7 +892,10 @@ $('whereBtn').addEventListener('click',()=>{const nu=nextUnit();if(nu)go(nu.it.i
     if(ok&&!a.classList.contains('done')){a.querySelector('.ck').click();if(!LS.get('chrono-swiped',false)){LS.set('chrono-swiped',true);$('swHint').hidden=true}}};
   L.addEventListener('touchend',end);L.addEventListener('touchcancel',end)})();
 // ---- Einstellungen-Fenster ----
-$('setX').addEventListener('click',()=>dlgClose($('setDlg')));$('setOk').addEventListener('click',()=>dlgClose($('setDlg')));
+$('setX').addEventListener('click',()=>dlgClose($('setDlg')));
+document.addEventListener('click',e=>{const z=e.target.closest('.spz:not(.show)');if(z){e.preventDefault();z.classList.add('show');z.removeAttribute('role');z.removeAttribute('tabindex');z.removeAttribute('aria-label')}});
+document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('.spz:not(.show)');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();z.click()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-spz]')){LS.set('chrono-spz',e.target.checked);if(page==='liste')renderList()}});$('setOk').addEventListener('click',()=>dlgClose($('setDlg')));
 $('setDlg').addEventListener('close',()=>{if(page==='start')renderStart()});
 // ---- Nach dem Abhaken: gleich bewerten ----
 function toastRate(it){const el=$('toast');if(!it||frac(it)<1||el.hidden)return;
@@ -1319,6 +1351,52 @@ async function recapImg(r){const W=1080,H=1920,c=document.createElement('canvas'
   x.fillStyle='#8a8a92';x.font=F2.replace('{s}',32);x.fillText('azlukas.github.io/Chronolog',96,H-110);
   const url=c.toDataURL('image/png');$('shareDlg').querySelector('h3').textContent=t('recap.shareH');$('shareImg').src=url;$('shareImg').alt=t('recap.h',{y:r.y});$('shareMsg').textContent='';shareImg.name='chronolog-'+r.y+'.png';
   shareImg.blob=await new Promise(res=>c.toBlob(res,'image/png'));$('shareSave').hidden=false;try{$('shareDlg').showModal()}catch(e){$('shareDlg').setAttribute('open','')}}
+// ---- Jahresrückblick als Story (1.1): Karte auf der Startseite, Fenster zum Durchtippen ----
+async function wrapData(){if(!PROF)return null;const y=recapYear();if(!y)return null;let all=LS.get(recapKey(),{})||{};
+  if(y===new Date().getFullYear())all=(await recapSave())||all;const r=all[String(y)];return r&&r.titles?r:null}
+async function renderWrapBox(){const el=$('wrapBox');if(!el)return;const r=await wrapData();
+  el.innerHTML=r?`<button type="button" class="wrapcard" data-wrap><span class="wc-y">${esc(r.y)}</span><span class="wc-t"><b>${esc(t('wrap.home',{y:r.y}))}</b><small>${esc(t('wrap.sub'))}</small></span><span class="wc-go" aria-hidden="true">▶</span></button>`:''}
+let WRAP=null;
+function wrapSlides(r){const mName=r.month?new Date(2024,+r.month-1,15).toLocaleDateString(U.locale,{month:'long'}):null;
+  const favFr=Object.entries(r.fr||{}).sort((a,b)=>b[1].min-a[1].min)[0];const S=[];
+  S.push(`<p class="wk">Chronolog</p><h2 class="wbig">${esc(t('recap.h',{y:r.y}))}</h2><p class="wsub">${esc(t('wrap.tap'))}</p>`);
+  S.push(`<p class="wk">${esc(t('wrap.k1'))}</p><div class="wnum">${r.titles}</div><p class="wsub">${esc(t('recap.titles'))}</p>`);
+  S.push(`<p class="wk">${esc(t('wrap.k2'))}</p><div class="wnum">${esc(fmtH(r.min))}</div><p class="wsub">${esc(t('wrap.days',{n:r.days}))}</p>`);
+  if(favFr)S.push(`<p class="wk">${esc(t('wrap.k3'))}</p><h2 class="wbig">${esc(frTitle(favFr[0]))}</h2><p class="wsub">${esc(t('wrap.fav',{n:favFr[1].n,h:fmtH(favFr[1].min)}))}</p>`);
+  if(mName||r.streak>1)S.push(`<p class="wk">${esc(t('wrap.k4'))}</p>${mName?`<h2 class="wbig">${esc(mName)}</h2>`:''}${r.streak>1?`<p class="wsub">🔥 ${esc(t('wrap.streak',{n:r.streak}))}</p>`:''}`);
+  if((r.top||[]).length)S.push(`<p class="wk">${esc(t('recap.top'))}</p><ol class="wtop">${r.top.map(x=>`<li><b>${esc(x.t)}</b><span>${'★'.repeat(x.r)}</span></li>`).join('')}</ol>`);
+  S.push(`<p class="wk">${esc(t('wrap.k5'))}</p><h2 class="wbig">${esc(t('wrap.end',{y:+r.y+1}))}</h2><button type="button" class="btn p" data-recapimg>📸 ${esc(t('recap.share'))}</button>`);
+  return S}
+function wrapShow(i){if(!WRAP)return;const d=$('wrapDlg'),n=WRAP.s.length;WRAP.i=Math.max(0,Math.min(n-1,i));
+  d.querySelector('.wbars').innerHTML=WRAP.s.map((_,k)=>`<i class="${k<WRAP.i?'on':k===WRAP.i?'cur':''}"></i>`).join('');
+  const b=d.querySelector('.wbody');b.innerHTML=`<div class="wslide">${WRAP.s[WRAP.i]}</div>`;
+  clearTimeout(WRAP.tm);if(WRAP.i<n-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)WRAP.tm=setTimeout(()=>wrapShow(WRAP.i+1),5200)}
+async function openWrap(){const r=await wrapData();if(!r)return;WRAP={s:wrapSlides(r),i:0,tm:0};const d=$('wrapDlg');
+  d.innerHTML=`<div class="wbars"></div><button type="button" class="dx wx" aria-label="${esc(t('dlg.close'))}">×</button><div class="wbody" aria-live="polite"></div><button type="button" class="wnav wprev" aria-label="←"></button><button type="button" class="wnav wnext" aria-label="→"></button>`;
+  try{d.showModal()}catch(e){d.setAttribute('open','')}wrapShow(0)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wrap]')){openWrap();return}
+  const d=e.target.closest('#wrapDlg');if(!d||!WRAP)return;
+  if(e.target.closest('.wx')){clearTimeout(WRAP.tm);dlgClose(d);return}
+  if(e.target.closest('[data-recapimg]')){clearTimeout(WRAP.tm);return}
+  if(e.target.closest('.wprev'))wrapShow(WRAP.i-1);else if(e.target.closest('.wnext'))wrapShow(WRAP.i+1)});
+document.addEventListener('keydown',e=>{if(!WRAP||!$('wrapDlg').open)return;if(e.key==='ArrowRight')wrapShow(WRAP.i+1);else if(e.key==='ArrowLeft')wrapShow(WRAP.i-1)});
+$('wrapDlg').addEventListener('close',()=>{if(WRAP)clearTimeout(WRAP.tm)});
+
+// ---- Als App installieren (1.1) ----
+let INST=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;renderInstall()});
+addEventListener('appinstalled',()=>{INST=null;renderInstall()});
+function renderInstall(){const el=$('instBox');if(!el)return;
+  if(isStandalone()||LS.get('chrono-inst-x',false)||!(INST||isIOS())){el.innerHTML='';return}
+  el.innerHTML=`<div class="instc"><span class="ic" aria-hidden="true">📲</span><div><b>${esc(t('inst.h'))}</b><small>${esc(t('inst.p'))}</small></div><button type="button" class="btn sm p" data-inst>${esc(t('inst.btn'))}</button><button type="button" class="lx" data-instx aria-label="${esc(t('dlg.close'))}">×</button></div>`}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-instx]')){LS.set('chrono-inst-x',true);renderInstall();return}
+  if(!e.target.closest('[data-inst]'))return;
+  if(INST){INST.prompt();try{await INST.userChoice}catch(x){}INST=null;renderInstall();return}
+  open(t('inst.iosT'),t('inst.iosP'),[t('dlg.ok'),()=>{},0])});
+
 document.addEventListener('click',e=>{if(!e.target.closest('[data-recapimg]'))return;const y=recapYear(),r=(LS.get(recapKey(),{})||{})[String(y)];if(r)recapImg(r)});
 // Bild speichern/teilen außerhalb von claude.ai: Teilen-Menü (Handy) oder Download
 async function saveShareBlob(){const b=shareImg.blob;if(!b)return;const name=shareImg.name||('chronolog-'+frId+'.png');

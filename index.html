@@ -55,10 +55,10 @@
   <div class="band wel"><div class="wrap">
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
-    <div id="contBox"></div>
+    <div id="wrapBox"></div><div id="contBox"></div>
     <div id="introBox"></div>
     <div id="allBox"></div>
-    <div id="cdBox"></div>
+    <div id="cdBox"></div><div id="instBox"></div>
     <div class="hsearch"><input id="hSearch" type="search" autocomplete="off" data-i-ph="search.ph" aria-label="Suche"><ul id="hRes" class="hres" hidden></ul></div>
     <h2 class="h3s frsh2" data-i="home.allH"></h2>
     <div class="frov" id="frCards"></div>
@@ -90,6 +90,9 @@
           <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
           <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
         </div>
+        <div class="goal"><label for="goalIn" class="vlab" data-i="goal.l"></label>
+          <div class="row"><input type="date" id="goalIn"><button type="button" class="btn sm p" id="goalOk" hidden></button></div>
+          <p class="small" id="goalRes" aria-live="polite"></p></div>
         <p class="vlab" data-i="wd.h" style="margin:14px 0 6px"></p>
         <div class="wdays" id="wdays" role="group"></div>
         <div class="row" id="planQuick"></div>
@@ -125,7 +128,7 @@
     <button type="button" class="btn wbtn" id="whereBtn"><span aria-hidden="true">📍</span><span class="wtx" data-i="list.where"></span></button>
     <input class="q" id="q" type="search">
   </div></div>
-  <div class="band" style="padding-top:8px"><div class="wrap"><div class="legend" id="legend"><div><p class="swhint" id="swHint" data-i="list.swipe"></p><span id="legendT"></span></div><button type="button" class="lx" id="legendX" aria-label="close">×</button></div><div class="recentl" id="recentL"></div><div id="list"></div><div class="pager" id="pager"></div></div></div>
+  <div class="band" style="padding-top:8px"><div class="wrap"><div class="legend" id="legend"><div><p class="swhint" id="swHint" data-i="list.swipe"></p><span id="legendT"></span></div><button type="button" class="lx" id="legendX" aria-label="close">×</button></div><div class="recentl" id="recentL"></div><div id="skipBox"></div><div id="list"></div><div class="pager" id="pager"></div></div></div>
 </section>
 
 
@@ -208,9 +211,12 @@
   <p class="vlab" data-i="calc.variant"></p>
   <div class="vopts" id="vopts" role="radiogroup"></div>
   <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
+  <label class="tog" style="margin-top:10px"><input type="checkbox" data-spz> <span data-i="spz.l"></span></label>
+  <p class="small" data-i="spz.p" style="margin:2px 0 0"></p>
   <p class="vlab" data-i="sv.h" style="margin-top:14px"></p><p class="small" data-i="sv.p" style="margin:-4px 0 8px"></p><div class="chipl" id="svChips"></div>
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
+<dialog id="wrapDlg" class="wrapdlg"></dialog>
 <dialog id="avDlg" class="onb avdlg"></dialog>
 <dialog id="pcDlg" class="onb pwdlg"></dialog>
 <dialog id="newDlg" class="onb newdlg"></dialog>
