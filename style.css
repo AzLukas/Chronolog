@@ -912,8 +912,8 @@ dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
 @keyframes fxNudge{0%,100%{transform:none}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 
 /* 3 Magnetic button (fx.js setzt translate, nur Maus) */
-.btn.p,.thbtn,.langbtn,.frl,.profl{transition:translate .45s cubic-bezier(.2,.9,.3,1.35),background-color .15s,border-color .15s,color .15s,box-shadow .15s}
-.fx-mag{transition:translate .1s ease-out,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
+.btn.p,.thbtn,.langbtn,.frl,.profl{transition:translate .45s cubic-bezier(.2,.9,.3,1.35),scale .2s,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
+.fx-mag{transition:translate .1s ease-out,scale .2s,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 
 /* 4 Tap pill glide: eine Pille wandert zum aktiven Element */
 .fxg{position:relative;isolation:isolate}
@@ -976,3 +976,46 @@ dialog.fx-pop::backdrop{animation:fxFade .22s ease-out}
 .frt:hover{transform:perspective(900px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .frt.soon:not(.adm):hover{transform:none}
 .it{transform-origin:15% 50%}
+
+/* ===== 1.1: noch smoother (fx.js 10–15) ===== */
+/* 10 Seitenwechsel: Inhalt gleitet weich, Kopfzeile und Handy-Leiste bleiben stehen */
+.util{view-transition-name:util}
+.tabs{view-transition-name:tabs}
+::view-transition-old(root){animation:fxVtOut .16s ease-in both}
+::view-transition-new(root){animation:fxVtIn .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fxVtIn{from{opacity:0;transform:translateY(10px)}}
+/* weil der Übergang die Seite schon einblendet, entfällt das einfache Einblenden */
+@supports (view-transition-name:a){section[id^="v-"]:not([hidden]){animation:none}}
+/* 11 Handy-Leiste versteckt sich beim Runterscrollen */
+@media(max-width:600px){
+ .tabs{transition:transform .28s cubic-bezier(.3,1,.4,1)}
+ body.nav-hide .tabs{transform:translateY(calc(100% + 4px))}
+ .toast{transition:bottom .28s cubic-bezier(.3,1,.4,1)}
+ body.nav-hide:not(.out) .toast{bottom:24px}
+}
+/* Druck-Gefühl: Knöpfe und Kacheln geben beim Antippen leicht nach */
+.btn:active:not(:disabled),.obtn:active,.chipb:active,.wbtn:active,.thbtn:active,.ptabs button:active,.seg button:active,.chips a:active{scale:.96;transition:scale .08s}
+.btn,.obtn,.chipb,.wbtn,.thbtn,.ptabs button,.seg button,.chips a{transition-property:scale,translate,background-color,border-color,color,box-shadow,opacity;transition-duration:.2s}
+.frt:active{scale:.985}
+/* 12 Abhaken: Häkchen springt auf */
+.ck.fx-ck{animation:fxCk .42s cubic-bezier(.3,1.5,.5,1)}
+.ck.fx-ck svg{animation:fxCkS .35s cubic-bezier(.3,1.5,.5,1)}
+.ck.fx-unck{animation:fxUnck .25s ease-out}
+.ck:active{scale:.9}
+@keyframes fxCk{0%{scale:.85}45%{scale:1.16}100%{scale:1}}
+@keyframes fxCkS{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fxUnck{0%{scale:.9}100%{scale:1}}
+/* aufklappbare Kästen gleiten auf und zu (neuere Browser; sonst wie bisher) */
+@supports (interpolate-size:allow-keywords){
+ :root{interpolate-size:allow-keywords}
+ details:not(.fmenu):not(.edone)::details-content{block-size:0;overflow-y:clip;transition:block-size .3s cubic-bezier(.3,1,.4,1),content-visibility .3s allow-discrete}
+ details:not(.fmenu):not(.edone)[open]::details-content{block-size:auto}
+}
+/* 13 Nach oben */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:24px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -10px rgba(0,0,0,.45);opacity:0;scale:.6;pointer-events:none;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1),bottom .28s}
+.totop.on{opacity:1;scale:1;pointer-events:auto}
+@media(max-width:600px){body:not(.out) .totop{bottom:84px}body.nav-hide .totop{bottom:20px}}
+/* 15 Hinweis unten springt rein */
+.toast:not([hidden]){animation:fxToast .32s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes fxToast{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.96)}}

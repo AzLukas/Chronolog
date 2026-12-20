@@ -1091,5 +1091,8 @@
  },
  "hold": {
   "hint": "Zum Bestätigen gedrückt halten"
+ },
+ "top": {
+  "btn": "Nach oben"
  }
 }

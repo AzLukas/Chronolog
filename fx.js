@@ -10,6 +10,12 @@
 //  7 Origin-aware menu   – Menüs und Fenster wachsen aus dem Knopf, der sie geöffnet hat
 //  8 Search expand       – Suchfeld wird beim Tippen breit (CSS in style.css)
 //  9 Velocity tilt       – Reihen-Kacheln kippen mit der Mausgeschwindigkeit (Wisch-Kippen in app.js)
+// 10 Seitenwechsel       – weicher Übergang zwischen den Seiten (View Transitions, Aufruf in app.js: FX.vt)
+// 11 Handy-Leiste        – blendet beim Runterscrollen aus, beim Hochscrollen wieder ein
+// 12 Abhaken             – Häkchen springt auf, kurzes Vibrieren (Android)
+// 13 Nach oben           – runder Knopf erscheint in langen Listen
+// 14 Tastatur „/“        – springt in die Suche
+// 15 Toast wegwischen    – Hinweis unten zur Seite wischen
 window.FX = (() => {
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   const calm = () => mq.matches;
@@ -216,6 +222,75 @@ window.FX = (() => {
     added.forEach(n => { if (n.nodeType === 1 && !n.classList.contains('sk-wrap') && !n.classList.contains('glide')) { n.classList.remove('fx-hand'); void n.offsetWidth; n.classList.add('fx-hand'); } });
   };
 
+  // ---- 10 Seitenwechsel: View Transition um den Seitenwechsel legen (app.js ruft FX.vt) ----
+  FX.vt = f => {
+    if (!document.startViewTransition || calm() || document.querySelector('dialog[open]')) return f();
+    try { document.startViewTransition(f); } catch (e) { f(); }
+  };
+
+  // ---- 11 Handy-Leiste unten: beim Runterscrollen weg, beim Hochscrollen da ----
+  const small = matchMedia('(max-width: 600px)');
+  let lastY = scrollY, acc = 0, navQ = 0;
+  addEventListener('scroll', () => {
+    if (navQ) return;
+    navQ = requestAnimationFrame(() => {
+      navQ = 0;
+      const y = scrollY, d = y - lastY; lastY = y;
+      if (!small.matches || calm()) { document.body.classList.remove('nav-hide'); return; }
+      acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
+      const nearEnd = innerHeight + y > document.documentElement.scrollHeight - 80;
+      if (y < 120 || nearEnd || acc < -24) document.body.classList.remove('nav-hide');
+      else if (acc > 40 && !document.activeElement?.matches?.('input,textarea')) document.body.classList.add('nav-hide');
+      topBtn && topBtn.classList.toggle('on', y > 1400 && !document.body.classList.contains('out'));
+    });
+  }, { passive: true });
+  addEventListener('hashchange', () => { document.body.classList.remove('nav-hide'); acc = 0; });
+
+  // ---- 12 Abhaken: Häkchen springt, Android vibriert kurz ----
+  document.addEventListener('click', e => {
+    const ck = e.target.closest && e.target.closest('.ck');
+    if (!ck) return;
+    requestAnimationFrame(() => {
+      const it = ck.closest('.it'), done = it && it.classList.contains('done');
+      if (!calm()) { ck.classList.remove('fx-ck', 'fx-unck'); void ck.offsetWidth; ck.classList.add(done ? 'fx-ck' : 'fx-unck'); }
+      if (done && navigator.vibrate) try { navigator.vibrate(8); } catch (x) {}
+    });
+  });
+
+  // ---- 13 Nach oben ----
+  let topBtn = null;
+  const mkTop = () => {
+    topBtn = document.createElement('button');
+    topBtn.type = 'button'; topBtn.className = 'totop';
+    topBtn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    const lab = () => { const l = FX.t('top.btn'); topBtn.setAttribute('aria-label', l); topBtn.title = l; };
+    lab(); topBtn.addEventListener('pointerenter', lab);
+    topBtn.addEventListener('click', () => { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); topBtn.classList.remove('on'); });
+    document.body.append(topBtn);
+  };
+
+  // ---- 14 Taste „/“ springt in die Suche (nicht beim Tippen) ----
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const a = document.activeElement;
+    if (a && (a.matches('input,textarea,select') || a.isContentEditable) || document.querySelector('dialog[open]')) return;
+    const q = [...document.querySelectorAll('#q, #hSearch')].find(x => x.offsetParent);
+    if (q) { e.preventDefault(); q.focus(); q.select && q.select(); }
+  });
+
+  // ---- 15 Toast zur Seite wischen ----
+  (() => {
+    let sx = null, el = null, dx = 0;
+    document.addEventListener('touchstart', e => { el = e.target.closest && e.target.closest('#toast'); if (el && !e.target.closest('button')) { sx = e.touches[0].clientX; dx = 0; el.style.transition = 'none'; } else el = null; }, { passive: true });
+    document.addEventListener('touchmove', e => { if (!el) return; dx = e.touches[0].clientX - sx; el.style.transform = `translateX(calc(-50% + ${dx}px))`; el.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 220)); }, { passive: true });
+    document.addEventListener('touchend', () => {
+      if (!el) return;
+      el.style.transition = '';
+      if (Math.abs(dx) > 90) { el.hidden = true; }
+      el.style.transform = ''; el.style.opacity = ''; el = null;
+    });
+  })();
+
   // ein Beobachter für alles
   const mo = new MutationObserver(ms => {
     let gl = false;
@@ -238,7 +313,7 @@ window.FX = (() => {
     mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-selected', 'aria-current', 'hidden', 'disabled'] });
     const lm = document.getElementById('langMenu');
     if (lm) menuObs.observe(lm, { attributes: true, attributeFilter: ['hidden'] });
-    glideAll();
+    glideAll(); mkTop();
   };
   if (document.body) startObs(); else document.addEventListener('DOMContentLoaded', startObs);
 

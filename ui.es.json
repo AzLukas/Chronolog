@@ -1091,5 +1091,8 @@
  },
  "hold": {
   "hint": "Mantén pulsado para confirmar"
+ },
+ "top": {
+  "btn": "Volver arriba"
  }
 }

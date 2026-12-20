@@ -709,7 +709,8 @@ $('perDay').addEventListener('change',()=>{capMins($('perDay'),10);calc()});
 $('hideDone').addEventListener('change',e=>{F.hide=e.target.checked;renderList()});
 $('q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();renderList()});
 
-window.addEventListener('hashchange',()=>{$('toast').hidden=true;UNDO=null;show();if(pending){const id=pending;pending=null;reveal(id)}else window.scrollTo(0,0)});
+// Seitenwechsel mit weichem Übergang (fx.js, View Transitions); ohne fx.js direkt
+window.addEventListener('hashchange',()=>{const go=()=>{$('toast').hidden=true;UNDO=null;show();if(pending){const id=pending;pending=null;reveal(id)}else window.scrollTo(0,0)};window.FX&&FX.vt?FX.vt(go):go()});
 async function setLang(l){lang=l;LS.set('chrono-lang',lang);await start()}
 // Aktion im Profil für eine bestimmte Reihe: die Reihe zuerst laden, ohne die Seite zu wechseln
 async function useFr(id){if(id!==frId&&liveFr().some(f=>f.id===id)){frId=id;LS.set('mcu-fr',frId);D=null;await loadAll();applyStatic()}}

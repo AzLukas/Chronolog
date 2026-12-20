@@ -1091,5 +1091,8 @@
  },
  "hold": {
   "hint": "Press and hold to confirm"
+ },
+ "top": {
+  "btn": "Back to top"
  }
 }
