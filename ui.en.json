@@ -507,11 +507,11 @@
    ],
    [
     "Up next",
-    "The overview always shows what to watch next. Tap “Mark as watched” to move on. Change the scope and order under “Settings”."
+    "The top of the page always shows what to watch next. Tap “Mark as watched” to move on. Change scope and order under “Settings”, your watch plan under “Plan”."
    ],
    [
     "The checklist",
-    "Every title in order. Use the box to tick it off; the arrow on the right shows post-credits hints and episodes."
+    "Below that, every title in order. Use the box to tick it off; the arrow on the right shows post-credits hints and episodes."
    ],
    [
     "All set!",
@@ -1012,34 +1012,34 @@
   "ok": "Let’s go",
   "items": [
    [
-    "🧙",
-    "Two new universes",
-    "Middle-earth and Wizarding World – in story order."
+    "🧭",
+    "Simpler layout",
+    "One page per universe: “Up next” at the top, the list right below. Profile, friends, language and theme in the menu at the top right."
    ],
    [
-    "👥",
-    "Friends",
-    "Requests, invite link, leaderboard and what your friends watched recently."
+    "🎉",
+    "Your year in review",
+    "Your year in Chronolog as a story to tap through – and as an image to share."
    ],
    [
-    "🔎",
-    "Search everywhere",
-    "Titles and characters in all universes – “Bucky” finds every film with him."
+    "🎯",
+    "Finish by …",
+    "Enter a date under “Plan” – Chronolog works out how much you need to watch per day."
    ],
    [
-    "🔖",
-    "Watchlist, notes and trailers",
-    "In every title’s info – plus “Previously” before key films."
+    "🙈",
+    "Spoiler shield",
+    "Info on titles you haven’t seen yet stays blurred (in Settings)."
    ],
    [
-    "📅",
-    "Plan to calendar",
-    "Your watch plan as events for Google, Apple or Outlook."
+    "⏭",
+    "Skipped something?",
+    "A hint shows you when you’ve left titles out."
    ],
    [
-    "🎨",
-    "Profile pictures and ranks",
-    "The Chronolog logo in many colours, Pride and Trans – or your own photo."
+    "✨",
+    "Smoother",
+    "New animations, press and hold to confirm, and install Chronolog as an app."
    ]
   ]
  },
@@ -1088,5 +1088,53 @@
   "recent": "Recently",
   "foot": "Want to join in?",
   "try": "Try Chronolog →"
+ },
+ "hold": {
+  "hint": "Press and hold to confirm"
+ },
+ "top": {
+  "btn": "Back to top"
+ },
+ "spz": {
+  "l": "Spoiler shield",
+  "p": "Blur description, characters and “Important for” on titles you haven’t watched yet – tap to reveal.",
+  "show": "Show spoiler"
+ },
+ "skip": {
+  "one": "1 title skipped:",
+  "n": "{n} titles skipped:",
+  "more": "+{n} more",
+  "go": "Show",
+  "x": "Dismiss"
+ },
+ "goal": {
+  "l": "🎯 Finish by",
+  "need": "You need about {pd} minutes on each of your {n} watch days.",
+  "take": "Use {pd} min",
+  "ok": "Your {pd} minutes a day are enough.",
+  "no": "Not possible – not even with 24 hours on {n} watch days.",
+  "past": "That date is in the past.",
+  "noDay": "There is no watch day left before then."
+ },
+ "wrap": {
+  "home": "Your {y} in Chronolog is here",
+  "sub": "Your year in review – tap through",
+  "tap": "Tap right for next, left for back",
+  "k1": "You watched",
+  "k2": "In front of the screen",
+  "days": "on {n} watch days",
+  "k3": "Your favorite universe",
+  "fav": "{n} titles · {h}",
+  "k4": "Your biggest month",
+  "streak": "{n} days in a row",
+  "k5": "That’s a wrap",
+  "end": "See you in {y}!"
+ },
+ "inst": {
+  "h": "Chronolog as an app",
+  "p": "Opens faster, no browser bar, works offline.",
+  "btn": "Install",
+  "iosT": "Install on iPhone",
+  "iosP": "In Safari, tap “Share” (square with arrow) at the bottom, then “Add to Home Screen”."
  }
 }

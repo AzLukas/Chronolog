@@ -507,11 +507,11 @@
    ],
    [
     "A continuación",
-    "Arriba en el resumen siempre ves qué toca ver ahora. Toca «Marcar como visto» y sigues. El alcance y el orden se cambian en «Ajustes»."
+    "Arriba en la página siempre ves qué toca ver ahora. Toca «Marcar como visto» y sigues. El alcance y el orden se cambian en «Ajustes», tu plan en «Plan»."
    ],
    [
     "La lista",
-    "Aquí están todos los títulos en orden. Marca la casilla al verlos; con la flecha a la derecha ves escenas poscréditos y episodios."
+    "Debajo están todos los títulos en orden. Marca la casilla al verlos; con la flecha a la derecha ves escenas poscréditos y episodios."
    ],
    [
     "¡Listo!",
@@ -1012,34 +1012,34 @@
   "ok": "Vamos",
   "items": [
    [
-    "🧙",
-    "Dos universos nuevos",
-    "Tierra Media y Wizarding World, en el orden de la historia."
+    "🧭",
+    "Más sencillo",
+    "Una página por universo: arriba «A continuación», justo debajo la lista. Perfil, amigos, idioma y aspecto en el menú de arriba a la derecha."
    ],
    [
-    "👥",
-    "Amigos",
-    "Solicitudes, enlace de invitación, clasificación y lo último que han visto tus amigos."
+    "🎉",
+    "Tu resumen del año",
+    "Tu año en Chronolog como historia para ir tocando – y como imagen para compartir."
    ],
    [
-    "🔎",
-    "Búsqueda en todo",
-    "Títulos y personajes en todos los universos: «Bucky» encuentra todas sus películas."
+    "🎯",
+    "Terminar antes del …",
+    "Pon una fecha en «Plan» – Chronolog calcula cuánto tienes que ver al día."
    ],
    [
-    "🔖",
-    "Lista, notas y tráileres",
-    "En la información de cada título, y «Hasta ahora» antes de las películas clave."
+    "🙈",
+    "Protección contra spoilers",
+    "La información de los títulos que aún no has visto queda difuminada (en Ajustes)."
    ],
    [
-    "📅",
-    "Plan al calendario",
-    "Tu plan como eventos para Google, Apple u Outlook."
+    "⏭",
+    "¿Te has saltado algo?",
+    "Un aviso te muestra cuando has dejado títulos sin ver."
    ],
    [
-    "🎨",
-    "Fotos de perfil y rangos",
-    "El logo de Chronolog en muchos colores, Orgullo y Trans, o tu propia foto."
+    "✨",
+    "Más fluido",
+    "Nuevas animaciones, mantener pulsado para confirmar e instalar Chronolog como app."
    ]
   ]
  },
@@ -1088,5 +1088,53 @@
   "recent": "Últimamente",
   "foot": "¿Te apuntas?",
   "try": "Probar Chronolog →"
+ },
+ "hold": {
+  "hint": "Mantén pulsado para confirmar"
+ },
+ "top": {
+  "btn": "Volver arriba"
+ },
+ "spz": {
+  "l": "Protección contra spoilers",
+  "p": "Difumina la descripción, los personajes y “Importante para” en los títulos que aún no has visto – tócalos para verlos.",
+  "show": "Mostrar spoiler"
+ },
+ "skip": {
+  "one": "1 título saltado:",
+  "n": "{n} títulos saltados:",
+  "more": "+{n} más",
+  "go": "Mostrar",
+  "x": "Ocultar"
+ },
+ "goal": {
+  "l": "🎯 Terminar antes del",
+  "need": "Necesitas unos {pd} minutos en cada uno de tus {n} días de ver.",
+  "take": "Usar {pd} min",
+  "ok": "Con tus {pd} minutos al día te da tiempo.",
+  "no": "Imposible – ni con 24 horas en {n} días de ver.",
+  "past": "La fecha ya pasó.",
+  "noDay": "No queda ningún día de ver hasta entonces."
+ },
+ "wrap": {
+  "home": "Tu {y} en Chronolog ya está aquí",
+  "sub": "Tu resumen del año – tócalo para avanzar",
+  "tap": "Toca a la derecha para avanzar, a la izquierda para volver",
+  "k1": "Has visto",
+  "k2": "Delante de la pantalla",
+  "days": "en {n} días de ver",
+  "k3": "Tu universo favorito",
+  "fav": "{n} títulos · {h}",
+  "k4": "Tu mes más intenso",
+  "streak": "{n} días seguidos",
+  "k5": "Eso es todo",
+  "end": "¡Hasta {y}!"
+ },
+ "inst": {
+  "h": "Chronolog como app",
+  "p": "Abre más rápido, sin barra del navegador, también sin conexión.",
+  "btn": "Instalar",
+  "iosT": "Instalar en el iPhone",
+  "iosP": "En Safari, toca “Compartir” (cuadrado con flecha) abajo y luego “Añadir a pantalla de inicio”."
  }
 }

@@ -507,11 +507,11 @@
    ],
    [
     "Als Nächstes",
-    "Oben in der Übersicht steht immer, was du als Nächstes schaust. Ein Tipp auf „Als geschaut abhaken“, und es geht weiter. Umfang und Reihenfolge stellst du unter „Einstellungen“ ein."
+    "Oben auf der Seite steht immer, was du als Nächstes schaust. Ein Tipp auf „Als geschaut abhaken“, und es geht weiter. Umfang und Reihenfolge stellst du unter „Einstellungen“ ein, deinen Schauplan unter „Planen“."
    ],
    [
     "Die Checkliste",
-    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
+    "Darunter stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
    ],
    [
     "Fertig!",
@@ -1012,34 +1012,34 @@
   "ok": "Los geht’s",
   "items": [
    [
-    "🧙",
-    "Zwei neue Reihen",
-    "Mittelerde und Wizarding World – in der Reihenfolge der Handlung."
+    "🧭",
+    "Einfacher aufgebaut",
+    "Eine Seite pro Reihe: oben „Als Nächstes“, direkt darunter die Liste. Profil, Freunde, Sprache und Design im Menü oben rechts."
    ],
    [
-    "👥",
-    "Freunde",
-    "Anfragen, Einladungslink, Rangliste und was deine Freunde zuletzt geschaut haben."
+    "🎉",
+    "Dein Jahresrückblick",
+    "Dein Jahr in Chronolog als Story zum Durchtippen – und als Bild zum Teilen."
    ],
    [
-    "🔎",
-    "Suche überall",
-    "Titel und Figuren in allen Reihen – „Bucky“ findet alle Filme mit ihm."
+    "🎯",
+    "Fertig sein bis …",
+    "Unter „Planen“ ein Datum eintragen – Chronolog rechnet aus, wie viel du pro Tag schauen musst."
    ],
    [
-    "🔖",
-    "Merkliste, Notizen und Trailer",
-    "In den Infos zu jedem Titel – dazu „Was bisher geschah“ vor wichtigen Filmen."
+    "🙈",
+    "Spoiler-Schutz",
+    "Infos zu Titeln, die du noch nicht gesehen hast, bleiben verwischt (in den Einstellungen)."
    ],
    [
-    "📅",
-    "Plan in den Kalender",
-    "Dein Schauplan als Termine für Google, Apple oder Outlook."
+    "⏭",
+    "Übersprungen?",
+    "Ein Hinweis zeigt dir, wenn du Titel ausgelassen hast."
    ],
    [
-    "🎨",
-    "Profilbilder und Ränge",
-    "Chronolog-Logo in vielen Farben, Pride und Trans – oder dein eigenes Foto."
+    "✨",
+    "Flüssiger",
+    "Neue Animationen, Halten zum Bestätigen und Chronolog als App installieren."
    ]
   ]
  },
@@ -1088,5 +1088,53 @@
   "recent": "Zuletzt",
   "foot": "Lust, selbst mitzumachen?",
   "try": "Chronolog ausprobieren →"
+ },
+ "hold": {
+  "hint": "Zum Bestätigen gedrückt halten"
+ },
+ "top": {
+  "btn": "Nach oben"
+ },
+ "spz": {
+  "l": "Spoiler-Schutz",
+  "p": "Beschreibung, Figuren und „Wichtig für“ bei noch nicht gesehenen Titeln verwischen – antippen zeigt sie.",
+  "show": "Spoiler anzeigen"
+ },
+ "skip": {
+  "one": "1 Titel übersprungen:",
+  "n": "{n} Titel übersprungen:",
+  "more": "+{n} weitere",
+  "go": "Zeigen",
+  "x": "Ausblenden"
+ },
+ "goal": {
+  "l": "🎯 Fertig sein bis",
+  "need": "Dafür brauchst du ca. {pd} Minuten an jedem deiner {n} Schautage.",
+  "take": "{pd} Min. übernehmen",
+  "ok": "Mit deinen {pd} Minuten pro Tag schaffst du das.",
+  "no": "Nicht zu schaffen – selbst mit 24 Stunden an {n} Schautagen nicht.",
+  "past": "Das Datum liegt in der Vergangenheit.",
+  "noDay": "Bis dahin ist kein Schautag mehr."
+ },
+ "wrap": {
+  "home": "Dein {y} in Chronolog ist da",
+  "sub": "Dein Jahresrückblick – tipp dich durch",
+  "tap": "Tippe rechts für weiter, links für zurück",
+  "k1": "Du hast geschaut",
+  "k2": "Vor dem Bildschirm",
+  "days": "an {n} Schautagen",
+  "k3": "Deine Lieblingsreihe",
+  "fav": "{n} Titel · {h}",
+  "k4": "Dein stärkster Monat",
+  "streak": "{n} Tage am Stück",
+  "k5": "Das war’s",
+  "end": "Bis {y}!"
+ },
+ "inst": {
+  "h": "Chronolog als App",
+  "p": "Startet schneller, ohne Browserleiste, auch offline.",
+  "btn": "Installieren",
+  "iosT": "Auf dem iPhone installieren",
+  "iosP": "Tippe in Safari unten auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“."
  }
 }

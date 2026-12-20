@@ -40,28 +40,37 @@
 <div class="util" id="util"><div class="wrap">
   <div class="utl"><a class="brand" href="#willkommen" aria-label="Chronolog"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="28" height="18" rx="3" fill="currentColor" opacity=".18"/><rect x="5" y="10" width="5" height="12" rx="1" fill="#e3262f"/><rect x="12" y="10" width="5" height="12" rx="1" fill="#e3262f"/><rect x="19" y="10" width="5" height="12" rx="1" fill="currentColor" opacity=".35"/><path d="M19.5 16.5l2.3 2.3 4.6-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chronolog</span></a>
   <a class="homel" href="#willkommen" id="homeLink">← <span data-i="home.back"></span></a></div>
-  <div class="utr"><button class="thbtn" id="thBtn" type="button"></button><div class="lang" id="langDd">
+  <div class="utr">
+  <button class="profl" id="profLink" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uMenu"><span class="av anon" id="avSmall"></span><span data-i="nav.profile"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="umenu" id="uMenu" hidden>
+    <a class="umi" href="#profil" id="umProf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i="nav.profile"></span></a>
+    <a class="umi frl" href="#freunde" id="frLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.9-3.3 3.4-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16.5 14.6c2.6.1 4.3 1.6 5 4.4"/></svg><span data-i="nav.friends"></span></a>
+    <div class="umrow"><span class="uml" data-i="langLabel"></span><div class="lang" id="langDd">
     <button class="langbtn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9z"/></svg><span id="langCur"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <ul class="langmenu" id="langMenu" role="listbox" tabindex="-1" hidden></ul>
-  </div>
-  <a class="frl" href="#freunde" id="frLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.9-3.3 3.4-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16.5 14.6c2.6.1 4.3 1.6 5 4.4"/></svg><span data-i="nav.friends"></span></a>
-  <a class="profl" href="#profil" id="profLink"><span class="av anon" id="avSmall"></span><span data-i="nav.profile"></span></a></div>
+  </div></div>
+    <div class="umrow"><span class="uml" data-i="theme.label"></span><button class="thbtn" id="thBtn" type="button"></button></div>
+  </div></div>
 </div></div>
 <div class="banner" id="banner" hidden><div class="wrap"><span><span id="bannerT"></span> <a id="bannerL" target="_blank" rel="noopener noreferrer" hidden></a></span><button type="button" id="bannerX" aria-label="close">×</button></div></div>
 <nav class="tabs" id="tabsNav"><div class="wrap" id="tabs"></div></nav>
-<p id="boot">Lädt …</p>
+<div id="boot" aria-busy="true"><span class="vh">Lädt … / Loading …</span><span class="sk sk-h"></span><span class="sk sk-tile"></span><span class="sk sk-tile"></span><span class="sk sk-tile"></span></div>
 
 <section id="v-home" hidden>
   <div class="band wel"><div class="wrap">
     <p class="tagl" data-i="tagline"></p>
     <h1 data-i="home.h"></h1>
     <div id="contBox"></div>
-    <div id="introBox"></div>
-    <div id="allBox"></div>
-    <div id="cdBox"></div>
-    <div class="hsearch"><input id="hSearch" type="search" autocomplete="off" data-i-ph="search.ph" aria-label="Suche"><ul id="hRes" class="hres" hidden></ul></div>
     <h2 class="h3s frsh2" data-i="home.allH"></h2>
     <div class="frov" id="frCards"></div>
+    <div class="hsearch"><input id="hSearch" type="search" autocomplete="off" data-i-ph="search.ph" aria-label="Suche"><ul id="hRes" class="hres" hidden></ul></div>
+    <div class="hmore">
+      <div id="introBox"></div>
+      <div id="wrapBox"></div>
+      <div id="allBox"></div>
+      <div id="cdBox"></div>
+      <div id="instBox"></div>
+    </div>
   </div></div>
   <div class="band sec"><div class="wrap">
     <h2 class="h3s" data-i="home.ideasH"></h2>
@@ -71,46 +80,18 @@
 </section>
 
 <section id="v-start" hidden>
-  <header class="band hero"><div class="wrap">
-    <h1 id="hTitle"></h1>
-    <p id="hIntro"></p>
+  <!-- seit 1.1 leer: Übersicht und Liste sind eine Seite (#liste); Elemente hier nur noch als Platzhalter -->
+  <div hidden><h1 id="hTitle"></h1><p id="hIntro"></p><nav class="tline" id="strip"></nav><div class="eranel" id="eraPanel" hidden></div></div>
+</section>
+<section id="v-list" hidden>
+  <header class="band hero fhero"><div class="wrap">
+    <h1 id="fT"></h1>
     <div class="prog"><div class="pbar"><i id="pbar"></i></div><p id="pline"></p><p class="pend" id="pend" hidden></p><p class="pstreak" id="pstreak" hidden></p></div>
     <div id="next"></div>
     <div id="catchBox"></div>
     <div id="wlBox"></div>
     <div class="acts" id="acts"></div>
-    <nav class="tline" id="strip"></nav>
-    <div class="eranel" id="eraPanel" hidden></div>
-  </div></header>
-  <div class="band sec"><div class="wrap">
-    <details class="box planbox" id="planBox"><summary><span class="ph" data-i="plan2.h"></span><span class="pss" id="planSumS"></span></summary>
-      <div class="planin">
-        <div class="calc">
-          <label for="perDay" data-i="calc.perDay"></label>
-          <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
-          <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
-        </div>
-        <p class="vlab" data-i="wd.h" style="margin:14px 0 6px"></p>
-        <div class="wdays" id="wdays" role="group"></div>
-        <div class="row" id="planQuick"></div>
-        <div class="row" style="margin:8px 0 0"><button type="button" class="btn" data-pcal>📅 <span data-i="pcal.h"></span></button></div>
-        <h3 data-i="plan.h"></h3>
-        <p id="planSum"></p>
-        <p class="small" id="planP"></p>
-        <div class="plan" id="plan"></div>
-        <div class="row"><button class="btn" id="planMore"></button></div>
-      </div>
-    </details>
-  </div></div>
-  <div class="band sec" style="padding-top:0"><div class="wrap">
-    <h2 class="h3s" data-i="soon.h"></h2>
-    <div class="soon soons" id="soon"></div>
-  </div></div>
-</section>
-<section id="v-list" hidden>
-  <header class="band ehead"><div class="wrap">
-    <h1 id="eT"></h1><p id="eP"></p>
-    <div class="meter"><i id="eM"></i></div><b id="eS"></b>
+    <div class="ehide" hidden><h2 id="eT"></h2><p id="eP"></p><div class="meter"><i id="eM"></i></div></div>
   </div></header>
   <div class="bar"><div class="wrap">
     <nav class="chips" id="eraChips"></nav>
@@ -125,15 +106,19 @@
     <button type="button" class="btn wbtn" id="whereBtn"><span aria-hidden="true">📍</span><span class="wtx" data-i="list.where"></span></button>
     <input class="q" id="q" type="search">
   </div></div>
-  <div class="band" style="padding-top:8px"><div class="wrap"><div class="legend" id="legend"><div><p class="swhint" id="swHint" data-i="list.swipe"></p><span id="legendT"></span></div><button type="button" class="lx" id="legendX" aria-label="close">×</button></div><div class="recentl" id="recentL"></div><div id="list"></div><div class="pager" id="pager"></div></div></div>
+  <div class="band" style="padding-top:8px"><div class="wrap"><div class="legend" id="legend"><div><p class="swhint" id="swHint" data-i="list.swipe"></p><span id="legendT"></span></div><button type="button" class="lx" id="legendX" aria-label="close">×</button></div><p class="lstat"><b id="eS"></b></p><div class="recentl" id="recentL"></div><div id="skipBox"></div><div id="list"></div><div class="pager" id="pager"></div></div></div>
 </section>
 
 
 
 <section id="v-infos" hidden>
-  <header class="band ehead"><div class="wrap"><h1 data-i="inf.h"></h1><p data-i="inf.p"></p></div></header>
+  <header class="band ehead"><div class="wrap"><a class="backl" href="#liste">← <span data-i="nav.list"></span></a><h1 data-i="inf.h"></h1><p data-i="inf.p"></p></div></header>
   <div class="band sec"><div class="wrap">
     <div class="box faq"><h3 data-i="inf.faq"></h3><div id="faq"></div><p class="small" data-i="inf.note" style="margin:12px 0 0"></p></div>
+  </div></div>
+  <div class="band sec" style="padding-top:0"><div class="wrap">
+    <h2 class="h3s" data-i="soon.h"></h2>
+    <div class="soon soons" id="soon"></div>
   </div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap"><h2 data-i="inf.facts"></h2><div class="facts" id="facts"></div></div></div>
   <div class="band sec" style="padding-top:0"><div class="wrap">
@@ -208,9 +193,35 @@
   <p class="vlab" data-i="calc.variant"></p>
   <div class="vopts" id="vopts" role="radiogroup"></div>
   <label class="tog gtog" hidden><input type="checkbox" data-games> <span data-i="games.l"></span></label>
+  <label class="tog" style="margin-top:10px"><input type="checkbox" data-spz> <span data-i="spz.l"></span></label>
+  <p class="small" data-i="spz.p" style="margin:2px 0 0"></p>
   <p class="vlab" data-i="sv.h" style="margin-top:14px"></p><p class="small" data-i="sv.p" style="margin:-4px 0 8px"></p><div class="chipl" id="svChips"></div>
   <div class="row" style="margin:14px 0 0"><button class="btn p" id="setOk" data-i="set.ok"></button></div></dialog>
 <dialog id="fpDlg" class="onb fpdlg"></dialog>
+<dialog id="wrapDlg" class="wrapdlg"></dialog>
+<dialog id="planDlg" class="onb plandlg"><div class="dhead"><h3 data-i="plan2.h"></h3><button type="button" class="dx" id="planX" aria-label="Close">×</button></div>
+    <div class="planbox" id="planBox"><span class="pss" id="planSumS" hidden></span>
+      <div class="planin">
+        <div class="calc">
+          <label for="perDay" data-i="calc.perDay"></label>
+          <input type="number" id="perDay" min="10" max="1440" step="10" value="120">
+          <div class="presets"><button data-pd="60">60</button><button data-pd="90">90</button><button data-pd="120">120</button><button data-pd="180">180</button></div>
+        </div>
+        <div class="goal"><label for="goalIn" class="vlab" data-i="goal.l"></label>
+          <div class="row"><input type="date" id="goalIn"><button type="button" class="btn sm p" id="goalOk" hidden></button></div>
+          <p class="small" id="goalRes" aria-live="polite"></p></div>
+        <p class="vlab" data-i="wd.h" style="margin:14px 0 6px"></p>
+        <div class="wdays" id="wdays" role="group"></div>
+        <div class="row" id="planQuick"></div>
+        <div class="row" style="margin:8px 0 0"><button type="button" class="btn" data-pcal>📅 <span data-i="pcal.h"></span></button></div>
+        <h3 data-i="plan.h"></h3>
+        <p id="planSum"></p>
+        <p class="small" id="planP"></p>
+        <div class="plan" id="plan"></div>
+        <div class="row"><button class="btn" id="planMore"></button></div>
+      </div>
+    </div>
+</dialog>
 <dialog id="avDlg" class="onb avdlg"></dialog>
 <dialog id="pcDlg" class="onb pwdlg"></dialog>
 <dialog id="newDlg" class="onb newdlg"></dialog>
@@ -226,6 +237,7 @@
 <dialog id="gnDlg" class="onb pwdlg"><form class="auth" id="fGn"><h3 data-i="g.nameH"></h3><p class="small" data-i="g.nameP" style="margin:0"></p><label><span data-i="prof.user"></span><input id="gnName" autocomplete="username" autocapitalize="none" maxlength="20" required></label><button class="btn p" type="submit" data-i="g.nameBtn"></button><button class="btn" type="button" id="gnCancel" data-i="dlg.cancel"></button><p class="err" id="gnErr"></p></form></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP" style="margin:0 0 10px"></p><textarea id="dCode"></textarea><input id="dPw" type="password" autocomplete="current-password" hidden style="width:100%;margin:0 0 10px"><div class="row" id="dRow"></div><p id="msg"></p></dialog>
 
+<script src="fx.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

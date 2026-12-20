@@ -29,6 +29,7 @@ let order='chrono',page='home',eraSel='all',scope='official',pending=null,planSh
 const PN=()=>matchMedia('(max-width:600px)').matches?3:7;
 let META={},DAYS=[];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const todayStr=()=>today(); // für Funktionen, in denen „today“ lokal überdeckt ist
 const fmtDay=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(U.locale,{day:'numeric',month:'long',year:'numeric'})};
 let writeFail=false,DB=null,dbState='pending',PROF=LS.get('mcu-prof',null),flash='';const pushT={};
 const isAdmin=()=>!!(PROF&&ADMINS.includes(PROF.lower));
@@ -65,6 +66,7 @@ if(!liveFr().some(f=>f.id===frId))frId='mcu';
 
 const pick=(o,path)=>path.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const t=(path,vars)=>{let v=pick(U,path);if(v==null)v=pick(UDE,path);if(typeof v==='string'&&vars)v=v.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'');return v??''};
+if(window.FX)FX.t=(k,v)=>t(k,v); // Texte für fx.js (z. B. „Gedrückt halten“)
 const LV=()=>[DL,DEN,DDE];
 const fld=(it,f)=>{for(const L of LV()){const x=L.items[it.id];if(x&&x[f]!=null)return x[f];if(it.g){const g=L.items['_'+it.g];if(g&&g[f]!=null)return g[f]}}return ''};
 const dl=path=>{for(const L of LV()){const v=pick(L,path);if(v!=null)return v}return ''};
@@ -157,6 +159,9 @@ function epsHtml(it){
     return `<div class="ss"><b>${esc(lab)} · ${esc(t('it.ep'))} ${rs.map(([a,b])=>a+'–'+b).join(', ')} <button class="ssall" data-season="${esc(it.id+'|'+s)}">${esc(t('it.toggle'))}</button></b>${chips}</div>`;
   }).join('');
 }
+// Spoiler-Schutz (1.1): bei ungesehenen Titeln Beschreibung, „Wichtig für“ und Figuren verwischen, Antippen zeigt sie
+const spzOn=()=>!!LS.get('chrono-spz',false);
+const spz=(html,it)=>html&&spzOn()&&frac(it)<1?`<span class="spz" role="button" tabindex="0" aria-label="${esc(t('spz.show'))}" title="${esc(t('spz.show'))}"><span class="spzc">${html}</span></span>`:html;
 function infoHtml(it){
   const umf=it.s?t('i.nEps',{n:it.keys.length})+(it.s.length>1?t('i.parts',{n:it.s.length}):''):it.k==='Special'?t('i.special'):it.k==='Spiel'?t('i.game'):t('i.film');
   const lz=it.k==='Spiel'?t('i.play',{t:fmtH(it.min)}):!it.s?(it.est?t('it.approx')+' ':'')+t('i.min',{m:it.min})+` (${fmt(it.min)})`:it.ex?t('i.range',{a:Math.min(...it.ex),b:Math.max(...it.ex),t:fmt(it.min)}):t('i.avg',{m:it.em,t:fmt(it.min)});
@@ -165,7 +170,7 @@ function infoHtml(it){
   // Reihenfolge: Abspann → Wichtig für → Figuren/Jahre → (bei Serien) Umfang → Wo streamen; Laufzeit von Filmen steht schon auf der Karte
   const showSp=it.sp&&order!=='release'||it.cr==='?';
   const cred=it.cr==='-'?[]:[['i.credits',`<strong>${esc(t('cr.'+crKey(it)))}:</strong> ${esc(fld(it,'c'))}${showSp?`<br><strong>${esc(t('i.spoil'))} ${esc(sp[1])}.</strong> ${esc(sp[2])}`:''}`]];
-  const rows=[['i.before',esc(fld(it,'b'))],...cred,['i.imp',esc(fld(it,'w'))],['i.cast',esc(fld(it,'m'))],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.comm',commRow(it)],['i.friends',friendsRow(it)]];
+  const rows=[['i.before',esc(fld(it,'b'))],...cred,['i.imp',spz(esc(fld(it,'w')),it)],['i.cast',spz(esc(fld(it,'m')),it)],['i.released',esc(it.r||'')],['i.set',esc(fld(it,'y'))],...(it.s?[['i.size',esc(umf)],['i.runtime',esc(lz+lr)]]:it.k==='Spiel'?[['i.runtime',esc(lz)]]:[]),['i.comm',commRow(it)],['i.friends',friendsRow(it)]];
   return `<dl class="info">${rows.filter(r=>r[1]).map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join('')}${it.k==='Spiel'?'':`<dt>${esc(t('plat.label'))}</dt><dd>${it.pl==='cin'?esc(t('plat.cin'))+' · ':''}${svRow(it)}${jwLink(it,'jwl')}<br><small>${esc(t('plat.jwNote'))}</small></dd>`}<dt>${esc(t('i.trailer'))}</dt><dd><a class="jwl" href="https://www.youtube.com/results?search_query=${encodeURIComponent((it.jw||title(it))+' trailer'+({de:' deutsch',es:' español'}[lang]||''))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> ${esc(t('i.trailerL'))} ↗</a></dd></dl>`;
 }
 function itemHtml(it){
@@ -183,7 +188,7 @@ function itemHtml(it){
     <div class="no">${numOf(it)}</div>
     <button class="ck" data-all="${it.id}" aria-label="${esc(t('it.mark',{t:tt}))}" aria-pressed="${f===1}">${check}</button>
     <div><h3>${esc(hd.t)}${hd.s?`<small class="hsub">${esc(hd.s)}</small>`:''}</h3><div class="meta">${tags}${svTag(it)}${(META[it.id]||{}).n?`<span class="tag nt" title="${esc(t('note.l'))}">📝</span>`:''}${wlOn(it.id)&&f<1?`<span class="tag wlt" title="${esc(t('wl.h'))}">🔖</span>`:''}</div>${nt?`<p class="n">${esc(nt)}</p>`:''}${jumpBack(it)?`<p class="n jump">${esc(t('it.jump'))}</p>`:''}${catchHtml}
-    <details class="inf"><summary title="${esc(t('it.info'))}"><span class="sr-only">${esc(t('it.info'))}: ${esc(tt)}</span></summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${esc(fld(it,'d'))}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
+    <details class="inf"><summary title="${esc(t('it.info'))}"><span class="sr-only">${esc(t('it.info'))}: ${esc(tt)}</span></summary>${rateHtml(it,f)}${f<1?`<div class="row wlrow">${wlBtn(it)}</div>`:''}${noteHtml(it)}${tagsMore?`<div class="meta mm">${tagsMore}</div>`:''}<p class="dd">${spz(esc(fld(it,'d')),it)}</p>${infoHtml(it)}<div class="row lnkrow"><button type="button" class="lnk cplink" data-link="${esc(it.id)}">🔗 ${esc(t('link.btn'))}</button><button type="button" class="lnk cplink" data-report="${esc(it.id)}">⚠️ ${esc(t('rep.btn'))}</button></div></details>
     ${it.s&&it.keys.length>1?`<details class="epd"><summary>${esc(t('it.epsSum'))}</summary>${epsHtml(it)}</details>`:''}</div></article>`;
 }
 function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
@@ -191,8 +196,16 @@ function rateHtml(it,f){const m=META[it.id]||{},r=m.r||0;
 const eraT=e=>dl('eras.'+e.id+'.t'),eraP=e=>dl('eras.'+e.id+'.p');
 const selEras=()=>eraSel==='all'?ERAS:ERAS.filter(e=>e.id===eraSel);
 
+// Übersprungene Titel (1.1): vor dem letzten abgehakten Titel liegen noch offene Titel im eigenen Umfang
+const skipKey=()=>'chrono-skipx@'+frId;
+function skipped(){if(order==='release')return [];const p=pool();let last=-1;p.forEach((it,i)=>{if(frac(it)===1)last=i});return last<1?[]:p.slice(0,last).filter(it=>frac(it)<1)}
+function renderSkip(){const el=$('skipBox');if(!el)return;const sk=F.q?[]:skipped(),dis=new Set(LS.get(skipKey(),[])||[]);
+  if(!sk.length||sk.every(it=>dis.has(it.id))){el.innerHTML='';return}
+  const names=sk.slice(0,3).map(it=>esc(title(it))).join(', ')+(sk.length>3?' '+esc(t('skip.more',{n:sk.length-3})):'');
+  el.innerHTML=`<div class="skipc" role="status"><p><b>⏭ ${esc(t(sk.length===1?'skip.one':'skip.n',{n:sk.length}))}</b> ${names}</p><div class="row"><button type="button" class="btn sm" data-go="${sk[0].id}">${esc(t('skip.go'))}</button><button type="button" class="btn sm ghost" data-skipx>${esc(t('skip.x'))}</button></div></div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-skipx]'))return;LS.set(skipKey(),skipped().map(it=>it.id));renderSkip()});
 function renderList(){
-  setNums();renderRecent();renderLegend();if(!COMM&&DB)loadComm();
+  setNums();renderRecent();renderSkip();renderLegend();if(!COMM&&DB)loadComm();
   if(order==='release'){$('eT').textContent=t('order.relH');$('eP').textContent=t('order.relP');$('eraChips').innerHTML='';$('eraChips').hidden=true;
     let yr='',html='';ORD().filter(visible).forEach(it=>{const y=(it.rd||'').slice(0,4);if(y!==yr){yr=y;html+=`<h2 class="eh">${esc(y)}</h2>`}html+=itemHtml(it)});
     $('list').innerHTML=html||`<p class="empty">${esc(t('list.empty'))}</p>`;$('pager').innerHTML='';listStat();return}
@@ -225,7 +238,8 @@ function updItem(id){
   el.querySelectorAll('.ep').forEach(b=>{const on=S.has(b.dataset.k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const c=el.querySelector('[data-c]');if(c)c.textContent=t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length});
   const rt=el.querySelector('.rate');if(rt)rt.outerHTML=rateHtml(it,f);
-  listStat();tabs();
+  el.querySelectorAll('.spz').forEach(z=>{if(f===1){z.classList.add('show');z.removeAttribute('role');z.removeAttribute('tabindex');z.removeAttribute('aria-label')}});
+  listStat();tabs();renderSkip();
 }
 function renderStart(){
   const p=pool(),films=p.filter(it=>it.k==='Film'),epK=p.filter(it=>it.s).flatMap(it=>it.keys),allK=p.flatMap(it=>it.keys);
@@ -239,11 +253,12 @@ function renderStart(){
   const nx=p.find(it=>frac(it)<1);
   $('next').innerHTML=contHtml(true);
   // Übersicht: nur Einstellungen, „Was schaue ich heute?“ und – erst nach dem ersten Haken – Teilen
-  $('acts').innerHTML=`<button class="obtn" data-set>${GEAR_ICON}<span>${esc(t('set.btn'))}</span><small>${esc(dl('variants.'+scope+'.t'))} · ${esc(t(order==='release'?'order.release':'order.chrono'))}</small></button>${nx?`<button class="obtn" data-mins>${TODAY_ICON}${esc(t('today.btn'))}</button>`:''}${S.size?`<button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`:''}`;
+  $('acts').innerHTML=`<button class="obtn" data-set>${GEAR_ICON}<span>${esc(t('set.btn'))}</span><small>${esc(dl('variants.'+scope+'.t'))} · ${esc(t(order==='release'?'order.release':'order.chrono'))}</small></button><button class="obtn" data-plan>${TODAY_ICON}${esc(t('plan2.h'))}</button><a class="obtn" href="#infos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(t('nav.infos'))}</a>${S.size?`<button class="obtn" data-share>${SHARE_ICON}${esc(t('share.btn'))}</button>`:''}`;
   $('planQuick').innerHTML=nx?`<button class="btn" data-mins>${esc(t('today.btn'))}</button>`:'';
   renderWd();
   $('vopts').innerHTML=D.variants.map(v=>{const its=ALL.filter(it=>inVariant(it,v.id)),n=cnt(its).b;
     return `<label class="vopt"><input type="radio" name="variant" value="${v.id}"${v.id===scope?' checked':''}><b>${esc(dl('variants.'+v.id+'.t'))}</b><em>${esc(t('it.approx'))} ${fmtH(its.reduce((a,it)=>a+it.min,0))}</em><small>${esc(dl('variants.'+v.id+'.d').replace('{n}',n))}</small></label>`}).join('');
+  {const gi=$('goalIn');if(gi&&gi.dataset.fr!==frId){gi.dataset.fr=frId;gi.min=todayStr();gi.value=LS.get(goalKey(),'')||''}}
   calc();renderSv();
   const today=new Date();today.setHours(0,0,0,0);
   $('soon').innerHTML=(D.soon||[]).map(s=>{const [y,m,d]=s.date.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-today)/864e5);s.dText=soonText(s);
@@ -258,8 +273,8 @@ function renderEraPanel(){const el=$('eraPanel');if(!el)return;const e=ERA_OPEN&
 function catchups(){if(order==='release')return [];const out=[];for(const it of pool()){if(frac(it)<1)continue;for(const id of ((D.catch||{})[it.id]||[])){const x=ALL.find(y=>y.id===id);if(x&&frac(x)===1&&!(META[x.id]||{}).cu&&!out.some(o=>o.x===x))out.push({x,after:it})}}return out}
 function renderCatch(){const el=$('catchBox');if(!el)return;const c=catchups();
   el.innerHTML=c.map(({x,after})=>`<div class="catchc"><b>🎬 ${esc(t('cu.h'))}</b><p>${esc(t('cu.p',{t:title(x),a:title(after)}))} ${esc(fld(x,'c'))}</p><button type="button" class="btn sm" data-cu="${x.id}">${esc(t('cu.done'))}</button></div>`).join('')}
-function buildPlan(){
-  const pd=Math.min(1440,Math.max(10,+$('perDay').value||0)),units=[];
+function buildPlan(pdIn){
+  const pd=pdIn||Math.min(1440,Math.max(10,+$('perDay').value||0)),units=[];
   pool().forEach(it=>it.keys.forEach(k=>{if(!S.has(k)){const pr=k.split('|');units.push({it,k,s:it.s?pr[1]:null,e:it.s?+pr[2]:null,m:kMin(it,k)})}}));
   const days=[];let cur=[],tot=0;
   for(const u of units){if(cur.length&&tot+u.m>pd*1.15){days.push({u:cur,m:tot});cur=[];tot=0}cur.push(u);tot+=u.m}
@@ -273,7 +288,21 @@ function dayRows(d){
     return `<li><a href="#${r.it.era}" data-go="${r.it.id}">${esc(r.s!==null&&r.it.g&&segNum(r.it)&&gTitle(r.it)?gTitle(r.it):title(r.it))}</a>${sub?`<small>${esc(sub)}</small>`:''}<em>${fmt(r.m)}</em></li>`}).join('');
 }
 let PLAN=null;
-function calc(){calcIn()}
+function calc(){calcIn();renderGoal()}
+// Ziel-Datum (1.1): „bis … fertig“ → nötige Minuten pro Schautag (kleinster Wert in 5er-Schritten, der reicht)
+const goalKey=()=>'chrono-goal@'+frId;
+function watchDaysUntil(ds){const end=new Date(ds+'T12:00:00'),wd=getWd(),x=new Date();x.setHours(12,0,0,0);let n=0,g=0;while(x<=end&&g<4000){if(wd.includes(x.getDay()))n++;x.setDate(x.getDate()+1);g++}return n}
+function goalNeed(ds){const n=watchDaysUntil(ds);if(!n)return {n,pd:null};if(buildPlan(1440).days.length>n)return {n,pd:null};
+  let lo=2,hi=288;while(lo<hi){const m=(lo+hi)>>1;if(buildPlan(m*5).days.length<=n)hi=m;else lo=m+1}return {n,pd:lo*5}}
+function renderGoal(){const inp=$('goalIn'),res=$('goalRes'),ok=$('goalOk');if(!inp||!res)return;
+  const ds=inp.value||'';LS.set(goalKey(),ds);ok.hidden=true;if(!ds){res.textContent='';return}
+  if(ds<today()){res.textContent=t('goal.past');return}
+  if(!buildPlan().days.length){res.textContent=t('calc.done');return}
+  const {n,pd}=goalNeed(ds),cur=+$('perDay').value||0;
+  if(!n){res.textContent=t('goal.noDay');return}
+  if(pd===null){res.textContent=t('goal.no',{n});return}
+  if(pd<=cur){res.innerHTML=`✓ ${esc(t('goal.ok',{pd:cur}))}`;return}
+  res.innerHTML=`🎯 ${esc(t('goal.need',{pd,n}))}`;ok.hidden=false;ok.textContent=t('goal.take',{pd});ok.dataset.pd=pd}
 // Schautage: Wochentage (0 = Sonntag … 6 = Samstag), an denen geschaut wird; Standard: jeden Tag
 const WD_ALL=[0,1,2,3,4,5,6];
 const getWd=()=>{const w=LS.get('chrono-wd',null);return Array.isArray(w)&&w.length?WD_ALL.filter(d=>w.includes(d)):WD_ALL};
@@ -333,7 +362,7 @@ function renderHome(){
   const irow=([id,c])=>{const n=(VOTES||{})[id]||0,on=mine.includes(id);return `<li class="idea1" style="--c:${c}"><span class="it1"><b>${esc(t('home.fr.'+id+'.t'))}</b><small>${esc(t('home.fr.'+id+'.d'))}</small></span>${VOTES&&n?`<em>${esc(n===1?t('vote.count1'):t('vote.count',{n}))}</em>`:''}<button class="vbtn${on?' on':''}" data-vote="${id}" aria-pressed="${on}" aria-label="${esc(t(on?'vote.voted':'vote.btn')+': '+t('home.fr.'+id+'.t'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>${esc(t(on?'vote.voted':'vote.btn'))}</span></button></li>`};
   const wasOpen=!!document.querySelector('#ideas details[open]');
   $('ideas').innerHTML=`<ul class="ideal">${idl.slice(0,3).map(irow).join('')}</ul><details class="more"${wasOpen?' open':''}><summary>${esc(t('vote.all',{n:idl.length-3}))}</summary><ul class="ideal">${idl.slice(3).map(irow).join('')}</ul></details>`;
-  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();renderIntro();$('allBox').innerHTML=allHtml();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
+  $('contBox').innerHTML=contHtml();$('cdBox').innerHTML=cdHtml();renderIntro();$('allBox').innerHTML=allHtml();renderWrapBox();renderInstall();{const w=document.querySelector('#v-home .wel');if(w)w.classList.toggle('started',!!$('contBox').innerHTML)}
   {const act=getActive();let want=null;
    if(act){if(act!==frId)want=act}
    else if(!S.size){const other=liveFr().find(f=>f.id!==frId&&LS.get(f.id+'-check-v1'+(PROF?'@'+PROF.lower:''),[]).length);if(other)want=other.id}
@@ -502,11 +531,11 @@ function render(){
   if(page==='profil'){tabs();renderProfile();frStats().then(renderProfile);return}
   if(page==='freunde'){tabs();renderFriends();return}
   if(page==='pub'){tabs();renderPub();return}
-  if(page==='start')renderStart();else if(page==='infos')renderInfos();else renderList();
+  if(page==='infos')renderInfos();else{$('fT').textContent=dl('name');renderStart();renderList()}
   tabs();
 }
 function show(){
-  let h=location.hash.slice(1);if(h==='abspann')h='liste';let np='home',ns='all';
+  let h=location.hash.slice(1);if(h==='abspann'||h==='start')h='liste';/* 1.1: Übersicht und Liste sind eine Seite */let np='home',ns='all';
   {const m=h.match(/^t-([a-z]+)-([A-Za-z0-9]+)$/);if(m){openLink(m[1],m[2]);return}}
   {const m=h.match(/^f-([a-z0-9_-]{3,20})$/);if(m){LS.set('chrono-invite',m[1]);history.replaceState(null,'','#freunde');h='freunde'}}
   {const m=h.match(/^u-([a-z0-9_-]{3,20})$/);if(m){PUBN=m[1];h='pub'}}
@@ -514,7 +543,7 @@ function show(){
   if(np!==page)planShow=PN();
   if(np!==page||ns!==eraSel){F.q='';F.hide=false;F.k='all'}
   page=np;eraSel=ns;syncCtl();render();
-  if(page!=='home'&&page!=='profil'&&page!=='freunde'&&page!=='pub'&&D&&!TOUR.on&&!LS.get(KEY+'-scope',null)&&!LS.get(KEY+'-asked',false)&&!S.size)askScope();
+  // 1.1: kein Startfenster mehr – es gilt der empfohlene Umfang, änderbar unter Einstellungen
 }
 function askScope(){
   const rec=D.recommended||'official';
@@ -641,7 +670,7 @@ async function changePw(cur,nw,nw2){
   throw t('prof.noDb');
 }
 function logout(){if(FBM&&FA&&FA.currentUser)FA.signOut().catch(()=>{});PROF=null;FB=null;SOC={open:false,list:[],inc:[],out:[],data:{},av:{},loaded:false};try{localStorage.removeItem('mcu-prof')}catch(e){}LS.set('chrono-votes',[]);if(!liveFr().some(f=>f.id===frId)){frId='mcu';LS.set('mcu-fr',frId);D=null;flash='';loadAll().then(()=>{applyStatic();location.hash='willkommen';render();refreshProfileBits()});return}switchNS();flash='';render();refreshProfileBits();if(LS.get('chrono-vid',null))syncVotes([])}
-function setDots(){$('profLink').classList.toggle('dot',!!(PROF&&fbUnread()));$('frLink').classList.toggle('dot',!!(PROF&&SOC.inc.length))}
+function setDots(){$('profLink').classList.toggle('dot',!!(PROF&&(fbUnread()||SOC.inc.length)));$('frLink').classList.toggle('dot',!!(PROF&&SOC.inc.length))}
 function refreshProfileBits(){
   document.querySelectorAll('.gwrap').forEach(x=>x.hidden=!FBM);
   const ini=PROF?(PROF.name[0]||'?').toUpperCase():'';
@@ -666,7 +695,8 @@ document.addEventListener('click',ev=>{
   else if(b.dataset.order){if(b.dataset.order!==order)setOrder(b.dataset.order)}
   else if(b.dataset.share!==undefined){shareImg()}
   else if(b.dataset.mins!==undefined){openMins()}
-  else if(b.dataset.set!==undefined){try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
+  else if(b.dataset.plan!==undefined){planShow=PN();calc();try{$('planDlg').showModal()}catch(e){$('planDlg').setAttribute('open','')}}
+  else if(b.dataset.set!==undefined){{const z=document.querySelector('[data-spz]');if(z)z.checked=spzOn()}try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}}
   else if(b.dataset.season){const i=b.dataset.season.lastIndexOf('|'),id=b.dataset.season.slice(0,i).split('|')[0],pre=b.dataset.season+'|',ks=ALL.find(x=>x.id===id).keys.filter(k=>k.startsWith(pre)),on=ks.some(k=>!S.has(k));const msg=(t(on?'toast.marked':'toast.unmarked',{t:title(ALL.find(x=>x.id===id))+' · '+(isNaN(pre.split('|')[1])?pre.split('|')[1]:t('it.season',{n:pre.split('|')[1]}))}));change(()=>{ks.forEach(k=>on?S.add(k):S.delete(k));if(on)touch([id])},msg);updItem(id)}
   else if(b.dataset.f){F.k=b.dataset.f;syncCtl();renderList()}
   else if(b.dataset.pd){$('perDay').value=b.dataset.pd;planShow=PN();calc()}
@@ -702,18 +732,28 @@ $('fPw').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 document.addEventListener('change',ev=>{const l=ev.target.closest('.showpw');if(l)l.closest('form').querySelectorAll('input[autocomplete$=password]').forEach(i=>i.type=ev.target.checked?'text':'password')});
 $('perDay').value=Math.min(1440,+LS.get('mcu-pd2',120)||120);
 $('perDay').addEventListener('input',calc);
+$('goalIn').addEventListener('change',renderGoal);$('goalIn').addEventListener('input',renderGoal);
+$('goalOk').addEventListener('click',()=>{const v=+$('goalOk').dataset.pd;if(v){$('perDay').value=v;planShow=PN();calc()}});
 // Höchstens 1440 Minuten (= 24 Stunden) pro Tag: Eingaben darüber werden auf 1440 gesetzt
 function capMins(el,min){const v=+el.value;if(v>1440){el.value=1440;toast2(t('mins.max'))}else if(el.value!==''&&v<min)el.value=min}
 $('perDay').addEventListener('change',()=>{capMins($('perDay'),10);calc()});
 $('hideDone').addEventListener('change',e=>{F.hide=e.target.checked;renderList()});
 $('q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();renderList()});
 
-window.addEventListener('hashchange',()=>{$('toast').hidden=true;UNDO=null;show();if(pending){const id=pending;pending=null;reveal(id)}else window.scrollTo(0,0)});
+// Seitenwechsel mit weichem Übergang (fx.js, View Transitions); ohne fx.js direkt
+window.addEventListener('hashchange',()=>{const go=()=>{$('toast').hidden=true;UNDO=null;show();if(pending){const id=pending;pending=null;reveal(id)}else window.scrollTo(0,0)};window.FX&&FX.vt?FX.vt(go):go()});
 async function setLang(l){lang=l;LS.set('chrono-lang',lang);await start()}
 // Aktion im Profil für eine bestimmte Reihe: die Reihe zuerst laden, ohne die Seite zu wechseln
 async function useFr(id){if(id!==frId&&liveFr().some(f=>f.id===id)){frId=id;LS.set('mcu-fr',frId);D=null;await loadAll();applyStatic()}}
 async function profAct(id,a){if(a==='active'){LS.set(actKey(),getActive()===id?null:id);push();await useFr(id);renderProfile();toast2(t(getActive()?'act.done':'act.off',{t:t('home.fr.'+id+'.t')}));return}await useFr(id);if(a==='share')shareImg();else if(a==='run')newRun();else doReset()}
 async function openFr(id){const f=liveFr().find(x=>x.id===id);if(!f)return;if(id!==frId){frId=id;LS.set('mcu-fr',frId);D=null;await loadAll();applyStatic()}location.hash='start'}
+// Menü oben rechts (1.1): Profil, Freunde, Sprache, Design
+{const b=$('profLink'),m=$('uMenu');const setM=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on);if(!on){const l=$('langMenu');if(l&&!l.hidden)l.hidden=true}};
+ b.addEventListener('click',e=>{e.stopPropagation();setM(m.hidden)});
+ document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('#uMenu'))setM(false)});
+ m.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){setM(false);b.focus()}});
+ addEventListener('hashchange',()=>setM(false))}
 $('thBtn').addEventListener('click',()=>{theme={system:'dark',dark:'light',light:'system'}[theme];LS.set('chrono-theme',theme);applyTheme()});
 async function shareImg(){
   const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -850,16 +890,21 @@ const baseUrl=()=>location.href.split('#')[0];
 async function copyLink(id){const url=baseUrl()+'#t-'+frId+'-'+id;try{await navigator.clipboard.writeText(url);toast2(t('link.copied'))}catch(e){open(t('link.h'),t('link.p'),[[t('dlg.close'),close]],url)}}
 async function openLink(fr,id){if(fr!==frId&&liveFr().some(f=>f.id===fr))await useFr(fr);const it=ALL&&ALL.find(x=>x.id===id);if(!it){location.hash='start';return}if(!inScope(it)){if(it.k==='Spiel')setGames(true);else setScope(D.variants[D.variants.length-1].id,true)}pending=id;LS.set(KEY+'-asked',true);if(location.hash.slice(1)===it.era){show();reveal(id);pending=null}else location.hash=it.era}
 $('whereBtn').addEventListener('click',()=>{const nu=nextUnit();if(nu)go(nu.it.id);else toast2(t('cont.done'))});
-(()=>{let sx=0,sy=0,cur=null;const L=$('list');if(LS.get('chrono-swiped',false))$('swHint').hidden=true;
-  L.addEventListener('touchstart',e=>{const a=e.target.closest('.it');if(!a||e.target.closest('details,button,a,input,.rate'))return;cur=a;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+(()=>{let sx=0,sy=0,cur=null,lx=0,lt=0,rot=0;const L=$('list');const calm=matchMedia('(prefers-reduced-motion: reduce)');if(LS.get('chrono-swiped',false))$('swHint').hidden=true;
+  L.addEventListener('touchstart',e=>{const a=e.target.closest('.it');if(!a||e.target.closest('details,button,a,input,.rate'))return;cur=a;sx=lx=e.touches[0].clientX;sy=e.touches[0].clientY;lt=e.timeStamp;rot=0},{passive:true});
   L.addEventListener('touchmove',e=>{if(!cur)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
     if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>10){cur.style.transform='';cur.classList.remove('swok');cur=null;return}
-    if(dx>0){cur.style.transform=`translateX(${Math.min(dx,110)}px)`;cur.classList.toggle('swok',dx>80)}},{passive:true});
+    // Velocity tilt: Karte kippt je nach Wisch-Tempo (geglättet, höchstens 4°)
+    const x=e.touches[0].clientX,dt=Math.max(1,e.timeStamp-lt),v=(x-lx)/dt;lx=x;lt=e.timeStamp;rot+=(Math.max(-4,Math.min(4,v*3))-rot)*.35;
+    if(dx>0){cur.style.transform=`translateX(${Math.min(dx,110)}px)`+(calm.matches?'':` rotate(${rot.toFixed(2)}deg)`);cur.classList.toggle('swok',dx>80)}},{passive:true});
   const end=()=>{if(!cur)return;const a=cur;cur=null;const ok=a.classList.contains('swok');a.style.transform='';a.classList.remove('swok');
     if(ok&&!a.classList.contains('done')){a.querySelector('.ck').click();if(!LS.get('chrono-swiped',false)){LS.set('chrono-swiped',true);$('swHint').hidden=true}}};
   L.addEventListener('touchend',end);L.addEventListener('touchcancel',end)})();
 // ---- Einstellungen-Fenster ----
-$('setX').addEventListener('click',()=>dlgClose($('setDlg')));$('setOk').addEventListener('click',()=>dlgClose($('setDlg')));
+$('setX').addEventListener('click',()=>dlgClose($('setDlg')));$('planX').addEventListener('click',()=>dlgClose($('planDlg')));$('planDlg').addEventListener('click',e=>{if(e.target.closest('[data-go],[data-mins]'))dlgClose($('planDlg'))});
+document.addEventListener('click',e=>{const z=e.target.closest('.spz:not(.show)');if(z){e.preventDefault();z.classList.add('show');z.removeAttribute('role');z.removeAttribute('tabindex');z.removeAttribute('aria-label')}});
+document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('.spz:not(.show)');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();z.click()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-spz]')){LS.set('chrono-spz',e.target.checked);if(page==='liste')renderList()}});$('setOk').addEventListener('click',()=>dlgClose($('setDlg')));
 $('setDlg').addEventListener('close',()=>{if(page==='start')renderStart()});
 // ---- Nach dem Abhaken: gleich bewerten ----
 function toastRate(it){const el=$('toast');if(!it||frac(it)<1||el.hidden)return;
@@ -1030,7 +1075,7 @@ async function renderSoc(){const el=$('pSoc');if(!el)return;
     ${inviteHtml()}
     ${inc?`<div class="box socbox"><h3 class="ph">${esc(t('soc.reqH'))} <span class="new">${SOC.inc.length}</span></h3>${inc}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.listH'))}${SOC.list.length?` <small class="bcnt">${SOC.list.length}</small>`:''}</h3>
-      ${SOC.list.length?SOC.list.map(frRow).join(''):`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`}</div>
+      ${SOC.list.length?SOC.list.map(frRow).join(''):SOC.loaded||!window.FX?`<p class="small" style="margin:6px 0 0">${esc(t(SOC.loaded?'soc.none':'soc.loading'))}</p>`:FX.sk(3)}</div>
     ${SOC.list.length?`<div class="box socbox"><h3 class="ph">${esc(t('act2.h'))}</h3>${act}</div><div class="box socbox"><h3 class="ph">${esc(t('rank.h'))}</h3>${rank}</div>`:''}
     <div class="box socbox"><h3 class="ph">${esc(t('soc.addH'))}</h3>
       <form class="fbform row1" id="frForm"><input id="frName" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="${esc(t('soc.addPh'))}" aria-label="${esc(t('soc.add'))}"><button class="btn p" type="submit">${esc(t('soc.add'))}</button></form>
@@ -1315,6 +1360,52 @@ async function recapImg(r){const W=1080,H=1920,c=document.createElement('canvas'
   x.fillStyle='#8a8a92';x.font=F2.replace('{s}',32);x.fillText('azlukas.github.io/Chronolog',96,H-110);
   const url=c.toDataURL('image/png');$('shareDlg').querySelector('h3').textContent=t('recap.shareH');$('shareImg').src=url;$('shareImg').alt=t('recap.h',{y:r.y});$('shareMsg').textContent='';shareImg.name='chronolog-'+r.y+'.png';
   shareImg.blob=await new Promise(res=>c.toBlob(res,'image/png'));$('shareSave').hidden=false;try{$('shareDlg').showModal()}catch(e){$('shareDlg').setAttribute('open','')}}
+// ---- Jahresrückblick als Story (1.1): Karte auf der Startseite, Fenster zum Durchtippen ----
+async function wrapData(){if(!PROF)return null;const y=recapYear();if(!y)return null;let all=LS.get(recapKey(),{})||{};
+  if(y===new Date().getFullYear())all=(await recapSave())||all;const r=all[String(y)];return r&&r.titles?r:null}
+async function renderWrapBox(){const el=$('wrapBox');if(!el)return;const r=await wrapData();
+  el.innerHTML=r?`<button type="button" class="wrapcard" data-wrap><span class="wc-y">${esc(r.y)}</span><span class="wc-t"><b>${esc(t('wrap.home',{y:r.y}))}</b><small>${esc(t('wrap.sub'))}</small></span><span class="wc-go" aria-hidden="true">▶</span></button>`:''}
+let WRAP=null;
+function wrapSlides(r){const mName=r.month?new Date(2024,+r.month-1,15).toLocaleDateString(U.locale,{month:'long'}):null;
+  const favFr=Object.entries(r.fr||{}).sort((a,b)=>b[1].min-a[1].min)[0];const S=[];
+  S.push(`<p class="wk">Chronolog</p><h2 class="wbig">${esc(t('recap.h',{y:r.y}))}</h2><p class="wsub">${esc(t('wrap.tap'))}</p>`);
+  S.push(`<p class="wk">${esc(t('wrap.k1'))}</p><div class="wnum">${r.titles}</div><p class="wsub">${esc(t('recap.titles'))}</p>`);
+  S.push(`<p class="wk">${esc(t('wrap.k2'))}</p><div class="wnum">${esc(fmtH(r.min))}</div><p class="wsub">${esc(t('wrap.days',{n:r.days}))}</p>`);
+  if(favFr)S.push(`<p class="wk">${esc(t('wrap.k3'))}</p><h2 class="wbig">${esc(frTitle(favFr[0]))}</h2><p class="wsub">${esc(t('wrap.fav',{n:favFr[1].n,h:fmtH(favFr[1].min)}))}</p>`);
+  if(mName||r.streak>1)S.push(`<p class="wk">${esc(t('wrap.k4'))}</p>${mName?`<h2 class="wbig">${esc(mName)}</h2>`:''}${r.streak>1?`<p class="wsub">🔥 ${esc(t('wrap.streak',{n:r.streak}))}</p>`:''}`);
+  if((r.top||[]).length)S.push(`<p class="wk">${esc(t('recap.top'))}</p><ol class="wtop">${r.top.map(x=>`<li><b>${esc(x.t)}</b><span>${'★'.repeat(x.r)}</span></li>`).join('')}</ol>`);
+  S.push(`<p class="wk">${esc(t('wrap.k5'))}</p><h2 class="wbig">${esc(t('wrap.end',{y:+r.y+1}))}</h2><button type="button" class="btn p" data-recapimg>📸 ${esc(t('recap.share'))}</button>`);
+  return S}
+function wrapShow(i){if(!WRAP)return;const d=$('wrapDlg'),n=WRAP.s.length;WRAP.i=Math.max(0,Math.min(n-1,i));
+  d.querySelector('.wbars').innerHTML=WRAP.s.map((_,k)=>`<i class="${k<WRAP.i?'on':k===WRAP.i?'cur':''}"></i>`).join('');
+  const b=d.querySelector('.wbody');b.innerHTML=`<div class="wslide">${WRAP.s[WRAP.i]}</div>`;
+  clearTimeout(WRAP.tm);if(WRAP.i<n-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)WRAP.tm=setTimeout(()=>wrapShow(WRAP.i+1),5200)}
+async function openWrap(){const r=await wrapData();if(!r)return;WRAP={s:wrapSlides(r),i:0,tm:0};const d=$('wrapDlg');
+  d.innerHTML=`<div class="wbars"></div><button type="button" class="dx wx" aria-label="${esc(t('dlg.close'))}">×</button><div class="wbody" aria-live="polite"></div><button type="button" class="wnav wprev" aria-label="←"></button><button type="button" class="wnav wnext" aria-label="→"></button>`;
+  try{d.showModal()}catch(e){d.setAttribute('open','')}wrapShow(0)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wrap]')){openWrap();return}
+  const d=e.target.closest('#wrapDlg');if(!d||!WRAP)return;
+  if(e.target.closest('.wx')){clearTimeout(WRAP.tm);dlgClose(d);return}
+  if(e.target.closest('[data-recapimg]')){clearTimeout(WRAP.tm);return}
+  if(e.target.closest('.wprev'))wrapShow(WRAP.i-1);else if(e.target.closest('.wnext'))wrapShow(WRAP.i+1)});
+document.addEventListener('keydown',e=>{if(!WRAP||!$('wrapDlg').open)return;if(e.key==='ArrowRight')wrapShow(WRAP.i+1);else if(e.key==='ArrowLeft')wrapShow(WRAP.i-1)});
+$('wrapDlg').addEventListener('close',()=>{if(WRAP)clearTimeout(WRAP.tm)});
+
+// ---- Als App installieren (1.1) ----
+let INST=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;renderInstall()});
+addEventListener('appinstalled',()=>{INST=null;renderInstall()});
+function renderInstall(){const el=$('instBox');if(!el)return;
+  if(isStandalone()||LS.get('chrono-inst-x',false)||!(INST||isIOS())){el.innerHTML='';return}
+  el.innerHTML=`<div class="instc"><span class="ic" aria-hidden="true">📲</span><div><b>${esc(t('inst.h'))}</b><small>${esc(t('inst.p'))}</small></div><button type="button" class="btn sm p" data-inst>${esc(t('inst.btn'))}</button><button type="button" class="lx" data-instx aria-label="${esc(t('dlg.close'))}">×</button></div>`}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-instx]')){LS.set('chrono-inst-x',true);renderInstall();return}
+  if(!e.target.closest('[data-inst]'))return;
+  if(INST){INST.prompt();try{await INST.userChoice}catch(x){}INST=null;renderInstall();return}
+  open(t('inst.iosT'),t('inst.iosP'),[t('dlg.ok'),()=>{},0])});
+
 document.addEventListener('click',e=>{if(!e.target.closest('[data-recapimg]'))return;const y=recapYear(),r=(LS.get(recapKey(),{})||{})[String(y)];if(r)recapImg(r)});
 // Bild speichern/teilen außerhalb von claude.ai: Teilen-Menü (Handy) oder Download
 async function saveShareBlob(){const b=shareImg.blob;if(!b)return;const name=shareImg.name||('chronolog-'+frId+'.png');
@@ -1407,7 +1498,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.0',PATCH=6,VERSION_PRE=false;
+const VERSION='1.1',PATCH=0,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
@@ -1453,7 +1544,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-pubshare
   if(navigator.share){try{await navigator.share({title:'Chronolog',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast2(t('inv.copied'))}catch(x){}});
 let PUBN=null;
-async function renderPub(){const el=$('pubBody');if(!el)return;el.innerHTML=`<p class="small">${esc(t('soc.loading'))}</p>`;let x=null;
+async function renderPub(){const el=$('pubBody');if(!el)return;el.innerHTML=window.FX?FX.sk(1)+FX.sk(4,'line'):`<p class="small">${esc(t('soc.loading'))}</p>`;let x=null;
   try{const s=await DB.collection('public').doc(PUBN).get();x=s.exists?s.data():null}catch(e){}
   if(!x){$('pubH').textContent=t('pub.noneH');el.innerHTML=`<div class="box"><p style="margin:0">${esc(t('pub.none'))}</p></div>`;return}
   $('pubH').innerHTML=esc(x.name)+roleBadge(PUBN);const B=allBadges(),pins=(x.pins||[]).map(id=>B.find(b=>b.id===id)).filter(Boolean);
