@@ -49,8 +49,15 @@ In `mcu.json`, `sw.json`, `lotr.json` steht unter `pv`, wo ein Titel normalerwei
 ## Versionen
 
 - **`main` = die Live-Seite** (https://azlukas.github.io/Chronolog/). Dort steht die aktuelle Version, z. B. 1.0.
-- **Patches:** Jede Korrektur an der Live-Version geht als Pull Request nach `main` und erhöht in `index.html` `PATCH` um 1 → 1.0.1, 1.0.2 … (kein „Neu in …“-Fenster).
-- **Nächste Version (z. B. 1.1)** entsteht im Branch `version-1.1`. Pull Requests für neue Funktionen gehen dorthin, nicht nach `main` – die Live-Seite bleibt unverändert. Im Branch steht `VERSION='1.1',PATCH=0,VERSION_PRE=true` („Version 1.1 (Vorschau)“).
+- **Patches:** Jede Korrektur an der Live-Version geht als Pull Request nach `main` und erhöht in `app.js` `PATCH` um 1 → 1.0.1, 1.0.2 … (kein „Neu in …“-Fenster).
+- **Nächste Version (z. B. 1.1)** entsteht im Branch `version-1.1`. Pull Requests für neue Funktionen gehen dorthin, nicht nach `main` – die Live-Seite bleibt unverändert. Im Branch steht in `app.js` `VERSION='1.1',PATCH=0,VERSION_PRE=true` („Version 1.1 (Vorschau)“).
 - **Vorschau der nächsten Version ansehen:** https://raw.githack.com/AzLukas/Chronolog/version-1.1/index.html – dafür einmal in Firebase → Authentication → Einstellungen → Autorisierte Domains `raw.githack.com` eintragen. Achtung: Die Vorschau nutzt dieselbe Datenbank wie die Live-Seite.
 - **Patches auch in die nächste Version übernehmen:** auf GitHub einen Pull Request von `main` nach `version-1.1` öffnen und mergen (bei Konflikten in `PATCH` gewinnt die Zeile aus `version-1.1`).
-- **Neue Version veröffentlichen:** `VERSION_PRE=false` setzen, `new.items` in `ui.de/en/es.json` mit den Neuerungen füllen, dann Pull Request von `version-1.1` nach `main`. Bisherige Nutzer sehen einmal „Neu in 1.1“. Danach Branch `version-1.2` anlegen.
+- **Neue Version veröffentlichen:** `VERSION_PRE=false` setzen, `new.items` in `ui.de/en/es/zh/ru.json` mit den Neuerungen füllen, dann Pull Request von `version-1.1` nach `main`. Bisherige Nutzer sehen einmal „Neu in 1.1“. Danach Branch `version-1.2` anlegen.
+
+## Aufbau
+
+- `index.html` – nur noch der Aufbau der Seite (HTML)
+- `app.js` – die ganze Logik (seit 1.0.2 ausgelagert, wird mit `defer` geladen und vom Service Worker zwischengespeichert)
+- `fx.js` – Bewegungs-Effekte (ab 1.1): Schalter federn, Halten zum Bestätigen, magnetische Knöpfe, gleitende Auswahl-Pille, Platzhalter beim Laden, Fortschritt im Knopf, Fenster wachsen aus dem Knopf, Kacheln kippen. Hängt sich nur ans DOM; bei „Bewegung reduzieren“ aus.
+- `style.css` – Gestaltung

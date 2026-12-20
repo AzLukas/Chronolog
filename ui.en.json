@@ -2,6 +2,8 @@
  "lang": "English",
  "locale": "en-GB",
  "langLabel": "Language",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Overview",
   "list": "Checklist",
@@ -52,7 +54,7 @@
    ],
    [
     "Open the info",
-    "Under “Info & credits” every title tells you what it's about, who's in it, what it matters for, whether to watch the credits and whether they spoil anything later."
+    "Via the arrow on the right, every title tells you what it's about, who's in it, what it matters for, whether to watch the credits and whether they spoil anything later."
    ],
    [
     "Optional titles",
@@ -80,7 +82,7 @@
   "where": "Where am I?",
   "swipe": "Tip: swipe a title to the right to tick it off",
   "stat0": "{b} titles · runtime approx. {t}",
-  "legend": "⭐ key to the story · 🍿 in cinemas · ⚠️ save the credits scene for later · More on every title under “Info & credits”"
+  "legend": "⭐ key to the story · 🍿 in cinemas · ⚠️ save the credits scene for later · More on every title (credits, cast, streaming) via the arrow on the right"
  },
  "f": {
   "all": "All",
@@ -89,7 +91,8 @@
   "hide": "Hide watched",
   "search": "Search titles …",
   "kind": "Type",
-  "menu": "Filter & order"
+  "menu": "Filter & order",
+  "short": "Filter"
  },
  "k": {
   "Film": "Film",
@@ -204,7 +207,6 @@
  "home": {
   "h": "What do you want to watch?",
   "p": "Pick a franchise. You get every film and series in the right order to tick off – with runtimes, spoiler-free info and a viewing plan for every day.",
-  "live": "Available",
   "soon": "Coming soon",
   "open": "Open",
   "ideasH": "Which franchise should come next?",
@@ -477,7 +479,10 @@
   "P": "All ticks in this franchise are removed. Ratings, dates and your stats are kept.",
   "yes": "Yes, start over",
   "n": "Run {n}",
-  "done": "Run {n} started – enjoy!"
+  "done": "Run {n} started – enjoy!",
+  "histH": "Earlier runs",
+  "fullN": "watched completely {n}×",
+  "full": "complete"
  },
  "later": {
   "h": "Coming later",
@@ -506,7 +511,7 @@
    ],
    [
     "The checklist",
-    "Every title in order. Use the box to tick it off; “Info & credits” has post-credits hints and episodes."
+    "Every title in order. Use the box to tick it off; the arrow on the right shows post-credits hints and episodes."
    ],
    [
     "All set!",
@@ -611,7 +616,9 @@
   "next": "Up next",
   "streak": "{n} days in a row",
   "fr1": "First friend",
-  "frN": "{n} friends"
+  "frN": "{n} friends",
+  "more": "Show all (+{n})",
+  "less": "Show less"
  },
  "mins": {
   "btn": "I have … minutes",
@@ -621,7 +628,8 @@
   "res": "Today · {t} in total",
   "none": "The next part, \"{t}\", runs {m}, which does not fit.",
   "mark": "Mark all as watched",
-  "resOver": "Today · {t}, a bit longer than your time"
+  "resOver": "Today · {t}, a bit longer than your time",
+  "max": "At most 1440 minutes (24 hours) per day."
  },
  "langSoon": "Coming soon",
  "fbst": {
@@ -1059,5 +1067,32 @@
   "p": "Downloads accounts, progress, votes, suggestions, ratings, settings and the error log as a file. Do it now and then – Firebase does not back up automatically on the free plan.",
   "btn": "Back up database",
   "done": "Backup saved ({n} entries)."
+ },
+ "all": {
+  "h": "{n} universes · {a} of {b} titles watched",
+  "aria": "{p} percent watched"
+ },
+ "pub": {
+  "h": "Public profile",
+  "p": "Optional: anyone with the link can see your progress – even without an account. Notes, email and friends stay private.",
+  "tog": "Share profile publicly",
+  "share": "Share link",
+  "view": "View",
+  "shareT": "My progress on Chronolog ({n}):",
+  "sub": "Public profile on Chronolog",
+  "noneH": "Profile not found",
+  "none": "This profile is not public or does not exist.",
+  "sum": "{n} titles watched",
+  "strk": "record {n} days in a row",
+  "fr": "{a} of {b} titles · {p} %",
+  "recent": "Recently",
+  "foot": "Want to join in?",
+  "try": "Try Chronolog →"
+ },
+ "hold": {
+  "hint": "Press and hold to confirm"
+ },
+ "top": {
+  "btn": "Back to top"
  }
 }

@@ -814,3 +814,208 @@ dialog:focus{outline:none}.dx:focus:not(:focus-visible){outline:none}
 .intro{position:relative;max-width:560px;margin:16px 0 0;padding:16px 44px 16px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--hdi)}
 .intro small{color:rgba(255,255,255,.7)}.intro .dx{position:absolute;top:8px;right:8px}
 .intro .dx{background:rgba(255,255,255,.12);color:var(--hdi)}
+/* ===== 1.0.2: Statistik, Gesamtfortschritt, öffentliches Profil, Durchgänge ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.allbox{max-width:560px;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--hdi)}
+.allbox .allh{margin:0 0 10px}.allbox ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.allbox li{display:grid;grid-template-columns:minmax(90px,38%) 1fr 44px;gap:10px;align-items:center}.allbox li .lnk{color:var(--hdi);text-align:left;font-weight:600}
+.allbox .meter{margin:0;height:8px;background:rgba(255,255,255,.14)}.allbox em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.allbox>a{color:var(--hdi)}
+.statb{display:grid;gap:16px}.statb .box{margin:0}
+.pstats.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.mchart{width:100%;height:auto;display:block}.mchart .bar{fill:var(--red)}.mchart .bar0{fill:var(--line)}.mchart .bv{font:700 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.mchart .bl{font:12px system-ui,sans-serif;fill:var(--mut);text-anchor:middle}
+.frbars{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.frbars li{display:grid;grid-template-columns:minmax(70px,30%) 1fr auto;gap:10px;align-items:center}.frbars .meter{margin:0;height:10px}.frbars em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.runl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.runl li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:8px 10px;border-radius:8px;background:var(--bg)}.runl em{font-style:normal;margin-left:auto;font-weight:600}
+.pubhead{display:flex;gap:16px;align-items:center}.av.lg{width:72px;height:72px;flex:none}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+/* ===== 1.0.2: Tablet und Computer ===== */
+@media(min-width:760px){
+  .statb{grid-template-columns:1fr 1fr}.statb>.pstats,.statb>.wide{grid-column:1/-1}
+  #pFrs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
+@media(min-width:1180px){
+  #list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
+  #list>h2.eh,#list>details.edone,#list>.empty{grid-column:1/-1}
+  #v-home .wrap>#introBox,#v-home .wrap>#allBox,#v-home .wrap>#cdBox{max-width:none}
+  .allbox,.intro,.cdown,.hsearch{max-width:720px}
+  .pfr{padding:24px}
+}
+/* ===== 1.0.2: Barrierefreiheit ===== */
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn:focus-visible,.lnk:focus-visible,.chipb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.allbox li{grid-template-columns:minmax(120px,44%) 1fr 44px}.allbox li .lnk{text-decoration:none;font-size:15px;line-height:1.25}
+.pstats.big b{font-size:30px}.pstats.big .txt b{font-size:20px;line-height:1.2}.pstats.big span{margin-top:2px}
+.pstats.big>div{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;height:auto}.pstats.big{align-items:start;row-gap:18px}
+
+/* 1.0.3: Abzeichen einklappen */
+.bmorebtn{display:block;margin:10px auto 0;font-weight:600}
+.bmore[hidden]{display:none}
+.bmore .badges{margin-top:8px}
+
+/* 1.0.4: Reihe übersichtlicher */
+.it{position:relative}
+.it>div:last-child{padding-right:46px}
+.it details.inf{margin:0;border:0}
+.it details.inf>summary{position:absolute;top:12px;right:0;width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mut)}
+.it details.inf>summary::before{margin-top:-4px}
+.it details.inf[open]>summary{color:var(--red);border-color:var(--red)}
+.it details.inf[open]>summary::before{margin-top:-2px}
+.it details.inf[open]{padding-top:4px;border-top:1px dashed var(--line);margin-top:6px}
+.it details.epd{border-top:0;margin-top:2px}
+.it details.epd>summary{min-height:36px;font-size:15px}
+.it .meta{margin:4px 0 2px}
+.it .n{font-size:14px;margin-top:4px}
+.fshort{display:none}
+.wbtn{display:inline-flex;align-items:center;gap:6px}
+.legend .swhint{margin:0 0 4px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px 8px 12px}
+.legend[hidden]{display:none}
+@media(max-width:600px){
+ .ehead{padding-top:18px;padding-bottom:14px}
+ .ehead h1{font-size:28px}
+ .ehead p{display:none}
+ .ehead .meter{margin-top:10px}
+ .ehead b{font-size:14px;margin-top:6px}
+ .bar .chips{width:100%}
+ .bar .q{order:1;flex:1 1 0;min-width:0;min-height:40px}
+ .bar .fmenu{order:2}.bar .wbtn{order:3}
+ .flong,.wtx{display:none}.fshort{display:inline}
+ .fmenu>summary{padding:8px 10px}
+ .wbtn{padding:8px 12px;font-size:18px}
+ .it{padding:10px 0}
+ .it>div:last-child{padding-right:44px}
+ .it details.inf>summary{top:8px}
+}
+
+/* Sprachknopf: Namen wie „中文“ nicht umbrechen */
+.langbtn{white-space:nowrap}
+.rec{white-space:nowrap}
+
+/* ===== Version 1.1: Bewegungs-Effekte (fx.js) – bei „Bewegung reduzieren“ greift die Regel ganz oben ===== */
+/* 1 Toggle squash: Häkchen in .tog werden Schalter, der Knopf federt beim Umschalten */
+.tog input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:42px;height:26px;margin:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 24%,transparent);cursor:pointer;transition:background-color .22s}
+.tog input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .32s cubic-bezier(.3,1.45,.5,1),width .16s ease-out}
+.tog input[type=checkbox]:checked{background:var(--red)}
+.tog input[type=checkbox]:checked::before{left:19px}
+.tog input[type=checkbox]:active::before{width:26px}
+.tog input[type=checkbox]:checked:active::before{left:13px}
+.tog input[type=checkbox].sq::before{animation:fxSquash .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fxSquash{0%{transform:scale(1)}30%{transform:scale(1.2,.76)}62%{transform:scale(.93,1.07)}100%{transform:scale(1)}}
+
+/* 2 Hold to confirm: Füllung wächst beim Halten, danach knallrot */
+#dRow .btn.r{position:relative;overflow:hidden;isolation:isolate;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#dRow .btn.r::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--red) 30%,transparent);transform-origin:left center;transform:scaleX(var(--hold,0))}
+#dRow .btn.r:not(.holding)::before{transition:transform .25s ease-out}
+#dRow .btn.r.held{background:var(--red);border-color:var(--red);color:#fff}
+.holdhint{margin:8px 0 0!important;color:var(--mut);font-size:13px}
+.fx-nudge{animation:fxNudge .32s ease-in-out}
+@keyframes fxNudge{0%,100%{transform:none}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+/* 3 Magnetic button (fx.js setzt translate, nur Maus) */
+.btn.p,.thbtn,.langbtn,.frl,.profl{transition:translate .45s cubic-bezier(.2,.9,.3,1.35),scale .2s,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
+.fx-mag{transition:translate .1s ease-out,scale .2s,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
+
+/* 4 Tap pill glide: eine Pille wandert zum aktiven Element */
+.fxg{position:relative;isolation:isolate}
+.glide{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;will-change:transform;transition:transform .38s cubic-bezier(.3,1.25,.5,1),width .38s cubic-bezier(.3,1.25,.5,1),height .3s,opacity .2s}
+.seg.fxg>.glide{background:var(--ink)}
+.seg.fxg>button{background:transparent!important;transition:color .25s}
+.ptabs.fxg>.glide{background:var(--ink);border-radius:99px}
+.ptabs.fxg>button[aria-selected=true]{background:transparent;border-color:transparent;transition:color .25s}
+#eraChips.fxg>.glide{background:var(--red);border-radius:99px}
+#eraChips.fxg>a[aria-current]{background:transparent;border-color:transparent}
+@media(min-width:601px){#tabs.fxg>.glide{top:auto;bottom:0;height:3px!important;background:var(--hdi);border-radius:3px 3px 0 0}#tabs.fxg>a[aria-current=page]{border-color:transparent}}
+@media(max-width:600px){#tabs.fxg>.glide{background:color-mix(in srgb,var(--hdi) 12%,transparent)}#tabs.fxg>a[aria-current=page]{background:transparent}}
+
+/* 5 Skeleton handoff */
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 30%,color-mix(in srgb,var(--ink) 15%,transparent) 50%,color-mix(in srgb,var(--ink) 7%,transparent) 70%);background-size:300% 100%;animation:fxShim 1.4s linear infinite}
+.sk-row{display:flex;gap:12px;align-items:center;padding:10px 0}
+.sk-av{width:40px;height:40px;border-radius:50%;flex:none}
+.sk-col{flex:1;display:grid;gap:8px}
+.sk-l{height:12px}
+.sk-tile{height:112px;border-radius:14px;margin:12px 0}
+.sk-h{height:34px;width:min(420px,70%);margin:8px 0 22px}
+@keyframes fxShim{from{background-position:100% 0}to{background-position:0 0}}
+.fx-hand{animation:fxHand .4s ease-out both}
+@keyframes fxHand{from{opacity:0;filter:blur(3px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
+section[id^="v-"]:not([hidden]){animation:fxFade .28s ease-out}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 6 Button to progress: Balken läuft durch den Knopf, am Ende kurz voll */
+.btn.fx-busy,.btn.fx-done{position:relative;overflow:hidden}
+.btn.fx-busy{cursor:progress}
+.btn.fx-busy::after,.btn.fx-done::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:currentColor;border-radius:2px;pointer-events:none}
+.btn.fx-busy::after{width:38%;animation:fxProg 1.05s cubic-bezier(.45,0,.2,1) infinite}
+.btn.fx-done::after{width:100%;transform-origin:left;animation:fxDone .45s ease-out forwards}
+@keyframes fxProg{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+@keyframes fxDone{0%{transform:scaleX(.4);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* 7 Origin-aware: Fenster und Menüs wachsen aus dem Knopf */
+dialog.fx-pop{animation:fxPop .28s cubic-bezier(.2,.9,.3,1.12)}
+dialog.fx-pop::backdrop{animation:fxFade .22s ease-out}
+.fx-menu{animation:fxPop .2s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fxPop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+
+/* 8 Search expand: Liste – Suche wird breit, Filter und 📍 weichen; Startseite – Feld wächst */
+.bar .fmenu,.bar .wbtn{max-width:340px;transition:max-width .32s cubic-bezier(.3,1,.4,1),opacity .2s,margin .32s,padding .32s,border-width .32s}
+.bar .wrap:has(.q:focus) .fmenu,.bar .wrap:has(.q:focus) .wbtn{max-width:0;opacity:0;margin-left:-8px;overflow:hidden;pointer-events:none}
+.bar .wrap:has(.q:focus) .wbtn{padding-left:0;padding-right:0;border-width:0}
+.bar .q{transition:box-shadow .2s,border-color .2s}
+.bar .q:focus{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+.bar .q:focus-visible{outline:none}
+.hsearch{transition:max-width .4s cubic-bezier(.3,1,.4,1)}
+.hsearch:focus-within{max-width:760px}
+.hsearch input{transition:background-color .2s,box-shadow .25s,border-color .2s}
+.hsearch input:focus{background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
+.hsearch input:focus-visible{outline:none}
+.hres:not([hidden]){transform-origin:top center;animation:fxPop .2s cubic-bezier(.2,.9,.3,1.15)}
+
+/* 9 Velocity tilt: Reihen-Kacheln kippen mit der Mausbewegung, Karten beim Wischen */
+.frt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.frt:hover{transform:perspective(900px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.frt.soon:not(.adm):hover{transform:none}
+.it{transform-origin:15% 50%}
+
+/* ===== 1.1: noch smoother (fx.js 10–15) ===== */
+/* 10 Seitenwechsel: Inhalt gleitet weich, Kopfzeile und Handy-Leiste bleiben stehen */
+.util{view-transition-name:util}
+.tabs{view-transition-name:tabs}
+::view-transition-old(root){animation:fxVtOut .16s ease-in both}
+::view-transition-new(root){animation:fxVtIn .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fxVtIn{from{opacity:0;transform:translateY(10px)}}
+/* weil der Übergang die Seite schon einblendet, entfällt das einfache Einblenden */
+@supports (view-transition-name:a){section[id^="v-"]:not([hidden]){animation:none}}
+/* 11 Handy-Leiste versteckt sich beim Runterscrollen */
+@media(max-width:600px){
+ .tabs{transition:transform .28s cubic-bezier(.3,1,.4,1)}
+ body.nav-hide .tabs{transform:translateY(calc(100% + 4px))}
+ .toast{transition:bottom .28s cubic-bezier(.3,1,.4,1)}
+ body.nav-hide:not(.out) .toast{bottom:24px}
+}
+/* Druck-Gefühl: Knöpfe und Kacheln geben beim Antippen leicht nach */
+.btn:active:not(:disabled),.obtn:active,.chipb:active,.wbtn:active,.thbtn:active,.ptabs button:active,.seg button:active,.chips a:active{scale:.96;transition:scale .08s}
+.btn,.obtn,.chipb,.wbtn,.thbtn,.ptabs button,.seg button,.chips a{transition-property:scale,translate,background-color,border-color,color,box-shadow,opacity;transition-duration:.2s}
+.frt:active{scale:.985}
+/* 12 Abhaken: Häkchen springt auf */
+.ck.fx-ck{animation:fxCk .42s cubic-bezier(.3,1.5,.5,1)}
+.ck.fx-ck svg{animation:fxCkS .35s cubic-bezier(.3,1.5,.5,1)}
+.ck.fx-unck{animation:fxUnck .25s ease-out}
+.ck:active{scale:.9}
+@keyframes fxCk{0%{scale:.85}45%{scale:1.16}100%{scale:1}}
+@keyframes fxCkS{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fxUnck{0%{scale:.9}100%{scale:1}}
+/* aufklappbare Kästen gleiten auf und zu (neuere Browser; sonst wie bisher) */
+@supports (interpolate-size:allow-keywords){
+ :root{interpolate-size:allow-keywords}
+ details:not(.fmenu):not(.edone)::details-content{block-size:0;overflow-y:clip;transition:block-size .3s cubic-bezier(.3,1,.4,1),content-visibility .3s allow-discrete}
+ details:not(.fmenu):not(.edone)[open]::details-content{block-size:auto}
+}
+/* 13 Nach oben */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:24px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -10px rgba(0,0,0,.45);opacity:0;scale:.6;pointer-events:none;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1),bottom .28s}
+.totop.on{opacity:1;scale:1;pointer-events:auto}
+@media(max-width:600px){body:not(.out) .totop{bottom:84px}body.nav-hide .totop{bottom:20px}}
+/* 15 Hinweis unten springt rein */
+.toast:not([hidden]){animation:fxToast .32s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes fxToast{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.96)}}

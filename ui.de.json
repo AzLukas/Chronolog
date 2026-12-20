@@ -2,6 +2,8 @@
  "lang": "Deutsch",
  "locale": "de-DE",
  "langLabel": "Sprache",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Übersicht",
   "list": "Checkliste",
@@ -52,7 +54,7 @@
    ],
    [
     "Infos aufklappen",
-    "Unter „Infos & Abspann“ steht bei jedem Titel, worum es geht, wer mitspielt, wofür er wichtig ist, ob du den Abspann schauen solltest und ob er etwas Späteres verrät."
+    "Über den Pfeil rechts steht bei jedem Titel, worum es geht, wer mitspielt, wofür er wichtig ist, ob du den Abspann schauen solltest und ob er etwas Späteres verrät."
    ],
    [
     "Optionale Titel",
@@ -80,7 +82,7 @@
   "where": "Wo stehe ich?",
   "swipe": "Tipp: Titel nach rechts wischen zum Abhaken",
   "stat0": "{b} Titel · Laufzeit ca. {t}",
-  "legend": "⭐ wichtig für die Story · 🍿 im Kino · ⚠️ Abspann-Szene erst später schauen · Mehr zu jedem Titel unter „Infos & Abspann“"
+  "legend": "⭐ wichtig für die Story · 🍿 im Kino · ⚠️ Abspann-Szene erst später schauen · Mehr zu jedem Titel (Abspann, Figuren, Streaming) über den Pfeil rechts"
  },
  "f": {
   "all": "Alle",
@@ -89,7 +91,8 @@
   "hide": "Gesehene ausblenden",
   "search": "Titel suchen …",
   "kind": "Art",
-  "menu": "Filter & Reihenfolge"
+  "menu": "Filter & Reihenfolge",
+  "short": "Filter"
  },
  "k": {
   "Film": "Film",
@@ -204,7 +207,6 @@
  "home": {
   "h": "Was willst du schauen?",
   "p": "Wähle eine Reihe. Du bekommst alle Filme und Serien in der richtigen Reihenfolge zum Abhaken – mit Laufzeiten, Infos ohne Spoiler und einem Schauplan für jeden Tag.",
-  "live": "Verfügbar",
   "soon": "Kommt bald",
   "open": "Öffnen",
   "ideasH": "Welche Reihe soll als Nächstes kommen?",
@@ -477,7 +479,10 @@
   "P": "Alle Häkchen dieser Reihe werden entfernt. Bewertungen, Datumsangaben und deine Statistik bleiben erhalten.",
   "yes": "Ja, neu starten",
   "n": "Durchgang {n}",
-  "done": "Durchgang {n} gestartet – viel Spaß!"
+  "done": "Durchgang {n} gestartet – viel Spaß!",
+  "histH": "Frühere Durchgänge",
+  "fullN": "{n}× komplett geschaut",
+  "full": "komplett"
  },
  "later": {
   "h": "Kommt noch",
@@ -506,7 +511,7 @@
    ],
    [
     "Die Checkliste",
-    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, unter „Infos & Abspann“ stehen Abspann-Hinweise und Folgen."
+    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
    ],
    [
     "Fertig!",
@@ -611,7 +616,9 @@
   "next": "Als Nächstes",
   "streak": "{n} Tage am Stück",
   "fr1": "Erster Freund",
-  "frN": "{n} Freunde"
+  "frN": "{n} Freunde",
+  "more": "Alle zeigen (+{n})",
+  "less": "Weniger zeigen"
  },
  "mins": {
   "btn": "Ich habe … Minuten",
@@ -621,7 +628,8 @@
   "res": "Heute dran · zusammen {t}",
   "none": "Der nächste Teil „{t}“ dauert {m}, das passt nicht hinein.",
   "mark": "Alles als geschaut abhaken",
-  "resOver": "Heute dran · {t}, etwas länger als deine Zeit"
+  "resOver": "Heute dran · {t}, etwas länger als deine Zeit",
+  "max": "Maximal 1440 Minuten (24 Stunden) pro Tag."
  },
  "langSoon": "Kommt bald",
  "fbst": {
@@ -1059,5 +1067,32 @@
   "p": "Lädt Konten, Fortschritt, Stimmen, Vorschläge, Bewertungen, Einstellungen und Fehler-Protokoll als Datei herunter. Am besten ab und zu machen – Firebase sichert im kostenlosen Tarif nicht automatisch.",
   "btn": "Datenbank sichern",
   "done": "Sicherung gespeichert ({n} Einträge)."
+ },
+ "all": {
+  "h": "{n} Reihen · {a} von {b} Titeln geschaut",
+  "aria": "{p} Prozent geschaut"
+ },
+ "pub": {
+  "h": "Öffentliches Profil",
+  "p": "Freiwillig: Mit einem Link kann jeder deinen Fortschritt sehen – auch ohne Konto. Notizen, E-Mail und Freunde bleiben privat.",
+  "tog": "Profil öffentlich teilen",
+  "share": "Link teilen",
+  "view": "Ansehen",
+  "shareT": "Mein Fortschritt auf Chronolog ({n}):",
+  "sub": "Öffentliches Profil auf Chronolog",
+  "noneH": "Profil nicht gefunden",
+  "none": "Dieses Profil ist nicht öffentlich oder existiert nicht.",
+  "sum": "{n} Titel geschaut",
+  "strk": "Rekord {n} Tage am Stück",
+  "fr": "{a} von {b} Titeln · {p} %",
+  "recent": "Zuletzt",
+  "foot": "Lust, selbst mitzumachen?",
+  "try": "Chronolog ausprobieren →"
+ },
+ "hold": {
+  "hint": "Zum Bestätigen gedrückt halten"
+ },
+ "top": {
+  "btn": "Nach oben"
  }
 }

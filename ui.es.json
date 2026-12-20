@@ -2,6 +2,8 @@
  "lang": "Español",
  "locale": "es-ES",
  "langLabel": "Idioma",
+ "hu": "h",
+ "mu": "min",
  "nav": {
   "start": "Resumen",
   "list": "Lista",
@@ -52,7 +54,7 @@
    ],
    [
     "Ver la info",
-    "En «Info y créditos» cada título explica de qué trata, quién sale, para qué es importante, si merece la pena ver los créditos y si revelan algo posterior."
+    "Con la flecha a la derecha, cada título explica de qué trata, quién sale, para qué es importante, si merece la pena ver los créditos y si revelan algo posterior."
    ],
    [
     "Títulos opcionales",
@@ -80,7 +82,7 @@
   "where": "¿Dónde voy?",
   "swipe": "Consejo: desliza un título a la derecha para marcarlo",
   "stat0": "{b} títulos · duración aprox. {t}",
-  "legend": "⭐ clave para la historia · 🍿 en cines · ⚠️ deja la escena poscréditos para después · Más sobre cada título en «Info y créditos»"
+  "legend": "⭐ clave para la historia · 🍿 en cines · ⚠️ deja la escena poscréditos para después · Más sobre cada título (créditos, reparto, streaming) con la flecha a la derecha"
  },
  "f": {
   "all": "Todo",
@@ -89,7 +91,8 @@
   "hide": "Ocultar vistos",
   "search": "Buscar títulos …",
   "kind": "Tipo",
-  "menu": "Filtro y orden"
+  "menu": "Filtro y orden",
+  "short": "Filtros"
  },
  "k": {
   "Film": "Película",
@@ -204,7 +207,6 @@
  "home": {
   "h": "¿Qué quieres ver?",
   "p": "Elige una saga. Tendrás todas las películas y series en el orden correcto para marcar, con duraciones, información sin spoilers y un plan para cada día.",
-  "live": "Disponible",
   "soon": "Próximamente",
   "open": "Abrir",
   "ideasH": "¿Qué saga debería venir después?",
@@ -477,7 +479,10 @@
   "P": "Se quitan todas las marcas de esta saga. Las valoraciones, las fechas y tus estadísticas se mantienen.",
   "yes": "Sí, empezar de nuevo",
   "n": "Vuelta {n}",
-  "done": "Vuelta {n} empezada – ¡que la disfrutes!"
+  "done": "Vuelta {n} empezada – ¡que la disfrutes!",
+  "histH": "Recorridos anteriores",
+  "fullN": "visto completo {n}×",
+  "full": "completo"
  },
  "later": {
   "h": "Próximamente",
@@ -506,7 +511,7 @@
    ],
    [
     "La lista",
-    "Aquí están todos los títulos en orden. Marca la casilla al verlos; en «Info y créditos» hay escenas poscréditos y episodios."
+    "Aquí están todos los títulos en orden. Marca la casilla al verlos; con la flecha a la derecha ves escenas poscréditos y episodios."
    ],
    [
     "¡Listo!",
@@ -611,7 +616,9 @@
   "next": "Lo próximo",
   "streak": "{n} días seguidos",
   "fr1": "Primer amigo",
-  "frN": "{n} amigos"
+  "frN": "{n} amigos",
+  "more": "Mostrar todas (+{n})",
+  "less": "Mostrar menos"
  },
  "mins": {
   "btn": "Tengo … minutos",
@@ -621,7 +628,8 @@
   "res": "Hoy · {t} en total",
   "none": "La siguiente parte, «{t}», dura {m}; no cabe.",
   "mark": "Marcar todo como visto",
-  "resOver": "Hoy · {t}, un poco más que tu tiempo"
+  "resOver": "Hoy · {t}, un poco más que tu tiempo",
+  "max": "Como máximo 1440 minutos (24 horas) al día."
  },
  "langSoon": "Próximamente",
  "fbst": {
@@ -1059,5 +1067,32 @@
   "p": "Descarga cuentas, progreso, votos, sugerencias, valoraciones, ajustes y el registro de errores como archivo. Hazlo de vez en cuando: Firebase no hace copias automáticas en el plan gratuito.",
   "btn": "Copia de la base de datos",
   "done": "Copia guardada ({n} entradas)."
+ },
+ "all": {
+  "h": "{n} universos · {a} de {b} títulos vistos",
+  "aria": "{p} por ciento visto"
+ },
+ "pub": {
+  "h": "Perfil público",
+  "p": "Opcional: cualquiera con el enlace puede ver tu progreso, incluso sin cuenta. Notas, correo y amigos siguen siendo privados.",
+  "tog": "Compartir perfil públicamente",
+  "share": "Compartir enlace",
+  "view": "Ver",
+  "shareT": "Mi progreso en Chronolog ({n}):",
+  "sub": "Perfil público en Chronolog",
+  "noneH": "Perfil no encontrado",
+  "none": "Este perfil no es público o no existe.",
+  "sum": "{n} títulos vistos",
+  "strk": "récord de {n} días seguidos",
+  "fr": "{a} de {b} títulos · {p} %",
+  "recent": "Últimamente",
+  "foot": "¿Te apuntas?",
+  "try": "Probar Chronolog →"
+ },
+ "hold": {
+  "hint": "Mantén pulsado para confirmar"
+ },
+ "top": {
+  "btn": "Volver arriba"
  }
 }
