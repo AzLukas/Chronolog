@@ -507,11 +507,11 @@
    ],
    [
     "Als Nächstes",
-    "Oben in der Übersicht steht immer, was du als Nächstes schaust. Ein Tipp auf „Als geschaut abhaken“, und es geht weiter. Umfang und Reihenfolge stellst du unter „Einstellungen“ ein."
+    "Oben auf der Seite steht immer, was du als Nächstes schaust. Ein Tipp auf „Als geschaut abhaken“, und es geht weiter. Umfang und Reihenfolge stellst du unter „Einstellungen“ ein, deinen Schauplan unter „Planen“."
    ],
    [
     "Die Checkliste",
-    "Hier stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
+    "Darunter stehen alle Titel der Reihe nach. Mit dem Kästchen hakst du ab, über den Pfeil rechts stehen Abspann-Hinweise und Folgen."
    ],
    [
     "Fertig!",
@@ -1094,5 +1094,47 @@
  },
  "top": {
   "btn": "Nach oben"
+ },
+ "spz": {
+  "l": "Spoiler-Schutz",
+  "p": "Beschreibung, Figuren und „Wichtig für“ bei noch nicht gesehenen Titeln verwischen – antippen zeigt sie.",
+  "show": "Spoiler anzeigen"
+ },
+ "skip": {
+  "one": "1 Titel übersprungen:",
+  "n": "{n} Titel übersprungen:",
+  "more": "+{n} weitere",
+  "go": "Zeigen",
+  "x": "Ausblenden"
+ },
+ "goal": {
+  "l": "🎯 Fertig sein bis",
+  "need": "Dafür brauchst du ca. {pd} Minuten an jedem deiner {n} Schautage.",
+  "take": "{pd} Min. übernehmen",
+  "ok": "Mit deinen {pd} Minuten pro Tag schaffst du das.",
+  "no": "Nicht zu schaffen – selbst mit 24 Stunden an {n} Schautagen nicht.",
+  "past": "Das Datum liegt in der Vergangenheit.",
+  "noDay": "Bis dahin ist kein Schautag mehr."
+ },
+ "wrap": {
+  "home": "Dein {y} in Chronolog ist da",
+  "sub": "Dein Jahresrückblick – tipp dich durch",
+  "tap": "Tippe rechts für weiter, links für zurück",
+  "k1": "Du hast geschaut",
+  "k2": "Vor dem Bildschirm",
+  "days": "an {n} Schautagen",
+  "k3": "Deine Lieblingsreihe",
+  "fav": "{n} Titel · {h}",
+  "k4": "Dein stärkster Monat",
+  "streak": "{n} Tage am Stück",
+  "k5": "Das war’s",
+  "end": "Bis {y}!"
+ },
+ "inst": {
+  "h": "Chronolog als App",
+  "p": "Startet schneller, ohne Browserleiste, auch offline.",
+  "btn": "Installieren",
+  "iosT": "Auf dem iPhone installieren",
+  "iosP": "Tippe in Safari unten auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“."
  }
 }

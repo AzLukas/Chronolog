@@ -1019,3 +1019,90 @@ dialog.fx-pop::backdrop{animation:fxFade .22s ease-out}
 /* 15 Hinweis unten springt rein */
 .toast:not([hidden]){animation:fxToast .32s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes fxToast{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.96)}}
+
+/* ===== 1.1: neue Funktionen ===== */
+/* Spoiler-Schutz */
+.spz{cursor:pointer;border-radius:4px}
+.spz .spzc{filter:blur(5px);-webkit-user-select:none;user-select:none;transition:filter .3s}
+.spz:hover .spzc{filter:blur(4px)}
+.spz.show{cursor:auto}.spz.show .spzc{filter:none;-webkit-user-select:auto;user-select:auto}
+/* übersprungene Titel */
+.skipc{border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));background:color-mix(in srgb,var(--red) 6%,var(--card));border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.skipc p{margin:0 0 8px}.skipc .row{gap:8px;margin:0}
+.btn.ghost{background:transparent;border-color:transparent}
+/* Ziel-Datum */
+.goal{margin:14px 0 4px}.goal .row{gap:8px;align-items:center;margin:4px 0}
+.goal input[type=date]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.goal #goalRes{margin:4px 0 0}
+/* Jahresrückblick: Karte + Story */
+.wrapcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;margin:0 0 14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#c0392b,#8e44ad 55%,#1f4e79);box-shadow:0 12px 30px -14px rgba(142,68,173,.8);font:inherit}
+.wrapcard .wc-y{font-size:30px;font-weight:800;letter-spacing:-1px;opacity:.95}
+.wrapcard .wc-t{flex:1;display:grid;gap:2px}.wrapcard small{opacity:.85}
+.wrapcard .wc-go{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.wrapdlg{width:min(420px,100vw);height:min(760px,100dvh);max-width:100vw;max-height:100dvh;padding:0;border:0;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(120% 80% at 20% 0%,#8e44ad,transparent 60%),radial-gradient(120% 80% at 100% 100%,#c0392b,transparent 60%),#16121d}
+@media(max-width:600px){.wrapdlg{border-radius:0;width:100vw;height:100dvh}}
+.wrapdlg::backdrop{background:rgba(0,0,0,.75)}
+.wbars{position:absolute;top:12px;left:14px;right:56px;display:flex;gap:4px;z-index:3}
+.wbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.wbars i.on{background:#fff}
+.wbars i.cur::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:wbar 5.2s linear forwards}
+@keyframes wbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wx{position:absolute;top:4px;right:8px;z-index:4;color:#fff}
+.wbody{position:absolute;inset:0;display:grid;place-items:center;padding:56px 28px 40px;text-align:center}
+.wslide{animation:fxPop .4s cubic-bezier(.2,.9,.3,1.15);position:relative;z-index:3}
+.wk{text-transform:uppercase;letter-spacing:.12em;font-size:13px;opacity:.75;margin:0 0 10px}
+.wbig{font-size:34px;line-height:1.15;margin:0 0 10px;color:#fff}
+.wnum{font-size:88px;font-weight:800;line-height:1;letter-spacing:-3px;margin:0 0 8px}
+.wsub{font-size:17px;opacity:.9;margin:0}
+.wtop{list-style:none;padding:0;margin:0;display:grid;gap:12px;text-align:left}
+.wtop li{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px}
+.wtop span{color:#f5c542;white-space:nowrap}
+.wslide .btn{margin-top:18px}
+.wnav{position:absolute;top:0;bottom:0;width:38%;border:0;background:transparent;z-index:2;cursor:pointer}
+.wprev{left:0}.wnext{right:0;width:62%}
+/* App installieren */
+.instc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin:10px 0}
+.instc .ic{font-size:24px}.instc div{flex:1;display:grid}.instc small{color:var(--mut)}
+
+/* ===== 1.1 Rework: einfacher – eine Seite pro Reihe, Menü oben rechts, Startseite aufgeräumt ===== */
+/* keine Reiter-Leiste mehr (Übersicht + Liste = eine Seite, Infos über Knopf) */
+.tabs{display:none!important}
+@media(max-width:600px){body:not(.out){padding-bottom:0}}
+.util .homel{display:flex!important}
+body.out .util .homel{display:none!important}
+/* Menü oben rechts */
+.utr{position:relative}
+button.profl{border:1px solid color-mix(in srgb,var(--hdi) 28%,transparent);background:transparent;border-radius:99px;padding:3px 12px 3px 4px;cursor:pointer;font:inherit;font-weight:600;color:var(--hdi)}
+button.profl .chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;transition:rotate .2s}
+button.profl[aria-expanded=true] .chev{rotate:180deg}
+@media(max-width:600px){button.profl span:not(.av){display:none}button.profl{padding:3px 8px 3px 4px}}
+.umenu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:250px;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transform-origin:top right;animation:fxPop .2s cubic-bezier(.2,.9,.3,1.2)}
+.umi{display:flex!important;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--ink)!important;text-decoration:none;font-weight:600;min-height:44px}
+.umi:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.umi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.umi span{display:inline!important}
+.umi.frl.dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:auto}
+.umrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 12px;border-top:1px solid var(--line);margin-top:4px}
+.uml{font-size:14px;color:var(--mut);font-weight:600}
+.umenu .langbtn,.umenu .thbtn{color:var(--ink);border-color:var(--line)}
+.umenu .langbtn .chev{display:inline!important}
+.umenu .thbtn svg{stroke:currentColor}
+/* Startseite: Wichtiges oben, der Rest ruhig darunter */
+#v-home .frsh2{margin-top:6px}
+#v-home .hsearch{margin:18px 0 4px}
+.hmore{margin-top:22px;display:grid;gap:10px}
+.hmore:empty{display:none}
+.hmore>div:empty{display:none}
+.hmore #cdBox>*{transform:scale(.97);transform-origin:left center;opacity:.9}
+/* Reihe: eine Seite */
+.fhero h1{font-size:clamp(28px,4.5vw,42px);margin:0 0 10px}
+.fhero .prog{margin-top:4px}
+.fhero .acts{margin-top:12px}
+.lstat{margin:4px 0 10px;color:var(--mut);font-size:14px}
+.backl{display:inline-flex;align-items:center;gap:6px;color:inherit;opacity:.8;text-decoration:none;font-weight:600;margin:0 0 6px}
+.backl:hover{text-decoration:underline}
+.plandlg{width:min(640px,96vw)}
+.plandlg .planbox{border:0;padding:0;margin:0}
+.plandlg .planin{padding:0}
+#v-home .frsh2{margin-top:22px}
+a.obtn{text-decoration:none}
