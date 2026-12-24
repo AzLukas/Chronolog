@@ -1021,8 +1021,8 @@ async function pushShared(){if(!DB||!PROF)return;const ref=DB.collection('shared
   try{if(!getShare()){if(SOC.loaded)await ref.delete().catch(()=>{});return}const m=await myFr(),fr={};
     for(const [id,x] of Object.entries(m)){const me=Object.entries(x.meta||{}).filter(([,v])=>v&&typeof v==='object');
       const recent=me.filter(([,v])=>v.d).sort((a,b)=>(b[1].ts||Date.parse(b[1].d)||0)-(a[1].ts||Date.parse(a[1].d)||0)).slice(0,5).map(([k])=>k);
-      const top=me.filter(([,v])=>v.r>=4).sort((a,b)=>b[1].r-a[1].r).slice(0,5).map(([k,v])=>[k,v.r]);
-      const act=me.filter(([,v])=>v.ts||v.d).map(([k,v])=>[k,v.ts||Date.parse(v.d+'T12:00:00')||0,v.r||0]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+      const top=me.filter(([,v])=>v.r>=4).sort((a,b)=>b[1].r-a[1].r).slice(0,5).map(([k,v])=>({id:k,r:v.r})); // Objekte: Firestore kann keine Listen in Listen speichern
+      const act=me.filter(([,v])=>v.ts||v.d).map(([k,v])=>({id:k,ts:v.ts||Date.parse(v.d+'T12:00:00')||0,r:v.r||0})).sort((a,b)=>b.ts-a.ts).slice(0,10);
       const rt={};me.filter(([,v])=>v.r>0).slice(0,300).forEach(([k,v])=>{rt[k]=v.r});
       fr[id]={keys:x.keys,scope:x.scope,games:x.games,recent,top,act,rt}}
     await ref.set({name:PROF.name,lower:PROF.lower,uid:myVid(),fr,strk:streak(allDaysOf(m)),pins:(LS.get(pinKey(),[])||[]).slice(0,3),ts:Date.now()})}catch(e){}}
@@ -1107,6 +1107,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-facc
 // beim Löschen des eigenen Profils: Freundschaften und Anfragen entfernen
 async function frCleanup(){if(!DB||!myVid())return;const me=myVid();for(const [c,f] of [['friend','a'],['friend','b'],['freq','toVid'],['freq','fromVid']]){try{for(const d of (await DB.collection(c).where(f,'==',me).get()).docs)await DB.collection(c).doc(d.id).delete().catch(()=>{})}catch(e){}}}
 // ---- Profil eines Freundes ----
+// Sterne aus fremden Daten: immer eine ganze Zahl von 0 bis 5
+const stars5=v=>Math.max(0,Math.min(5,Math.round(+v)||0));
 async function openFp(n){const f=SOC.list.find(x=>x.lower===n);if(!f)return;const x=SOC.data[n],dl2=$('fpDlg');
   let body='';
   if(!x||!x.fr)body=`<p class="small">${esc(t('soc.nothingYet'))}</p>`;
@@ -1114,7 +1116,7 @@ async function openFp(n){const f=SOC.list.find(x=>x.lower===n);if(!f)return;cons
     if(pins.length)body+=`<div class="pins">${pins.map(b=>`<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`).join('')}</div>`;
     for(const fr of liveFr()){const th=x.fr[fr.id];if(!th||!(th.keys||[]).length)continue;const d=prep(await load(`data/${fr.id}.json`)),c=await cmpFr(fr.id,mine[fr.id]||{keys:[]},th);
       const nm=id=>{const it=d._all.find(z=>z.id===id);return it?itName(d,it,fr.id):''};
-      const rec=(th.recent||[]).map(nm).filter(Boolean),top=(th.top||[]).map(([id,r])=>[nm(id),r]).filter(z=>z[0]);
+      const rec=(th.recent||[]).map(nm).filter(Boolean),top=(th.top||[]).map(z=>[nm(z&&z.id),stars5(z&&z.r)]).filter(z=>z[0]);
       const diff=c.b-c.a,lead=diff>0?t('soc.ahead',{n:f.name,k:diff}):diff<0?t('soc.youAhead',{k:-diff}):t('soc.even');
       body+=`<section class="fpfr"><h4>${esc(frTitle(fr.id))}</h4>
         <div class="cbar them"><span>${esc(f.name)}</span><div class="meter"><i style="width:${c.pb}%"></i></div><b>${c.pb} %</b></div>
@@ -1249,7 +1251,7 @@ function inviteHtml(){const n=LS.get('chrono-invite',null);if(!n)return '';
 async function nameOf(fid,id){try{const d=prep(await load(`data/${fid}.json`)),it=d._all.find(z=>z.id===id);if(!it)return '';return it.g&&it.s?((await groupName(fid,it.g))||itName(d,it,fid)):itName(d,it,fid)}catch(e){return ''}}
 const ago=ts=>{const d=Math.floor((Date.now()-ts)/864e5);return d<=0?t('ago.today'):d===1?t('ago.y'):d<7?t('ago.d',{n:d}):new Date(ts).toLocaleDateString(U.locale,{day:'numeric',month:'short'})};
 async function actHtml(){const ev=[];for(const f of SOC.list){const x=SOC.data[f.lower];if(!x||!x.fr)continue;
-    for(const fr of liveFr()){const th=x.fr[fr.id];for(const a of ((th&&th.act)||[]))if(Array.isArray(a)&&a[1])ev.push({f,fid:fr.id,id:String(a[0]),ts:+a[1],r:+a[2]||0})}}
+    for(const fr of liveFr()){const th=x.fr[fr.id];for(const a of ((th&&th.act)||[]))if(a&&+a.ts)ev.push({f,fid:fr.id,id:String(a.id),ts:+a.ts,r:stars5(a.r)})}}
   const cut=Date.now()-30*864e5,top=ev.filter(e=>e.ts>cut).sort((a,b)=>b.ts-a.ts).slice(0,12);if(!top.length)return `<p class="small" style="margin:6px 0 0">${esc(t('act2.none'))}</p>`;
   const rows=await Promise.all(top.map(async e=>{const nm=await nameOf(e.fid,e.id);if(!nm)return '';return `<li>${avHtml(e.f.name,SOC.av[e.f.lower],'xs')}<span class="actt">${esc(t('act2.line',{n:'\u0001',t:'\u0002'})).replace('\u0001',`<b>${esc(e.f.name)}</b>`).replace('\u0002',`<a href="#t-${e.fid}-${esc(e.id)}">${esc(nm)}</a>`)}${e.r?` <span class="stars" aria-label="${e.r}/5">${'★'.repeat(e.r)}</span>`:''}<small>${esc(frTitle(e.fid))} · ${esc(ago(e.ts))}</small></span></li>`}));
   return `<ul class="frnews">${rows.join('')}</ul>`}
@@ -1498,7 +1500,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.1',PATCH=0,VERSION_PRE=false;
+const VERSION='1.1',PATCH=1,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt
@@ -1550,7 +1552,7 @@ async function renderPub(){const el=$('pubBody');if(!el)return;el.innerHTML=wind
   $('pubH').innerHTML=esc(x.name)+roleBadge(PUBN);const B=allBadges(),pins=(x.pins||[]).map(id=>B.find(b=>b.id===id)).filter(Boolean);
   let h=`<div class="pubhead"><span class="av img lg">${avInner(PUBN,okAv(x.av))}</span><div><p style="margin:0">${esc(t('pub.sum',{n:x.total||0}))}${x.strk>=2?' · 🔥 '+esc(t('pub.strk',{n:x.strk})):''}</p>${pins.length?`<div class="pins">${pins.map(b=>`<span class="pinc"><i aria-hidden="true">${esc(b.ic)}</i>${esc(b.n)}</span>`).join('')}</div>`:''}</div></div>`;
   for(const f of liveFr()){const p=(x.fr||{})[f.id];if(!p)continue;const names=(await Promise.all((p.recent||[]).map(id=>nameOf(f.id,id)))).filter(Boolean);
-    h+=`<div class="box"><h3 class="ph">${esc(frTitle(f.id))}${p.full?` <small class="bcnt">${esc(t('run.fullN',{n:p.full}))}</small>`:''}</h3><div class="meter"><i style="width:${p.p}%;background:${f.c||'var(--red)'}"></i></div><p class="small" style="margin:6px 0 0">${esc(t('pub.fr',{a:p.a,b:p.b,p:p.p}))}</p>${names.length?`<p class="small" style="margin:6px 0 0">${esc(t('pub.recent'))}: ${esc(names.join(', '))}</p>`:''}</div>`}
+    h+=`<div class="box"><h3 class="ph">${esc(frTitle(f.id))}${p.full?` <small class="bcnt">${esc(t('run.fullN',{n:p.full}))}</small>`:''}</h3><div class="meter"><i style="width:${Math.max(0,Math.min(100,+p.p||0))}%;background:${f.c||'var(--red)'}"></i></div><p class="small" style="margin:6px 0 0">${esc(t('pub.fr',{a:p.a,b:p.b,p:p.p}))}</p>${names.length?`<p class="small" style="margin:6px 0 0">${esc(t('pub.recent'))}: ${esc(names.join(', '))}</p>`:''}</div>`}
   h+=`<p class="small" style="margin:16px 0 0">${esc(t('pub.foot'))} <a href="#willkommen">${esc(t('pub.try'))}</a></p>`;el.innerHTML=h}
 async function start(){
   try{await loadAll()}catch(e){$('boot').hidden=false;$('boot').textContent='Daten konnten nicht geladen werden / Could not load data.';return}
