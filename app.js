@@ -67,6 +67,8 @@ if(!liveFr().some(f=>f.id===frId))frId='mcu';
 const pick=(o,path)=>path.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const t=(path,vars)=>{let v=pick(U,path);if(v==null)v=pick(UDE,path);if(typeof v==='string'&&vars)v=v.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'');return v??''};
 if(window.FX)FX.t=(k,v)=>t(k,v); // Texte für fx.js (z. B. „Gedrückt halten“)
+// Ersatz, falls der Browser noch eine ältere fx.js im Speicher hat
+const fxRoll=(el,x,k)=>{if(window.FX&&FX.roll)FX.roll(el,x,k);else el.textContent=x},fxIcon=(el,h,k)=>{if(window.FX&&FX.icon)FX.icon(el,h,k);else el.innerHTML=h};
 const LV=()=>[DL,DEN,DDE];
 const fld=(it,f)=>{for(const L of LV()){const x=L.items[it.id];if(x&&x[f]!=null)return x[f];if(it.g){const g=L.items['_'+it.g];if(g&&g[f]!=null)return g[f]}}return ''};
 const dl=path=>{for(const L of LV()){const v=pick(L,path);if(v!=null)return v}return ''};
@@ -147,7 +149,7 @@ const TODAY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy
 const SHARE_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
 const TH_ICON={system:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>',dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>'};
 let theme=LS.get('chrono-theme','system');
-function applyTheme(){document.documentElement.style.colorScheme=theme==='system'?'':theme;const b=$('thBtn');b.innerHTML=TH_ICON[theme];const l=t('theme.label')+': '+t('theme.'+theme);b.setAttribute('aria-label',l);b.title=l}
+function applyTheme(){document.documentElement.style.colorScheme=theme==='system'?'':theme;const b=$('thBtn');fxIcon(b,TH_ICON[theme],theme);const l=t('theme.label')+': '+t('theme.'+theme);b.setAttribute('aria-label',l);b.title=l}
 const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.8 4.2-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>';
 const NAMES={de:'Deutsch',en:'English',es:'Español',zh:'中文',ru:'Русский'};
 
@@ -229,7 +231,7 @@ function listStat(){
   if(page!=='liste')return;
   const its=(order==='release'?ALL:selEras().flatMap(e=>e.items)).filter(inScope),k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length;
   $('eM').style.width=(k.length?d/k.length*100:0)+'%';
-  const c=cnt(its);$('eS').textContent=t(d?'list.stat':'list.stat0',{...c,t:fmtH(its.reduce((a,it)=>a+it.min,0)),l:fmtH(its.reduce((a,it)=>a+left(it),0))});
+  const c=cnt(its);fxRoll($('eS'),t(d?'list.stat':'list.stat0',{...c,t:fmtH(its.reduce((a,it)=>a+it.min,0)),l:fmtH(its.reduce((a,it)=>a+left(it),0))}),frId);
 }
 function updItem(id){
   const it=ALL.find(x=>x.id===id),el=$('i-'+id);if(!el)return;
@@ -239,13 +241,16 @@ function updItem(id){
   const c=el.querySelector('[data-c]');if(c)c.textContent=t('it.eps',{a:it.keys.filter(k=>S.has(k)).length,b:it.keys.length});
   const rt=el.querySelector('.rate');if(rt)rt.outerHTML=rateHtml(it,f);
   el.querySelectorAll('.spz').forEach(z=>{if(f===1){z.classList.add('show');z.removeAttribute('role');z.removeAttribute('tabindex');z.removeAttribute('aria-label')}});
-  listStat();tabs();renderSkip();
+  listStat();renderProg();tabs();renderSkip();
 }
+// Fortschritt oben: auch beim Abhaken in der Liste sofort aktuell
+function renderProg(){
+  const p=pool(),allK=p.flatMap(it=>it.keys),c=cnt(p),pc=allK.length?Math.round(allK.filter(k=>S.has(k)).length/allK.length*100):0,lm=p.reduce((a,it)=>a+left(it),0);
+  $('pbar').style.width=pc+'%';fxRoll($('pline'),t(c.a>=c.b?'start.plineDone':'start.pline',{p:pc,a:c.a,b:c.b,h:fmtH(lm)}),frId);
+  const sk=streak(DAYS||[]);$('pstreak').textContent=sk>=2?t('start.streak',{n:sk}):'';$('pstreak').hidden=sk<2}
 function renderStart(){
   const p=pool(),films=p.filter(it=>it.k==='Film'),epK=p.filter(it=>it.s).flatMap(it=>it.keys),allK=p.flatMap(it=>it.keys);
-  {const c=cnt(p),pc=allK.length?Math.round(allK.filter(k=>S.has(k)).length/allK.length*100):0,lm=p.reduce((a,it)=>a+left(it),0);
-   $('pbar').style.width=pc+'%';$('pline').textContent=t(c.a>=c.b?'start.plineDone':'start.pline',{p:pc,a:c.a,b:c.b,h:fmtH(lm)});
-   const sk=streak(DAYS||[]);$('pstreak').textContent=sk>=2?t('start.streak',{n:sk}):'';$('pstreak').hidden=sk<2}
+  renderProg();
   // Zeitstrahl: eine Station pro Epoche, Breite nach Laufzeit; ein Tipp zeigt Restzeit und nächsten Titel
   $('strip').innerHTML=ERAS.map(e=>{const its=e.items.filter(inScope);if(!its.length)return '';const k=its.flatMap(it=>it.keys),d=k.filter(x=>S.has(x)).length,m=its.reduce((a,it)=>a+it.min,0),y=dl('eras.'+e.id+'.y');
     return `<button type="button" data-era="${e.id}" aria-expanded="${ERA_OPEN===e.id}" class="tst${d===k.length?' done':''}${ERA_OPEN===e.id?' on':''}" style="flex-grow:${Math.max(1,Math.round(m/60))}"><b>${esc(eraT(e))}</b>${y?`<span>${esc(y)}</span>`:''}<i style="--p:${k.length?Math.round(d/k.length*100):0}%"></i></button>`}).join('');
@@ -580,7 +585,7 @@ const allDone=()=>{const p=pool();return p.length&&p.every(it=>frac(it)===1)};
 function change(fn,msg){const be=doneEras(),ba=allDone();snap();fn();save();if(msg)toast(msg);
   const ne=doneEras().filter(x=>!be.includes(x));
   if(allDone()&&!ba)celebrate(t('cele.all',{t:dl('name')}));else if(ne.length)celebrate(t('cele.era',{t:eraT(ERAS.find(e=>e.id===ne[0]))}))}
-function celebrate(txt){const c=$('cele');$('celeT').textContent=txt;c.querySelectorAll('i').forEach(x=>x.remove());
+function celebrate(txt){if(window.FX&&FX.tap)FX.tap('ok');const c=$('cele');$('celeT').textContent=txt;c.querySelectorAll('i').forEach(x=>x.remove());
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cols=['#e3262f','#ffd23f','#3bc4f2','#4fc483','#fff','#ff8a3d'];for(let i=0;i<46;i++){const x=document.createElement('i');x.style.left=Math.random()*100+'%';x.style.background=cols[i%cols.length];x.style.animationDelay=(Math.random()*.6)+'s';x.style.animationDuration=(1.8+Math.random()*1.4)+'s';x.style.setProperty('--r',(Math.random()*720-360)+'deg');c.append(x)}}
   c.hidden=false;clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>c.hidden=true,3600)}
 function setOrder(v){order=v==='release'?'release':'chrono';LS.set(KEY+'-order',order);LS.set(KEY+'-ts',Date.now());push(frId);planShow=PN();syncCtl();render()}
@@ -1500,7 +1505,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fPc')return;e.pre
 // Versionen (siehe README → „Versionen“):
 // VERSION = große Version (1.0, 1.1 …). PATCH = Korrektur danach – bei jeder Änderung an main um 1 erhöhen (1.0.1, 1.0.2 …).
 // VERSION_PRE=true nur im Entwicklungs-Branch der nächsten Version (zeigt „Vorschau“, kein „Neu in …“-Fenster).
-const VERSION='1.1',PATCH=1,VERSION_PRE=false;
+const VERSION='1.1',PATCH=2,VERSION_PRE=false;
 const verText=()=>VERSION+(PATCH?'.'+PATCH:'');
 function whatsNew(){if(VERSION_PRE)return;const seen=LS.get('chrono-ver',null);if(seen===VERSION)return;
   // nur bisherige Nutzer: haben schon die Tour gesehen/abgelehnt oder etwas abgehakt

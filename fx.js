@@ -16,12 +16,25 @@
 // 13 Nach oben           – runder Knopf erscheint in langen Listen
 // 14 Tastatur „/“        – springt in die Suche
 // 15 Toast wegwischen    – Hinweis unten zur Seite wischen
+// 16 Rollende Zahlen     – Fortschritt zählt Ziffer für Ziffer weiter (FX.roll), Symbole wechseln weich (FX.icon)
+// 17 Textgröße           – iPhone/iPad: Schrift folgt der in iOS eingestellten Textgröße
+// 18 Blatt von unten     – Fenster am Handy nach unten wegwischen
+// 19 Vibrieren           – kurzes Feedback bei Schaltern und Auswahl, längeres beim Feiern (Android; iPhone-Browser können das nicht)
 window.FX = (() => {
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   const calm = () => mq.matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const FX = { t: k => ({ 'hold.hint': 'Zum Bestätigen gedrückt halten' })[k] || k };
+
+  // ---- 19 Vibrieren ----
+  let okAt = -1e9;
+  FX.tap = kind => {
+    if (!navigator.vibrate) return;
+    const now = performance.now();
+    if (kind === 'ok') okAt = now; else if (now - okAt < 400) return; // kurzes Tippen soll das Feiern nicht abbrechen
+    try { navigator.vibrate(kind === 'ok' ? [14, 50, 24] : 8); } catch (x) {}
+  };
 
   // ---- 5 Skeleton: Platzhalter-HTML, das app.js statt „Lädt …“ einsetzt ----
   FX.sk = (n = 3, kind = 'row') => {
@@ -225,7 +238,9 @@ window.FX = (() => {
   // ---- 10 Seitenwechsel: View Transition um den Seitenwechsel legen (app.js ruft FX.vt) ----
   FX.vt = f => {
     if (!document.startViewTransition || calm() || document.querySelector('dialog[open]')) return f();
-    try { document.startViewTransition(f); } catch (e) { f(); }
+    const root = document.documentElement, off = () => root.classList.remove('fx-vt');
+    root.classList.add('fx-vt');
+    try { document.startViewTransition(f).finished.then(off, off); } catch (e) { off(); f(); }
   };
 
   // ---- 11 Handy-Leiste unten: beim Runterscrollen weg, beim Hochscrollen da ----
@@ -253,7 +268,7 @@ window.FX = (() => {
     requestAnimationFrame(() => {
       const it = ck.closest('.it'), done = it && it.classList.contains('done');
       if (!calm()) { ck.classList.remove('fx-ck', 'fx-unck'); void ck.offsetWidth; ck.classList.add(done ? 'fx-ck' : 'fx-unck'); }
-      if (done && navigator.vibrate) try { navigator.vibrate(8); } catch (x) {}
+      if (done) FX.tap();
     });
   });
 
@@ -290,6 +305,94 @@ window.FX = (() => {
       el.style.transform = ''; el.style.opacity = ''; el = null;
     });
   })();
+
+  // ---- 16 Rollende Zahlen und Symbol-Wechsel ----
+  // Rollt nur, wenn sich im selben Satz (key, z. B. dieselbe Reihe) nur Zahlen geändert haben.
+  FX.roll = (el, txt, key) => {
+    const old = el.dataset.rl, same = el.dataset.rlk === String(key);
+    if (same && old === txt) return;
+    el.dataset.rl = txt; el.dataset.rlk = key; clearTimeout(el._rl);
+    const re = /\d+/g, a = (old || '').match(re) || [], b = txt.match(re) || [];
+    if (!same || calm() || !el.offsetParent || old.replace(re, '#') !== txt.replace(re, '#')) { el.textContent = txt; return; }
+    const out = []; let at = 0, i = 0;
+    for (const m of txt.matchAll(re)) {
+      out.push(txt.slice(at, m.index)); at = m.index + m[0].length;
+      const o = a[i], n = b[i++];
+      if (o === n) { out.push(n); continue; }
+      const op = o.padStart(n.length, ' ').slice(-n.length);
+      [...n].forEach((c, j) => {
+        if (c === op[j]) { out.push(c); return; }
+        const s = document.createElement('span'); s.className = 'rl';
+        s.style.setProperty('--d', +n > +o ? 1 : -1); s.style.setProperty('--n', n.length - 1 - j);
+        [op[j], c].forEach(x => { const d = document.createElement('i'); d.textContent = x; s.append(d); });
+        out.push(s);
+      });
+    }
+    out.push(txt.slice(at));
+    el.replaceChildren(...out);
+    el._rl = setTimeout(() => { el.textContent = txt; }, 700);
+  };
+  FX.icon = (el, svg, key) => {
+    const was = el.dataset.ic; el.dataset.ic = key;
+    if (was === key && el.firstElementChild) return;
+    const o = el.querySelector('svg:not(.fx-symout)');
+    if (!o || !was || calm()) { el.innerHTML = svg; return; }
+    el.querySelectorAll('.fx-symout').forEach(x => x.remove());
+    o.classList.remove('fx-symin'); o.classList.add('fx-symout');
+    el.insertAdjacentHTML('beforeend', svg); el.lastElementChild.classList.add('fx-symin');
+    setTimeout(() => o.remove(), 220);
+  };
+
+  // ---- 17 Textgröße von iOS übernehmen (Standard dort: 17px) – nur größer, nie kleiner ----
+  if (fine.matches === false && window.CSS && CSS.supports('font', '-apple-system-body')) {
+    const fit = () => {
+      const p = document.createElement('span');
+      p.style.cssText = 'font:-apple-system-body;position:absolute;visibility:hidden';
+      document.body.append(p); const k = parseFloat(getComputedStyle(p).fontSize) / 17; p.remove();
+      document.documentElement.style.fontSize = k > 1.02 ? Math.min(k, 1.5) * 100 + '%' : '';
+    };
+    const go = () => { fit(); document.addEventListener('visibilitychange', () => { if (!document.hidden) fit(); }); };
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+  }
+
+  // ---- 18 Blatt nach unten wegwischen ----
+  (() => {
+    let s = null;
+    const reset = d => { d.style.transition = ''; d.style.transform = ''; };
+    document.addEventListener('touchstart', e => {
+      s = null;
+      const d = e.target.closest && e.target.closest('dialog[open]:not(.wrapdlg)');
+      if (!d || !small.matches || e.touches.length > 1 || e.target.closest('input,textarea,select')) return;
+      for (let n = e.target; n && n !== d.parentElement; n = n.parentElement) if (n.scrollTop > 0) return;
+      const t = e.touches[0]; s = { d, x: t.clientX, y: t.clientY, at: performance.now(), dy: 0, on: false };
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!s) return;
+      const t = e.touches[0], dy = t.clientY - s.y, dx = t.clientX - s.x;
+      if (!s.on) {
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+        if (dy <= 0 || Math.abs(dx) > dy) { s = null; return; }
+        s.on = true; s.d.classList.remove('fx-pop'); s.d.style.transition = 'none';
+      }
+      if (e.cancelable) e.preventDefault();
+      s.dy = Math.max(0, dy); s.d.style.transform = `translateY(${s.dy}px)`;
+    }, { passive: false });
+    const end = e => {
+      const c = s; s = null;
+      if (!c || !c.on) return;
+      const d = c.d, v = c.dy / (performance.now() - c.at);
+      d.style.transition = calm() ? 'none' : 'transform .24s cubic-bezier(.3,.9,.4,1)';
+      if (e.type === 'touchcancel' || (c.dy < 110 && !(v > .6 && c.dy > 40))) { d.style.transform = ''; setTimeout(() => reset(d), 260); return; }
+      d.style.transform = 'translateY(100%)';
+      // wie die Esc-Taste: erst „cancel“, dann schließen
+      setTimeout(() => { if (d.open && d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close(); reset(d); }, calm() ? 0 : 220);
+    };
+    document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+  })();
+
+  // ---- 19 Vibrieren bei Schaltern und Auswahl ----
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('.tog input, input[type=radio]')) FX.tap(); }, true);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.seg button, .chipb, .ep, .thbtn')) FX.tap(); });
 
   // ein Beobachter für alles
   const mo = new MutationObserver(ms => {
