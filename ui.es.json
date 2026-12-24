@@ -930,8 +930,8 @@
   "respNone": "el responsable de esta web de fans (ver perfil de GitHub «AzLukas»)",
   "p2": "Sin perfil, tu progreso se queda en tu navegador. Con perfil, tu usuario, marcas, valoraciones, notas y ajustes se guardan en Google Firebase (Google Ireland Ltd.) para tenerlos en todos tus dispositivos. Nadie ve tu contraseña.",
   "p3": "Solo se guarda un correo si lo añades para «Olvidé la contraseña» o entras con Google. Solo se usa para eso y no se muestra a otros. La foto de perfil es visible para todos los que usan la web.",
-  "p4": "Tus amigos ven tu progreso, lo último que has visto, valoraciones e insignias fijadas, solo después de aceptar una solicitud de amistad. Tus notas solo las ves tú.",
-  "p5": "La web está en GitHub Pages; GitHub guarda datos técnicamente necesarios como la dirección IP. Para evitar abusos se puede usar Google reCAPTCHA (App Check). No hay anuncios ni rastreadores.",
+  "p4": "Tus amigos ven tu progreso, lo último que has visto, valoraciones e insignias fijadas, solo después de aceptar una solicitud de amistad. Los demás usuarios no ven tus notas; el responsable puede acceder técnicamente a ellas en la base de datos. Las valoraciones cuentan para la nota de la comunidad. Para ello se pueden consultar públicamente en la base de datos y, técnicamente, vincular a tu usuario.",
+  "p5": "La web está en GitHub Pages; GitHub guarda datos técnicamente necesarios como la dirección IP. Para evitar abusos se puede usar Google reCAPTCHA (App Check). Para el inicio de sesión y la base de datos se cargan scripts de Google (Firebase) al abrir la web; Google recibe tu dirección IP. No hay anuncios ni rastreadores.",
   "p6": "Puedes borrar tu perfil con todos los datos en cualquier momento desde el perfil. Para preguntas sobre tus datos, contacta con el responsable."
  },
  "role": {

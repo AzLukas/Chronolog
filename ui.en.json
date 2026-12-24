@@ -930,8 +930,8 @@
   "respNone": "the operator of this fan site (see GitHub profile “AzLukas”)",
   "p2": "Without a profile your progress stays in your browser. With a profile your username, checkmarks, ratings, notes and settings are stored with Google Firebase (Google Ireland Ltd.) so they are available on all devices. Nobody sees your password.",
   "p3": "An email address is only stored if you add it for “Forgot password” or sign in with Google. It is used only for that and never shown to others. A profile picture is visible to everyone using the site.",
-  "p4": "Your friends see your progress, recently watched titles, ratings and pinned badges – only after you have accepted a friend request. Nobody but you sees your notes.",
-  "p5": "The site is hosted on GitHub Pages; GitHub stores technically necessary data such as your IP address. Google reCAPTCHA (App Check) may be used to prevent abuse. There are no ads or trackers.",
+  "p4": "Your friends see your progress, recently watched titles, ratings and pinned badges – only after you have accepted a friend request. Other users cannot see your notes; the operator can technically access them in the database. Ratings count towards the community score. For this they are publicly retrievable in the database and can technically be linked to your username.",
+  "p5": "The site is hosted on GitHub Pages; GitHub stores technically necessary data such as your IP address. Google reCAPTCHA (App Check) may be used to prevent abuse. For sign-in and the database, scripts from Google (Firebase) are loaded when you open the site; Google receives your IP address. There are no ads or trackers.",
   "p6": "You can delete your profile with all data at any time in your profile. For questions about your data, contact the person responsible."
  },
  "role": {

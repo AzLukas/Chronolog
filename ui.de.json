@@ -930,8 +930,8 @@
   "respNone": "der Betreiber dieser Fan-Seite (siehe GitHub-Profil „AzLukas“)",
   "p2": "Ohne Profil bleibt dein Fortschritt nur in deinem Browser. Mit Profil werden dein Benutzername, deine Häkchen, Bewertungen, Notizen und Einstellungen bei Google Firebase (Google Ireland Ltd.) gespeichert, damit sie auf allen Geräten da sind. Dein Passwort sieht niemand.",
   "p3": "Eine E-Mail-Adresse wird nur gespeichert, wenn du sie freiwillig für „Passwort vergessen“ hinterlegst oder dich mit Google anmeldest. Sie wird nur dafür genutzt und anderen nicht angezeigt. Ein Profilbild ist für alle sichtbar, die die Seite nutzen.",
-  "p4": "Deine Freunde sehen deinen Fortschritt, zuletzt Geschautes, Bewertungen und angeheftete Abzeichen – erst, wenn ihr eine Freundschaftsanfrage angenommen habt. Notizen sieht niemand außer dir.",
-  "p5": "Die Seite liegt bei GitHub Pages; GitHub speichert beim Aufruf technisch nötige Daten wie die IP-Adresse. Zum Schutz vor Missbrauch kann Google reCAPTCHA (App Check) eingesetzt werden. Werbung oder Tracker gibt es nicht.",
+  "p4": "Deine Freunde sehen deinen Fortschritt, zuletzt Geschautes, Bewertungen und angeheftete Abzeichen – erst, wenn ihr eine Freundschaftsanfrage angenommen habt. Notizen sehen andere Nutzer nicht; der Betreiber kann sie technisch in der Datenbank einsehen. Bewertungen fließen in die Community-Wertung ein. Sie liegen dafür öffentlich abrufbar in der Datenbank und lassen sich technisch deinem Benutzernamen zuordnen.",
+  "p5": "Die Seite liegt bei GitHub Pages; GitHub speichert beim Aufruf technisch nötige Daten wie die IP-Adresse. Zum Schutz vor Missbrauch kann Google reCAPTCHA (App Check) eingesetzt werden. Für Anmeldung und Datenbank werden beim Aufruf Skripte von Google (Firebase) geladen; dabei erhält Google deine IP-Adresse. Werbung oder Tracker gibt es nicht.",
   "p6": "Du kannst dein Profil mit allen Daten jederzeit im Profil löschen. Bei Fragen zu deinen Daten wende dich an den Verantwortlichen."
  },
  "role": {
