@@ -59,5 +59,5 @@ In `mcu.json`, `sw.json`, `lotr.json` steht unter `pv`, wo ein Titel normalerwei
 
 - `index.html` – nur noch der Aufbau der Seite (HTML)
 - `app.js` – die ganze Logik (seit 1.0.2 ausgelagert, wird mit `defer` geladen und vom Service Worker zwischengespeichert)
-- `fx.js` – Bewegungs-Effekte (ab 1.1): Schalter federn, Halten zum Bestätigen, magnetische Knöpfe, gleitende Auswahl-Pille, Platzhalter beim Laden, Fortschritt im Knopf, Fenster wachsen aus dem Knopf, Kacheln kippen. Hängt sich nur ans DOM; bei „Bewegung reduzieren“ aus.
-- `style.css` – Gestaltung
+- `fx.js` – Bewegungs-Effekte (ab 1.1): Schalter federn, Halten zum Bestätigen, magnetische Knöpfe, gleitende Auswahl-Pille, Platzhalter beim Laden, Fortschritt im Knopf, Fenster wachsen aus dem Knopf, Kacheln kippen. Seit 1.1.2 auch rollende Zahlen, weicher Symbol-Wechsel, Blätter von unten am Handy, iOS-Textgröße und Vibrieren. Hängt sich nur ans DOM; bei „Bewegung reduzieren“ aus.
+- `style.css` – Gestaltung (Schriftgrößen in `rem`, damit sie der eingestellten Textgröße folgen)
